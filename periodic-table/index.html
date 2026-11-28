@@ -44,9 +44,9 @@
   --shadow:none;
 }
 /* lighter partners of teal and plum (as gases/): always paired with a dash pattern */
-:root{ --c5:#5FA9C2; --c6:#B58BCB; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --c5:#2E8CAB; --c6:#9C6BB5; } }
-:root[data-theme="dark"]{ --c5:#2E8CAB; --c6:#9C6BB5; }
+:root{ --c5:#5FA9C2; --c6:#B58BCB; --accent-2:#7B4B94; --accent-2-soft:#F1E9F5; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --c5:#2E8CAB; --c6:#9C6BB5; --accent-2:#C49AD8; --accent-2-soft:#36283F; } }
+:root[data-theme="dark"]{ --c5:#2E8CAB; --c6:#9C6BB5; --accent-2:#C49AD8; --accent-2-soft:#36283F; }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .nc{text-transform:none; letter-spacing:.02em}
@@ -90,7 +90,8 @@ section.lab:last-of-type{border-bottom:0}
 .ctl{display:flex; flex-direction:column; gap:6px; min-width:0}
 .ctl label, .ctl .lab{display:flex; justify-content:space-between; gap:8px; font-size:.86rem; color:var(--ink-2); font-weight:500}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600}
-input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:22px}
+input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:24px}
+.ctl label{min-height:24px; align-items:center}
 .hint{font-size:.78rem; color:var(--muted)}
 .seg{display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--surface-2)}
 .seg label{flex:1 1 0; min-width:0; white-space:normal; text-align:center; font-size:.85rem; padding:6px 4px; cursor:pointer; color:var(--ink-2); display:block; position:relative; line-height:1.3}
@@ -126,7 +127,7 @@ svg text{font-family:var(--sans); fill:var(--ink-2)}
 .callout{font-size:.88rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:9px 12px}
 .callout p{margin:0}
 .callout p + p{margin-top:6px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; white-space:nowrap}
+.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--accent-2); background:var(--accent-2-soft); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; white-space:nowrap}
 .fex{display:inline-block; font-size:.66rem; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; white-space:nowrap}
 .src{display:inline-block; font-family:var(--mono); font-variant-ligatures:none; font-size:.64rem; line-height:1.35; font-weight:500; color:var(--ink-2); border:1px solid var(--line); padding:0 4px; border-radius:3px; margin-left:4px; vertical-align:1px; white-space:nowrap}
 .src.lit{border-style:dashed}
@@ -135,7 +136,9 @@ svg text{font-family:var(--sans); fill:var(--ink-2)}
 .field{display:flex; flex-direction:column; gap:4px; font-size:.82rem; color:var(--ink-2); font-weight:500; min-width:0}
 .field select{font:inherit; font-size:.92rem; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); width:100%; min-width:0}
 .fb{font-size:.88rem; border-radius:6px; padding:8px 11px}
-.fb.ok{background:var(--good-bg); color:var(--good)}
+.fb.ok{background:var(--good-bg); color:#25663F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fb.ok{color:var(--good)}}
+:root[data-theme="dark"] .fb.ok{color:var(--good)}
 .fb.no{background:var(--bad-bg); color:var(--bad)}
 .fb.info{background:var(--surface-2); color:var(--ink-2)}
 .fb.warn{background:var(--warn-bg); color:var(--warn)}
@@ -263,6 +266,12 @@ table.sum td:first-child{white-space:nowrap; font-weight:600}
 footer{border-top:1px solid var(--line); padding-block:20px 30px; color:var(--muted); font-size:.82rem}
 footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-between}
 
+
+.gate{margin:12px; padding:14px 16px; border:1px dashed var(--line); border-radius:6px; color:var(--ink-2); font-size:.92rem}
+.gate p{margin:0 0 8px}
+.crumbs a{display:inline-block; min-height:24px; padding:2px 0; line-height:20px}
+.switch{min-height:24px}
+.ls-all2{min-height:24px}
 /* Lab Book design system (05/10/26): entry-code eyebrows, title block on graph paper, borders not shadows */
 .eyebrow{font-family:var(--mono); font-variant-ligatures:none; font-size:11px; line-height:16px; font-weight:500; letter-spacing:.04em; color:var(--accent); text-transform:none}
 .stamp{font-family:var(--mono); font-variant-ligatures:none; font-size:11px; line-height:16px; font-weight:500; letter-spacing:.04em; color:var(--accent); margin:0 0 2px}
@@ -302,7 +311,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -314,7 +323,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -435,7 +444,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Bench · <span class="nc">9476 5(e)</span></span>
     <h2>Oxides and chlorides of Period 3</h2>
-    <p>Add acid or alkali to any oxide or hydroxide, and water to any of them or to a chloride. The pH reading is what universal indicator would show; the tube shows the real colours. Melting points are <span class="src lit">literature</span> values; electronegativity differences use Pauling values <span class="src lit">literature</span>.</p>
+    <p>Add acid or alkali to any oxide or hydroxide, and water to any of them or to a chloride. The pH reading is what universal indicator would show; the tube shows the real colours. Melting points, approximate pH values and electronegativity differences (Pauling) are <span class="src lit">literature</span> values.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -534,6 +543,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <div id="gp-disp" role="tabpanel" class="grid2" hidden>
       <div class="panel controls">
         <span class="hint">Rows: halogen added (as aqueous solution). Columns: potassium halide solution (colourless).</span>
+        <span class="hint">In water the halogens are dissolved; their <i>E</i><sup>⦵</sup> values shift only slightly (Br<sub>2</sub>(aq) is about +1.09 V, <span class="src lit">literature</span>), so none of the verdicts below would change.</span>
         <div class="dgrid" id="dp-grid"></div>
         <label class="switch"><input type="checkbox" id="dp-pred"><span>Predict before you see</span></label>
         <div class="btnrow"><button class="btn primary" id="dp-mix">Add halogen</button><button class="btn" id="dp-shake" disabled>Shake with hexane</button></div>
@@ -600,7 +610,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div class="viewer">
           <div class="vhead">H–X bond energy / kJ mol<sup>−1</sup> <span class="src">Data Booklet</span></div>
           <svg id="hx-bars" role="img" aria-label="Bond energies of the hydrogen halides"></svg>
-          <div class="vnote">Down the group the halogen atom is larger, so the H–X bond is longer and weaker. Less energy is needed to break it, so the hydride is less thermally stable.</div>
+          <div class="vnote">Down the group the halogen atom is larger, so the H–X bond is longer and weaker. The bond breaks more easily on heating, so the hydride is less thermally stable.</div>
         </div>
         <div class="stack" id="hx-res"></div>
       </div>
@@ -613,7 +623,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Practice · <span class="nc">9476 5(h)–(i)</span></span>
     <h2>Unknown element detective</h2>
-    <p>Identify mode: read the clues, place the element, then name it. Predict mode: use the trends to predict how an element beyond the named ranges behaves.</p>
+    <p>Identify mode: read the clues, place the element, then name it. Predict mode: use the trends to place an element among its neighbours, or to predict one beyond the named ranges.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -658,12 +668,13 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 5 The Periodic Table</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · radii, ionisation energies, bond energies and most <i>E</i><sup>⦵</sup> values from the Data Booklet · electronegativities, melting and boiling points, conductivities, decomposition temperatures and <i>E</i><sup>⦵</sup>(Sr<sup>2+</sup>/Sr) are literature values</span>
-  <span class="ls-updated">Last updated 18/10/26</span></div>
+  <span class="ls-updated">Last updated 29/11/26</span></div>
 </footer>
 <script>
 (function(){
 "use strict";
-const PT = window.PT = {};
+const LAB_TEST = false;
+const PT = LAB_TEST ? (window.PT = {}) : {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const SUBD = "₀₁₂₃₄₅₆₇₈₉", SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -740,12 +751,13 @@ const EL = {
 };
 const EN_O = 3.44;
 const SETS = { P3: ["Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"], G2: ["Mg", "Ca", "Sr", "Ba"], G17: ["Cl", "Br", "I"] };
+PT.SETS = SETS;
 const SETNAME = { P3: "Period 3", G2: "Group 2", G17: "Group 17" };
 const STNAME = { met: "giant metallic", gm: "giant molecular", sm: "simple molecular", mono: "monatomic" };
 const HAL = {
-  Cl: { X2: "Cl₂", X: "Cl⁻", K: "KCl", nm: "chlorine", appear: "greenish-yellow gas", bp: -34, E: 1.36, BE: 431, HX: "HCl" },
-  Br: { X2: "Br₂", X: "Br⁻", K: "KBr", nm: "bromine", appear: "red-brown liquid", bp: 59, E: 1.07, BE: 366, HX: "HBr" },
-  I: { X2: "I₂", X: "I⁻", K: "KI", nm: "iodine", appear: "grey-black shiny solid (purple vapour)", bp: 184, E: 0.54, BE: 299, HX: "HI" }
+  Cl: { X2: "Cl₂", X2s: "Cl₂(g)", X: "Cl⁻", K: "KCl", nm: "chlorine", appear: "greenish-yellow gas", bp: -34, E: 1.36, BE: 431, HX: "HCl" },
+  Br: { X2: "Br₂", X2s: "Br₂(l)", X: "Br⁻", K: "KBr", nm: "bromine", appear: "red-brown liquid", bp: 59, E: 1.07, BE: 366, HX: "HBr" },
+  I: { X2: "I₂", X2s: "I₂(s)", X: "I⁻", K: "KI", nm: "iodine", appear: "grey-black shiny solid (purple vapour)", bp: 184, E: 0.54, BE: 299, HX: "HI" }
 };
 const CARB = {
   Mg: { f: "MgCO₃", o: "MgO", T: 540 }, Ca: { f: "CaCO₃", o: "CaO", T: 900 },
@@ -776,16 +788,16 @@ const CMP = {
     why: "Na₂O is ionic. The oxide ion is a strong base, so the oxide reacts with water to give an alkali and neutralises acids.", ionic: true },
   MgO: { f: "MgO", kind: "ox", el: "Mg", nm: "magnesium oxide", ox: 2, den: 2.13, st: "giant ionic", mp: "2852", mpv: 2852, nature: "basic",
     look: { solid: "white" },
-    water: { eqs: ["MgO(s) + H₂O(l) → Mg(OH)₂(s)"], obs: "Reacts slowly. Mg(OH)₂ is only slightly soluble, so a white suspension remains.", pH: 9, pHt: "about 9", res: "suspension" },
+    water: { eqs: ["MgO(s) + H₂O(l) → Mg(OH)₂(s)"], obs: "Reacts slowly. Mg(OH)₂ is only slightly soluble, so a white suspension remains.", pH: 10, pHt: "about 10", res: "suspension" },
     hcl: { eqs: ["MgO(s) + 2HCl(aq) → MgCl₂(aq) + H₂O(l)"], obs: "The white solid dissolves to give a colourless solution.", res: "dissolve" },
     naoh: { none: true, obs: NOACID + "MgO is a basic oxide. The white solid remains.", res: "solid" },
-    why: "MgO is ionic and contains O²⁻, so it is basic. The pH is only about 9 because Mg(OH)₂ is only slightly soluble.", ionic: true },
+    why: "MgO is ionic and contains O²⁻, so it is basic. The pH is only about 10 because Mg(OH)₂ is only slightly soluble.", ionic: true },
   Al2O3: { f: "Al₂O₃", kind: "ox", el: "Al", nm: "aluminium oxide", ox: 3, den: 1.83, st: "giant ionic with some covalent character", mp: "2072", mpv: 2072, nature: "amphoteric",
     look: { solid: "white" },
     water: { none: true, obs: "Insoluble: no reaction. The white solid stays at the bottom and the water stays neutral.", pH: 7, pHt: "7", res: "solid" },
     hcl: { eqs: ["Al₂O₃(s) + 6HCl(aq) → 2AlCl₃(aq) + 3H₂O(l)"], obs: "The white solid dissolves: here Al₂O₃ acts as a base.", res: "dissolve" },
     naoh: { eqs: ["Al₂O₃(s) + 2NaOH(aq) + 3H₂O(l) → 2NaAl(OH)₄(aq)"], obs: "The white solid dissolves: here Al₂O₃ acts as an acid, giving sodium aluminate (the [Al(OH)₄]⁻ ion, tetrahydroxoaluminate).", res: "dissolve" },
-    why: "Al₂O₃ is ionic, but the small, highly charged Al³⁺ polarises the oxide ion, giving some covalent character. It sits between the basic ionic oxides and the acidic covalent ones, so it is amphoteric: it reacts with both acids and bases.", ionic: true },
+    why: "Al₂O₃ is ionic, but the small, highly charged Al³⁺ polarises the oxide ion, giving some covalent character. It sits between the basic ionic oxides and the acidic covalent ones, so it is amphoteric: it reacts with both acids and alkalis.", ionic: true },
   SiO2: { f: "SiO₂", kind: "ox", el: "Si", nm: "silicon dioxide", ox: 4, den: 1.54, st: "giant molecular (covalent)", mp: "1710", mpv: 1710, nature: "acidic",
     look: { solid: "white" },
     water: { none: true, obs: "Insoluble: no reaction. The solid stays at the bottom and the water stays neutral.", pH: 7, pHt: "7", res: "solid" },
@@ -811,7 +823,7 @@ const CMP = {
     naoh: { none: true, obs: NOACID + "NaOH is a strong base; a base does not react with a base.", res: "dissolve" },
     why: "NaOH is a strong base: basic only." },
   MgOH2: { f: "Mg(OH)₂", kind: "hy", el: "Mg", nm: "magnesium hydroxide", ox: 2, nature: "basic", look: { solid: "white" },
-    water: { eqs: ["Mg(OH)₂(s) ⇌ Mg²⁺(aq) + 2OH⁻(aq)"], obs: "Slightly soluble: a white suspension; the little that dissolves makes the water slightly alkaline.", pH: 9, pHt: "about 9", res: "suspension" },
+    water: { eqs: ["Mg(OH)₂(s) ⇌ Mg²⁺(aq) + 2OH⁻(aq)"], obs: "Slightly soluble: a white suspension; the little that dissolves makes the water slightly alkaline.", pH: 10, pHt: "about 10", res: "suspension" },
     hcl: { eqs: ["Mg(OH)₂(s) + 2HCl(aq) → MgCl₂(aq) + 2H₂O(l)"], obs: "The white solid dissolves to give a colourless solution.", res: "dissolve" },
     naoh: { none: true, obs: NOACID + "Mg(OH)₂ is basic only. The white solid remains.", res: "solid" },
     why: "Mg(OH)₂ is basic only: it reacts with acids but not with NaOH(aq)." },
@@ -823,7 +835,7 @@ const CMP = {
   // ---------- chlorides ----------
   NaCl: { f: "NaCl", kind: "cl", el: "Na", nm: "sodium chloride", ox: 1, den: 2.23, st: "giant ionic", mp: "801", mpv: 801, look: { solid: "white" },
     water: { eqs: ["NaCl(s) → Na⁺(aq) + Cl⁻(aq)"], obs: "Dissolves without hydrolysis, giving a colourless, neutral solution.", pH: 7, pHt: "7", res: "dissolve" },
-    why: "Na⁺ has a low charge density, so the hydrated ion does not release H⁺: no hydrolysis." },
+    why: "Na⁺ has a low charge density (here, a simple measure: charge ÷ ionic radius), so the water molecules around it keep their O–H bonds intact, no H⁺ is released and the solution stays neutral." },
   MgCl2: { f: "MgCl₂", kind: "cl", el: "Mg", nm: "magnesium chloride", ox: 2, den: 1.85, st: "giant ionic", mp: "714", mpv: 714, look: { solid: "white" },
     water: { eqs: ["MgCl₂(s) → Mg²⁺(aq) + 2Cl⁻(aq)", "[Mg(H₂O)₆]²⁺(aq) ⇌ [Mg(H₂O)₅(OH)]⁺(aq) + H⁺(aq)"], obs: "Dissolves, with slight hydrolysis: a colourless, very slightly acidic solution.", pH: 6.5, pHt: "about 6.5", res: "dissolve" },
     why: "Mg²⁺ is small and doubly charged, so it polarises the water molecules around it slightly: a little H⁺ is released (slight hydrolysis)." },
@@ -832,10 +844,10 @@ const CMP = {
     limited: { eqs: ["AlCl₃(s) + 3H₂O(l) → Al(OH)₃(s) + 3HCl(g)"], obs: "In limited water or moist air: white fumes of HCl, and a white solid, Al(OH)₃.", res: "fumes-solid" },
     why: "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, so you might expect AlCl₃ to be ionic too. It isn't: the small, highly charged Al³⁺ polarises the large Cl⁻ so strongly that the bonding is covalent. Its charge density is 3 ÷ 0.050 = 60.0 nm⁻¹. In water, [Al(H₂O)₆]³⁺ has such a high charge density that it releases H⁺ (hydrolysis)." },
   SiCl4: { f: "SiCl₄", kind: "cl", el: "Si", nm: "silicon tetrachloride", ox: 4, den: 1.26, st: "simple molecular", mp: "−69 (b.p. 58)", mpv: -69, look: { liquid: true },
-    water: { eqs: ["SiCl₄(l) + 2H₂O(l) → SiO₂(s) + 4HCl(aq)"], obs: "Complete hydrolysis: white fumes of HCl and a white solid (SiO₂); the solution is acidic.", pH: 2, pHt: "about 2", res: "fumes-solid" },
+    water: { eqs: ["SiCl₄(l) + 2H₂O(l) → SiO₂(s) + 4HCl(aq)"], obs: "Complete hydrolysis: white fumes of HCl and a white solid (SiO₂); the solution is acidic.", pH: 2, pHt: "about 1 to 2", res: "fumes-solid" },
     why: "SiCl₄ is covalent (simple molecular). Unlike the ionic chlorides, it is completely hydrolysed by water, giving HCl and SiO₂." },
   PCl5: { f: "PCl₅", kind: "cl", el: "P", nm: "phosphorus(V) chloride", ox: 5, den: 0.97, st: "simple molecular", mp: "sublimes at 160", mpv: 160, look: { solid: "white" }, amt: true,
-    water: { eqs: ["PCl₅(s) + 4H₂O(l) → H₃PO₄(aq) + 5HCl(aq)"], obs: "In excess water: reacts vigorously, with white fumes of HCl, giving a colourless, strongly acidic solution.", pH: 2, pHt: "about 2", res: "fumes" },
+    water: { eqs: ["PCl₅(s) + 4H₂O(l) → H₃PO₄(aq) + 5HCl(aq)"], obs: "In excess water: reacts vigorously, with white fumes of HCl, giving a colourless, strongly acidic solution.", pH: 2, pHt: "about 1 to 2", res: "fumes" },
     limited: { eqs: ["PCl₅(s) + H₂O(l) → POCl₃(l) + 2HCl(g)"], obs: "In limited water: white fumes of HCl and liquid POCl₃ (phosphorus oxychloride).", res: "fumes-liquid" },
     why: "PCl₅ is covalent (simple molecular) and is completely hydrolysed, giving two acids." }
 };
@@ -865,14 +877,18 @@ const STCOL = { met: "var(--s1)", gm: "var(--s2)", sm: "var(--s3)", mono: "var(-
 
 function trProps(){
   $("tr-props").innerHTML = SETPROPS[TR.set].map(p => `<button type="button" data-p="${p}" aria-pressed="${p === TR.prop}">${H(PROPS[p].lab)}</button>`).join("");
-  $("tr-props").querySelectorAll("button").forEach(b => b.onclick = () => { TR.prop = b.dataset.p; trProps(); trDraw(); trNewQ(); });
+  $("tr-props").querySelectorAll("button").forEach(b => b.onclick = () => { TR.prop = b.dataset.p; trProps(); trNewQ(); });
 }
 
 // generic value chart: bars (default), points joined by a line, or a log axis
 function drawChart(svg, items, o){
   const W = widthOf(svg.parentElement), Hh = o.h || 270;
   const m = { l: 56, r: 12, t: 26, b: o.sub ? 46 : 32 };
-  const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
+  const pw = W - m.l - m.r;
+  // when neighbouring value labels would collide, every other label is raised: make room above the plot
+  const fs0 = (pw / items.length) < 44 ? 9 : (pw / items.length) < 50 ? 10.5 : 11.5;
+  if (!o.line && items.some(it => it.v != null && !it.none && String(it.txt).replace(/ × /g, (pw / items.length) < 50 ? "×" : " × ").length * fs0 * 0.64 > pw / items.length - 4)) m.t += fs0 + 5;
+  const ph = Hh - m.t - m.b;
   const tr = o.log ? (v => Math.log10(v)) : (v => v);
   const lo = o.min, hi = o.max;
   const Y = v => m.t + ph - (tr(Math.max(v, lo)) - tr(lo)) / (tr(hi) - tr(lo)) * ph;
@@ -906,7 +922,11 @@ function drawChart(svg, items, o){
       const fill = it.hatch ? `url(#${uid}h)` : it.ghost ? "none" : it.fill || "var(--s1)";
       const stroke = it.outline ? ` stroke="${it.outline}" stroke-width="1.5" stroke-dasharray="4 3"` : it.ghost ? ` stroke="var(--s3)" stroke-width="1.5" stroke-dasharray="4 3"` : it.hatch ? ` stroke="var(--s4)" stroke-width="1.5"` : "";
       s += `<rect x="${(x - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 0).toFixed(1)}" rx="2" fill="${fill}"${stroke}/>`;
-      s += T(x, neg ? y0 - 6 : y - 6, it.txt, "val halo", 'text-anchor="middle"', slot < 40 ? 9.5 : slot < 50 ? 10.5 : 11.5);
+      // value label: kept inside the plot, and raised on alternate bars when neighbouring labels would collide
+      const fsv = slot < 44 ? 9 : slot < 50 ? 10.5 : 11.5, vtxt = slot < 50 ? String(it.txt).replace(/ × /g, "×") : it.txt, wEst = String(vtxt).length * fsv * 0.64;
+      const lift = wEst > slot - 4 && i % 2 ? fsv + 5 : 0;
+      const lx = Math.min(Math.max(x, m.l + 3 + wEst / 2), W - m.r - wEst / 2);
+      s += T(lx, Math.max(11, (neg ? y0 - 6 : y - 6) - lift), vtxt, "val halo", `text-anchor="middle" style="font-size:${fsv}px"`, fsv);
       (it.marks || []).forEach(mk => { const yy = Y(mk.v); s += `<line x1="${x - bw / 2 - 3}" x2="${x + bw / 2 + 3}" y1="${yy}" y2="${yy}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"/>` + T(x - bw / 2 - 5, yy + 4, mk.lab, "cap halo", 'text-anchor="end"', 10.5); });
     }
     s += T(x, m.t + ph + 16, it.lab, "lblb", 'text-anchor="middle"', 12.5);
@@ -944,7 +964,7 @@ function trTable(){
     if (p === "r") return `<tr><td>${s}</td><td class="num">${e.r.toFixed(3)}</td><td>${s === "Ar" ? "van der Waals radius: not comparable with the others" : `${e.n} occupied shells`}</td></tr>`;
     if (p === "ie1") return `<tr><td>${s}</td><td class="num">${e.ie1}</td><td>${H(e.cfg)}</td></tr>`;
     if (p === "ie12") return `<tr><td>${s}</td><td class="num">${e.ie1} + ${e.ie2} = ${e.ie1 + e.ie2}</td><td>forms ${H(e.ion)}</td></tr>`;
-    if (p === "en") return `<tr><td>${s}</td><td class="num">${e.en == null ? "none" : e.en.toFixed(2)}</td><td>${e.en == null ? "argon forms no compounds in this syllabus" : ""}</td></tr>`;
+    if (p === "en") return `<tr><td>${s}</td><td class="num">${e.en == null ? "none" : e.en.toFixed(2)}</td><td>${e.en == null ? "argon forms no stable compounds in this syllabus" : ""}</td></tr>`;
     if (p === "mp") return `<tr><td>${s}</td><td class="num">${minus(e.mpC)} °C / ${e.mpK} K</td><td>${STNAME[e.st]}${e.mol ? ", " + H(e.mol) + " (" + e.eMol + " electrons)" : e.deloc ? `, ${e.deloc} delocalised electron${e.deloc > 1 ? "s" : ""} per atom` : s === "Ar" ? " (18 electrons)" : ""}</td></tr>`;
     if (p === "cond") return `<tr><td>${s}</td><td class="num">${e.cond ? H(condTxt(e.cond)) : "none"}</td><td>${e.st === "met" ? "metal: delocalised electrons" : e.st === "gm" ? "pure Si, about 4 × 10⁻⁴: semiconductor" : "non-conductor: no mobile charge carriers"}</td></tr>`;
     if (p === "vol") return `<tr><td>${H(e.mol)}</td><td class="num">${minus(e.bpC)} °C / ${e.bpC + 273} K</td><td>${e.eMol} electrons; ${HAL[s].appear}${s === "I" ? "; m.p. 114 °C" : ""}</td></tr>`;
@@ -970,11 +990,18 @@ function shellSvg(e){
 
 function trDraw(){
   const p = TR.prop, P = PROPS[p], set = TR.set;
-  $("tr-atom-sw").hidden = p !== "ir";
-  $("tr-hal").hidden = p !== "vol";
-  $("tr-circ-wrap").hidden = !(p === "r" || p === "ir");
+  // while a question is open the chart, table, drawings and explanation are not built at all
+  const gated = p !== "cfg" && !TP.open;
+  $("tr-atom-sw").hidden = p !== "ir" || gated;
+  $("tr-hal").hidden = p !== "vol" || gated;
+  $("tr-circ-wrap").hidden = !(p === "r" || p === "ir") || gated;
   let legend = "", note = "", hint = "";
-  if (p === "cfg"){
+  if (gated){
+    $("tr-circ").innerHTML = ""; $("tr-hal-svg").innerHTML = ""; $("tr-explain").textContent = ""; $("tr-explain").hidden = true;
+    $("tr-title").innerHTML = `${H(P.lab)}, ${SETNAME[set]} ${SRC(P.src)}`;
+    $("tr-body").innerHTML = `<div class="gate"><p>The chart, table and explanation open once you press Check on the question below.</p><button type="button" class="btn sm" id="tr-open">Open them without answering</button></div>`;
+    $("tr-open").onclick = () => trOpenData(true);
+  } else if (p === "cfg"){
     $("tr-title").innerHTML = `Electronic configurations, ${SETNAME[set]} <span class="hint">written as in Topic 1 (3d before 4s)</span>`;
     $("tr-body").innerHTML = `<div class="tiles">${SETS[set].map(s => { const e = EL[s]; return `<div class="tile"><span class="z">Z = ${e.Z}</span><div class="sym">${s}</div><div class="cfg">${H(e.cfg)}</div><div class="meta">outer shell n = ${e.n} · ${e.ve} outer electron${e.ve > 1 ? "s" : ""} · ${e.block}-block</div>${shellSvg(e)}</div>`; }).join("")}</div>`;
     legend = `<span><i class="key" style="border-color:var(--axis);border-top-style:dashed"></i>inner shell</span><span><i class="key" style="border-color:var(--s2)"></i>outer shell, with its electrons as dots</span>`;
@@ -1008,9 +1035,9 @@ function trDraw(){
   $("tr-legend").innerHTML = legend; $("tr-legend").hidden = !legend;
   $("tr-note").innerHTML = H(note);
   $("tr-hint").innerHTML = H({ cfg: "Every element in a period has the same number of shells; every element in a group has the same outer configuration.", r: "", ir: "Switch on the overlay to compare each ion with its atom.", ie1: "", ie12: "Group 2 only: links to reducing power, 5(f).", en: "", mp: "", cond: "", vol: "Group 17 only, 5(d)." }[p] || "");
-  if (p === "r" || p === "ir") trCircles();
-  if (p === "vol") trHalogens();
-  trExplain();
+  if (!gated && (p === "r" || p === "ir")) trCircles();
+  if (!gated && p === "vol") trHalogens();
+  trExplain(gated);
 }
 
 function trCircles(){
@@ -1073,10 +1100,10 @@ function trHalogens(){
 const EXPLAIN = {
   P3: {
     cfg: ["Across Period 3 each element adds one electron to the third shell: 3s for Na and Mg, then 3p from Al to Ar.", "The inner shells, [Ne] = 1s²2s²2p⁶, are the same for all eight elements, so the number of outer (valence) electrons rises from 1 (Na) to 8 (Ar).", "Na and Mg are s-block elements; Al to Ar are p-block elements."],
-    r: ["Atomic radius decreases from Na (0.186 nm) to Cl (0.099 nm).", "Nuclear charge increases by +1 at each step.", "The added electron enters the same (third) shell, so shielding by the inner electrons stays almost the same.", "So the outer electrons are attracted more strongly and pulled closer to the nucleus.", "Ar is left out of the comparison: its Data Booklet value (0.190 nm) is a van der Waals radius, measured between atoms that are not bonded."],
+    r: ["Atomic radius decreases from Na (0.186 nm) to Cl (0.099 nm).", "Nuclear charge increases by +1 at each step.", "The added electron enters the same (third) shell, so shielding by the inner electrons stays almost the same.", "So the nucleus pulls the outer electrons harder and holds them closer.", "Ar is left out of the comparison: the Data Booklet gives 0.190 nm for it, but that is a van der Waals radius, measured between atoms that are not bonded."],
     ir: ["Na⁺, Mg²⁺, Al³⁺ and Si⁴⁺ have lost the whole third shell: each has 10 electrons in two shells, [Ne]. They are isoelectronic, so the radius falls (0.095 to 0.041 nm) as the nuclear charge rises from 11+ to 14+.", "P³⁻, S²⁻ and Cl⁻ have gained electrons to fill the third shell: each has 18 electrons in three shells, [Ar]. Again isoelectronic, so the radius falls (0.212 to 0.181 nm) as nuclear charge rises from 15+ to 17+.", "The big jump from Si⁴⁺ (0.041 nm) to P³⁻ (0.212 nm) is because the anions have one more occupied shell than the cations.", "Every cation is smaller than its atom (a whole shell lost); every anion is larger than its atom (more repulsion between electrons, same nuclear charge)."],
     ie1: ["First IE generally increases across Period 3: nuclear charge increases while shielding stays about the same, and the atoms get smaller, so the outer electron is held more strongly.", "Dip at Al (577) below Mg (736): Al loses a 3p electron, which is higher in energy than the 3s electrons and is partly shielded by them.", "Dip at S (1000) below P (1060): S has two electrons paired in one 3p orbital; the repulsion between them makes one easier to remove.", "Topic 1 Part 2 explains these two dips in detail."],
-    en: ["Electronegativity increases across Period 3, from Na (0.93) to Cl (3.16).", "Nuclear charge increases while shielding stays about the same, and the atoms get smaller.", "So the nucleus attracts a bonding pair of electrons more strongly.", "Ar has no value: it forms no compounds in this syllabus."],
+    en: ["Electronegativity increases across Period 3, from Na (0.93) to Cl (3.16).", "Nuclear charge increases while shielding stays about the same, and the atoms get smaller.", "So the nucleus attracts a bonding pair of electrons more strongly.", "Ar has no value: it forms no stable compounds in this syllabus."],
     mp: ["Na (98 °C) < Mg (650 °C) < Al (660 °C): giant metallic. More delocalised electrons per atom (1, 2, 3) and smaller cations of higher charge give stronger metallic bonding. Mg and Al are close.", "Si (1414 °C) is the highest: giant molecular (covalent). Melting breaks many strong covalent bonds.", "P₄ (44 °C), S₈ (115 °C) and Cl₂ (−101 °C) are simple molecular: melting overcomes only weak instantaneous dipole-induced dipole (id-id) attractions between molecules, not the covalent bonds inside them.", "Order S₈ > P₄ > Cl₂ > Ar follows the size of the electron cloud: 128, 60, 34 and 18 electrons. A larger cloud is more polarisable, giving stronger id-id attractions.", "Ar (−189 °C) is monatomic: only weak id-id attractions between single atoms."],
     cond: ["Na, Mg and Al conduct well: giant metallic lattices with delocalised electrons that move when a voltage is applied. Conductivity rises Na < Mg < Al as the number of delocalised electrons per atom rises (1, 2, 3).", "Si is a semiconductor: a giant molecular lattice in which almost all electrons are held in covalent bonds; pure Si conducts only very slightly (about 4 × 10⁻⁴ S m⁻¹).", "P, S, Cl and Ar are non-conductors: simple molecules (or single atoms) with every electron held in bonds or lone pairs, so there are no mobile charge carriers."]
   },
@@ -1086,71 +1113,86 @@ const EXPLAIN = {
     ir: ["M²⁺ ions increase in radius down the group, from Mg²⁺ (0.065 nm) to Ba²⁺ (0.135 nm), because each has one more occupied shell.", "Each ion is much smaller than its atom: forming M²⁺ removes the whole outer shell.", "Small, highly charged Mg²⁺ has the highest charge density: this drives the carbonate stability trend, 5(g)."],
     ie1: ["First IE decreases down Group 2, from Mg (736) to Ba (502).", "The outer electron is in a shell further from the nucleus and is better shielded by more inner shells.", "The increase in nuclear charge is outweighed, so the outer electron is easier to remove."],
     ie12: ["IE₁ + IE₂ is the energy needed to form M²⁺(g): it falls from Mg (2186) to Ba (1468).", "Same reason as for the first IE: more shells, more shielding.", "So down the group the atoms lose two electrons more easily: they are stronger reducing agents, and E⦵(M²⁺/M) becomes more negative."],
-    en: ["Electronegativity decreases down Group 2, from Mg (1.31) to Ba (0.89).", "The atoms are larger and the bonding pair is further from the nucleus and better shielded, so it is attracted less strongly."]
+    en: ["Electronegativity decreases down Group 2, from Mg (1.31) to Ba (0.89).", "The atoms are larger, so a bonding pair sits further out, with more shielding, and the nucleus attracts it less strongly."]
   },
   G17: {
     cfg: ["Every Group 17 atom has seven outer electrons: ns²np⁵.", "Down the group one more shell is occupied: Cl n = 3, Br 4, I 5. Br and I also have a filled d sub-shell (3d¹⁰, 4d¹⁰) inside the outer shell.", "One electron short of a noble-gas configuration, so each atom readily gains one electron: the halogens are oxidising agents, 5(f)."],
     r: ["Atomic radius increases down Group 17, from Cl (0.099 nm) to I (0.133 nm).", "Each step adds a shell, so the outer electrons are further from the nucleus; the extra shielding outweighs the larger nuclear charge."],
     ir: ["X⁻ ions increase in radius down the group, from Cl⁻ (0.181 nm) to I⁻ (0.216 nm), because each has one more occupied shell.", "Each anion is larger than its atom: one more electron, same nuclear charge, more repulsion.", "The large, polarisable I⁻ ion is easy to oxidise: link to displacement, 5(f)."],
     ie1: ["First IE decreases down Group 17, from Cl (1260) to I (1010).", "The outer electron is further from the nucleus and better shielded, which outweighs the increase in nuclear charge."],
-    en: ["Electronegativity decreases down Group 17, from Cl (3.16) to I (2.66).", "The atoms are larger, so the bonding pair is further from the nucleus and better shielded: it is attracted less strongly."],
+    en: ["Electronegativity decreases down Group 17, from Cl (3.16) to I (2.66).", "The atoms are larger, so a bonding pair sits further out, with more shielding: the nucleus attracts it less strongly."],
     vol: ["Volatility decreases down Group 17: Cl₂ is a gas (b.p. −34 °C), Br₂ a liquid (b.p. 59 °C), I₂ a solid (m.p. 114 °C, b.p. 184 °C).", "All three are simple molecular. Boiling overcomes only the instantaneous dipole-induced dipole (id-id) attractions between molecules.", "The number of electrons per molecule rises: Cl₂ 34, Br₂ 70, I₂ 106. A larger electron cloud is more polarisable, so the id-id attractions are stronger and more energy is needed to separate the molecules.", "The X–X covalent bond is not broken on boiling: I₂ vapour is still made of I₂ molecules."]
   }
 };
-function trExplain(){
+function trExplain(gated){
   const p = TR.prop, set = TR.set;
-  const lines = EXPLAIN[set][p] || [];
+  const lines = gated ? [] : EXPLAIN[set][p] || [];
+  $("tr-explain").hidden = !lines.length;
+  if (!lines.length){ $("tr-explain").innerHTML = ""; return; }
   $("tr-explain").innerHTML = `<span class="eyebrow">Explain the trend · <span class="nc">${set === "P3" ? "across a Period" : "down a Group"}</span></span><ul class="notes">${lines.map(l => `<li>${H(l)}</li>`).join("")}</ul>`;
 }
 
 /* predict mode */
-const TP = { q: null, ans: null, why: null };
+const TP = { q: null, ans: null, why: null, done: false, open: false };
 PT.TP = TP;
 PT.trNewQ = () => trNewQ();
+const SHW = d => d === 1 ? "one more occupied shell" : d === 2 ? "two more occupied shells" : "three more occupied shells";
+// returns [the right reason, [wrong reason, wrong reason]]; w is the element (or ion holder) with the larger value, l the other
 function trReasons(set, p, w, l){
-  // w: element (or ion holder) with the larger value; l: the other
   const E = EL;
   if (set === "P3"){
-    if (p === "r") return ["Across the period nuclear charge increases while shielding stays about the same, so the outer electrons of " + l + " are pulled closer.", ["Further across the period the extra electrons enter a new shell, so the atom gets bigger.", "More electrons means more repulsion, so atoms further across the period are larger."]];
+    if (p === "r") return [`Nuclear charge rises across the period while shielding barely changes, so the outer electrons of ${l} are pulled in closer.`, ["The extra electrons across the period go into a new shell, so each atom ends up larger than the one before it.", "The extra electrons repel one another more and more strongly, so atoms further across the period end up larger than those before them."]];
     if (p === "ir"){
       const wq = E[w].q, lq = E[l].q;
-      if (wq < 0 && lq > 0) return [`${E[w].ion} has 18 electrons in three shells; ${E[l].ion} has only 10 electrons in two shells.`, [`${E[w].ion} has the higher nuclear charge, which makes an ion larger.`, `${E[l].ion} is more polarising, so its electron cloud shrinks.`]];
-      if (wq > 0) return [`Both have 10 electrons ([Ne]); ${E[l].ion} has the higher nuclear charge, which pulls the same electrons in more.`, [`${E[w].ion} has more electrons than ${E[l].ion}.`, `${E[w].ion} has one more occupied shell than ${E[l].ion}.`]];
-      return [`Both have 18 electrons ([Ar]); ${E[l].ion} has the higher nuclear charge, which pulls the same electrons in more.`, [`${E[w].ion} has fewer electrons, so less repulsion.`, `${E[w].ion} has one more occupied shell than ${E[l].ion}.`]];
+      if (wq < 0 && lq > 0) return [`${E[w].ion} has 18 electrons in three shells; ${E[l].ion} has only 10 electrons in two shells.`, [`${E[w].ion} has the higher nuclear charge, and a higher nuclear charge always makes an ion larger.`, `${E[l].ion} is more strongly polarising, so its electron cloud is squeezed smaller than its size suggests.`]];
+      if (wq > 0) return [`Both have 10 electrons ([Ne]); ${E[l].ion} has the higher nuclear charge, which pulls the same electrons in more.`, [`${E[w].ion} has more electrons than ${E[l].ion}, so there is more repulsion and its electron cloud is bigger.`, `${E[w].ion} has one more occupied shell than ${E[l].ion}, so its outer electrons are further out and its cloud is bigger.`]];
+      return [`Both have 18 electrons ([Ar]); ${E[l].ion} has the higher nuclear charge, which pulls the same electrons in more.`, [`${E[w].ion} has fewer electrons than ${E[l].ion}, so there is less repulsion inside the ion, which lets it be larger.`, `${E[w].ion} has one more occupied shell than ${E[l].ion}, so its outer electrons are further out and its cloud is bigger.`]];
     }
     if (p === "ie1"){
       const pair = [w, l].sort().join("");
-      if (pair === "AlMg") return ["Al's outer electron is in a 3p orbital: higher in energy than 3s and partly shielded by the 3s² electrons, so it is easier to remove.", ["Mg has a smaller nuclear charge, so its electrons are held more strongly.", "Al has a full 3s sub-shell, which is especially stable."]];
-      if (pair === "PS") return ["In S two electrons share one 3p orbital; their repulsion makes one easier to remove. P has three unpaired 3p electrons.", ["S has a larger nuclear charge, so its electrons are easier to remove.", "S has one more shell than P."]];
-      return [`${w} has the higher nuclear charge with about the same shielding (same number of inner shells), so its outer electron is held more strongly.`, [`${w} has more electrons, and more electrons are always harder to remove.`, `${w} has more occupied shells, so its outer electron is closer to the nucleus.`]];
+      if (pair === "AlMg") return ["Al's outer electron is in a 3p orbital: higher in energy than 3s and partly shielded by the 3s² electrons, so it is easier to remove.", ["Mg has the larger nuclear charge, so its outer electrons are held more strongly than those of Al.", "Al has the larger atomic radius, so its outer electron is further away and easier to remove."]];
+      if (pair === "PS") return ["In S two electrons share one 3p orbital; their repulsion makes one easier to remove. P has three unpaired 3p electrons.", ["S has the larger nuclear charge, which makes its outer electrons easier to remove than those of P.", "S has one more occupied shell than P, so its outer electron is further from the nucleus and easier to remove."]];
+      return [`${w} has the higher nuclear charge with about the same shielding, so its outer electron is held more strongly.`, [`${w} has more electrons than ${l}, and having more electrons in the atom always makes an outer electron harder to remove.`, `${w} has a larger atomic radius than ${l}, and a larger atom holds its outer electron more tightly.`]];
     }
-    if (p === "en") return [`${w} has the higher nuclear charge with about the same shielding and a smaller radius, so it attracts a bonding pair more strongly.`, [`${w} has more occupied shells, so it holds bonding electrons more strongly.`, `${w} is a metal, and metals attract bonding electrons more strongly.`]];
+    if (p === "en") return [`${w} has the higher nuclear charge, similar shielding and a smaller radius, so it attracts a bonding pair more strongly.`, [`${w} has more occupied shells than ${l}, which lets it hold the electrons of a bond more strongly.`, `${w} has more shielding from inner electrons than ${l}, so the nucleus attracts a bonding pair more strongly.`]];
     if (p === "mp"){
       const sw = E[w].st, sl = E[l].st;
-      if (sw === "gm") return [`Si is giant molecular: melting breaks many strong covalent bonds. ${sl === "met" ? "Metallic bonding in " + l + " is weaker." : "Melting " + l + " overcomes only weak id-id attractions."}`, ["Si has the most delocalised electrons per atom, so the strongest metallic bonding.", "Si has the largest electron cloud, so the strongest id-id attractions."]];
-      if (sw === "met" && sl === "met") return [`${w} has more delocalised electrons per atom and a smaller cation of higher charge, so stronger metallic bonding.`, [`${w} has stronger id-id attractions between its molecules.`, `${w} has more covalent bonds to break.`]];
-      if (sl === "met") return [`${w} melts higher than ${l} here, but the comparison is not a clean one: metallic bonding and id-id attractions are different kinds of interaction.`, ["Melting breaks covalent bonds inside the molecules.", "Metallic bonding is always weaker than id-id attractions."]];
-      if (sw === "met") return [`Melting ${w} overcomes strong metallic bonding; melting ${l} overcomes only weak id-id attractions between ${l === "Ar" ? "atoms" : "molecules"}.`, [`Melting ${l} breaks the strong covalent bonds inside its molecules.`, `${w} has more electrons per particle than ${l}.`]];
-      return [`${E[w].mol || w} has more electrons (${E[w].eMol}) than ${E[l].mol || l} (${E[l].eMol}): a larger, more polarisable electron cloud, so stronger id-id attractions.`, [`The covalent bonds inside ${E[w].mol || w} are stronger and must be broken on melting.`, `${E[w].mol || w} has stronger permanent dipole–permanent dipole attractions.`]];
+      if (sw === "gm") return [`Si has a giant molecular structure: melting breaks very many strong covalent bonds. ${sl === "met" ? "Metallic bonding in " + l + " is weaker." : "Melting " + l + " overcomes only weak id-id attractions."}`, ["Si has the most delocalised electrons per atom in the period, so it has the strongest metallic bonding of all the elements here.", "Si has the largest electron cloud in the period, so it has the strongest id-id attractions between its particles of all these elements."]];
+      if (sw === "met" && sl === "met") return [`${w} has more delocalised electrons per atom and a smaller cation of higher charge, so stronger metallic bonding.`, [`${w} has the larger metallic radius, so its atoms are packed more tightly together in the lattice.`, `${w} has the lower first ionisation energy, so its delocalised electrons are held more firmly by the lattice.`]];
+      if (sl === "met") return [`${w} melts higher than ${l} here, but the comparison is not a clean one: metallic bonding and id-id attractions are different kinds of interaction.`, ["Melting breaks covalent bonds inside the molecules, and these are stronger than metallic bonding.", "Metallic bonding is always weaker than id-id attractions, whatever the size of the electron cloud."]];
+      if (sw === "met") return [`Melting ${w} overcomes strong metallic bonding; melting ${l} overcomes only weak id-id attractions between ${l === "Ar" ? "atoms" : "molecules"}.`, [`Melting ${l} breaks the strong covalent bonds inside its ${l === "Ar" ? "atoms" : "molecules"}, which takes more energy than overcoming metallic bonding.`, `${E[l].mol || l} has more electrons per particle than ${w}, so its id-id attractions are stronger than the metallic bonding.`]];
+      return [`${E[w].mol || w} has more electrons (${E[w].eMol}) than ${E[l].mol || l} (${E[l].eMol}): a bigger electron cloud that distorts more easily, so the id-id attractions are stronger.`, [`The covalent bonds inside ${E[w].mol || w} are stronger than those inside ${E[l].mol || l} and must be broken on melting.`, `${E[w].mol || w} has stronger permanent dipole–permanent dipole attractions between its molecules than ${E[l].mol || l} has.`]];
     }
     if (p === "cond"){
       const sw = E[w].st, sl = E[l].st;
-      if (sw === "met" && sl === "met") return [`${w} has more delocalised electrons per atom (${E[w].deloc} against ${E[l].deloc}).`, [`${w} has a larger atomic radius, so its electrons move further.`, `${w} has more ions free to move in the solid.`]];
-      if (sw === "met") return [`${w} has a sea of delocalised electrons; ${l === "Si" ? "Si is a semiconductor with very few mobile electrons" : l + " has no mobile charge carriers"}.`, [`${w} has mobile ions in the solid.`, `${l} is ionic, and ionic solids do not conduct.`]];
-      return [`Si is a semiconductor with a few mobile electrons; ${l === "Ar" ? "Ar exists as single atoms, with no mobile charge carriers" : l + " is simple molecular with no mobile charge carriers"}.`, ["Si has delocalised electrons like a metal.", `${l} is ionic, and ionic solids do not conduct.`]];
+      if (sw === "met" && sl === "met") return [`${w} has more delocalised electrons per atom (${E[w].deloc} against ${E[l].deloc}).`, [`${w} has the larger atomic radius, so its delocalised electrons can move further.`, `${w} has more positive ions that are free to move through the solid.`]];
+      if (sw === "met") return [`${w} has a sea of delocalised electrons; ${l === "Si" ? "Si is a semiconductor with very few mobile electrons" : l + " has no mobile charge carriers"}.`, [`${w} has mobile ions in the solid, and these carry the current.`, `The electrons of ${l} are too far from the nucleus to be moved by an applied voltage.`]];
+      return [`Si is a semiconductor with a few mobile electrons; ${l === "Ar" ? "Ar exists as single atoms, with no mobile charge carriers" : l + " is simple molecular with no mobile charge carriers"}.`, ["Si has delocalised electrons like a metal, so it conducts about as well as Na, Mg or Al do.", `${l} has fewer electrons than Si, so it has fewer electrons available to carry charge through the solid.`]];
     }
   }
   const down = set === "G2" ? "Group 2" : "Group 17";
-  if (p === "r") return [`${w} has more occupied shells, so its outer electrons are further from the nucleus; the extra shielding outweighs the larger nuclear charge.`, [`${w} has the smaller nuclear charge, so its electrons are held less tightly.`, `${w} has fewer electrons, so its electron cloud spreads out.`]];
-  if (p === "ir") return [`${E[w].ion} has one more occupied shell than ${E[l].ion}.`, [`${E[w].ion} has the higher charge.`, `${E[w].ion} has the smaller nuclear charge with the same number of shells.`]];
-  if (p === "ie1" || p === "ie12") return [`${w} is higher in ${down}: its outer electrons are closer to the nucleus and less shielded.`, [`${w} has the larger nuclear charge, which always wins.`, `${w} has more electrons, so more energy is needed.`]];
-  if (p === "en") return [`${w} is smaller: the bonding pair is closer to the nucleus and less shielded.`, [`${w} has the larger nuclear charge, which always wins.`, `${w} has more occupied shells to hold the bonding pair.`]];
-  if (p === "vol") return [`${E[w].mol} has more electrons (${E[w].eMol}) than ${E[l].mol} (${E[l].eMol}), so stronger id-id attractions between molecules.`, [`The ${w}–${w} bond is stronger and must be broken on boiling.`, `${E[w].mol} is polar, with permanent dipole attractions.`]];
+  if (p === "r") return [`${w} has more occupied shells, so its outer electrons are further out; the extra shielding outweighs the larger nuclear charge.`, [`${w} has a smaller nuclear charge than ${l}, so its outer electrons are held less tightly and spread out further.`, `${w} has fewer electrons than ${l}, so its electron cloud is spread out over a larger volume than that of ${l}.`]];
+  if (p === "ir") return [`${E[w].ion} has ${SHW(E[w].n - E[l].n)} than ${E[l].ion}, so its outer electrons are further out.`, [`${E[w].ion} has fewer electrons than ${E[l].ion}, so there is less repulsion between them.`, `${E[w].ion} has the smaller nuclear charge, with the same number of occupied shells.`]];
+  if (p === "ie1" || p === "ie12") return [`${w} is higher in ${down}: its outer electrons sit nearer the nucleus, with less shielding.`, [`${w} has the larger nuclear charge, and this always outweighs the shielding by inner shells.`, `${w} has more electrons than ${l}, so more energy is needed to remove them.`]];
+  if (p === "en") return [`${w} is smaller: the bonding pair is closer to the nucleus and less shielded.`, [`${w} has the larger nuclear charge, and this always outweighs the shielding by inner shells.`, `${w} has more occupied shells than ${l}, which hold the bonding pair more tightly.`]];
+  if (p === "vol") return [`${E[w].mol} has more electrons (${E[w].eMol}) than ${E[l].mol} (${E[l].eMol}), so stronger id-id attractions between molecules.`, [`The ${w}–${w} bond is stronger than the ${l}–${l} bond and must be broken on boiling.`, `${E[w].mol} molecules are polar, with permanent dipole attractions between them.`]];
   return ["", ["", ""]];
 }
+PT.trReasons = trReasons;
+// the questions a set and property can ask: every ordered pair that trNewQ may draw
+function trPairOK(set, p, a, b){
+  if (p === "mp"){
+    const pr = [a, b].sort().join("");
+    if (pr === "AlMg" || pr === "NaS" || pr === "NaP" || ((EL[a].st === "met") !== (EL[b].st === "met") && Math.abs(EL[a].mpC - EL[b].mpC) < 150)) return false;
+  }
+  if (p === "cond" && !EL[a].cond && !EL[b].cond) return false;
+  return true;
+}
+PT.trPairOK = trPairOK;
 function trNewQ(){
   const set = TR.set, p = TR.prop;
   const box = $("tr-pfb"); box.hidden = true; box.innerHTML = "";
+  TP.ans = null; TP.why = null; TP.done = false; TP.open = false;
   if (p === "cfg"){
     const list = SETS[set], s = pick(list);
     TP.q = { kind: "cfg", ans: s };
@@ -1166,9 +1208,7 @@ function trNewQ(){
     let a, b, tries = 0;
     do {
       [a, b] = shuffle(list).slice(0, 2); tries++;
-      const pr = [a, b].sort().join("");
-      const bad = (p === "mp" && (pr === "AlMg" || pr === "NaS" || pr === "NaP" || (EL[a].st === "met") !== (EL[b].st === "met") && Math.abs(EL[a].mpC - EL[b].mpC) < 150)) || (p === "cond" && !EL[a].cond && !EL[b].cond);
-      if (!bad) break;
+      if (trPairOK(set, p, a, b)) break;
     } while (tries < 50);
     const w = (p === "cond" ? (EL[a].cond || 0) > (EL[b].cond || 0) : val(a) > val(b)) ? a : b, l = w === a ? b : a;
     const nm = s => p === "ir" ? EL[s].ion : p === "vol" ? EL[s].mol : s;
@@ -1180,13 +1220,22 @@ function trNewQ(){
     $("tr-pr").innerHTML = TP.q.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false"><b>${"ABC"[i]}</b><span>${H(o[0])}</span></button>`).join("");
     $("tr-pr").querySelectorAll(".opt").forEach(b => b.onclick = () => { if (TP.done) return; $("tr-pr").querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); TP.why = +b.dataset.i; });
   }
-  TP.ans = null; TP.why = null; TP.done = false;
   $("tr-pa").querySelectorAll("button").forEach(b => b.onclick = () => { if (TP.done) return; $("tr-pa").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); TP.ans = b.dataset.a; });
   $("tr-pcheck").disabled = false;
+  trDraw();
+}
+// open the chart, table and explanation: after a Check, or by choosing to skip the question
+function trOpenData(skip){
+  TP.open = true;
+  if (skip && !TP.done){
+    TP.done = true; $("tr-pcheck").disabled = true;
+    const box = $("tr-pfb"); box.className = "fb info"; box.hidden = false; box.textContent = "Question skipped. Press New question for another one.";
+  }
+  trDraw();
 }
 function trCheck(){
   const q = TP.q, box = $("tr-pfb");
-  if (!q) return;
+  if (!q || TP.done) return;
   if (TP.ans == null || (q.kind === "num" && TP.why == null)){ box.className = "fb warn"; box.hidden = false; box.textContent = q.kind === "num" ? "Choose an answer and a reason first." : "Choose an answer first."; return; }
   TP.done = true; $("tr-pcheck").disabled = true;
   const p = TR.prop;
@@ -1202,16 +1251,17 @@ function trCheck(){
     box.innerHTML = `<p>${okA ? "Right answer" : "Wrong answer"}, ${okR ? "right reason" : "wrong reason"}. ${H(q.right)}</p><p>Values: ${val(q.a)}; ${val(q.b)} ${SRC(PROPS[p].src)}</p>`;
   }
   box.hidden = false;
+  trOpenData(false);
 }
 function bindTrends(){
   document.querySelectorAll('input[name="tr-set"]').forEach(r => r.onchange = () => {
     TR.set = r.value; if (!SETPROPS[TR.set].includes(TR.prop)) TR.prop = "r";
-    trProps(); trDraw(); trNewQ();
+    trProps(); trNewQ();
   });
   $("tr-atom").onchange = trCircles;
   $("tr-pnew").onclick = trNewQ;
   $("tr-pcheck").onclick = trCheck;
-  trProps(); trDraw(); trNewQ();
+  trProps(); trNewQ();
 }
 
 /* =====================================================
@@ -1276,6 +1326,8 @@ function bxReset(){
   $("bx-add").disabled = false;
   $("bx-obs").innerHTML = H(`${CMP[BX.k].f} in a test tube. ${$("bx-pred").checked ? "Make your predictions, then add the reagent." : "Press Add reagent."}`);
   bxTube(0, null);
+  $("bx-fill").hidden = $("bx-pred").checked;   // the filled-in table would answer the predictions
+  $("bx-sum-ox").parentElement.hidden = $("bx-sum-cl").parentElement.hidden = $("bx-pred").checked;   // a summary filled earlier would answer them too
   if ($("bx-pred").checked) bxPredictBox();
 }
 function bxTube(level, rec, phase){
@@ -1309,7 +1361,8 @@ function bxTube(level, rec, phase){
 function bxPredictBox(){
   const c = CMP[BX.k], box = $("bx-pbox");
   const qs = [];
-  if (BX.rg === "water") qs.push({ id: "ph", q: "What will the pH of the mixture be?", o: PHBANDS });
+  if (BX.rg === "water" && bxRecord().pH == null) qs.push({ id: "fu", q: `What will you see when a little water is added to ${H(c.f)}?`, o: ["No visible change", "It dissolves to a colourless solution, with no fumes", "White fumes of HCl appear"] });
+  else if (BX.rg === "water") qs.push({ id: "ph", q: "What will the pH of the mixture be?", o: PHBANDS });
   else qs.push({ id: "re", q: `Will ${H(c.f)} react with ${BX.rg === "hcl" ? "HCl(aq)" : "NaOH(aq)"}?`, o: ["Yes, it reacts", "No reaction"] });
   if (c.kind !== "cl") qs.push({ id: "na", q: `Is ${H(c.f)} acidic, basic or amphoteric?`, o: ["acidic", "basic", "amphoteric"] });
   BX.pred = { qs, a: {} };
@@ -1345,6 +1398,7 @@ function bxShow(rec){
       const a = BX.pred.a[q.id];
       let right, ok;
       if (q.id === "ph"){ right = phBand(rec.pH); ok = a === right; out.push(`${ok ? "Right" : "Wrong"}: pH ${rec.pHt} (${PHBANDS[right]}).`); }
+      if (q.id === "fu"){ right = 2; ok = a === right; out.push(`${ok ? "Right" : "Wrong"}: white fumes of HCl appear.`); }
       if (q.id === "re"){ right = rec.none ? 1 : 0; ok = a === right; out.push(`${ok ? "Right" : "Wrong"}: ${rec.none ? "no reaction" : "it reacts"}.`); }
       if (q.id === "na"){ right = ["acidic", "basic", "amphoteric"].indexOf(c.nature); ok = a === right; out.push(`${ok ? "Right" : "Wrong"}: ${c.f} is ${c.nature}.`); }
       $("bx-pbox").querySelectorAll(`.chips[data-q="${q.id}"] button`).forEach((b, i) => { b.disabled = true; if (i === right) b.style.borderColor = "var(--good)"; });
@@ -1450,7 +1504,7 @@ function bindGroupTabs(){
 /* ---- (a) E⦵ ladder ---- */
 const HALF = {
   Mg: "Mg²⁺(aq) + 2e⁻ ⇌ Mg(s)", Ca: "Ca²⁺(aq) + 2e⁻ ⇌ Ca(s)", Sr: "Sr²⁺(aq) + 2e⁻ ⇌ Sr(s)", Ba: "Ba²⁺(aq) + 2e⁻ ⇌ Ba(s)",
-  Cl: "Cl₂(aq) + 2e⁻ ⇌ 2Cl⁻(aq)", Br: "Br₂(aq) + 2e⁻ ⇌ 2Br⁻(aq)", I: "I₂(aq) + 2e⁻ ⇌ 2I⁻(aq)", F: "F₂(g) + 2e⁻ ⇌ 2F⁻(aq)"
+  Cl: "Cl₂(g) + 2e⁻ ⇌ 2Cl⁻(aq)", Br: "Br₂(l) + 2e⁻ ⇌ 2Br⁻(aq)", I: "I₂(s) + 2e⁻ ⇌ 2I⁻(aq)", F: "F₂(g) + 2e⁻ ⇌ 2F⁻(aq)"
 };
 const E_F2 = 2.87;
 function declutter(ys, gap){
@@ -1499,14 +1553,14 @@ function ldDraw(){
   }).join("");
   let tb = $("ld-table");
   if (!tb){ tb = document.createElement("div"); tb.id = "ld-table"; tb.className = "tblwrap"; tb.style.padding = "0 12px 10px"; svg.parentElement.appendChild(tb); }
-  tb.innerHTML = `<table class="data"><tr><th>half-equation</th><th class="num">${H("E⦵ / V")}</th><th></th></tr>${rows}</table><p class="hint" style="margin:6px 0 0">E⦵(Sr²⁺/Sr) is not in the Data Booklet: literature value.</p>`.replace("<p class=\"hint\" style=\"margin:6px 0 0\">E⦵(Sr²⁺/Sr)", "<p class=\"hint\" style=\"margin:6px 0 0\">" + H("E⦵(Sr²⁺/Sr)"));
+  tb.innerHTML = `<table class="data"><tr><th>half-equation</th><th class="num">${H("E⦵ / V")}</th><th></th></tr>${rows}</table><p class="hint" style="margin:6px 0 0">${H("E⦵(Sr²⁺/Sr) is not in the Data Booklet: literature value.")} The halogens are written in the states of the standard couples.</p>`;
   drawChart($("ld-ie"), ["Mg", "Ca", "Sr", "Ba"].map(k => ({ lab: k, v: EL[k].ie1 + EL[k].ie2, txt: String(EL[k].ie1 + EL[k].ie2) })), { min: 0, max: 2500, ylab: "IE₁ + IE₂", h: 210 });
 }
 const fx2 = v => sgn(v, 2);
 
 const WATER = {
   Mg: { rate: 0.4, eq: "Mg(s) + H₂O(g) → MgO(s) + H₂(g)", steam: true, obs: "Mg: only a very slow reaction with cold water (a few bubbles). With steam it reacts fast and burns with a white flame." },
-  Ca: { rate: 3, eq: "Ca(s) + 2H₂O(l) → Ca(OH)₂(aq) + H₂(g)", obs: "Ca: steady fizzing; the mixture turns cloudy because some calcium hydroxide, being only slightly soluble, comes out as a white solid.", cloudy: true },
+  Ca: { rate: 3, eq: "Ca(s) + 2H₂O(l) → Ca(OH)₂(s) + H₂(g)", obs: "Ca: steady fizzing; the mixture turns cloudy as some calcium hydroxide separates out as a white solid, because it is only slightly soluble.", cloudy: true },
   Sr: { rate: 5, eq: "Sr(s) + 2H₂O(l) → Sr(OH)₂(aq) + H₂(g)", obs: "Sr: faster fizzing than Ca." },
   Ba: { rate: 8, eq: "Ba(s) + 2H₂O(l) → Ba(OH)₂(aq) + H₂(g)", obs: "Ba: vigorous fizzing." }
 };
@@ -1603,7 +1657,7 @@ function dpShowRes(){
   if (r.same) s += `<div class="callout"><p>Same halogen: ${H(h.X2)} cannot displace itself. No change apart from dilution.</p></div>`;
   else {
     const calc = `E⦵cell = E⦵(${h.X2}/${h.X}) − E⦵(${k.X2}/${k.X}) = ${fx2(h.E)} − (${fx2(k.E)}) = ${fx2(r.Ecell)} V`;
-    s += `<div class="eqs"><div><span class="lab">${r.react ? "Ionic equation" : "Would-be reaction (does not happen)"}</span>${r.react ? EQ(dpEq(DP.h, DP.k)) : H(`${h.X2}(aq) + 2${k.X}(aq) → no reaction`)}</div><div><span class="lab">E⦵ values from the Data Booklet ${SRC("db")}</span>${H(calc)}</div></div>`.replace("E⦵ values", H("E⦵") + " values");
+    s += `<div class="eqs"><div><span class="lab">${r.react ? "Ionic equation" : "Would-be reaction (does not happen)"}</span>${r.react ? EQ(dpEq(DP.h, DP.k)) : H(`${h.X2}(aq) + 2${k.X}(aq) → no reaction`)}</div><div><span class="lab">${H("E⦵")} values from the Data Booklet</span>${H(calc)}</div></div>`;
     s += `<div class="callout"><p>${H(r.react ? `Positive E⦵cell: ${h.X2} is the stronger oxidising agent and oxidises ${k.X} to ${k.X2}.` : `Negative E⦵cell: ${h.X2} is a weaker oxidising agent than ${k.X2}, so it cannot oxidise ${k.X}.`)}</p></div>`;
   }
   $("dp-res").innerHTML = s;
@@ -1639,7 +1693,7 @@ function cbPol(){
   const svg = $("cb-pol"), W = widthOf(svg.parentElement), Hh = 190, m = CB.m, e = EL[m];
   const sc = 230, rc = e.ir * sc, cd = chargeDensity(m);
   const ox = W / 2 + 40, oy = 100, d = 26;            // carbonate centre, C–O drawn length (schematic)
-  const ccx = ox - 70 - rc, ccy = oy;               // cation centre, to the left
+  const ccx = ox - 92 - rc, ccy = oy;               // cation centre, to the left, clear of the distorted cloud
   const k = cd / 30.8 * 0.42;                       // distortion in proportion to charge density
   const R0 = 46;
   let pts = [];
@@ -1657,7 +1711,7 @@ function cbPol(){
   // scale bar 0.1 nm for the cation
   s += `<line x1="10" x2="${10 + 0.1 * sc}" y1="14" y2="14" stroke="var(--ink)" stroke-width="2"/>` + T(14 + 0.1 * sc, 18, "0.1 nm (cation scale)", "cap", "", 11);
   setSvg(svg, W, Hh, s);
-  $("cb-pol-note").innerHTML = H(`Charge density of ${e.ion} = charge ÷ ionic radius = 2 ÷ ${e.ir.toFixed(3)} = ${cd3(m)} nm⁻¹. The higher the charge density, the more the cation polarises (distorts) the large, polarisable CO₃²⁻ electron cloud, weakening the C–O bond nearest to it, so the carbonate decomposes at a lower temperature. The dashed circle is the undistorted ion.`);
+  $("cb-pol-note").innerHTML = H(`Charge density of ${e.ion} = charge ÷ ionic radius = 2 ÷ ${e.ir.toFixed(3)} = ${cd3(m)} nm⁻¹. A cation with a higher charge density distorts (polarises) the large, polarisable CO₃²⁻ electron cloud further, weakening the C–O bond nearest to it, so the carbonate decomposes at a lower temperature. The dashed circle is the undistorted ion.`);
 }
 function cbChart(){
   const svg = $("cb-chart"), W = widthOf(svg.parentElement), Hh = 230, m = { l: 56, r: 16, t: 16, b: 40 };
@@ -1700,7 +1754,7 @@ function cbHeat(){
 function cbReset(){ cancelAnimationFrame(CB.anim); CB.heating = false; $("cb-heat").disabled = false; CB.T = 20; CB.since = null; cbDraw(); }
 
 /* ---- (d) hydrogen halides ---- */
-const HX = { g: "Cl", stage: 0, anim: 0 };
+const HX = { g: "Cl", stage: 0, anim: 0, running: false };
 PT.HX = HX;
 const HXOBS = {
   Cl: { obs: "HCl: no visible change. The H–Cl bond (431 kJ mol⁻¹) is too strong to break at this temperature.", vap: null },
@@ -1729,10 +1783,13 @@ function hxBars(){
   const BE = { F: 562, Cl: 431, Br: 366, I: 299 };
   drawChart($("hx-bars"), ks.map(k => ({ lab: "H–" + k, v: BE[k], txt: String(BE[k]), fill: k === "F" ? "var(--c5)" : "var(--s1)", outline: k === "F" ? "var(--s1)" : null })), { min: 0, max: 600, ylab: "bond energy / kJ mol⁻¹", h: 220 });
 }
+function hxStop(){ cancelAnimationFrame(HX.anim); HX.anim = 0; HX.running = false; }
 function hxGo(){
-  if (HX.stage) return;
+  if (HX.stage || HX.running) return;
+  hxStop();
+  HX.running = true;
   const t0 = performance.now();
-  const step = t => { const k = Math.min(1, (t - t0) / 1400); hxDraw(k); if (k < 1) HX.anim = requestAnimationFrame(step); else { HX.stage = 1; hxDraw(1); } };
+  const step = t => { const k = Math.min(1, (t - t0) / 1400); hxDraw(k); if (k < 1) HX.anim = requestAnimationFrame(step); else { HX.running = false; HX.anim = 0; HX.stage = 1; hxDraw(1); } };
   HX.anim = requestAnimationFrame(step);
 }
 function bindGroups(){
@@ -1748,9 +1805,9 @@ function bindGroups(){
   $("cb-T").oninput = () => { const v = +$("cb-T").value; if (CB.T < CARB[CB.m].T && v >= CARB[CB.m].T) CB.since = performance.now() - 2500; if (v < CARB[CB.m].T) CB.since = null; CB.T = v; cbDraw(); };
   $("cb-heat").onclick = cbHeat;
   $("cb-reset").onclick = cbReset;
-  document.querySelectorAll('input[name="hx-g"]').forEach(r => r.onchange = () => { cancelAnimationFrame(HX.anim); HX.g = r.value; HX.stage = 0; hxDraw(); });
+  document.querySelectorAll('input[name="hx-g"]').forEach(r => r.onchange = () => { hxStop(); HX.g = r.value; HX.stage = 0; hxDraw(); });
   $("hx-go").onclick = hxGo;
-  $("hx-reset").onclick = () => { cancelAnimationFrame(HX.anim); HX.stage = 0; hxDraw(); };
+  $("hx-reset").onclick = () => { hxStop(); HX.stage = 0; hxDraw(); };
   $("hx-fx").onchange = () => hxDraw();
   ldDraw(); ldWater(0);
 }
@@ -1760,19 +1817,19 @@ function bindGroups(){
    Each clue is structured data; test() returns true, false or null (no data: cannot rule out)
    ===================================================== */
 const OXCLUE = {
-  Na: "Its oxide reacts with water to give a strongly alkaline solution (pH about 14).",
-  Mg: "Its oxide is a white solid melting at 2852 °C; with water it gives a slightly alkaline mixture (pH about 9).",
+  Na: "Its oxide reacts with water to give a strongly alkaline solution (pH about 14, literature).",
+  Mg: "Its oxide is a white solid melting at 2852 °C; with water it gives a slightly alkaline mixture (pH about 10). Both values are literature values.",
   Al: "Its oxide is insoluble in water but dissolves in both dilute HCl and NaOH(aq).",
-  Si: "Its oxide melts at 1710 °C, is insoluble in water, and dissolves only in hot, concentrated NaOH(aq).",
-  P: "Its highest oxide sublimes at 360 °C and reacts with water to give a solution of pH about 2.",
-  S: "Its highest oxide melts at 17 °C and reacts with water to give a solution of pH about 1."
+  Si: "Its oxide melts at 1710 °C (literature), is insoluble in water, and dissolves only in hot, concentrated NaOH(aq).",
+  P: "Its highest oxide sublimes at 360 °C; with water it forms an acidic solution of about pH 2. Both values are literature values.",
+  S: "Its highest oxide melts at 17 °C; with water it forms a strongly acidic solution of about pH 1. Both values are literature values."
 };
 const CLCLUE = {
-  Na: "Its chloride melts at 801 °C and dissolves in water to give a neutral solution.",
-  Mg: "Its chloride melts at 714 °C and dissolves in water to give a solution of pH about 6.5.",
-  Al: "Its chloride sublimes at 178 °C, fumes in moist air, and in excess water gives a solution of pH about 3.",
-  Si: "Its chloride is a liquid (b.p. 58 °C) that fumes in moist air, giving a white solid and an acidic solution (pH about 2).",
-  P: "Its highest chloride is a solid that sublimes at 160 °C and reacts with water to give a strongly acidic solution (pH about 2)."
+  Na: "Its chloride melts at 801 °C (literature) and dissolves in water to give a neutral solution.",
+  Mg: "Its chloride melts at 714 °C and dissolves in water, and the pH of the solution is about 6.5. Both values are literature values.",
+  Al: "Its chloride sublimes at 178 °C, fumes in moist air, and in excess water the pH of the solution is about 3. Both values are literature values.",
+  Si: "Its chloride is a liquid (b.p. 58 °C) that fumes in moist air, giving a white solid and an acidic solution (pH about 1 to 2). Both values are literature values.",
+  P: "Its highest chloride is a solid that sublimes at 160 °C and reacts with water to give a strongly acidic solution (pH about 1 to 2). Both values are literature values."
 };
 const P3OX = ["Na", "Mg", "Al", "Si", "P", "S"], P3CL = ["Na", "Mg", "Al", "Si", "P"];
 const condWord = s => s === "met" ? "conducts electricity well" : s === "gm" ? "is a semiconductor" : "does not conduct electricity";
@@ -1785,11 +1842,11 @@ const CLUES = {
   r: { text: c => `Its atomic radius is ${c.v.toFixed(3)} nm (Data Booklet).`, test: (e, c) => e.rVdw ? false : e.r === c.v, why: c => `Atomic radius ${c.v.toFixed(3)} nm matches the Data Booklet value.` },
   ion: { text: c => `It forms an ion of charge ${c.q > 0 ? c.q + "+" : Math.abs(c.q) + "−"} with radius ${c.v.toFixed(3)} nm (Data Booklet).`, test: (e, c) => e.ir == null ? false : e.q === c.q && e.ir === c.v, why: c => `Ionic radius ${c.v.toFixed(3)} nm for a ${c.q > 0 ? c.q + "+" : Math.abs(c.q) + "−"} ion matches the Data Booklet value.` },
   en: { text: c => `Its electronegativity is ${c.v.toFixed(2)} (Pauling, literature).`, test: (e, c) => e.en == null ? false : e.en === c.v, why: c => `Electronegativity ${c.v.toFixed(2)} matches the Pauling value.` },
-  mp: { text: c => `The element melts at ${minus(c.v)} °C and ${condWord(c.st)} (literature).`, test: (e, c) => e.mpC == null ? null : e.mpC === c.v && condKey(e) === (c.st === "met" || c.st === "gm" ? c.st : "none"), why: c => `m.p. ${minus(c.v)} °C and ${c.st === "met" ? "a good conductor: giant metallic" : c.st === "gm" ? "a semiconductor: giant molecular" : "a non-conductor: simple molecular"}.` },
+  mp: { text: c => `The element has a melting point of ${minus(c.v)} °C; it ${condWord(c.st)} (literature).`, test: (e, c) => e.mpC == null ? null : e.mpC === c.v && condKey(e) === (c.st === "met" || c.st === "gm" ? c.st : "none"), why: c => `m.p. ${minus(c.v)} °C and ${c.st === "met" ? "a good conductor: giant metallic" : c.st === "gm" ? "a semiconductor: giant molecular" : "a non-conductor: simple molecular"}.` },
   oxide: { text: c => OXCLUE[c.k], test: (e, c) => P3OX.includes(e.s) ? e.s === c.k : null, why: c => `Oxide behaviour: ${{ Na: "basic, strongly alkaline (Na₂O)", Mg: "basic, slightly alkaline (MgO)", Al: "amphoteric (Al₂O₃)", Si: "acidic, giant molecular (SiO₂)", P: "acidic, simple molecular (P₄O₁₀)", S: "acidic, simple molecular (SO₃)" }[c.k]}.` },
   chloride: { text: c => CLCLUE[c.k], test: (e, c) => P3CL.includes(e.s) ? e.s === c.k : null, why: c => `Chloride behaviour: ${{ Na: "ionic, no hydrolysis (NaCl)", Mg: "ionic, slight hydrolysis (MgCl₂)", Al: "covalent, hydrolysed, fumes in moist air (AlCl₃)", Si: "simple molecular, complete hydrolysis (SiCl₄)", P: "simple molecular, complete hydrolysis (PCl₅)" }[c.k]}.` },
-  E2: { text: c => `E⦵(M²⁺/M) = ${fx2(c.v)} V.`, test: (e, c) => e.q === 2 && e.E != null ? e.E === c.v : null, why: c => `E⦵(M²⁺/M) = ${fx2(c.v)} V: the more negative, the further down Group 2.` },
-  E17: { text: c => `E⦵(X₂/X⁻) = ${fx2(c.v)} V.`, test: (e, c) => e.q === -1 && e.E != null ? e.E === c.v : null, why: c => `E⦵(X₂/X⁻) = ${fx2(c.v)} V: the less positive, the further down Group 17.` },
+  E2: { text: c => `E⦵(M²⁺/M) = ${fx2(c.v)} V (${c.v === EL.Sr.E ? "literature" : "Data Booklet"}).`, test: (e, c) => e.q === 2 && e.E != null ? e.E === c.v : null, why: c => `E⦵(M²⁺/M) = ${fx2(c.v)} V: the more negative, the further down Group 2.` },
+  E17: { text: c => `E⦵(X₂/X⁻) = ${fx2(c.v)} V (Data Booklet).`, test: (e, c) => e.q === -1 && e.E != null ? e.E === c.v : null, why: c => `E⦵(X₂/X⁻) = ${fx2(c.v)} V: the less positive, the further down Group 17.` },
   carb: { text: c => `Its carbonate decomposes at about ${c.v} °C (literature).`, test: (e, c) => CARB[e.s] ? CARB[e.s].T === c.v : null, why: c => `Carbonate decomposes at about ${c.v} °C: thermal stability rises down Group 2.` },
   state: { text: c => `At room temperature the element is a ${HAL[c.k].appear}.`, test: (e, c) => HAL[e.s] ? e.s === c.k : null, why: c => `${HAL[c.k].appear[0].toUpperCase() + HAL[c.k].appear.slice(1)}: volatility falls down Group 17.` },
   bp: { text: c => `The element boils at ${minus(c.v)} °C (literature).`, test: (e, c) => e.bpC == null ? null : e.bpC === c.v, why: c => `b.p. ${minus(c.v)} °C matches the halogen trend.` },
@@ -1848,29 +1905,30 @@ PT.genCase = genCase;
 const PRED = [
   { el: "At", intro: "Astatine, At, is the element below iodine in Group 17.", qs: [
     { q: "Physical state of astatine, At₂, at room temperature?", o: ["solid", "liquid", "gas"], a: 0, why: "Down Group 17 the molecules have more electrons and stronger id-id attractions: Cl₂ gas, Br₂ liquid, I₂ solid. At₂ has even more electrons, so it is predicted to be a solid." },
-    { q: "Oxidising power of At₂ compared with I₂?", o: ["weaker", "stronger", "the same"], a: 0, why: "Oxidising power falls down the group (E⦵: Cl₂ +1.36, Br₂ +1.07, I₂ +0.54 V). At₂ is predicted to be weaker than I₂, with E⦵(At₂/At⁻) below +0.54 V." },
+    { q: "Oxidising power of At₂ compared with I₂?", o: ["weaker", "stronger", "the same"], a: 0, why: "Oxidising power falls down the group (E⦵ from the Data Booklet: Cl₂ +1.36, Br₂ +1.07, I₂ +0.54 V). At₂ is predicted to be weaker than I₂, with E⦵(At₂/At⁻) below +0.54 V." },
     { q: "Thermal stability of HAt compared with HI?", o: ["less stable", "more stable", "the same"], a: 0, why: "H–X bond energy falls down the group (H–Cl 431, H–Br 366, H–I 299 kJ mol⁻¹). The H–At bond is predicted to be weaker still, so HAt is very unstable: it decomposes very easily on heating." }] },
   { el: "Ra", intro: "Radium, Ra, is the element below barium in Group 2.", qs: [
-    { q: "Decomposition temperature of RaCO₃ compared with BaCO₃?", o: ["higher", "lower", "the same"], a: 0, why: "Ra²⁺ is larger than Ba²⁺, so its charge density is lower and it polarises CO₃²⁻ less. RaCO₃ is predicted to be more thermally stable than BaCO₃: it decomposes above about 1360 °C." },
+    { q: "Decomposition temperature of RaCO₃ compared with BaCO₃?", o: ["higher", "lower", "the same"], a: 0, why: "Ra²⁺ is larger than Ba²⁺, so its charge density is lower and it polarises CO₃²⁻ less. RaCO₃ is predicted to be more thermally stable than BaCO₃: it decomposes above about 1360 °C (literature)." },
     { q: "E⦵(Ra²⁺/Ra) compared with E⦵(Ba²⁺/Ba) = −2.90 V?", o: ["more negative", "less negative"], a: 0, why: "E⦵ becomes more negative down Group 2 as IE₁ + IE₂ falls. Predicted: more negative, roughly −2.9 V, so Ra is the strongest reducing agent in the group." },
     { q: "Reaction of radium with cold water?", o: ["more vigorous than Ba", "slower than Mg", "no reaction"], a: 0, why: "Reactivity with water increases down the group (Mg very slow, Ca steady, Sr faster, Ba vigorous), so Ra is predicted to react even more vigorously:", eq: "Ra(s) + 2H₂O(l) → Ra(OH)₂(aq) + H₂(g)" }] },
   { el: "F", intro: "Fluorine, F, is the element above chlorine in Group 17.", qs: [
     { q: "Oxidising power of F₂ compared with Cl₂?", o: ["stronger", "weaker"], a: 0, why: "Oxidising power increases up the group as the atoms get smaller. E⦵(F₂/F⁻) = +2.87 V (Data Booklet), more positive than Cl₂ (+1.36 V): F₂ is the strongest oxidising agent of all." },
     { q: "Volatility of F₂ compared with Cl₂?", o: ["more volatile", "less volatile"], a: 0, why: "F₂ has 18 electrons against 34 in Cl₂: a smaller electron cloud and weaker id-id attractions, so F₂ is more volatile (a gas with a lower boiling point)." },
     { q: "Thermal stability of HF compared with HCl?", o: ["more stable", "less stable"], a: 0, why: "The H–F bond energy, 562 kJ mol⁻¹ (Data Booklet), is the largest of the hydrogen halides, so HF is the most thermally stable." }] },
-  { el: "Be", intro: "Beryllium, Be, is the element above magnesium in Group 2.", qs: [
-    { q: "Atomic radius of Be compared with Mg?", o: ["smaller", "larger"], a: 0, why: "One fewer occupied shell: Be 0.112 nm against Mg 0.160 nm (Data Booklet)." },
-    { q: "First ionisation energy of Be compared with Mg?", o: ["higher", "lower"], a: 0, why: "The outer electron is closer to the nucleus and less shielded: Be 900 against Mg 736 kJ mol⁻¹ (Data Booklet)." },
-    { q: "Thermal stability of BeCO₃ compared with MgCO₃?", o: ["less stable", "more stable"], a: 0, why: "Be²⁺ (0.031 nm, Data Booklet) has charge density 2 ÷ 0.031 = 64.5 nm⁻¹, about twice that of Mg²⁺ (30.8). It polarises CO₃²⁻ even more, so BeCO₃ is predicted to decompose at a lower temperature than MgCO₃." }] }
+  { el: "Sr", fex: false, intro: "Strontium, Sr, lies between calcium and barium in Group 2. Place Sr and SrCO₃ using the trends in the members around them.", qs: [
+    { q: "Ionic radius of Sr²⁺ compared with Ca²⁺?", o: ["larger", "smaller"], a: 0, why: "One more occupied shell: Sr²⁺ 0.113 nm against Ca²⁺ 0.099 nm (Data Booklet)." },
+    { q: "Charge density of Sr²⁺ compared with Ca²⁺ and Ba²⁺?", o: ["between the two", "higher than both", "lower than both"], a: 0, why: "Charge density is charge ÷ ionic radius: 2 ÷ 0.113 = 17.7 nm⁻¹ for Sr²⁺, between 20.2 for Ca²⁺ (0.099 nm) and 14.8 for Ba²⁺ (0.135 nm) (Data Booklet radii)." },
+    { q: "Thermal stability of SrCO₃ compared with CaCO₃ and BaCO₃?", o: ["between the two", "less stable than both", "more stable than both"], a: 0, why: "Sr²⁺ polarises CO₃²⁻ less than Ca²⁺ and more than Ba²⁺, so SrCO₃ decomposes at a higher temperature than CaCO₃ (about 900 °C) and a lower one than BaCO₃ (about 1360 °C): about 1280 °C (literature values)." }] }
 ];
 PT.PRED = PRED;
 const DT = { mode: "id", c: null, set: null, el: null, done: false, solved: 0, tried: 0, pi: -1 };
 PT.DT = DT;
 function dtNew(){
   DT.done = false; DT.set = null; DT.el = null;
+  $("dt-score").textContent = "";
   if (DT.mode === "id"){ let c = null; while (!c) c = genCase(); DT.c = c; dtRenderId(); }
   else { DT.pi = (DT.pi + 1) % PRED.length; DT.p = { case: PRED[DT.pi], order: PRED[DT.pi].qs.map(q => shuffle(q.o.map((t, i) => i))), a: {} }; dtRenderPr(); }
-  $("dt-tip").innerHTML = H(DT.mode === "id" ? "Locate first: a big jump after the nth IE means n outer electrons (the group); the n of the outer shell gives the period. Then use the chemistry and the numbers to pin it down." : "Use the trend in the named members of the group, then extend it one step up or down. These elements are outside the named ranges: Further example.");
+  $("dt-tip").innerHTML = H(DT.mode === "id" ? "Locate first: a big jump after the nth IE means n outer electrons (the group); the n of the outer shell gives the period. Then use the chemistry and the numbers to pin it down." : "Use the trend in the members of the group you know. A missing member sits among its neighbours; an element beyond the named ranges (a Further example) is one step further along the trend.");
 }
 function dtRenderId(){
   const c = DT.c;
@@ -1888,6 +1946,7 @@ function dtRenderId(){
 }
 function dtCheckId(){
   const c = DT.c, fb = $("dt-fb");
+  if (DT.done) return;
   if (!DT.set || !DT.el){ fb.className = "fb warn"; fb.textContent = "Choose a place and an element first."; fb.hidden = false; return; }
   DT.done = true; DT.tried++;
   const okSet = SETS[DT.set].includes(c.ans), okEl = DT.el === c.ans;
@@ -1902,9 +1961,10 @@ function dtCheckId(){
 }
 function dtRenderPr(){
   const P = DT.p, c = P.case;
-  $("dt-case").innerHTML = `<span class="eyebrow">Predict · <span class="nc">5(h)</span></span><p class="qtext">${FEX}${H(c.intro)}</p>` + c.qs.map((q, i) => `<div class="stack" style="gap:6px"><span class="qtext" style="font-size:.93rem">${i + 1}. ${H(q.q)}</span><div class="chips" data-q="${i}">${P.order[i].map(oi => `<button type="button" data-o="${oi}" aria-pressed="false">${H(q.o[oi])}</button>`).join("")}</div><div class="fb" data-fb="${i}" hidden></div></div>`).join("") + `<div class="btnrow"><button class="btn primary" id="dt-pcheck">Check</button></div><div id="dt-fb" hidden></div>`;
-  $("dt-case").querySelectorAll(".chips").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => { if (DT.done) return; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); P.a[g.dataset.q] = +b.dataset.o; }));
+  $("dt-case").innerHTML = `<span class="eyebrow">Predict · <span class="nc">5(h)</span></span><p class="qtext">${c.fex === false ? "" : FEX}${H(c.intro)}</p>` + c.qs.map((q, i) => `<div class="stack" style="gap:6px"><span class="qtext" style="font-size:.93rem">${i + 1}. ${H(q.q)}</span><div class="chips" data-q="${i}">${P.order[i].map(oi => `<button type="button"${LAB_TEST ? ` data-o="${oi}"` : ""} aria-pressed="false">${H(q.o[oi])}</button>`).join("")}</div><div class="fb" data-fb="${i}" hidden></div></div>`).join("") + `<div class="btnrow"><button class="btn primary" id="dt-pcheck">Check</button></div><div id="dt-fb" hidden></div>`;
+  $("dt-case").querySelectorAll(".chips").forEach(g => g.querySelectorAll("button").forEach((b, j) => b.onclick = () => { if (DT.done) return; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); P.a[g.dataset.q] = P.order[+g.dataset.q][j]; }));
   $("dt-pcheck").onclick = () => {
+    if (DT.done) return;
     if (Object.keys(P.a).length < c.qs.length){ const f = $("dt-fb"); f.className = "fb warn"; f.textContent = "Answer all three first."; f.hidden = false; return; }
     DT.done = true; $("dt-fb").hidden = true;
     let n = 0;
@@ -1962,7 +2022,7 @@ function cardsHTML(){
   });
   ["Cl", "Br", "I"].forEach(x => {
     const e = EL[x], h = HAL[x], col = DPCOL[x];
-    cards.push({ cat: "g17", html: `<h3>${H(h.X2)}</h3><div class="kind">${h.nm}, Group 17</div><dl><dt>Configuration</dt><dd>${H(e.cfg)}</dd><dt>At r.t.p.</dt><dd>${h.appear}</dd><dt>b.p.</dt><dd>${minus(h.bp)} °C${SRC("lit")}${x === "I" ? "; m.p. 114 °C" : ""}</dd><dt>Electrons per molecule</dt><dd>${e.eMol}</dd><dt>${H("E⦵(X₂/X⁻)")}</dt><dd>${fx2(h.E)} V${SRC("db")}</dd><dt>In water</dt><dd><span class="swatch" style="background:${col.aq}"></span>${col.aqT}</dd><dt>In hexane</dt><dd><span class="swatch" style="background:${col.hex}"></span>${col.hexT}</dd></dl><div class="eqs">${x === "Cl" ? `<div>${EQ(dpEq("Cl", "Br"))}</div><div>${EQ(dpEq("Cl", "I"))}</div>` : x === "Br" ? `<div>${EQ(dpEq("Br", "I"))}</div>` : `<div><span class="lab">displaces neither Cl⁻ nor Br⁻</span>no reaction</div>`}</div><p>${H(x === "Cl" ? "Strongest oxidising agent of the three: displaces Br₂ and I₂." : x === "Br" ? "Oxidises I⁻ but not Cl⁻." : "Weakest oxidising agent of the three.")}</p>` });
+    cards.push({ cat: "g17", html: `<h3>${H(h.X2)}</h3><div class="kind">${h.nm}, Group 17</div><dl><dt>Configuration</dt><dd>${H(e.cfg)}</dd><dt>At r.t.p.</dt><dd>${h.appear}</dd><dt>b.p.</dt><dd>${minus(h.bp)} °C${SRC("lit")}${x === "I" ? "; m.p. 114 °C" : ""}</dd><dt>Electrons per molecule</dt><dd>${e.eMol}</dd><dt>${H("E⦵(" + h.X2s + "/" + h.X + ")")}</dt><dd>${fx2(h.E)} V${SRC("db")}</dd><dt>In water</dt><dd><span class="swatch" style="background:${col.aq}"></span>${col.aqT}</dd><dt>In hexane</dt><dd><span class="swatch" style="background:${col.hex}"></span>${col.hexT}</dd></dl><div class="eqs">${x === "Cl" ? `<div>${EQ(dpEq("Cl", "Br"))}</div><div>${EQ(dpEq("Cl", "I"))}</div>` : x === "Br" ? `<div>${EQ(dpEq("Br", "I"))}</div>` : `<div><span class="lab">displaces neither Cl⁻ nor Br⁻</span>no reaction</div>`}</div><p>${H(x === "Cl" ? "Strongest oxidising agent of the three: displaces Br₂ and I₂." : x === "Br" ? "Oxidises I⁻ but not Cl⁻." : "Weakest oxidising agent of the three.")}</p>` });
   });
   return cards;
 }
@@ -2000,20 +2060,20 @@ function drawDimerSmall(svg){
    ===================================================== */
 const QZ = [
   { k: "5(b)", q: "Atomic radius decreases from Na to Cl across Period 3. Which is the best explanation?",
-    o: [["Nuclear charge increases while shielding stays about the same, so the outer electrons are pulled closer to the nucleus.", "The electrons are added to the same (third) shell, so shielding hardly changes while nuclear charge rises from 11+ to 17+."],
-        ["The number of occupied shells decreases across the period.", "Every Period 3 atom has three occupied shells."],
-        ["Electrons are added to inner shells, which increases shielding.", "They are added to the outer (third) shell; more shielding would make the atoms larger, not smaller."],
-        ["Metallic bonding gets stronger across the period, which squeezes the atoms.", "Bonding between atoms does not explain the size of an atom, and most of the period is not metallic."]] },
-  { k: "5(c)", q: "Why does silicon have the highest melting point in Period 3 (1414 °C)?",
-    o: [["It is giant molecular: melting breaks many strong covalent bonds.", "Si has a giant covalent lattice, so a very large amount of energy is needed."],
-        ["It has the most delocalised electrons per atom, so the strongest metallic bonding.", "Si is not a metal; Al has the most delocalised electrons (3 per atom), yet melts at only 660 °C."],
-        ["Its molecules have the largest electron clouds, so the strongest id-id attractions.", "Si is not simple molecular; id-id attractions are weak and explain the low melting points of P₄, S₈ and Cl₂."],
-        ["It is ionic, with strong electrostatic attraction between Si⁴⁺ and Si⁴⁻ ions.", "Silicon is an element with covalent bonding; there are no ions."]] },
+    o: [["Nuclear charge increases while shielding stays about the same, so the outer electrons are pulled closer to the nucleus.", "They enter the same (third) shell, so shielding hardly changes while the nuclear charge rises from 11+ to 17+."],
+        ["The number of occupied shells falls from three to two across the period, so the atoms shrink.", "Every Period 3 atom has three occupied shells."],
+        ["Electrons are added to the inner shells, so shielding increases and the outer electrons are held more tightly.", "They are added to the outer (third) shell; more shielding would make the atoms larger, not smaller."],
+        ["Metallic bonding gets stronger across the period and squeezes the atoms together, so they become smaller.", "Bonding between atoms does not set the size of an atom, and most of the period is not metallic."]] },
+  { k: "5(c)", q: "Why does silicon have the highest melting point in Period 3 (1414 °C, literature)?",
+    o: [["It has a giant molecular structure, so melting means breaking very many strong covalent bonds.", "Si has a giant covalent lattice, so a very large amount of energy is needed."],
+        ["It has the most delocalised electrons per atom in the period, so the metallic bonding is the strongest.", "Si is not a metal; Al has the most delocalised electrons (3 per atom), yet melts at only 660 °C."],
+        ["Its molecules have the largest electron clouds in the period, so the id-id attractions between them are the strongest.", "Si is not simple molecular; id-id attractions are weak and explain the low melting points of P₄, S₈ and Cl₂."],
+        ["Its atoms are the smallest in the period, so the attraction between neighbouring atoms is the strongest.", "Atomic size alone does not decide it (Cl is smaller); it is the giant covalent network that matters."]] },
   { k: "5(d)", q: "Bromine is a liquid at room temperature but chlorine is a gas. Why?",
     o: [["Br₂ has more electrons (70 against 34), so the id-id attractions between Br₂ molecules are stronger.", "A larger electron cloud is more polarisable, so more energy is needed to separate the molecules."],
-        ["The Br–Br bond is stronger than the Cl–Cl bond.", "The X–X bond is not broken on boiling; besides, Br–Br is the weaker bond."],
-        ["Br₂ molecules are polar, with permanent dipoles.", "Br₂ is a non-polar molecule: both atoms are the same."],
-        ["Br₂ forms hydrogen bonds.", "Hydrogen bonding needs H bonded to N, O or F; Br₂ has no H."]] },
+        ["The Br–Br bond is stronger than the Cl–Cl bond, so Br₂ molecules are harder to pull apart.", "The X–X bond is not broken on boiling; besides, Br–Br is the weaker bond."],
+        ["Br₂ molecules are polar, so there are permanent dipole attractions between them as well.", "Br₂ is a non-polar molecule: both atoms are the same."],
+        ["Br₂ forms hydrogen bonds between its molecules, which are stronger than the forces between Cl₂ molecules.", "Hydrogen bonding needs H bonded to N, O or F; Br₂ has no H."]] },
   { k: "5(e)(i)", q: "What are the highest oxidation numbers of P in P₄O₁₀ and of S in SO₃?",
     o: [["+5 and +6", "Each equals the number of outer electrons: P has 5 and S has 6."],
         ["+10 and +3", "These are the subscripts, not oxidation numbers: 4x + 10(−2) = 0 gives x = +5."],
@@ -2022,38 +2082,40 @@ const QZ = [
   { k: "5(e)(iv)", q: "Which equation shows aluminium oxide behaving as an acid?",
     o: [["{{Al₂O₃(s) + 2NaOH(aq) + 3H₂O(l) → 2NaAl(OH)₄(aq)}}", "It reacts with a base, NaOH, so here it acts as an acid: Al₂O₃ is amphoteric."],
         ["{{Al₂O₃(s) + 6HCl(aq) → 2AlCl₃(aq) + 3H₂O(l)}}", "Here it reacts with an acid, so it is acting as a base."],
-        ["{{Al₂O₃(s) + 3H₂O(l) → 2Al(OH)₃(s)}}", "Al₂O₃ is insoluble and does not react with water."],
+        ["{{2Al(s) + 2NaOH(aq) + 6H₂O(l) → 2NaAl(OH)₄(aq) + 3H₂(g)}}", "That is aluminium metal reacting, with hydrogen given off; the question is about the oxide."],
         ["{{SiO₂(s) + 2NaOH(aq) → Na₂SiO₃(aq) + H₂O(l)}}", "That is silicon dioxide, an acidic oxide, not aluminium oxide."]] },
   { k: "5(e)(v)", q: "What is seen when water is added to SiCl₄, and roughly what is the pH?",
-    o: [["White fumes of HCl and a white solid; pH about 2.", "{{SiCl₄(l) + 2H₂O(l) → SiO₂(s) + 4HCl(aq)}}: complete hydrolysis."],
-        ["It dissolves without reaction; pH 7.", "That describes NaCl, an ionic chloride."],
-        ["It dissolves with slight hydrolysis; pH about 6.5.", "That describes MgCl₂."],
-        ["No reaction: it is insoluble, like SiO₂.", "SiO₂ does not react with water, but SiCl₄ is hydrolysed completely."]] },
+    o: [["White fumes of HCl and a white solid form; the solution has a pH of about 2.", "{{SiCl₄(l) + 2H₂O(l) → SiO₂(s) + 4HCl(aq)}}: complete hydrolysis."],
+        ["It dissolves without reaction to give a colourless solution; pH 7.", "That describes NaCl, an ionic chloride."],
+        ["It dissolves with slight hydrolysis to give a very slightly acidic solution; pH about 6.5.", "That describes MgCl₂."],
+        ["No reaction: it is insoluble in water, like SiO₂, so the pH stays at 7.", "SiO₂ does not react with water, but SiCl₄ is hydrolysed completely."]] },
   { k: "5(e)(ii)", q: "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, yet AlCl₃ is covalent. Why?",
-    o: [["The small, highly charged Al³⁺ ion polarises the large Cl⁻ ion so strongly that the bonding becomes covalent.", "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, so you might expect AlCl₃ to be ionic too. It isn't: the small, highly charged Al³⁺ polarises the large Cl⁻ so strongly that the bonding is covalent. This is the exception named in the syllabus (Al³⁺: 3 ÷ 0.050 = 60.0 nm⁻¹)."],
-        ["Al and Cl have the same electronegativity.", "They do not: Pauling values are 1.61 and 3.16."],
-        ["Al has three delocalised electrons, which form covalent bonds with Cl.", "Delocalised electrons are a feature of the metal, not of its chloride."],
-        ["Cl is more electronegative than O.", "It is less electronegative (3.16 against 3.44), and this would not explain the bonding in AlCl₃ anyway."]] },
+    o: [["Al³⁺ is small and highly charged, so it polarises Cl⁻ so strongly that the bonding is covalent.", "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, so you might expect AlCl₃ to be ionic too. It isn't: the small, highly charged Al³⁺ polarises the large Cl⁻ so strongly that the bonding is covalent. This is the exception named in the syllabus (Al³⁺: 3 ÷ 0.050 = 60.0 nm⁻¹)."],
+        ["Al and Cl have almost the same electronegativity, so the two atoms share their bonding electrons equally.", "They do not: the Pauling values (literature) are 1.61 and 3.16."],
+        ["Each Al atom contributes three delocalised electrons, and these form covalent bonds with the chlorine atoms.", "Delocalised electrons are a feature of the metal, not of its chloride."],
+        ["Cl⁻ is a very small ion that is easily polarised, so Al³⁺ draws its electrons into the bond.", "Cl⁻ is a large ion (0.181 nm), which is why it is easily polarised; it is Al³⁺ that is small."]] },
   { k: "5(f)(ii)", q: "Chlorine water is added to aqueous potassium iodide and the mixture is shaken with hexane. What is seen?",
     o: [["A purple upper layer: I₂ has formed (E⦵cell = +1.36 − 0.54 = +0.82 V).", "Cl₂ oxidises I⁻ to I₂, which dissolves in the upper hexane layer giving a purple colour."],
-        ["An orange-red upper layer.", "That is the colour of Br₂ in hexane; there is no bromine here."],
-        ["No change: Cl₂ cannot oxidise I⁻.", "E⦵cell is positive (+0.82 V), so the reaction is feasible."],
-        ["A purple lower layer.", "Hexane is less dense than water, so it is the upper layer."]] },
-  { k: "5(g)(i)", q: "Why does MgCO₃ decompose at a lower temperature (about 540 °C) than BaCO₃ (about 1360 °C)?",
+        ["An orange-red upper layer: Br₂ has formed in the hexane.", "That is the colour of Br₂ in hexane; there is no bromide here."],
+        ["No change: Cl₂ is a weaker oxidising agent than I₂.", "E⦵cell is positive (+0.82 V), so the reaction is feasible."],
+        ["A purple lower layer: I₂ in the denser hexane.", "Hexane is less dense than water, so it is the upper layer."]] },
+  { k: "5(g)(i)", q: "Why does MgCO₃ decompose at a lower temperature (about 540 °C) than BaCO₃ (about 1360 °C)? Both temperatures are literature values.",
     o: [["Mg²⁺ has the higher charge density, so it polarises the CO₃²⁻ ion more, weakening a C–O bond.", "2 ÷ 0.065 = 30.8 nm⁻¹ for Mg²⁺ against 14.8 for Ba²⁺."],
-        ["Mg²⁺ is larger, so it distorts the carbonate ion more.", "Mg²⁺ (0.065 nm) is smaller than Ba²⁺ (0.135 nm); a larger ion would polarise less."],
-        ["Ba is more reactive, so BaCO₃ breaks down less easily.", "Reactivity of the metal is not the reason; the polarising power of the cation is."],
-        ["MgCO₃ has weaker ionic bonds, so it melts more easily.", "Decomposition is not melting: CO₂ is released as the C–O bond breaks."]] },
+        ["Mg²⁺ is the larger ion, so it distorts the carbonate ion more and weakens a C–O bond.", "Mg²⁺ (0.065 nm) is smaller than Ba²⁺ (0.135 nm); a larger ion would polarise less."],
+        ["Ba is the more reactive metal, so BaCO₃ is held together more strongly and breaks down less easily.", "Reactivity of the metal is not the reason; the polarising power of the cation is."],
+        ["MgCO₃ has weaker ionic bonds between its ions, so it needs less energy to melt and so decomposes sooner.", "Decomposition is not melting: CO₂ is released as the C–O bond breaks."]] },
   { k: "5(h)", q: "Astatine is below iodine in Group 17. What is the predicted thermal stability of HAt?",
     o: [["Very unstable: the H–At bond is predicted to be weaker than H–I (299 kJ mol⁻¹).", "Bond energy falls down the group (431, 366, 299 kJ mol⁻¹), so HAt decomposes very easily."],
-        ["More stable than HCl, because At is the largest atom.", "Larger atoms form longer, weaker bonds with H."],
-        ["About the same as HI, because the trend stops at iodine.", "The trend continues one more step down the group."],
-        ["Stable, because the H–At bond is not broken on heating.", "Heating breaks H–X bonds; the weakest break most easily."]] }
+        ["More stable than HCl, because At is the largest atom and so forms the strongest bond to H.", "Larger atoms form longer, weaker bonds with H."],
+        ["About the same as HI, because the trend in bond energy stops at iodine.", "The trend continues one more step down the group."],
+        ["Stable, because the H–At bond is long and so is not broken on heating.", "Heating breaks H–X bonds; the weakest break most easily."]] }
 ];
 PT.QZ = QZ;
-const Q = { i: 0, score: 0, order: [] };
+PT.startQuiz = () => startQuiz();
+const Q = { i: 0, score: 0, order: [], moved: -1, t0: 0, answered: false };
 PT.Q = Q;
-function startQuiz(){ Q.i = 0; Q.score = 0; Q.order = QZ.map(() => shuffle([0, 1, 2, 3])); renderQ(); }
+const Q_GUARD = 350;   // ms after a question or the result is drawn during which a second click of a double click is ignored
+function startQuiz(){ Q.i = 0; Q.score = 0; Q.moved = -1; Q.order = QZ.map(() => shuffle([0, 1, 2, 3])); renderQ(); }
 function renderQ(){
   const box = $("quiz-box");
   if (Q.i >= QZ.length){
@@ -2061,27 +2123,28 @@ function renderQ(){
     box.innerHTML = `<div class="qmeta"><span>Finished</span><span>${s} / ${QZ.length}</span></div><div class="qprog"><i style="width:100%"></i></div>
       <p class="qtext">You scored ${s} out of ${QZ.length}.</p><p class="hint">${s === QZ.length ? "Full marks." : s >= 7 ? "Good. Retry to see the ones you missed." : "Review the sections above, then retry."}</p>
       <button class="btn primary" id="q-retry">Retry</button>`;
-    $("q-retry").onclick = startQuiz;
+    Q.t0 = performance.now();
+    $("q-retry").onclick = () => { if (performance.now() - Q.t0 < Q_GUARD) return; startQuiz(); };
     return;
   }
   const q = QZ[Q.i], ord = Q.order[Q.i];
-  Q.answered = false;
+  Q.answered = false; Q.t0 = performance.now();
   box.innerHTML = `<div class="qmeta"><span>Question ${Q.i + 1} of ${QZ.length} · <span class="nc">${q.k}</span></span><span>Score ${Q.score}</span></div>
     <div class="qprog"><i style="width:${Q.i / QZ.length * 100}%"></i></div>
     <p class="qtext">${TX(q.q)}</p>
-    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-oi="${oi}"><b>${"ABCD"[j]}</b><span>${TX(q.o[oi][0])}</span></button>`).join("")}</div>
+    <div class="opts">${ord.map((oi, j) => `<button class="opt"${LAB_TEST ? ` data-oi="${oi}"` : ""}><b>${"ABCD"[j]}</b><span>${TX(q.o[oi][0])}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
-  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    if (Q.answered) return; Q.answered = true;
-    const oi = +b.dataset.oi, right = oi === 0;
+  box.querySelectorAll(".opt").forEach((b, jj) => b.onclick = () => {
+    if (Q.answered || performance.now() - Q.t0 < Q_GUARD) return; Q.answered = true;
+    const oi = ord[jj], right = oi === 0;
     if (right) Q.score++;
-    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add("right"); });
+    box.querySelectorAll(".opt").forEach((x, kk) => { x.disabled = true; if (ord[kk] === 0) x.classList.add("right"); });
     if (!right) b.classList.add("wrong");
     const others = ord.map((k, j) => [k, j]).filter(([k]) => k !== 0).map(([k, j]) => `<li><b>${"ABCD"[j]}</b> is wrong: ${TX(q.o[k][1])}</li>`).join("");
     const ex = $("q-exp");
     ex.innerHTML = `<div class="fb ${right ? "ok" : "no"}">${right ? "Correct." : `Not quite. The answer is ${"ABCD"[ord.indexOf(0)]}.`} ${TX(q.o[0][1])}</div><ul class="whyl">${others}</ul><div class="btnrow" style="margin-top:10px"><button class="btn primary" id="q-next">${Q.i === QZ.length - 1 ? "See score" : "Next question"}</button></div>`;
     ex.hidden = false;
-    $("q-next").onclick = () => { Q.i++; renderQ(); };
+    $("q-next").onclick = () => { if (Q.moved === Q.i) return; Q.moved = Q.i; Q.i++; renderQ(); };
   });
 }
 
