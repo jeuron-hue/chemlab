@@ -1327,6 +1327,7 @@ function bxReset(){
   $("bx-obs").innerHTML = H(`${CMP[BX.k].f} in a test tube. ${$("bx-pred").checked ? "Make your predictions, then add the reagent." : "Press Add reagent."}`);
   bxTube(0, null);
   $("bx-fill").hidden = $("bx-pred").checked;   // the filled-in table would answer the predictions
+  $("bx-sum-ox").parentElement.hidden = $("bx-sum-cl").parentElement.hidden = $("bx-pred").checked;   // a summary filled earlier would answer them too
   if ($("bx-pred").checked) bxPredictBox();
 }
 function bxTube(level, rec, phase){
