@@ -354,7 +354,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -366,7 +366,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -696,7 +696,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     </div>
     <div class="grid2" id="si-ded" hidden>
       <div class="panel controls">
-        <p class="hint" style="margin:0">Work out IE<sub>n+1</sub> ÷ IE<sub>n</sub> for each pair. The largest ratio marks the big jump: the electrons before it are in the outer shell, so their number gives the group.</p>
+        <p class="hint" style="margin:0">Work out IE<sub>n+1</sub> ÷ IE<sub>n</sub> for each pair. The largest jump among the first few IEs comes after the last outer-shell electron, so the number of electrons before it is the number of outer-shell electrons, and so the group. A smaller jump can come earlier, where the electron changes subshell (for example, from a p electron to an s electron of the same shell).</p>
         <div class="btnrow"><button class="btn" id="dd-next">New element</button><span class="hint" id="dd-score"></span></div>
       </div>
       <div class="panel stack">
@@ -735,7 +735,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 1 Atomic Structure</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · Ionisation energies from the Data Booklet unless marked · configurations and 3D shapes computed live in the page</span>
-  <span class="ls-updated">Last updated 18/10/26</span></div>
+  <span class="ls-updated">Last updated 29/11/26</span></div>
 </footer>
 <script>
 (function(){
@@ -816,7 +816,7 @@ const IEDB = {
   31: [577, 1980, 2960, 6190], 32: [762, 1540, 3300, 4390], 35: [1140, 2080, 3460, 4850]
 };
 // first IEs not in the Data Booklet (literature)
-const IELIT1 = { 33: 947, 34: 941, 36: 1351 };
+const IELIT1 = { 33: 944, 34: 941, 36: 1351 };
 // first IE only, for the group trends
 const IEG = { Rb: 403, Sr: 548, Cs: 376, Ba: 502 };
 // literature successive IEs (NIST via Wikipedia); used from the 5th onwards
@@ -1298,7 +1298,7 @@ function bindBeams(){
 /* ---------- predict the deflection ---------- */
 const BP_POOL = [
   { t: "²H⁺", q: 1, m: 2 }, { t: "³H⁺", q: 1, m: 3 }, { t: "⁴He²⁺", q: 2, m: 4 }, { t: "³He²⁺", q: 2, m: 3 }, { t: "²³Na⁺", q: 1, m: 23 },
-  { t: "¹⁶O²⁻", q: -2, m: 16 }, { t: "⁷Li⁺", q: 1, m: 7 }, { t: "¹²C²⁺", q: 2, m: 12 }, { t: "³¹P³⁻", q: -3, m: 31 }, { t: "¹⁹F⁻", q: -1, m: 19 }
+  { t: "¹⁶O²⁻", q: -2, m: 16 }, { t: "²⁷Al³⁺", q: 3, m: 27 }, { t: "¹²C²⁺", q: 2, m: 12 }, { t: "³¹P³⁻", q: -3, m: 31 }, { t: "³⁵Cl⁻", q: -1, m: 35 }
 ];
 const BP = { q: null, done: false, right: 0, tried: 0 };
 AS.BP = BP; AS.BP_POOL = BP_POOL;
@@ -1903,7 +1903,7 @@ AS.PAIRS = PAIRS;
 const FACTORS = [
   "Nuclear charge: the number of protons. More protons attract the electrons more strongly.",
   "Distance of the electron from the nucleus: which shell it is in (atomic radius). Further away, weaker attraction.",
-  "Shielding by inner-shell electrons, which repel the outer electron and reduce the attraction it feels.",
+  "Shielding: repulsion from the electrons in inner shells and, partly, electrons in the same shell, which reduces the attraction the outer electron feels.",
   "A p electron is higher in energy than an s electron of the same shell, and is partly shielded by the s electrons (the dips at boron and aluminium).",
   "Repulsion between two electrons paired in the same orbital (the dips at oxygen and sulfur)."
 ];
@@ -1920,17 +1920,18 @@ function ieExplain(z){
     const p = z - 1, pv = IE1[p], pn = NAME(p), cmp = `${v > pv ? "Higher" : "Lower"} than ${pn} (${pv})`;
     let t;
     if (z === 2) t = `Higher than hydrogen (1310): helium's nuclear charge is +2 instead of +1, both electrons are in the same 1s orbital at about the same distance from the nucleus, and there are no inner electrons to shield them.`;
-    else if (g === 1) t = `Much lower than ${pn} (${pv}): the electron removed is in a new shell, n = ${n}, further from the nucleus and shielded by ${z - 1} inner electrons. The greater distance and shielding outweigh the larger nuclear charge.`;
-    else if (g === 13) t = `${cmp}: the electron removed is a ${n}p electron, higher in energy than the ${n}s electrons and partly shielded by them, so it is easier to remove even though the nuclear charge is larger.`;
+    else if (g === 1) t = `Much lower than ${pn} (${pv}): ${sym} starts a new shell (n = ${n}) with a single electron, which sits well away from the nucleus behind ${z - 1} inner electrons. The extra distance and screening count for more than the extra proton.`;
+    else if (g === 13) t = `${cmp}: ${sym} loses a ${n}p electron. A ${n}p subshell lies above the ${n}s subshell in energy and the ${n}s pair screens it somewhat, which more than makes up for the extra proton.`;
     else if (g === 16) t = `${cmp}: ${sym} is ${n}p⁴, so one ${n}p orbital holds a pair of electrons. Repulsion between the two paired electrons makes one of them easier to remove. In ${SYM(p)} (${n}p³) each ${n}p orbital holds one electron.`;
-    else if (z >= 21 && z <= 30) t = `${FEX}${cmp}: from scandium to zinc a 4s electron is removed each time. Each extra proton is largely offset by the extra 3d electron, which lies mostly closer to the nucleus than 4s and shields it, so the first ionisation energy changes only a little.${z === 30 ? " Zinc's noticeably higher value needs more than this simple picture." : ""}`;
-    else t = `${cmp}: one more proton, so a larger nuclear charge. The electron is removed from the same shell (n = ${n}), at about the same distance, and the shielding by inner electrons is about the same, so it is held more strongly.`;
+    else if (z >= 22 && z <= 29) t = `${cmp}: from titanium to copper a 4s electron is removed each time. Each extra proton is largely offset by the extra 3d electron, which lies mostly closer to the nucleus than 4s and shields it, so the first ionisation energy changes only a little (a range of 114 kJ mol⁻¹ from Ti to Cu).`;
+    else if (z === 30) t = `${cmp}: a 4s electron again, but now the 3d subshell is full, and the value is noticeably higher than copper's. That needs more than the simple picture used for Ti to Cu.`;
+    else t = `${cmp}: the nuclear charge is one unit higher, while the electron leaving is still in shell n = ${n}. Its distance and the screening it feels barely change, so the pull on it is stronger.`;
     s += `<p>${t}</p>`;
   }
   const a = aboveInGroup(z);
   if (a && !(z >= 21 && z <= 30)){
-    if (IE1[z] < IE1[a]) s += `<p>Down Group ${g}: lower than ${NAME(a)} (${IE1[a]}) above it. ${sym}'s outer electron is in a shell further from the nucleus, with more inner shells shielding it; this outweighs the larger nuclear charge.</p>`;
-    else if (IE1[z] === IE1[a]) s += `<p>About the same as ${NAME(a)} above it in Group ${g} (${IE1[z]} for both), not lower. ${FEX}Gallium has ten more protons than it would without the 3d block, and the ten 3d electrons shield the outer 4p electron poorly, so the extra nuclear charge offsets the larger distance.</p>`;
+    if (IE1[z] < IE1[a]) s += `<p>Down Group ${g}: lower than ${NAME(a)} (${IE1[a]}) above it. Moving down, the outermost electron of ${sym} sits in a bigger shell and has more filled shells between it and the nucleus, and these two effects win over the larger nuclear charge.</p>`;
+    else if (IE1[z] === IE1[a]) s += `<p>About the same as ${NAME(a)} above it in Group ${g} (${IE1[z]} for both), not lower. ${FEX}Between aluminium and gallium come the ten 3d elements, so gallium has ten more protons; the ten 3d electrons screen the outer 4p electron poorly, so the larger charge cancels the larger distance.</p>`;
   }
   if (z === 15) s += `<p class="hint">The Data Booklet gives 1060 kJ mol⁻¹ for phosphorus; the literature value is 1012 kJ mol⁻¹. The graph uses the Data Booklet value.</p>`;
   return H(s);
@@ -2039,7 +2040,7 @@ function drawGrp(){
 function bindIE(){
   $("ie-pairs").innerHTML = PAIRS.map((P, k) => `<button data-k="${k}" aria-pressed="false">${SYM(P.a)} → ${SYM(P.b)}</button>`).join("");
   document.querySelectorAll("#ie-pairs button").forEach(b => b.onclick = () => iePair(+b.dataset.k));
-  $("ie-factors").innerHTML = H(`<p><b>Factors that affect ionisation energy</b></p><ol style="margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:3px">${FACTORS.map(f => `<li>${f}</li>`).join("")}</ol><p style="margin-top:8px">Across a period: nuclear charge increases, electrons go into the same shell and shielding stays roughly constant, so the general trend is upwards, with dips at Groups 13 and 16. Down a group: ionisation energy decreases.</p>`);
+  $("ie-factors").innerHTML = H(`<p><b>Factors that affect ionisation energy</b></p><ol style="margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:3px">${FACTORS.map(f => `<li>${f}</li>`).join("")}</ol><p style="margin-top:8px">Across a period: nuclear charge increases, electrons go into the same shell and shielding stays roughly constant, so the general trend is upwards, with dips at Groups 13 and 16. Down Groups 1 and 2 (and Group 17, Topic 5) the first ionisation energy falls.</p>`);
   $("ie-legend").innerHTML = `<span><i class="lkey" style="background:var(--s1)"></i>Data Booklet value</span><span><i class="lkey" style="border:2px solid var(--s1);background:var(--surface)"></i>literature value, not in the Data Booklet (As, Se, Kr)</span>`;
   document.querySelectorAll("#ie-tabs button").forEach(b => b.onclick = () => {
     IE.tab = b.dataset.t;
@@ -2147,12 +2148,14 @@ function siDraw(){
   t += `<p>Each successive ionisation energy is larger: the electron is removed from an ion that is more and more positive, and the remaining electrons are pulled closer to the nucleus.</p>`;
   if (noJ){
     if (z === 21) t += `<p>${FEX}There is a big jump between IE₃ and IE₄ (× ${(data[3].v / data[2].v).toFixed(1)}). Scandium is [Ar] 3d¹ 4s²: the first three electrons are the 4s² and 3d¹ electrons, and the fourth has to come from the 3p subshell, in the shell below, closer to the nucleus and less shielded. Three electrons come off before the jump. The Data Booklet gives only the first four values.</p>`;
-    else if (z <= 30) t += `<p>${FEX}The first four ionisation energies of ${nm} rise fairly steadily. The 4s and 3d electrons are close in energy, so no big jump appears among these values; the Data Booklet gives only the first four.</p>`;
-    else t += `<p>The first four ionisation energies of gallium do not show a clear jump: the 4th electron comes from the 3d subshell, which is only a little lower in energy than 4s and 4p. The Data Booklet gives only these four values, so they cannot be used to find gallium's group.</p>`;
+    else if (z === 29) t += `<p>${FEX}IE₂ ÷ IE₁ for copper is ${(data[1].v / data[0].v).toFixed(2)}. Copper is [Ar] 3d¹⁰ 4s¹, and its single 4s electron comes off first. The jump after it is smaller than for the Group 1 metals, because the next electron comes from the full 3d subshell, which is close in energy to 4s. The Data Booklet gives only the first four values.</p>`;
+    else if (z <= 30) { let mi = 0, mr = 0; for (let i = 0; i + 1 < data.length; i++){ const r = data[i + 1].v / data[i].v; if (r > mr){ mr = r; mi = i; } }
+      t += `<p>${FEX}The first four ionisation energies of ${nm} rise fairly steadily: the largest step is IE${toSub(mi + 1)} to IE${toSub(mi + 2)} (× ${mr.toFixed(2)}), all within the 4s and 3d electrons, which are close in energy. No jump into a shell closer to the nucleus appears among these values; the Data Booklet gives only the first four.</p>`; }
+    else t += `<p>The first four ionisation energies of gallium show no jump into a shell closer to the nucleus. IE₂ ÷ IE₁ = ${(data[1].v / data[0].v).toFixed(1)} is the step from the 4p electron to the 4s electrons, in the same shell, and the 4th electron comes from the 3d subshell, which is only a little lower in energy than 4s and 4p. The Data Booklet gives only these four values, so they cannot be used to find gallium's group.</p>`;
   } else if (jumps.length){
-    t += `<p>The first big jump is between IE${toSub(jumps[0])} and IE${toSub(jumps[0] + 1)} (× ${(data[jumps[0]].v / data[jumps[0] - 1].v).toFixed(1)}): the ${["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][jumps[0] + 1] || (jumps[0] + 1) + "th"} electron comes from a shell closer to the nucleus, with less shielding. So ${nm} has ${jumps[0]} electron${jumps[0] > 1 ? "s" : ""} in its outer shell${g <= 2 || g >= 13 ? `: Group ${g}` : ""}.${jumps.length > 1 ? ` The next big jump, after IE${toSub(jumps[1])}, marks the move into the next inner shell.` : ""}</p>`;
+    t += `<p>The largest jump among the first few IEs is between IE${toSub(jumps[0])} and IE${toSub(jumps[0] + 1)} (× ${(data[jumps[0]].v / data[jumps[0] - 1].v).toFixed(1)}): the ${["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][jumps[0] + 1] || (jumps[0] + 1) + "th"} electron comes from a shell closer to the nucleus, with less shielding. So ${nm} has ${jumps[0]} electron${jumps[0] > 1 ? "s" : ""} in its outer shell${g <= 2 || g >= 13 ? `: Group ${g}` : ""}.${jumps.length > 1 ? ` The next big jump, after IE${toSub(jumps[1])}, marks the move into the next inner shell.` : ""}${full ? ` With a full set of IEs, the number of big jumps plus one is the number of occupied shells (here ${jumps.length} + 1 = ${jumps.length + 1}), and so the period.` : ""}</p>`;
     const dd = deduce(data.slice(0, jumps[1] || data.length).map(x => x.v)), dAll = deduce(data.map(x => x.v));
-    if (dAll.k !== jumps[0] && dd.k === jumps[0]) t += `<p>Over the whole set, the largest ratio is the later jump into the innermost shell (× ${dAll.r.toFixed(1)}). The group comes from the first big jump, so look for the largest ratio among the first few values.</p>`;
+    if (dAll.k !== jumps[0] && dd.k === jumps[0]) t += `<p>Over the whole set, the largest ratio is the later jump into the innermost shell (× ${dAll.r.toFixed(1)}). The group comes from the largest jump among the first few IEs, so look for the largest ratio among the first few values.</p>`;
   } else if (data.length > 1) t += `<p>No big jump among the values shown: all ${data.length} electrons come from the same shell${!full ? ", so there are at least " + data.length + " outer electrons" : ""}.</p>`;
   if (!full) t += `<p class="hint">The Data Booklet gives only the first four ionisation energies for ${nm}; this lab has no further values for it.</p>`;
   t += `<p class="hint">Within a shell, smaller steps show the subshells: for example, the last p electrons come off more easily than the s electrons of the same shell.</p>`;
@@ -2288,10 +2291,11 @@ function cardsHTML(){
     <li>Anions add electrons: Cl⁻ [Ne] 3s² 3p⁶, O²⁻ 1s² 2s² 2p⁶.</li></ul>` });
   C.push({ h: "Ionisation energy", k: "1(i)", b: `<p style="margin-top:0">First: X(g) → X⁺(g) + e⁻. n<sup>th</sup>: X<sup>(n−1)+</sup>(g) → X<sup>n+</sup>(g) + e⁻. Always endothermic.</p>
     <ol>${FACTORS.map(f => `<li>${f}</li>`).join("")}</ol>
-    <p>Down a group: decreases. Across a period: general increase, with dips at Group 13 (B, Al) and Group 16 (O, S), and a big drop from a noble gas to the next Group 1 element.</p>` });
+    <p>Down Groups 1 and 2 (and Group 17, Topic 5) the first IE falls. Across a period: general increase, with dips at Group 13 (B, Al) and Group 16 (O, S), and a big drop from a noble gas to the next Group 1 element.</p>` });
   C.push({ h: "Reading successive ionisation energies", k: "1(j)–(k)", b: `<ul><li>Each successive IE is larger than the one before.</li>
     <li>A big jump means the next electron comes from a shell closer to the nucleus.</li>
-    <li>The number of electrons before the first big jump is the number of outer electrons, which gives the group: e.g. Al 577, 1820, 2740, 11${" "}600: the jump after the 3rd, so Group 13.</li>
+    <li>The largest jump among the first few IEs comes after the last outer-shell electron, so the number of electrons before it is the number of outer-shell electrons, which gives the group: e.g. Al 577, 1820, 2740, 11${" "}600: the jump after the 3rd, so Group 13. A smaller jump can come earlier, where the electron changes subshell (for example, from a p electron to an s electron of the same shell).</li>
+    <li>With a full set of IEs, the number of big jumps plus one is the number of occupied shells, and so the period.</li>
     <li>Find the jump with the ratio IE<sub>n+1</sub> ÷ IE<sub>n</sub>: the largest ratio marks it.</li></ul>` });
   return C.map(c => `<article class="panel card"><h3>${c.h} <span class="pill"><span class="nc">${c.k}</span></span></h3>${H(c.b)}</article>`).join("");
 }
