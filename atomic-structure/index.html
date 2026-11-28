@@ -67,6 +67,7 @@ a{color:var(--accent)}
 .top h1{font-size:clamp(1.7rem, 4vw, 2.35rem); line-height:1.15}
 .top .sub{color:var(--ink-2); margin-top:6px; font-size:.98rem}
 .crumbs{margin:0 0 10px; font-size:.86rem; line-height:1.7}
+.crumbs a{display:inline-block; min-height:24px; line-height:24px}
 .tag{display:inline-block; font-size:.72rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--ink-2); border:1px solid var(--line); background:var(--surface); padding:3px 9px; border-radius:4px; white-space:nowrap}
 
 /* nav */
@@ -95,7 +96,7 @@ section.lab:last-of-type{border-bottom:0}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600}
 input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:24px; min-height:24px}
 .hint{font-size:.78rem; color:var(--muted)}
-.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
+.switch{display:flex; align-items:center; min-height:24px; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
 .switch input{appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
 .switch input::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:2px; background:#fff; transition:transform .15s}
 .switch input:checked{background:var(--accent)}
@@ -1050,7 +1051,7 @@ function bindAtom(){
 
 /* ---------- count the particles ---------- */
 const CP_POOL = [[37, 17, 0], [16, 8, -2], [39, 19, 1], [2, 1, 0], [14, 6, 0], [64, 30, 2], [31, 15, -3], [27, 13, 0], [55, 25, 2], [45, 21, 3],
-  [1, 1, 1], [13, 6, 0], [3, 1, 0], [40, 18, 0], [65, 29, 0], [69, 31, 3], [74, 32, 0], [9, 4, 2], [35, 17, 0], [28, 14, 0]];
+  [1, 1, 1], [13, 6, 0], [3, 1, 0], [40, 18, 0], [65, 29, 0], [27, 13, 3], [56, 26, 3], [32, 16, -2], [35, 17, 0], [28, 14, 0]];
 AS.CP_POOL = CP_POOL;
 const CP = { mode: "count", k: 0, sp: null, done: false, right: 0, tried: 0, opts: null };
 AS.CP = CP;
@@ -1094,6 +1095,7 @@ function cpRender(){
     $("cp-check").onclick = () => {
       const v = ["p", "n", "e"].map(k => $("cp-" + k).value.trim());
       if (v.some(x => x === "")){ fb.className = "fb info"; fb.innerHTML = "Fill in all three numbers first."; fb.hidden = false; return; }
+      if (v.some(x => !/^\d+$/.test(x))){ fb.className = "fb info"; fb.innerHTML = "Use whole numbers only: digits, with no decimal point, sign or exponent. Nothing is scored yet."; fb.hidden = false; return; }
       const ok = ["p", "n", "e"].map((k, i) => +v[i] === c[k]);
       ["p", "n", "e"].forEach((k, i) => { $("cp-" + k).classList.toggle("ok", ok[i]); $("cp-" + k).classList.toggle("no", !ok[i]); });
       if (!CP.done){ CP.tried++; if (ok.every(Boolean)) CP.right++; CP.done = true; cpScore(); }
@@ -1297,7 +1299,7 @@ function bindBeams(){
 
 /* ---------- predict the deflection ---------- */
 const BP_POOL = [
-  { t: "²H⁺", q: 1, m: 2 }, { t: "³H⁺", q: 1, m: 3 }, { t: "⁴He²⁺", q: 2, m: 4 }, { t: "³He²⁺", q: 2, m: 3 }, { t: "²³Na⁺", q: 1, m: 23 },
+  { t: "²H⁺", q: 1, m: 2 }, { t: "³H⁺", q: 1, m: 3 }, { t: "⁴He²⁺", q: 2, m: 4 }, { t: "³He²⁺", q: 2, m: 3 }, { t: "³⁹K⁺", q: 1, m: 39 },
   { t: "¹⁶O²⁻", q: -2, m: 16 }, { t: "²⁷Al³⁺", q: 3, m: 27 }, { t: "¹²C²⁺", q: 2, m: 12 }, { t: "³¹P³⁻", q: -3, m: 31 }, { t: "³⁵Cl⁻", q: -1, m: 35 }
 ];
 const BP = { q: null, done: false, right: 0, tried: 0 };
@@ -1580,7 +1582,7 @@ function drawBoxes(svg, W, o){
       if (v === 3) s += dn(xc, cD);
       if (v === 2) s += up(xc - b * 0.18, cU) + dn(xc + b * 0.18, cD);
       if (o.gone && o.gone.k === k && o.gone.i === i){ const xx = v === 0 ? xc : v === 1 ? xc + b * 0.18 : xc + b * 0.18; s += o.gone.spin === 1 ? up(v === 0 ? xc : xc + b * 0.18, "elx") : dn(xx, "elx"); }
-      if (o.click) s += `<rect x="${f1(x)}" y="${f1(yy)}" width="${b}" height="${b}" class="boxt" data-k="${k}" data-i="${i}" role="button" aria-label="${k} orbital ${i + 1}"/>`;
+      if (o.click){ const hb = Math.max(b, 24), hx = x - (hb - b) / 2, hy = yy - (hb - b) / 2; s += `<rect x="${f1(hx)}" y="${f1(hy)}" width="${hb}" height="${hb}" class="boxt" data-k="${k}" data-i="${i}" role="button" aria-label="${k} orbital ${i + 1}"/>`; }
     }
     if (o.rowClick) s += `<rect x="${f1(x0 - 28)}" y="${f1(y - b / 2 - 3)}" width="${f1(m * (b + 2) + 30)}" height="${b + 6}" fill="transparent" class="clickable" data-row="${k}"/>`;
   });
