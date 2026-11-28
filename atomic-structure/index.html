@@ -18,6 +18,7 @@
   --good:#2E7D4F; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
   --proton:#7B4B94; --neutron:#9AA6AE; --electron:#1F6F8B; --plate-pos:#7B4B94; --plate-neg:#1F6F8B;
   --orb1:#1F6F8B; --orb2:#7B4B94; --band:rgba(31,111,139,.05);
+  --accent-2:#7B4B94; --accent-2-soft:#F1E9F5; --good-ink:#297245;
   --shadow:none;
   --serif:var(--sans);
   --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -32,6 +33,7 @@
     --good:#5BBF85; --good-bg:#1B2F24; --bad:#E57373; --bad-bg:#3A2327; --warn-bg:#33291A; --warn:#E0A84A;
     --proton:#C49AD8; --neutron:#7E8C95; --electron:#66BAD6; --plate-pos:#C49AD8; --plate-neg:#66BAD6;
     --orb1:#66BAD6; --orb2:#C49AD8; --band:rgba(102,186,214,.06);
+    --accent-2:#C49AD8; --accent-2-soft:#36283F; --good-ink:#5BBF85;
     --shadow:none;
   }
 }
@@ -44,6 +46,7 @@
   --good:#5BBF85; --good-bg:#1B2F24; --bad:#E57373; --bad-bg:#3A2327; --warn-bg:#33291A; --warn:#E0A84A;
   --proton:#C49AD8; --neutron:#7E8C95; --electron:#66BAD6; --plate-pos:#C49AD8; --plate-neg:#66BAD6;
   --orb1:#66BAD6; --orb2:#C49AD8; --band:rgba(102,186,214,.06);
+  --accent-2:#C49AD8; --accent-2-soft:#36283F; --good-ink:#5BBF85;
   --shadow:none;
 }
 *{box-sizing:border-box}
@@ -90,7 +93,7 @@ section.lab:last-of-type{border-bottom:0}
 .controls{display:flex; flex-direction:column; gap:14px; min-width:0}
 .ctl label, .ctl .lab{display:flex; justify-content:space-between; gap:8px; font-size:.86rem; color:var(--ink-2); font-weight:500}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600}
-input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:22px}
+input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:24px; min-height:24px}
 .hint{font-size:.78rem; color:var(--muted)}
 .switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
 .switch input{appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
@@ -107,12 +110,14 @@ input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height
 .seg label:has(input:focus-visible){outline:2px solid var(--accent); outline-offset:-2px}
 .seg label:has(input:disabled){opacity:.4; cursor:not-allowed}
 button{font:inherit}
-.btn{font-size:.88rem; font-weight:500; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.btn{min-height:24px; min-width:24px; font-size:.88rem; font-weight:500; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
 .btn:hover{border-color:var(--axis)}
 .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
 .btn:disabled{opacity:.5; cursor:not-allowed}
 .btn.sm{padding:4px 10px; font-size:.8rem}
 .btnrow{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+/* tap targets of the shell's own controls (S11): at least 24 px */
+.themesw button, .secnav .ls-all, .ls-mapfoot .ls-all2{min-height:24px; min-width:24px}
 svg text{font-family:var(--sans); fill:var(--ink-2)}
 .legend{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.8rem; color:var(--ink-2)}
 .legend > span{display:inline-flex; align-items:center; gap:6px}
@@ -127,13 +132,13 @@ svg text{font-family:var(--sans); fill:var(--ink-2)}
 .callout{font-size:.86rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:8px 11px}
 .callout p{margin:0}
 .callout p + p{margin-top:6px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; white-space:nowrap}
+.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--accent-2); background:var(--accent-2-soft); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; white-space:nowrap}
 .nw{white-space:nowrap}
 .pill{display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:none; padding:1px 7px; border-radius:3px; background:var(--accent-soft); color:var(--accent); white-space:nowrap}
 .field{display:flex; flex-direction:column; gap:4px; font-size:.82rem; color:var(--ink-2); font-weight:500}
 .field select{font:inherit; font-size:.92rem; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); width:100%; min-width:0}
 .fb{font-size:.88rem; border-radius:6px; padding:8px 11px}
-.fb.ok{background:var(--good-bg); color:var(--good)}
+.fb.ok{background:var(--good-bg); color:var(--good-ink)}
 .fb.no{background:var(--bad-bg); color:var(--bad)}
 .fb.info{background:var(--surface-2); color:var(--ink-2)}
 .fb ul{margin:6px 0 0; padding-left:18px}
@@ -142,11 +147,11 @@ svg text{font-family:var(--sans); fill:var(--ink-2)}
 .stack{display:flex; flex-direction:column; gap:14px; min-width:0}
 h3.sub3{font-size:1.15rem; margin:0}
 .tabs{display:flex; gap:6px; flex-wrap:wrap}
-.tabs button{font-size:.86rem; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer}
+.tabs button{min-height:24px; font-size:.86rem; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .eqline{font-size:1rem; overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
-.chips button{font-size:.86rem; padding:4px 9px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; line-height:1.5; font-variant-numeric:tabular-nums}
+.chips button{min-height:24px; min-width:24px; font-size:.86rem; padding:4px 9px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; line-height:1.5; font-variant-numeric:tabular-nums}
 .chips button:hover{border-color:var(--axis)}
 .chips button[aria-pressed=true]{border-color:var(--accent); background:var(--accent-soft); color:var(--ink)}
 .chips button .beyond{font-size:.56rem; margin:0 0 0 4px}
@@ -448,7 +453,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <div class="stepper"><span class="lab"><span>Neutrons</span></span>
         <div class="stepc"><button class="btn" data-k="n" data-d="-1" aria-label="One fewer neutron">−</button><input type="range" id="at-nr" min="0" max="50" step="1" value="12" aria-label="Neutrons"><button class="btn" data-k="n" data-d="1" aria-label="One more neutron">+</button><output id="at-no">12</output></div></div>
       <div class="stepper"><span class="lab"><span>Electrons</span></span>
-        <div class="stepc"><button class="btn" data-k="e" data-d="-1" aria-label="One fewer electron">−</button><input type="range" id="at-er" min="0" max="39" step="1" value="10" aria-label="Electrons"><button class="btn" data-k="e" data-d="1" aria-label="One more electron">+</button><output id="at-eo">10</output></div></div>
+        <div class="stepc"><button class="btn" data-k="e" data-d="-1" aria-label="One fewer electron">−</button><input type="range" id="at-er" min="0" max="36" step="1" value="10" aria-label="Electrons"><button class="btn" data-k="e" data-d="1" aria-label="One more electron">+</button><output id="at-eo">10</output></div></div>
       <div class="btnrow"><button class="btn" id="at-neutral">Make it a neutral atom</button></div>
       <div class="ctl"><span class="lab">Examples from the notes</span>
         <div class="chips" id="at-picks"></div></div>
@@ -739,7 +744,6 @@ const $ = id => document.getElementById(id);
 const MINUS = "−";
 const D2R = Math.PI / 180;
 const AS = {};
-window.__as = AS;
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
@@ -807,7 +811,7 @@ const IEDB = {
   6: [1090, 2350, 4610, 6220], 7: [1400, 2860, 4590, 7480], 8: [1310, 3390, 5320, 7450], 9: [1680, 3370, 6040, 8410], 10: [2080, 3950, 6150, 9290],
   11: [494, 4560, 6940, 9540], 12: [736, 1450, 7740, 10500], 13: [577, 1820, 2740, 11600], 14: [786, 1580, 3230, 4360], 15: [1060, 1900, 2920, 4960],
   16: [1000, 2260, 3390, 4540], 17: [1260, 2300, 3850, 5150], 18: [1520, 2660, 3950, 5770], 19: [418, 3070, 4600, 5860], 20: [590, 1150, 4940, 6480],
-  21: [632, 1240, 2390, 7110], 22: [661, 1310, 2720, 4170], 23: [648, 1370, 2870, 4600], 24: [653, 1590, 2990, 4770], 25: [716, 1511, 3250, 5190],
+  21: [632, 1240, 2390, 7110], 22: [661, 1310, 2720, 4170], 23: [648, 1370, 2870, 4600], 24: [653, 1590, 2990, 4770], 25: [716, 1510, 3250, 5190],
   26: [762, 1560, 2960, 5400], 27: [757, 1640, 3230, 5100], 28: [736, 1750, 3390, 5400], 29: [745, 1960, 3350, 5690], 30: [908, 1730, 3828, 5980],
   31: [577, 1980, 2960, 6190], 32: [762, 1540, 3300, 4390], 35: [1140, 2080, 3460, 4850]
 };
@@ -919,7 +923,10 @@ const ISOS = {
   11: [[23, "n"]], 12: [[24, "n"], [25, "n"], [26, "n"]], 13: [[27, "n"]], 14: [[28, "n"], [29, "n"], [30, "n"]], 15: [[31, "n"]],
   16: [[32, "n"], [33, "n"], [34, "n"], [36, "n"]], 17: [[35, "n", "75.8 %"], [37, "n", "24.2 %"]], 18: [[36, "n"], [38, "n"], [40, "n"]],
   19: [[39, "n"], [40, "nr"], [41, "n"]], 20: [[40, "n"], [42, "n"], [43, "n"], [44, "n"], [46, "n"], [48, "n"]],
-  26: [[54, "n"], [56, "n"], [57, "n"], [58, "n"]], 29: [[63, "n"], [65, "n"]], 35: [[79, "n", "50.7 %"], [81, "n", "49.3 %"]]
+  21: [[45, "n"]], 22: [[46, "n"], [47, "n"], [48, "n"], [49, "n"], [50, "n"]], 23: [[50, "nr"], [51, "n"]], 24: [[50, "n"], [52, "n"], [53, "n"], [54, "n"]], 25: [[55, "n"]],
+  26: [[54, "n"], [56, "n"], [57, "n"], [58, "n"]], 27: [[59, "n"]], 28: [[58, "n"], [60, "n"], [61, "n"], [62, "n"], [64, "n"]], 29: [[63, "n"], [65, "n"]],
+  30: [[64, "n"], [66, "n"], [67, "n"], [68, "n"], [70, "n"]], 31: [[69, "n"], [71, "n"]], 32: [[70, "n"], [72, "n"], [73, "n"], [74, "n"], [76, "n"]], 33: [[75, "n"]],
+  34: [[74, "n"], [76, "n"], [77, "n"], [78, "n"], [80, "n"], [82, "n"]], 35: [[79, "n", "50.7 %"], [81, "n", "49.3 %"]], 36: [[78, "n"], [80, "n"], [82, "n"], [83, "n"], [84, "n"], [86, "n"]]
 };
 const HNAME = { 1: "hydrogen-1", 2: "deuterium (hydrogen-2)", 3: "tritium (hydrogen-3)" };
 AS.ISOS = ISOS;
@@ -938,16 +945,17 @@ const NOTE_SPECIES = [[23, 11, 1], [35, 17, -1], [37, 17, 0], [27, 13, 3], [32, 
 AS.NOTE_SPECIES = NOTE_SPECIES;
 const ISO_PICKS = [[1, 1], [2, 1], [3, 1], [12, 6], [13, 6], [14, 6], [35, 17], [37, 17], [79, 35], [81, 35]];
 
+const eMax = p => Math.min(p + 3, 36);   // the drawing shows up to 36 electrons (1s to 4p)
 function atSet(k, v){
-  if (k === "p"){ AT.p = clamp(v, 1, 36); AT.e = clamp(AT.e, 0, AT.p + 3); }
+  if (k === "p"){ AT.p = clamp(v, 1, 36); AT.e = clamp(AT.e, 0, eMax(AT.p)); }
   else if (k === "n") AT.n = clamp(v, 0, 50);
-  else AT.e = clamp(v, 0, AT.p + 3);
+  else AT.e = clamp(v, 0, eMax(AT.p));
   atDraw();
 }
 function atSpecies(A, Z, q){ AT.p = Z; AT.n = A - Z; AT.e = Z - q; atDraw(); }
 function atDraw(){
   const { p, n, e } = AT, A = p + n, q = p - e;
-  $("at-pr").value = p; $("at-nr").value = n; $("at-er").max = p + 3; $("at-er").value = e;
+  $("at-pr").value = p; $("at-nr").value = n; $("at-er").max = eMax(p); $("at-er").value = e;
   $("at-po").textContent = p; $("at-no").textContent = n; $("at-eo").textContent = e;
   $("at-nuc").innerHTML = nucHTML(A, p, q);
   const iso = isoInfo(p, A);
@@ -967,7 +975,7 @@ function atDraw(){
     const what = iso.st === "n" ? "a naturally occurring isotope" : iso.st === "nr" ? "a naturally occurring radioactive isotope" : "a known radioactive isotope";
     s += `<p><b>${H(iso.nm)}</b>, an isotope of ${NAME(p)}: ${what}${iso.ab === "trace" ? ", present in nature only in traces" : iso.ab ? `, ${iso.ab} of naturally occurring ${NAME(p)} atoms <span class="hint">(literature value, not from the Data Booklet)</span>` : ""}.</p>`;
   } else {
-    s += `<p><b>${H(iso.nm)}</b>: not a common isotope (this lab lists only the common isotopes; it does not say whether this nucleus exists).</p>`;
+    s += `<p><b>${H(iso.nm)}</b>: not one of the isotopes this lab lists for ${NAME(p)}, which are the ones found in nature. The lab does not say whether this nucleus exists.</p>`;
   }
   const others = (ISOS[p] || []).filter(x => x[0] !== A).map(x => H(toSup(x[0]) + SYM(p)));
   if (others.length) s += `<p>Other isotopes of ${NAME(p)} in this lab: ${others.join(", ")}. Same number of protons (${p}), different numbers of neutrons.</p>`;
@@ -1041,8 +1049,8 @@ function bindAtom(){
 }
 
 /* ---------- count the particles ---------- */
-const CP_POOL = [[37, 17, 0], [19, 9, -1], [24, 12, 2], [16, 8, -2], [39, 19, 1], [40, 20, 2], [14, 7, -3], [2, 1, 0], [14, 6, 0], [81, 35, -1],
-  [63, 29, 2], [64, 30, 2], [52, 24, 3], [31, 15, -3], [7, 3, 1], [27, 13, 0], [55, 25, 2], [45, 21, 3], [1, 1, 1], [56, 26, 2]];
+const CP_POOL = [[37, 17, 0], [16, 8, -2], [39, 19, 1], [2, 1, 0], [14, 6, 0], [64, 30, 2], [31, 15, -3], [27, 13, 0], [55, 25, 2], [45, 21, 3],
+  [1, 1, 1], [13, 6, 0], [3, 1, 0], [40, 18, 0], [65, 29, 0], [69, 31, 3], [74, 32, 0], [9, 4, 2], [35, 17, 0], [28, 14, 0]];
 AS.CP_POOL = CP_POOL;
 const CP = { mode: "count", k: 0, sp: null, done: false, right: 0, tried: 0, opts: null };
 AS.CP = CP;
@@ -1093,7 +1101,7 @@ function cpRender(){
       fb.innerHTML = (ok.every(Boolean) ? "<p>Correct.</p>" : "<p>Not quite. Here is the working:</p>") + work;
       fb.hidden = false;
     };
-    $("cp-work").onclick = () => { fb.className = "fb info"; fb.innerHTML = work; fb.hidden = false; if (!CP.done){ CP.done = true; CP.tried++; cpScore(); } };
+    $("cp-work").onclick = () => { fb.className = "fb info"; fb.innerHTML = work + (CP.done ? "" : `<p class="hint">The working is shown, so this question is not scored.</p>`); fb.hidden = false; CP.done = true; };
   } else {
     box.innerHTML = `<p class="qtext" style="margin:0">A species has <b>${c.p}</b> proton${c.p === 1 ? "" : "s"}, <b>${c.n}</b> neutron${c.n === 1 ? "" : "s"} and <b>${c.e}</b> electron${c.e === 1 ? "" : "s"}. Which is it?</p>
       <div class="opts" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">${CP.opts.map((o, i) => `<button class="opt" data-i="${i}" style="justify-content:center;font-size:1.5rem"><span class="nuc">${nucHTML(o.A, o.Z, o.q)}</span></button>`).join("")}</div>
@@ -1289,8 +1297,8 @@ function bindBeams(){
 
 /* ---------- predict the deflection ---------- */
 const BP_POOL = [
-  { t: "²H⁺", q: 1, m: 2 }, { t: "³H⁺", q: 1, m: 3 }, { t: "⁴He²⁺", q: 2, m: 4 }, { t: "³He²⁺", q: 2, m: 3 }, { t: "⁴He⁺", q: 1, m: 4 },
-  { t: "¹⁶O²⁻", q: -2, m: 16 }, { t: "⁷Li⁺", q: 1, m: 7 }, { t: "¹²C²⁺", q: 2, m: 12 }, { t: "²⁴Mg²⁺", q: 2, m: 24 }, { t: "¹⁹F⁻", q: -1, m: 19 }
+  { t: "²H⁺", q: 1, m: 2 }, { t: "³H⁺", q: 1, m: 3 }, { t: "⁴He²⁺", q: 2, m: 4 }, { t: "³He²⁺", q: 2, m: 3 }, { t: "²³Na⁺", q: 1, m: 23 },
+  { t: "¹⁶O²⁻", q: -2, m: 16 }, { t: "⁷Li⁺", q: 1, m: 7 }, { t: "¹²C²⁺", q: 2, m: 12 }, { t: "³¹P³⁻", q: -3, m: 31 }, { t: "¹⁹F⁻", q: -1, m: 19 }
 ];
 const BP = { q: null, done: false, right: 0, tried: 0 };
 AS.BP = BP; AS.BP_POOL = BP_POOL;
@@ -1309,7 +1317,7 @@ function bpOptions(base, sp){
 }
 AS.bpOptions = bpOptions;
 function bpNew(){
-  const base = pick([4.0, 5.0, 6.0, 8.0, 10.0, 12.0]);
+  const base = pick([4.0, 5.0, 6.0, 7.0, 9.0, 10.0, 12.0]);
   const sp = pick(BP_POOL.filter(x => !BP.q || x.t !== BP.q.sp.t));
   BP.q = { base, sp, opts: shuffle(bpOptions(base, sp)) }; BP.done = false;
   const box = $("bp-box");
@@ -1730,9 +1738,11 @@ function bindCF(){
 
 /* ---------- predict: build it / choose it ---------- */
 const CX_POOL = [[7, 0], [8, 0], [17, 0], [26, 0], [24, 0], [29, 0], [11, 1], [17, -1], [8, -2], [26, 2], [26, 3], [29, 2], [29, 1], [24, 3], [25, 2], [30, 2], [21, 3],
-  [19, 0], [20, 0], [31, 0], [16, -2], [12, 2], [23, 0], [28, 2], [27, 0], [22, 0], [15, 0], [13, 3], [35, -1], [6, 0], [25, 0], [30, 0], [33, 0]];
+  [19, 0], [20, 0], [31, 0], [35, -1], [6, 0], [30, 0], [3, 0], [35, 0], [36, 0], [18, 0], [20, 2], [10, 0], [3, 1]];
+const coreOf = (z, q) => CORES.filter(g => g < z && g < z - q).pop() || 0;   // never the whole answer
+const occSig = occ => SUBS.map(s => occ[s.k].join("")).join("|");
 AS.CX_POOL = CX_POOL;
-const CX = { mode: "build", sp: null, occ: null, core: 0, done: false, right: 0, tried: 0, opts: null, hist: [] };
+const CX = { mode: "build", sp: null, occ: null, core: 0, start: "", graded: false, done: false, right: 0, tried: 0, opts: null, hist: [] };
 AS.CX = CX;
 const cxFmt = (c, z) => z <= 10 ? cfgFull(c) : cfgShort(c, z);
 // wrong configurations that students commonly write, each with its reason
@@ -1775,15 +1785,16 @@ function cxDistractors(z, q){
 AS.cxDistractors = cxDistractors;
 function cxNew(){
   let sp; do { sp = pick(CX_POOL); } while (CX.sp && sp.join() === CX.sp.join());
-  CX.sp = sp; CX.done = false;
+  CX.sp = sp; CX.done = false; CX.graded = false;
   const [z, q] = sp;
-  $("cx-fb").hidden = true;
+  $("cx-fb").hidden = true; $("cx-fb").innerHTML = "";
   $("cx-q").innerHTML = CX.mode === "build" ? `Fill in the boxes for ${H(speciesTxt(z, q))} (${NAME(z)}${q ? ", charge " + chargeTxt(q) : ", a neutral atom"}).`
     : `What is the electronic configuration of ${H(speciesTxt(z, q))}?`;
   if (CX.mode === "build"){
-    const core = CORES.filter(g => g < z && g <= z - q).pop() || 0;
+    const core = coreOf(z, q);
     CX.core = core;
     CX.occ = core ? occOfCfg(neutralCfg(core)) : occOfCfg(emptyCfg());
+    CX.start = occSig(CX.occ);
     $("cx-help").innerHTML = `Tap a box to cycle it: empty → ↑ → ↑↓ → ↓ → empty.${core ? ` The [${SYM(core)}] core is filled in for you.` : ""} Then press Check.`;
     cxDraw();
   } else {
@@ -1822,28 +1833,31 @@ function cxEval(z, q, occ){
 }
 AS.cxEval = cxEval;
 function cxCheck(){
-  const [z, q] = CX.sp, r = cxEval(z, q, CX.occ), fb = $("cx-fb");
-  if (!CX.done){ CX.tried++; if (r.ok) CX.right++; }
+  const [z, q] = CX.sp, fb = $("cx-fb");
+  if (!CX.graded && occSig(CX.occ) === CX.start){ fb.className = "fb info"; fb.innerHTML = "<p>Fill in the boxes first, then press Check.</p>"; fb.hidden = false; return; }
+  const r = cxEval(z, q, CX.occ);
+  const first = !CX.graded;
+  if (first){ CX.graded = true; CX.tried++; if (r.ok) CX.right++; }
   fb.className = "fb " + (r.ok ? "ok" : "no");
-  fb.innerHTML = r.ok ? `<p>Correct: ${H(speciesTxt(z, q))} is ${H(cxFmt(r.target, z))}${z > 10 ? ` (${H(cfgFull(r.target))})` : ""}.</p>`
-    : `<p>Not yet.</p><ul>${r.errs.map(e => `<li>${H(e)}</li>`).join("")}</ul>`;
+  fb.innerHTML = (r.ok ? `<p>Correct: ${H(speciesTxt(z, q))} is ${H(cxFmt(r.target, z))}${z > 10 ? ` (${H(cfgFull(r.target))})` : ""}.</p>`
+    : `<p>Not yet.</p><ul>${r.errs.map(e => `<li>${H(e)}</li>`).join("")}</ul>`) + (first ? "" : `<p class="hint">Only the first Check on a question is scored.</p>`);
   fb.hidden = false;
   if (r.ok){ CX.done = true; cxDraw(); }
-  $("cx-score").textContent = `Score ${CX.right} / ${CX.tried}`;
+  $("cx-score").textContent = CX.tried ? `Score ${CX.right} / ${CX.tried}` : "";
 }
 function cxShow(){
   const [z, q] = CX.sp, t = cfgOf(z, q);
   CX.occ = occOfCfg(t);
-  if (!CX.done){ CX.tried++; CX.done = true; }
+  CX.done = true; CX.graded = true;   // the answer is shown: this question is not scored (a Check already made keeps its score)
   cxDraw();
   const fb = $("cx-fb");
   fb.className = "fb info";
   fb.innerHTML = `<p>${H(speciesTxt(z, q))}: ${H(cfgFull(t) || "no electrons")}${z > 10 ? `, or ${H(cfgShort(t, z))}` : ""}.</p>` + (q > 0 && z >= 21 && z <= 30 ? `<p>The 4s electrons are removed first.</p>` : "") + (EXC[z] && q === 0 ? `<p>${NAME(z)[0].toUpperCase() + NAME(z).slice(1)} is an exception.</p>` : "");
   fb.hidden = false;
-  $("cx-score").textContent = `Score ${CX.right} / ${CX.tried}`;
+  $("cx-score").textContent = CX.tried ? `Score ${CX.right} / ${CX.tried}` : "";
 }
 function cxChoose(i, btn){
-  if (CX.done) return; CX.done = true;
+  if (CX.done) return; CX.done = true; CX.graded = true;
   const o = CX.opts[i], [z, q] = CX.sp;
   CX.tried++; if (o.ok) CX.right++;
   $("cx-opts").querySelectorAll(".opt").forEach(x => { x.disabled = true; if (CX.opts[+x.dataset.i].ok) x.classList.add("right"); });
@@ -1861,7 +1875,7 @@ function bindCX(){
   let lw = 0;
   new ResizeObserver(() => { const w = $("cx-wrap").clientWidth; if (w && Math.abs(w - lw) > 1){ lw = w; if (CX.mode === "build" && CX.occ) cxDraw(); } }).observe($("cx-wrap"));
   AS.cxNew = cxNew; AS.cxCheck = cxCheck; AS.cxShow = cxShow; AS.cxDraw = cxDraw;
-  AS.cxSetSpecies = (z, q) => { CX.sp = [z, q]; const core = CORES.filter(g => g < z && g <= z - q).pop() || 0; CX.core = core; CX.done = false; CX.occ = core ? occOfCfg(neutralCfg(core)) : occOfCfg(emptyCfg()); $("cx-q").innerHTML = `Fill in the boxes for ${H(speciesTxt(z, q))}.`; cxDraw(); };
+  AS.cxSetSpecies = (z, q) => { CX.sp = [z, q]; const core = coreOf(z, q); CX.core = core; CX.done = false; CX.graded = false; CX.occ = core ? occOfCfg(neutralCfg(core)) : occOfCfg(emptyCfg()); CX.start = occSig(CX.occ); $("cx-q").innerHTML = `Fill in the boxes for ${H(speciesTxt(z, q))}.`; cxDraw(); };
   cxNew();
 }
 
@@ -2020,7 +2034,7 @@ function drawGrp(){
   svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); svg.setAttribute("height", Hh);
   svg.innerHTML = s;
   const nm = L.map(([sym]) => ZOF[sym] ? NAME(ZOF[sym]) : GNAME[sym]);
-  $("ig-note").innerHTML = H(`<p>Down Group ${IE.g}, from ${nm[0]} to ${nm[4]}, the first ionisation energy decreases: ${L.map(x => x[1]).join(" → ")} kJ mol⁻¹.</p><p>The nuclear charge increases, but each element has one more shell: the outer electron${IE.g === 2 ? "s are" : " is"} further from the nucleus and shielded by more inner shells. The greater distance and shielding outweigh the larger nuclear charge, so the outer electron is easier to remove.</p><p class="hint">n is the shell the outer ${IE.g === 1 ? "s electron" : "s electrons"} occupy. Rb, Sr, Cs and Ba are beyond Z = 36; only their first ionisation energies are used here.</p>`);
+  $("ig-note").innerHTML = H(`<p>Down Group ${IE.g}, from ${nm[0]} to ${nm[4]}, the first ionisation energy decreases: ${L.map(x => x[1]).join(" → ")} kJ mol⁻¹.</p><p>The nuclear charge increases, but each element has one more shell: the outer electron${IE.g === 2 ? "s are" : " is"} in a shell further from the nucleus, with more inner shells shielding ${IE.g === 2 ? "them" : "it"}. The greater distance and shielding outweigh the larger nuclear charge, so the outer electron is easier to remove.</p><p class="hint">n is the shell the outer ${IE.g === 1 ? "s electron" : "s electrons"} occupy. Rb, Sr, Cs and Ba are beyond Z = 36; only their first ionisation energies are used here.</p>`);
 }
 function bindIE(){
   $("ie-pairs").innerHTML = PAIRS.map((P, k) => `<button data-k="${k}" aria-pressed="false">${SYM(P.a)} → ${SYM(P.b)}</button>`).join("");
@@ -2124,7 +2138,7 @@ function siDraw(){
   $("si-legend").innerHTML = shellsUsed.map(n => `<span><i class="lkey" style="background:var(${SHC[n]})"></i>electron from shell n = ${n}</span>`).join("") + (data.some(d => d.lit) ? `<span><i class="lkey" style="border:2px solid var(--ink-2);background:var(--surface)"></i>literature value</span>` : "");
   const rows = data.map((d, i) => {
     const r = i + 1 < data.length ? data[i + 1].v / data[i].v : null, jump = i + 1 < data.length && +sh[i + 1][0] < +sh[i][0];
-    return `<tr${jump && !noJ ? ' class="hl"' : ""}><td>${toSub(i + 1).replace(/^/, "IE")}</td><td class="num">${grp(d.v)}</td><td class="num">${r ? r.toFixed(2) : ""}</td><td>${sh[i]}</td><td>${d.lit ? "lit." : "DB"}</td></tr>`;
+    return `<tr${(jump && !noJ) || (z === 21 && i === 2) ? ' class="hl"' : ""}><td>${toSub(i + 1).replace(/^/, "IE")}</td><td class="num">${grp(d.v)}</td><td class="num">${r ? r.toFixed(2) : ""}</td><td>${sh[i]}</td><td>${d.lit ? "lit." : "DB"}</td></tr>`;
   }).join("");
   $("si-tab").innerHTML = H(`<tr><th></th><th class="num">kJ mol⁻¹</th><th class="num">IEₙ₊₁ ÷ IEₙ</th><th>Electron from</th><th>Source</th></tr>${rows}<tr><td colspan="5" class="hint" style="border:0">DB = Data Booklet; lit. = literature value (NIST, rounded to whole numbers here).</td></tr>`);
   const nm = NAME(z), full = data.length === z, nO = nOuter(z), g = groupOf(z);
@@ -2132,7 +2146,8 @@ function siDraw(){
   let t = `<p><b>${CAP(nm)}</b> (${cfgShort(neutralCfg(z), z)}).</p>`;
   t += `<p>Each successive ionisation energy is larger: the electron is removed from an ion that is more and more positive, and the remaining electrons are pulled closer to the nucleus.</p>`;
   if (noJ){
-    if (z <= 30) t += `<p>${FEX}The first four ionisation energies of ${nm} rise fairly steadily. The 4s and 3d electrons are close in energy, so no big jump appears among these values; the Data Booklet gives only the first four.</p>`;
+    if (z === 21) t += `<p>${FEX}There is a big jump between IE₃ and IE₄ (× ${(data[3].v / data[2].v).toFixed(1)}). Scandium is [Ar] 3d¹ 4s²: the first three electrons are the 4s² and 3d¹ electrons, and the fourth has to come from the 3p subshell, in the shell below, closer to the nucleus and less shielded. Three electrons come off before the jump. The Data Booklet gives only the first four values.</p>`;
+    else if (z <= 30) t += `<p>${FEX}The first four ionisation energies of ${nm} rise fairly steadily. The 4s and 3d electrons are close in energy, so no big jump appears among these values; the Data Booklet gives only the first four.</p>`;
     else t += `<p>The first four ionisation energies of gallium do not show a clear jump: the 4th electron comes from the 3d subshell, which is only a little lower in energy than 4s and 4p. The Data Booklet gives only these four values, so they cannot be used to find gallium's group.</p>`;
   } else if (jumps.length){
     t += `<p>The first big jump is between IE${toSub(jumps[0])} and IE${toSub(jumps[0] + 1)} (× ${(data[jumps[0]].v / data[jumps[0] - 1].v).toFixed(1)}): the ${["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][jumps[0] + 1] || (jumps[0] + 1) + "th"} electron comes from a shell closer to the nucleus, with less shielding. So ${nm} has ${jumps[0]} electron${jumps[0] > 1 ? "s" : ""} in its outer shell${g <= 2 || g >= 13 ? `: Group ${g}` : ""}.${jumps.length > 1 ? ` The next big jump, after IE${toSub(jumps[1])}, marks the move into the next inner shell.` : ""}</p>`;
@@ -2145,7 +2160,7 @@ function siDraw(){
 }
 const GROUPS = [1, 2, 13, 14, 15, 16, 17, 18];
 const OUTCFG = ["ns¹", "ns²", "ns² np¹", "ns² np²", "ns² np³", "ns² np⁴", "ns² np⁵", "ns² np⁶"];
-const MYS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+const MYS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 18, 19, 20];
 AS.MYS = MYS;
 // how many values to show: enough to include the jump after the outer shell, between 4 and 10
 const showCount = (z, extra) => Math.min(succIE(z).length, Math.max(4, nOuter(z) + 1 + (extra || 0)));
@@ -2155,7 +2170,7 @@ AS.MY = MY;
 function myNew(){
   let z; do { z = pick(MYS); } while (z === MY.z);
   Object.assign(MY, { z, n: showCount(z, Math.random() < 0.5 ? 1 : 0), g: null, c: null, done: false });
-  $("my-fb").hidden = true;
+  $("my-fb").hidden = true; $("my-fb").innerHTML = "";
   $("my-groups").innerHTML = GROUPS.map(g => `<button class="btn" data-g="${g}">${g}</button>`).join("");
   $("my-cfgs").innerHTML = OUTCFG.map((c, i) => `<button class="btn" data-c="${i}">${H(c)}</button>`).join("");
   $("my-groups").querySelectorAll("button").forEach(b => b.onclick = () => { if (MY.done) return; MY.g = +b.dataset.g; $("my-groups").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); myMaybe(); });
@@ -2165,10 +2180,11 @@ function myNew(){
 function myDraw(){
   const data = succIE(MY.z).slice(0, MY.n);
   drawSucc($("my-svg"), Math.max(280, Math.floor($("my-wrap").clientWidth - 34)), data, { log: true, shells: MY.done ? removalSeq(MY.z).slice(0, MY.n) : null });
-  $("my-list").innerHTML = data.map((d, i) => `<span>${H("IE" + toSub(i + 1))} <b>${grp(d.v)}</b></span>`).join("") + `<span class="hint">kJ mol⁻¹</span>`;
+  const li = data.findIndex(x => x.lit);
+  $("my-list").innerHTML = data.map((d, i) => `<span>${H("IE" + toSub(i + 1))} <b>${grp(d.v)}</b></span>`).join("") + `<span class="hint">kJ mol⁻¹${li >= 0 ? `; ${H("IE" + toSub(li + 1))} onwards are literature values, not in the Data Booklet` : ""}</span>`;
 }
 function myMaybe(){
-  if (MY.g == null || MY.c == null) return;
+  if (MY.done || MY.g == null || MY.c == null) return;
   MY.done = true;
   const z = MY.z, g = groupOf(z), ci = GROUPS.indexOf(g), data = succIE(z).slice(0, MY.n), d = deduce(data.map(x => x.v));
   const okG = MY.g === g, okC = MY.c === ci, ok = okG && okC;
@@ -2190,7 +2206,7 @@ AS.DD = DD;
 function ddNew(){
   let z; do { z = pick(MYS); } while (z === DD.z);
   Object.assign(DD, { z, n: showCount(z, 1), done: false });
-  $("dd-fb").hidden = true;
+  $("dd-fb").hidden = true; $("dd-fb").innerHTML = "";
   $("dd-q").innerHTML = `Successive ionisation energies of element Y, kJ mol⁻¹:`;
   ddTable(false);
   const opts = []; for (let k = 1; k < DD.n; k++) opts.push(k);
@@ -2199,7 +2215,8 @@ function ddNew(){
 }
 function ddTable(showR){
   const data = succIE(DD.z).slice(0, DD.n), d = deduce(data.map(x => x.v));
-  $("dd-tab").innerHTML = H(`<tr><th></th><th class="num">IE / kJ mol⁻¹</th>${showR ? `<th class="num">IEₙ₊₁ ÷ IEₙ</th>` : ""}</tr>` + data.map((x, i) => `<tr${showR && i === d.k - 1 ? ' class="hl"' : ""}><td>IE${toSub(i + 1)}</td><td class="num">${grp(x.v)}</td>${showR ? `<td class="num">${i + 1 < data.length ? (data[i + 1].v / x.v).toFixed(2) : ""}</td>` : ""}</tr>`).join(""));
+  const li = data.findIndex(x => x.lit);
+  $("dd-tab").innerHTML = H(`<tr><th></th><th class="num">IE / kJ mol⁻¹</th>${showR ? `<th class="num">IEₙ₊₁ ÷ IEₙ</th>` : ""}</tr>` + data.map((x, i) => `<tr${showR && i === d.k - 1 ? ' class="hl"' : ""}><td>IE${toSub(i + 1)}</td><td class="num">${grp(x.v)}</td>${showR ? `<td class="num">${i + 1 < data.length ? (data[i + 1].v / x.v).toFixed(2) : ""}</td>` : ""}</tr>`).join("") + (li >= 0 ? `<tr><td colspan="${showR ? 3 : 2}" class="hint" style="border:0">IE${toSub(li + 1)} onwards are literature values; not in the Data Booklet.</td></tr>` : ""));
 }
 function ddAnswer(k){
   if (DD.done) return; DD.done = true;
@@ -2295,25 +2312,25 @@ const QZ = [
         ["2.0°, towards the negative plate", "This divides by the mass (3) but ignores the charge (2)."],
         ["4.0°, towards the positive plate", "The size is right, but a positive ion is attracted to the negative plate."]] },
   { k: "c", q: "Which describes the distribution of mass and charge in an atom?",
-    o: [["Almost all the mass and all the positive charge are in a tiny nucleus, about 10⁻¹⁵ m across; the electrons occupy the space around it, in an atom about 10⁻¹⁰ m across.", "Protons and neutrons (relative mass 1 each) are in the nucleus; electrons have only 1/1836 of the mass."],
-        ["The mass and the positive charge are spread evenly through the atom, with electrons dotted in it.", "That is the old 'plum pudding' model. The positive charge and nearly all the mass are concentrated in the nucleus."],
-        ["The nucleus holds the positive charge, but most of the mass is in the electrons around it.", "Electrons are very light (1/1836 of a proton's mass), so the nucleus holds almost all the mass."],
-        ["The nucleus is about half the diameter of the atom.", "The nucleus is about 1/100\u202f000 of the atom's diameter."]] },
+    o: [["Almost all the mass and all the positive charge are in a tiny nucleus, with the electrons in the space around it.", "The nucleus is about 10⁻¹⁵ m across in an atom about 10⁻¹⁰ m across. Protons and neutrons (relative mass 1 each) are in the nucleus; electrons have only 1/1836 of the mass."],
+        ["The mass and the positive charge are spread evenly through the atom, with the electrons dotted through it like currants in a bun.", "That is the old 'plum pudding' model. The positive charge and nearly all the mass are concentrated in the nucleus."],
+        ["The nucleus holds the positive charge, but most of the mass is in the electrons that surround the nucleus.", "Electrons are very light (1/1836 of a proton's mass), so the nucleus holds almost all the mass."],
+        ["The nucleus is about half the diameter of the atom, with the electrons held close around it.", "The nucleus is about 1/100\u202f000 of the atom's diameter."]] },
   { k: "d", q: "How many protons, neutrons and electrons are there in ⁵⁶Fe³⁺ (Z = 26)?",
     o: [["26 protons, 30 neutrons, 23 electrons", "p = Z = 26; n = A − Z = 56 − 26 = 30; e = Z − charge = 26 − 3 = 23."],
         ["26 protons, 30 neutrons, 29 electrons", "A 3+ charge means three fewer electrons than protons, not three more."],
         ["26 protons, 56 neutrons, 23 electrons", "56 is the nucleon number, protons + neutrons; the neutrons are 56 − 26 = 30."],
         ["23 protons, 30 neutrons, 26 electrons", "The protons do not change when an ion forms: iron always has 26. It is the electrons that change."]] },
   { k: "e", q: "³⁵Cl and ³⁷Cl are isotopes. Which statement is correct?",
-    o: [["They have the same number of protons and electrons but different numbers of neutrons, so they have the same chemical properties.", "Same electronic configuration, so the same chemistry; the extra two neutrons change only physical properties slightly."],
-        ["They have different chemical properties because they have different masses.", "Chemical properties depend on the electrons, which are the same in both."],
-        ["³⁷Cl has two more protons than ³⁵Cl.", "Both are chlorine, so both have 17 protons; ³⁷Cl has two more neutrons."],
-        ["³⁷Cl has two more electrons than ³⁵Cl.", "As atoms, both have 17 electrons; the difference is two neutrons."]] },
+    o: [["Same number of protons and electrons but different numbers of neutrons: the same chemical properties.", "Same electronic configuration, so the same chemistry; the extra two neutrons change only physical properties slightly."],
+        ["They have different chemical properties, because the two isotopes have different masses and so behave differently.", "Chemical properties depend on the electrons, which are the same in both."],
+        ["³⁷Cl has two more protons than ³⁵Cl, so the two isotopes are different elements.", "Both are chlorine, so both have 17 protons; ³⁷Cl has two more neutrons."],
+        ["³⁷Cl has two more electrons than ³⁵Cl, so a ³⁷Cl atom is a 2− ion.", "As atoms, both have 17 electrons; the difference is two neutrons."]] },
   { k: "f", q: "How many orbitals are there in the third shell (n = 3), and what is the maximum number of electrons it can hold?",
     o: [["9 orbitals; 18 electrons", "3s (1) + 3p (3) + 3d (5) = 9 orbitals, each holding 2 electrons: 2n² = 18."],
-        ["3 orbitals; 6 electrons", "There are three subshells (3s, 3p, 3d), but they contain 9 orbitals between them."],
-        ["9 orbitals; 9 electrons", "Each orbital holds up to two electrons, of opposite spin."],
-        ["4 orbitals; 8 electrons", "That is the second shell (2s and 2p). The third shell also has five 3d orbitals."]] },
+        ["3 orbitals; a maximum of 6 electrons", "There are three subshells (3s, 3p, 3d), but they contain 9 orbitals between them."],
+        ["9 orbitals; a maximum of 9 electrons", "Each orbital holds up to two electrons, of opposite spin."],
+        ["4 orbitals; a maximum of 8 electrons", "That is the second shell (2s and 2p). The third shell also has five 3d orbitals."]] },
   { k: "g", q: "Which orbital has two lobes along the z axis and a ring around the middle?",
     o: [["3d<sub>z²</sub>", "d<sub>z²</sub> has two lobes along z with a ring (doughnut) in the xy plane."],
         ["3d<sub>xz</sub>", "d<sub>xz</sub> has four lobes between the x and z axes, and no ring."],
@@ -2325,18 +2342,18 @@ const QZ = [
         ["[Ar] 3d⁴ 4s¹", "Both 4s electrons go before any 3d electron is removed."],
         ["[Ar] 3d⁶ 4s²", "That is the iron atom, with 26 electrons; Fe³⁺ has 23."]] },
   { k: "i", q: "Why is the first ionisation energy of oxygen (1310 kJ mol⁻¹) lower than that of nitrogen (1400 kJ mol⁻¹)?",
-    o: [["In oxygen the electron is removed from a 2p orbital that holds a pair; repulsion between the paired electrons makes it easier to remove.", "N is 2p³ (one electron per orbital); O is 2p⁴, so one orbital holds a pair."],
-        ["Oxygen has a smaller nuclear charge than nitrogen.", "Oxygen has 8 protons, nitrogen 7: oxygen's nuclear charge is larger."],
-        ["Oxygen's outer electron is in a shell further from the nucleus.", "Both lose an electron from the second shell (2p)."],
-        ["Oxygen's electron is removed from 2p, which is higher in energy than 2s.", "Nitrogen also loses a 2p electron, so this does not explain the difference. It explains Be → B."]] },
+    o: [["Oxygen has a pair of electrons in one 2p orbital; repulsion between them makes one easier to remove.", "N is 2p³ (one electron per orbital); O is 2p⁴, so one orbital holds a pair."],
+        ["Oxygen has a smaller nuclear charge than nitrogen, so its outer electrons are held less strongly.", "Oxygen has 8 protons, nitrogen 7: oxygen's nuclear charge is larger."],
+        ["Oxygen's outer electron is in a shell further from the nucleus, so it is held less strongly.", "Both lose an electron from the second shell (2p)."],
+        ["Oxygen's electron is removed from 2p, which is higher in energy than 2s, so it comes off more easily.", "Nitrogen also loses a 2p electron, so this does not explain the difference. It explains Be → B."]] },
   { k: "j–k", q: "The first five ionisation energies of element X, in kJ mol⁻¹, are 577, 1820, 2740, 11\u202f600 and 14\u202f842. Which group is X in, and what is its outer-shell configuration?",
-    o: [["Group 13; ns² np¹", "The largest ratio is 11\u202f600 ÷ 2740 = 4.2, after the 3rd electron: 3 outer electrons. (X is aluminium, 3s² 3p¹.)"],
+    o: [["Group 13; ns² np¹", "The largest ratio is 11\u202f600 ÷ 2740 = 4.2, after the 3rd electron: 3 outer electrons. (X is aluminium, 3s² 3p¹.) The value 14\u202f842 is a literature value; the Data Booklet gives only IE₁ to IE₄."],
         ["Group 14; ns² np²", "The 4th electron needs far more energy than the 3rd, so it is not in the outer shell: only 3 outer electrons."],
         ["Group 2; ns²", "1820 ÷ 577 = 3.2 is a smaller step than 11\u202f600 ÷ 2740 = 4.2; the big jump is after the 3rd electron."],
         ["Group 3; ns² (n−1)d¹", "Three outer electrons in the s and p subshells of one shell puts X in Group 13, not Group 3."]] }
 ];
 AS.QZ = QZ;
-const Q = { i: 0, score: 0, order: [], answered: false };
+const Q = { i: 0, score: 0, order: [], answered: false, t: 0 };
 AS.Q = Q;
 function startQuiz(){ Q.i = 0; Q.score = 0; Q.order = QZ.map(() => shuffle([0, 1, 2, 3])); renderQ(); }
 function renderQ(){
@@ -2346,21 +2363,22 @@ function renderQ(){
     box.innerHTML = `<div class="qmeta"><span>Finished</span><span>${s} / ${QZ.length}</span></div><div class="qprog"><i style="width:100%"></i></div>
       <p class="qtext">You scored ${s} out of ${QZ.length}.</p><p class="hint" style="margin-top:0">${s === QZ.length ? "Full marks." : s >= 7 ? "Good. Retry to see the ones you missed." : "Review the sections above, then retry."}</p>
       <button class="btn primary" id="q-retry">Retry</button>`;
-    $("q-retry").onclick = startQuiz;
+    $("q-retry").onclick = () => { if (performance.now() - Q.t < 400) return; startQuiz(); };
+    Q.t = performance.now();
     return;
   }
   const q = QZ[Q.i], ord = Q.order[Q.i];
-  Q.answered = false;
+  Q.answered = false; Q.t = performance.now();
   box.innerHTML = `<div class="qmeta"><span>Question ${Q.i + 1} of ${QZ.length} · <span class="nc">${q.k.includes("–") ? q.k.split("–").map((x, i) => (i ? "" : "1") + "(" + x + ")").join("–") : "1(" + q.k + ")"}</span></span><span>Score ${Q.score}</span></div>
     <div class="qprog"><i style="width:${Q.i / QZ.length * 100}%"></i></div>
     <p class="qtext">${H(q.q)}</p>
-    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-oi="${oi}"><b>${"ABCD"[j]}</b><span>${H(q.o[oi][0])}</span></button>`).join("")}</div>
+    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-j="${j}"><b>${"ABCD"[j]}</b><span>${H(q.o[oi][0])}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
   box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    if (Q.answered) return; Q.answered = true;
-    const oi = +b.dataset.oi, right = oi === 0;
+    if (Q.answered || performance.now() - Q.t < 400) return; Q.answered = true;
+    const oi = ord[+b.dataset.j], right = oi === 0;
     if (right) Q.score++;
-    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add("right"); });
+    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (ord[+x.dataset.j] === 0) x.classList.add("right"); });
     if (!right) b.classList.add("wrong");
     const others = ord.map((k, j) => [k, j]).filter(([k]) => k !== 0).map(([k, j]) => `<li><b>${"ABCD"[j]}</b> is wrong: ${H(q.o[k][1])}</li>`).join("");
     const ex = $("q-exp");
@@ -2390,7 +2408,7 @@ function bindNav(){
 
 /* ---------- redraw on theme change ---------- */
 function redrawAll(){ drawAtom(); drawBeams(); drawOrb(); drawThumbs(); drawLadder(); cfDraw(); if (CX.mode === "build") cxDraw(); drawIE(); if (IE.tab === "grp") drawGrp(); siDraw(); myDraw(); }
-AS.redrawAll = redrawAll;
+AS.redrawAll = redrawAll; AS.occOfCfg = occOfCfg; AS.renderQ = renderQ; AS.startQuiz = startQuiz;
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll); } catch (e) {}
 new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
