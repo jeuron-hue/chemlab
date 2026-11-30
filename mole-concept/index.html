@@ -751,7 +751,6 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 "use strict";
 const $ = id => document.getElementById(id);
 const MINUS = "−";
-const MC = {};/*@t0*/
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const f1 = x => x.toFixed(1);
@@ -789,10 +788,9 @@ function chemW(s, fs){ let w = 0; for (const c of s){ if (/[₀-₉⁰¹²³⁴-
 const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹", SUBD = "₀₁₂₃₄₅₆₇₈₉";
 const toSup = s => String(s).split("").map(c => c === "+" ? "⁺" : (c === "-" || c === MINUS) ? "⁻" : /\d/.test(c) ? SUPD[+c] : c).join("");
 const toSub = s => String(s).split("").map(c => /\d/.test(c) ? SUBD[+c] : c).join("");
-MC.H = H;
 
 /* ---------- screening of generated questions ---------- */
-const XT = /*@tok*/function(text){
+const XT = function(text){
   let t = String(text).replace(/<[^>]+>/g, " ").replace(/_\{([^}]*)\}/g, "$1").replace(/\^\{([^}]*)\}/g, "^$1").replace(/\*\*/g, "").replace(/\\"/g, '"');
   const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", SUB = "₀₁₂₃₄₅₆₇₈₉";
   t = t.replace(/(\d+(?:\.\d+)?)\s*[×x*]\s*10\s*\^?\(?\s*([⁻−–-]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+|\d+)\)?/g, (m, a, s, e) => " " + String(Number(a + "e" + (s ? "-" : "") + [...e].map(c => SUP.indexOf(c) >= 0 ? SUP.indexOf(c) : c).join(""))) + " ");
@@ -805,16 +803,14 @@ const XT = /*@tok*/function(text){
   }
   for (const m of t.matchAll(/(?:[A-Z][a-z]?\d*|\([A-Za-z0-9]+\)\d*){2,}|[A-Z][a-z]?\d+/g)) { const f = m[0]; if (/[A-Z].*[A-Z0-9]/.test(f) && f.length > 1) forms.add(f); }
   return { nums: [...nums], forms: [...forms] };
-}/*@/tok*/;
+};
 const XH = s => { let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-const XS = /*@xs*/"uei8y1,13dvipr,s1er3c,1814i9u,129bzc9,1t8d9jh,16cim0f,1kzb12f,1mj7fuy,cs7f6s,1jp8r5l,jugbqi,1fssq9s,uf47a0,m018vc,mc49s6,1orn5n1,q3xpp7,sr6l46,mso5hr|13nl5i7,16nua82,wdvr8f,1mjk6g3,11fevgi,1l4hs8t;mc49s6,1ar7oog,1ooewf0,u8rnhq,11zxi8w,1mur8m9,1j3kphf,ai4sz4,1amzkdb,2p86yt,zf2j13,i33ym4,gzfno7,c8s1zf|13nl5i7,14jepbj,lak834,133isma,vzlbo8,45gtlf,4kb5es;11zxi8w,10lb7og,gw7hxa,s53ndg,124zi6z,pgquw1,624vad,xqgmro,e7wssg|13nl5i7,lak834,4borjx;w5i1ne,13sjz76,19cq7q2,o5qmdo,ce7i72,10lb7og,gw7hxa,3ve0bn,dpy000,x4xy7u,1moz547,7qs7n1,1k62atv,1s5z15y,dl6ot1,56rw6v,2i598t,3zept0,1i3vzv4|13nl5i7,i0587t,lak834,13xkr76,ewgbbv,wdvr8f,1tqr7rs,3re4pg;|1ie3mjp;|;1ylhenp,e3fkmh,1hwdh0v|;qj48rd,xqjs9n|;7kvkm4,9jk82h|;18pgw86,d4x2zh|lyxy9n;4lhe2f,bx92n7,b240d2,1stkqgg|;uohun0,9ptkwg,swul2n,ou0p0x,jg0t3r|;|;cbg907|;1u6xmbp,5tpkvr,c65kmx|6yt1s5,19h3ec5,14lxurx,n5mfjj;|1ie3mjp;1twy0mq,1fuu7bv,1g28ibt,1haqjob,11pur1y|;|80kzxg;14if239,13dvipr,e617dj|;15lsc9j,yv3bn5|1lfel3o,1bvh0j4,1bpiofy,5s10cc,80kzxg,1j6kke0;dby8y8,8wbwp1,5x4xn0,1vt3faa|80kzxg;xqjs9n,pww4tf,bhhfxa|;c3gxww|t507cj;xgh12p,1s3tq5z,7yh0lh,1b7yg2j|14lxurx,1bvh0j4,5s10cc;|;wsa76l,c65kmx|c6t0wn;|t507cj,qn0mlt;|n5mfjj;2h19o,dlxun7,1i6d2pu|13nl5i7,c6tuxp;e3fkmh,1ylhenp,1hwdh0v,in6iir,ef8ndx|13nl5i7,1524ako,15w33nl;dl6ot1,xqjs9n,16ouf8h,ebdrgo,drhpkp,qj48rd,dh4rt5,15uvm5k,eldd5n|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;ui3pn6,en7b14,bx92n7,9jk82h,zacz7d,13ror5f|13nl5i7,t507cj,lyxy9n;1dg5008,11mr0o2,iyunbm,172immx,8g3wys,53i06g,1psq0e0,18pgw86,5t6we5,237te7,dh4rt5,rritax,8ox4vz|13nl5i7,t507cj;b240d2,bx92n7,4lhe2f,1stkqgg,130z2kk|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;1trw6mg,fxetu,1wvevrp,1mx0wlw,uohun0,13f5l72,vywipa,5t6we5,237te7,w3igaw,13p56w1,ou0p0x,jg0t3r,i33ym4,1iabmvj,1f2nf4l,ckxvlj,8mcb02,b7bnsx,7orgjr,1355zi3|13nl5i7,t507cj,1e5i7qu;|13nl5i7,14s7udo;cbg907,ez4p9w,rzpq2s,1m09l42,12y0eew,txqapw,147ccp1,16yjex9,5t6we5,237te7,fn9unc,u7pwev|13nl5i7,t507cj,aam0pk;1u6xmbp,13wnsak,1x08gc6,lkkj6c,1yn65p1,10xppuv,cgn5fj,iyco7z,lru3f1,18pzw73,1lvs3j9,as4eo3|13nl5i7,t507cj;|n5mfjj;osljwn,ha8r27,5u9ap5,cixdqf,l9ndkl,iyco7z,1twy0mq,i33ym4,5t6we5,237te7,1a0vk2h,ix2rp1|13nl5i7,t507cj;115vjo0,19igmnp|13nl5i7,80kzxg;14if239,13dvipr,pcxsu2,6wwk23,e617dj,11pur1y|13nl5i7,1cdsp53,3mtiwa;15lsc9j,7gvrg1,vgx6k1,1m53388,191zhk1,1asik3x,1pvirsx,ha8r27,xzovfr,ch8a15,v1qw0e,1twj3ik,zmk1s|13nl5i7,1j6kke0,80kzxg,t507cj;tpcd96,16d6w40,ez4p9w,8wbwp1,pqic6e,1ey3m0y,5x4xn0,1vt3faa,1np6n7c,1gewk7s,7par8h,5t6we5,237te7,fn9unc,1f837px,5rdjdo|13nl5i7,80kzxg;pww4tf,bhhfxa,rb10ed,fe63gx,kk3rw5,ol0xs7,c78oc6,12vll62,1barcq4,5t6we5,237te7,irzn0q,12llzh3,1c4q5t1,bheafb|13nl5i7,t507cj;c3gxww,y6whr1,1c1x95g|13nl5i7,t507cj,16q528h;1b7yg2j,sldyha,17h5avw,1l0d7tj,xgh12p,13mb4ys,1s3tq5z,7yh0lh,i7mcsb,smy4vn,wmi7zs,tpcd96,16d6w40,f4dzki,1x3hfk5,o5qmdo,ce7i72,m24o37,tpfir5,ba5xx7|13nl5i7,t507cj,80kzxg,lak834;|13nl5i7;wsa76l,1wguot5,1icts2l,1b7yg2j,1689bi7,c3gxww,1koxs26,1w0yvs1,j8c9wy,1goqcl4,161hd0t,4utpvg,1hip5o1,13mluaj|13nl5i7,8pp71r,11fi0yh,1iw21mw,4dyqb9,r5qfak,jemogy,t507cj,17k3vbe,16g5gji,3jzx8c,1bjtw26,lmutq5,1j6kke0,lak834,takgwg,nhnyue,1524ako,n7od5f,15w33nl,4gkp7m,lyxy9n,15w695k,80kzxg,ia9g3e,16q528h,14s7udo,1dzkl7t,1rrbbga,1dpkziu,17a49mf,1527g2n,1bk68zv,64izr9;gbcjp9,17hrmkw,enbs1g,1yyv4xm,144010p,1rd77da,je3jb7,15fsob7,1i6d2pu,dlxun7,bqz2im,bop6nd,ezvv42,t6u6rm,e4bgzk,8exj70,c80u0r,17l1dwj|13nl5i7,u7vif6,q21ynm,3i2aga,2z4cyh,z738b2,1g3hksc,12kxnqz,7kjjqr,ebdpr0,1hq6y2w,fhnbnc,tos35u,1c3t3g4,1y9hfm1,3ptink;6mwyd4,13wnsak,12jwpmu,11zucqx,1nn4bxt|;|;|;17z66mq,80uytz|;|aam0pk;1601qy7,ng2ok2,1uj24w7|r7lhcv,d2kg74;13dbusk,dba8m1|;1t3kc5f,upcfqj,1t2w21u,1axscvb,v4cl0r|t507cj;dby8y8,1cdlrkx|1q7q141,lak834;c65kmx|1wkw8u2,1sfwsyc,n5mfjj;|;|1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|;dby8y8|1n0vxdk,1atuw4q,m9ja7x;ezvv42,14if239|;vywipa|;ai4sz4,mc49s6,c3gxww|v0kzy1;11zxi8w,1mwv20l,1rvecr8,jh8dpd,1r1fjob,epw9f3,o9v4u7,gfcr2o,8k3sbq,dzxloz|1wpeq5w,6yt1s5,10e33fe,wdvr8f,m9ja7x;n632v3,10lb7og,ng2ok2,11zxi8w,1qrdycu,m24o37|;e5x215,ai4sz4,11zxi8w,fjwk0q,xgh12p|rpz36f,1unxm9q,lak834,piqjq8,1rrjmq,oajk7m,61wjwp,okj5wl,wdvr8f;11zxi8w,xgh12p,132oz7n|m53ag3,19fv8o6,1xfpc6f,wdvr8f,vzlbo8,45gtlf;wmi7zs,199g3m4,11zxi8w,xqgmro,mc49s6,c65kmx|cb6eaf,c6t0wn;|;|n5mfjj;|13nl5i7,5ohijj;15xjd92,35fwq3,ezxcms,e5yjjv,dcmst7,83io35,1mh7ucx,376863,14hgiuo,14rg4jn|13nl5i7;17z66mq,80uytz,m24o37,13dvipr,17dzrf2|13nl5i7;1pvirsx|13nl5i7,15w695k;1nn4bxt,1a01tul,1601qy7,m24o37,1r1vjpo,i05rja,1qwz8ef,ng2ok2,1l80c1u,p9l37g,1sfymux,1uj24w7,xqgmro,7gvrg1,tbef9o,18ufni2|13nl5i7,t9nebp,d2kg74,1gcrcbt,1ot74tt;8jo1lp,6mwyd4,13dbusk,11zucqx,1fhjibg,sysf9x,e7wssg,ni9x6q,3k3be9,ckxvlj,vec6pq,dba8m1|13nl5i7,1c3t3g4,16np6de,l6vdav,29x8f7;upcfqj,1u6xmbp,1t2w21u,y0g8gn,1t3kc5f,tkjfv4,xgh12p,wmi7zs,1axscvb,tgl7d3,1iqp8o1,1mx0wlw,tpcd96,16d6w40,1iucq1l,16qbvn1,5t6we5,237te7,w3igaw|13nl5i7,tsx5d,t507cj,14q3ihr;13wnsak,1nn4bxt,8lwllo,1cdlrkx,1rv33ws,kb4qhq,dby8y8,bqz2im,s3qzq2,1eq3rzw,6bo2jy|13nl5i7,1e6ghrr,1q7q141,lak834;1nn4bxt,9xt4tk,6mwyd4,nof41o,62ulh7,8t44zw|13nl5i7,1wkw8u2,1sfwsyc;|n5mfjj;|13nl5i7,1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ydhyh5,80kzxg,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|13nl5i7,1mvvzd6,10e33fe,9qf3im,7ff4nd,1wpeq5w,6yt1s5,wdvr8f,m9ja7x,kwuwx6;j2ricc,1u1f9j9,2ne8lq,flut9b,1dlntyq,1t3h6ng,5np34z,c65kmx,1hsord0,dby8y8,1uta9q0,j0aif9,jq0esq|13nl5i7,e7fc40,vmobf6,1m8l06,8pp71r;ezvv42,13wnsak,1ftgpaw,1i8uthe,uol04z,y0g8gn,y14ik8,mosi76,1pois5a,p3vyd0,1pej6gb,pxurfx,qq27uj,j07ull,6gx5u8|13nl5i7,6yt1s5,19h3ec5,14lxurx,takgwg,t507cj;1icts2l,vywipa|13nl5i7,1ujx72x,1bvh0j4,m9ja7x,wdvr8f,80kzxg,8pp71r,l8b0wx,lak834,16np6de,4ummu2;mc49s6,1twy0mq,o5qmdo,ce7i72,s2vrzq,vka61c,16k0f0g,ai4sz4,rzpq2s,18j5e0o,c3gxww,11zxi8w|13nl5i7,1h1w145,1524ako,15w33nl;o9v4u7,gfcr2o,jh8dpd,npvxg9,1diw155,15rbbhj,mc49s6,11zxi8w,1ejia6i,10jdqhs,tpcd96,16d6w40,15ohg61,1vs51rb,1yxu1hl,1oof9j|13nl5i7,v0kzy1,takgwg;m24o37,1qrdycu,1tpsg1c,19gnh4m,11zxi8w,1dptfzb,1b12gf9,ng2ok2,xqgmro,o5qmdo,ce7i72,1yas3j6,1kpj2ds,1co7eve,xzrejo,13wnsak,7gvrg1,12nlc1v,1hkes51,1h1vy17,n632v3,rfka8r|13nl5i7,cyi3m5,6yt1s5,19h3ec5,wdvr8f,1wz2yan,takgwg,9ymigj;xgh12p,fjwk0q,dqo5cg,pt9dia,11zxi8w,1dt84z0,1ighgx6,ai4sz4,winomm,k0n5p4,m2361t,1nn4bxt,5oz85m,nyciym,1ncvk1f,e5x215,1oez4ta|13nl5i7,1rrjmq,oajk7m,1unxm9q,lak834;xgh12p,11zxi8w,9hdm4c,6kecku,s1er3c,1814i9u,3wq79n,ccnef9,zczxgq,bepqcw|13nl5i7,19fv8o6,133isma,vzlbo8;1ftl1w,i33ym4,z605az,199g3m4,x6hfdq,wmi7zs,xqgmro,o5qmdo,ce7i72,owfaj7,1um9byl,mc49s6,1ejia6i,10jdqhs|13nl5i7,4pugno,8o1l2m,cb6eaf,1g85nn0,1wz2yan,1ysqse5,1hvir75;1hiak9,6mwyd4,dv9fzz,smy4vn,1hsukon,c3gxww,ai4sz4,e606hh,13sjz76|13nl5i7,wzrrc9,lbmm1l,ggqznt,32r4o7,11fevgi,lak834,xyda7b,takgwg,jemin5;byoscc,ai4sz4,11zxi8w,mkgp9s,xgh12p|oajk7m,piqjq8,1vohtor;1icts2l,vywipa|uiqw8r,1ujx72x,1bvh0j4,m9ja7x,wdvr8f;vywipa|16np6de,80kzxg,8pp71r,1wz2yan;14if239,13dvipr,e617dj,11pur1y|1cdsp53,3mtiwa"/*@/xs*/;
+const XS = "uei8y1,13dvipr,s1er3c,1814i9u,129bzc9,1t8d9jh,16cim0f,1kzb12f,1mj7fuy,cs7f6s,1jp8r5l,jugbqi,1fssq9s,uf47a0,m018vc,mc49s6,1orn5n1,q3xpp7,sr6l46,mso5hr|13nl5i7,16nua82,wdvr8f,1mjk6g3,11fevgi,1l4hs8t;mc49s6,1ar7oog,1ooewf0,u8rnhq,11zxi8w,1mur8m9,1j3kphf,ai4sz4,1amzkdb,2p86yt,zf2j13,i33ym4,gzfno7,c8s1zf|13nl5i7,14jepbj,lak834,133isma,vzlbo8,45gtlf,4kb5es;11zxi8w,10lb7og,gw7hxa,s53ndg,124zi6z,pgquw1,624vad,xqgmro,e7wssg|13nl5i7,lak834,4borjx;w5i1ne,13sjz76,19cq7q2,o5qmdo,ce7i72,10lb7og,gw7hxa,3ve0bn,dpy000,x4xy7u,1moz547,7qs7n1,1k62atv,1s5z15y,dl6ot1,56rw6v,2i598t,3zept0,1i3vzv4|13nl5i7,i0587t,lak834,13xkr76,ewgbbv,wdvr8f,1tqr7rs,3re4pg;|1ie3mjp;|;1ylhenp,e3fkmh,1hwdh0v|;qj48rd,xqjs9n|;7kvkm4,9jk82h|;18pgw86,d4x2zh|lyxy9n;4lhe2f,bx92n7,b240d2,1stkqgg|;uohun0,9ptkwg,swul2n,ou0p0x,jg0t3r|;|;cbg907|;1u6xmbp,5tpkvr,c65kmx|6yt1s5,19h3ec5,14lxurx,n5mfjj;|1ie3mjp;1twy0mq,1fuu7bv,1g28ibt,1haqjob,11pur1y|;|80kzxg;14if239,13dvipr,e617dj|;15lsc9j,yv3bn5|1lfel3o,1bvh0j4,1bpiofy,5s10cc,80kzxg,1j6kke0;dby8y8,8wbwp1,5x4xn0,1vt3faa|80kzxg;xqjs9n,pww4tf,bhhfxa|;c3gxww|t507cj;xgh12p,1s3tq5z,7yh0lh,1b7yg2j|14lxurx,1bvh0j4,5s10cc;|;wsa76l,c65kmx|c6t0wn;|t507cj,qn0mlt;|n5mfjj;2h19o,dlxun7,1i6d2pu|13nl5i7,c6tuxp;e3fkmh,1ylhenp,1hwdh0v,in6iir,ef8ndx|13nl5i7,1524ako,15w33nl;dl6ot1,xqjs9n,16ouf8h,ebdrgo,drhpkp,qj48rd,dh4rt5,15uvm5k,eldd5n|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;ui3pn6,en7b14,bx92n7,9jk82h,zacz7d,13ror5f|13nl5i7,t507cj,lyxy9n;1dg5008,11mr0o2,iyunbm,172immx,8g3wys,53i06g,1psq0e0,18pgw86,5t6we5,237te7,dh4rt5,rritax,8ox4vz|13nl5i7,t507cj;b240d2,bx92n7,4lhe2f,1stkqgg,130z2kk|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;1trw6mg,fxetu,1wvevrp,1mx0wlw,uohun0,13f5l72,vywipa,5t6we5,237te7,w3igaw,13p56w1,ou0p0x,jg0t3r,i33ym4,1iabmvj,1f2nf4l,ckxvlj,8mcb02,b7bnsx,7orgjr,1355zi3|13nl5i7,t507cj,1e5i7qu;|13nl5i7,14s7udo;cbg907,ez4p9w,rzpq2s,1m09l42,12y0eew,txqapw,147ccp1,16yjex9,5t6we5,237te7,fn9unc,u7pwev|13nl5i7,t507cj,aam0pk;1u6xmbp,13wnsak,1x08gc6,lkkj6c,1yn65p1,10xppuv,cgn5fj,iyco7z,lru3f1,18pzw73,1lvs3j9,as4eo3|13nl5i7,t507cj;|n5mfjj;osljwn,ha8r27,5u9ap5,cixdqf,l9ndkl,iyco7z,1twy0mq,i33ym4,5t6we5,237te7,1a0vk2h,ix2rp1|13nl5i7,t507cj;115vjo0,19igmnp|13nl5i7,80kzxg;14if239,13dvipr,pcxsu2,6wwk23,e617dj,11pur1y|13nl5i7,1cdsp53,3mtiwa;15lsc9j,7gvrg1,vgx6k1,1m53388,191zhk1,1asik3x,1pvirsx,ha8r27,xzovfr,ch8a15,v1qw0e,1twj3ik,zmk1s|13nl5i7,1j6kke0,80kzxg,t507cj;tpcd96,16d6w40,ez4p9w,8wbwp1,pqic6e,1ey3m0y,5x4xn0,1vt3faa,1np6n7c,1gewk7s,7par8h,5t6we5,237te7,fn9unc,1f837px,5rdjdo|13nl5i7,80kzxg;pww4tf,bhhfxa,rb10ed,fe63gx,kk3rw5,ol0xs7,c78oc6,12vll62,1barcq4,5t6we5,237te7,irzn0q,12llzh3,1c4q5t1,bheafb|13nl5i7,t507cj;c3gxww,y6whr1,1c1x95g|13nl5i7,t507cj,16q528h;1b7yg2j,sldyha,17h5avw,1l0d7tj,xgh12p,13mb4ys,1s3tq5z,7yh0lh,i7mcsb,smy4vn,wmi7zs,tpcd96,16d6w40,f4dzki,1x3hfk5,o5qmdo,ce7i72,m24o37,tpfir5,ba5xx7|13nl5i7,t507cj,80kzxg,lak834;|13nl5i7;wsa76l,1wguot5,1icts2l,1b7yg2j,1689bi7,c3gxww,1koxs26,1w0yvs1,j8c9wy,1goqcl4,161hd0t,4utpvg,1hip5o1,13mluaj|13nl5i7,8pp71r,11fi0yh,1iw21mw,4dyqb9,r5qfak,jemogy,t507cj,17k3vbe,16g5gji,3jzx8c,1bjtw26,lmutq5,1j6kke0,lak834,takgwg,nhnyue,1524ako,n7od5f,15w33nl,4gkp7m,lyxy9n,15w695k,80kzxg,ia9g3e,16q528h,14s7udo,1dzkl7t,1rrbbga,1dpkziu,17a49mf,1527g2n,1bk68zv,64izr9;gbcjp9,17hrmkw,enbs1g,1yyv4xm,144010p,1rd77da,je3jb7,15fsob7,1i6d2pu,dlxun7,bqz2im,bop6nd,ezvv42,t6u6rm,e4bgzk,8exj70,c80u0r,17l1dwj|13nl5i7,u7vif6,q21ynm,3i2aga,2z4cyh,z738b2,1g3hksc,12kxnqz,7kjjqr,ebdpr0,1hq6y2w,fhnbnc,tos35u,1c3t3g4,1y9hfm1,3ptink;4945z7,wut5zh,17o470i,1p9j932,hrpmko,1tb6qk5,1q9yl0b,5hgwkk,1u95gc2,ai4sz4,nd506j,12hmddh,1tyys71,1p2az37,1t4zz44,1pcaks6,8wbwp1,m2361t,1q0w1fz,1or1nsl,155hram,1nn4bxt,5oz85m,1x8c6uf,1rj6aux,56rw6v,2i598t,15fhczl,drhpkp|13nl5i7,1unxm9q,lak834,okj5wl,oajk7m,ddjrc3;xgh12p,mc49s6,nkqvk7,1amy3bd,illffq,1na66hk,ls52e8,1jrbex8,b49t0y,y0g8gn,k8vn8j,1dytbn1,1no82lj,1l267ft,je3jb7,1mbg87r,1bdppgs,1qb669h|4ummu2,11fevgi;12t8188,aszk6t,hdnjpe,h3ny0f,imy4vw,1q2tpqy,1mzt94f,b3z95k,fld1c,19k649,pkyqb,12uhfxf,nkpodl,1ga4l9n,1ho2lqi,1qsxqua,1hdhbt4,blbi1u,vgsjet,q1m9rw,prmo2x,qblvgv,byoscc,8ox4vz|13nl5i7,1q10o26,1bvh0j4,m9ja7x,wdvr8f,4e31hh,5s10cc,8pp71r;6mwyd4,13wnsak,12jwpmu,11zucqx,1nn4bxt|;|;|;17z66mq,80uytz|;|aam0pk;1601qy7,ng2ok2,1uj24w7|r7lhcv,d2kg74;13dbusk,dba8m1|;1t3kc5f,upcfqj,1t2w21u,1axscvb,v4cl0r|t507cj;dby8y8,1cdlrkx|1q7q141,lak834;c65kmx|1wkw8u2,1sfwsyc,n5mfjj;|;|1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|;dby8y8|1n0vxdk,1atuw4q,m9ja7x;ezvv42,14if239|;vywipa|;ai4sz4,mc49s6,c3gxww|v0kzy1;11zxi8w,1mwv20l,1rvecr8,jh8dpd,1r1fjob,epw9f3,o9v4u7,gfcr2o,8k3sbq,dzxloz|1wpeq5w,6yt1s5,10e33fe,wdvr8f,m9ja7x;n632v3,10lb7og,ng2ok2,11zxi8w,1qrdycu,m24o37|;e5x215,ai4sz4,11zxi8w,fjwk0q,xgh12p|rpz36f,1unxm9q,lak834,piqjq8,1rrjmq,oajk7m,61wjwp,okj5wl,wdvr8f;11zxi8w,xgh12p,132oz7n|m53ag3,19fv8o6,1xfpc6f,wdvr8f,vzlbo8,45gtlf;wmi7zs,199g3m4,11zxi8w,xqgmro,mc49s6,c65kmx|cb6eaf,c6t0wn;|;|n5mfjj;|13nl5i7,5ohijj;15xjd92,35fwq3,ezxcms,e5yjjv,dcmst7,83io35,1mh7ucx,376863,14hgiuo,14rg4jn|13nl5i7;17z66mq,80uytz,m24o37,13dvipr,17dzrf2|13nl5i7;1pvirsx|13nl5i7,15w695k;1nn4bxt,1a01tul,1601qy7,m24o37,1r1vjpo,i05rja,1qwz8ef,ng2ok2,1l80c1u,p9l37g,1sfymux,1uj24w7,xqgmro,7gvrg1,tbef9o,18ufni2|13nl5i7,t9nebp,d2kg74,1gcrcbt,1ot74tt;8jo1lp,6mwyd4,13dbusk,11zucqx,1fhjibg,sysf9x,e7wssg,ni9x6q,3k3be9,ckxvlj,vec6pq,dba8m1|13nl5i7,1c3t3g4,16np6de,l6vdav,29x8f7;upcfqj,1u6xmbp,1t2w21u,y0g8gn,1t3kc5f,tkjfv4,xgh12p,wmi7zs,1axscvb,tgl7d3,1iqp8o1,1mx0wlw,9froca,7m1tak,1iucq1l,16qbvn1,5t6we5,237te7,w3igaw|13nl5i7,tsx5d,t507cj,14q3ihr;13wnsak,1nn4bxt,8lwllo,1cdlrkx,1rv33ws,kb4qhq,dby8y8,bqz2im,s3qzq2,1eq3rzw,6bo2jy|13nl5i7,1e6ghrr,1q7q141,lak834;1nn4bxt,9xt4tk,6mwyd4,nof41o,62ulh7,8t44zw|13nl5i7,1wkw8u2,1sfwsyc;|n5mfjj;|13nl5i7,1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ydhyh5,80kzxg,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|13nl5i7,1rs34tq,e35yly,msykgx,1lyq0gw,7p2cu2,kwuwx6,1wpeq5w,6yt1s5,10e33fe,wdvr8f,m9ja7x;j2ricc,1u1f9j9,2ne8lq,flut9b,1dlntyq,1t3h6ng,5np34z,c65kmx,1hsord0,dby8y8,1uta9q0,j0aif9,jq0esq|13nl5i7,e7fc40,vmobf6,1m8l06,8pp71r;ezvv42,13wnsak,1ftgpaw,1i8uthe,uol04z,y0g8gn,y14ik8,mosi76,1pois5a,p3vyd0,1pej6gb,pxurfx,qq27uj,j07ull,6gx5u8|13nl5i7,6yt1s5,19h3ec5,14lxurx,takgwg,t507cj;1icts2l,vywipa|13nl5i7,1ujx72x,1bvh0j4,m9ja7x,wdvr8f,80kzxg,8pp71r,l8b0wx,lak834,16np6de,4ummu2;mc49s6,1twy0mq,o5qmdo,ce7i72,s2vrzq,vka61c,16k0f0g,ai4sz4,rzpq2s,18j5e0o,c3gxww,11zxi8w|13nl5i7,1h1w145,1524ako,15w33nl;o9v4u7,gfcr2o,jh8dpd,npvxg9,1diw155,15rbbhj,mc49s6,11zxi8w,1ejia6i,10jdqhs,tpcd96,16d6w40,15ohg61,1vs51rb,1yxu1hl,1oof9j|13nl5i7,v0kzy1,takgwg;m24o37,1qrdycu,1tpsg1c,19gnh4m,11zxi8w,1dptfzb,1b12gf9,ng2ok2,xqgmro,o5qmdo,ce7i72,1yas3j6,1kpj2ds,1co7eve,xzrejo,13wnsak,7gvrg1,12nlc1v,1hkes51,1h1vy17,n632v3,rfka8r|13nl5i7,cyi3m5,6yt1s5,19h3ec5,wdvr8f,1wz2yan,takgwg,9ymigj;xgh12p,fjwk0q,dqo5cg,pt9dia,11zxi8w,1dt84z0,1ighgx6,ai4sz4,winomm,k0n5p4,m2361t,1nn4bxt,5oz85m,nyciym,1ncvk1f,e5x215,1oez4ta|13nl5i7,1rrjmq,oajk7m,1unxm9q,lak834;xgh12p,11zxi8w,9hdm4c,6kecku,s1er3c,1814i9u,3wq79n,ccnef9,zczxgq,bepqcw|13nl5i7,19fv8o6,133isma,vzlbo8;1ftl1w,i33ym4,z605az,199g3m4,x6hfdq,wmi7zs,xqgmro,o5qmdo,ce7i72,owfaj7,1um9byl,mc49s6,1ejia6i,10jdqhs|13nl5i7,4pugno,8o1l2m,cb6eaf,1g85nn0,1wz2yan,1ysqse5,1hvir75;d22sln,8ccpb3,1v0wfem,c1gnb8,1ami6xk,1tnge1e,1s9idkj,t1etkp|13nl5i7,jzr9bh,1dsgj28,133isma,3v2gf9,aam0pk,1xfpc6f;1hiak9,6mwyd4,dv9fzz,smy4vn,1hsukon,c3gxww,ai4sz4,e606hh,13sjz76|13nl5i7,wzrrc9,lbmm1l,ggqznt,32r4o7,11fevgi,lak834,xyda7b,takgwg,jemin5;byoscc,ai4sz4,11zxi8w,mkgp9s,xgh12p|oajk7m,piqjq8,1vohtor;xgh12p,mkgp9s,yk171u,wbk0wc,11zxi8w,11uovq9,190gdxn,ai4sz4,1hv5cmf,8dvid1,m2361t,9cqeeh,t8skd2,byoscc,10lxhp6,19n2wxk,19x2imj,fylrj4,1wxjt5t,dw1lok,d22sln,x6hfdq,1bgh00h,tkjfv4|13nl5i7,1rrjmq,oajk7m,61wjwp,okj5wl,lak834,fbrhtl;1icts2l,vywipa|uiqw8r,1ujx72x,1bvh0j4,m9ja7x,wdvr8f;vywipa|16np6de,80kzxg,8pp71r,1wz2yan;14if239,13dvipr,e617dj,11pur1y|1cdsp53,3mtiwa";
 const XC = XS.split(";").filter(Boolean).map(c => { const [a, b] = c.split("|"); return [new Set(a.split(",")), new Set((b || "").split(","))]; });
-const XK = /*@xk*/"lu0exb,1b3bd1o,1eb5td2,1in5tfp,1yuvia,utrm1h,gzu4y4,16gkizt,3icq1c"/*@/xk*/;
+const XK = "lu0exb,1b3bd1o,1eb5td2,1in5tfp,1yuvia,utrm1h,gzu4y4,16gkizt,3icq1c,1d1c3d4";
 const XKS = new Set(XK.split(",").filter(Boolean));
-let XOFF = false;
-/*@t1*/
 const kn = x => x == null || x === "" ? "" : String(+(+x).toPrecision(6));
-const keyHit = k => !XOFF && XKS.has(XH(k));
+const keyHit = k => XKS.has(XH(k));
 function pctSig(text){
   const m = [...String(text).matchAll(/(\d+(?:\.\d+)?) % ([A-Z][a-z]?)\b/g)];
   return m.length < 2 ? "" : "pct/" + m.map(x => x[2] + ":" + kn(x[1])).sort().join(",");
@@ -824,7 +820,7 @@ function qKeys(q){
   return [pctSig(q.text), `${q.type}/${q.sub || ""}/${f}`, `${q.type}/${q.sub || ""}/${f}/${kn(g.m != null ? g.m : g.c)}/${kn(g.Vcm3 != null ? g.Vcm3 : g.N)}`];
 }
 function screened(text){
-  if (XOFF || !XC.length) return false;
+  if (!XC.length) return false;
   const t = XT(text), nf = t.forms.length;
   if (t.nums.length < (nf ? 2 : 3)) return false;
   const nh = t.nums.map(n => [XH(n), /^\d{3,}$/.test(n) ? XH("r:" + n) : ""]), fh = t.forms.map(XH);
@@ -928,14 +924,12 @@ function within(v, ans, sf){
   const unit = Math.pow(10, Math.floor(Math.log10(Math.abs(r))) - sf + 1);
   return Math.abs(v - r) <= unit * 1.0001;
 }
-MC.parseNum = parseNum; MC.parseAnswer = parseAnswer; MC.fx = fx; MC.num = num; MC.within = within;
 
 /* ---------- Data Booklet relative atomic masses ---------- */
 const AR = { H: 1.0, Li: 6.9, C: 12.0, N: 14.0, O: 16.0, F: 19.0, Na: 23.0, Mg: 24.3, Al: 27.0, Si: 28.1, P: 31.0, S: 32.1, Cl: 35.5,
   K: 39.1, Ca: 40.1, Cr: 52.0, Mn: 54.9, Fe: 55.8, Cu: 63.5, Zn: 65.4, Br: 79.9, Ag: 107.9, I: 126.9, Ba: 137.3, Pb: 207.2 };
 let L_AV = 6.02e23;
 const R_GAS = 8.31, VM = { rtp: 24, stp: 22.7 };
-MC.AR = AR; MC.L = L_AV; MC.VM = VM;
 
 /* ---------- formulae: ASCII "CuSO4.5H2O", "Ca(OH)2", "MnO4^-", "Fe^2+" ---------- */
 function parseF(str){
@@ -1002,7 +996,6 @@ function fmtF(counts, order){
 const sameCounts = (a, b) => { const ka = Object.keys(a).filter(k => a[k]), kb = Object.keys(b).filter(k => b[k]); return ka.length === kb.length && ka.every(k => a[k] === b[k]); };
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const gcdAll = arr => arr.reduce((g, x) => gcd(g, x), 0);
-MC.parseF = parseF; MC.fU = fU; MC.mrOf = mrOf; MC.fmtF = fmtF;
 
 /* ---------- small svg helpers ---------- */
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1030,7 +1023,6 @@ const SUBS = [
   { f: "C", name: "carbon-12", part: "atoms", gas: false, aq: false, c12: true }
 ];
 const MM = { sub: 0, kind: "m" };
-MC.MM = MM; MC.SUBS = SUBS;
 const KIND_LAB = { m: "Mass, <i>m</i> / g", n: "Amount, <i>n</i> / mol", N: "Number of particles, <i>N</i>", Vr: "Gas volume at r.t.p. / dm<sup>3</sup>", Vs: "Gas volume at s.t.p. / dm<sup>3</sup>", c: "Concentration, <i>c</i> / mol dm<sup>−3</sup>" };
 const atomsPer = s => { const p = parseF(s.f); return Object.values(p.el).reduce((a, b) => a + b, 0); };
 // pure conversion, exposed for the tests
@@ -1045,7 +1037,6 @@ function moleMap(f, kind, val, volCm3){
   else n = val * volCm3 / 1000;
   return { M, n, m: n * M, N: n * L_AV, Vr: n * VM.rtp, Vs: n * VM.stp, c: n / (volCm3 / 1000) };
 }
-MC.moleMap = moleMap;
 function mmCompute(){
   const s = SUBS[MM.sub], v = parseNum($("mm-val").value), vol = parseNum($("mm-vol").value);
   const fb = $("mm-fb");
@@ -1157,7 +1148,6 @@ function bindMap(){
   onResize($("mm-wrap"), drawMap);
   mmSet(MM_PICKS[0]);
 }
-MC.mmSet = mmSet;
 
 /* ---------- isotopes ---------- */
 const ISO = [
@@ -1167,10 +1157,8 @@ const ISO = [
   { k: "Cu", t: "Copper: find the abundance", iso: [["⁶³Cu", 62.9, null], ["⁶⁵Cu", 64.9, null]], dp: 1, rev: 63.5, lit: [69.2, 30.8] }
 ];
 const ISOS = { i: 0 };
-MC.ISO = ISO;
 function arFrom(iso){ let s = 0, a = 0; iso.forEach(([, m, p]) => { s += m * p; a += p; }); return s / a; }
 function revAbund(m1, m2, ar){ return (m2 - ar) / (m2 - m1) * 100; }
-MC.arFrom = arFrom; MC.revAbund = revAbund;
 function isoDraw(){
   const E = ISO[ISOS.i], svg = $("iso-svg"), Wd = Math.max(300, $("iso-wrap").clientWidth - 32), Ht = 220;
   let iso = E.iso;
@@ -1212,7 +1200,6 @@ function bindIso(){
   onResize($("iso-wrap"), isoDraw);
   isoDraw();
 }
-MC.isoSet = j => { ISOS.i = j; isoDraw(); };
 
 /* =====================================================
    1. BALANCER + LIMITING REAGENT
@@ -1232,7 +1219,6 @@ const EQS = [
   { id: "cui", name: "Copper(II) + iodide", r: [["Cu^2+", "aq"], ["I^-", "aq"]], p: [["CuI", "s"], ["I2", "aq"]], c: [2, 4, 2, 1], fx: true },
   { id: "s2o3", name: "Iodine + thiosulfate", r: [["I2", "aq"], ["S2O3^2-", "aq"]], p: [["I^-", "aq"], ["S4O6^2-", "aq"]], c: [1, 2, 2, 1], fx: true }
 ];
-MC.EQS = EQS;
 const spAll = eq => eq.r.concat(eq.p);
 function countSides(eq, coef){
   const sp = spAll(eq), nr = eq.r.length, L = {}, R = {}, order = [];
@@ -1248,12 +1234,10 @@ function countSides(eq, coef){
   const ok = order.every(e => L[e] === R[e]) && qL === qR;
   return { L, R, order, qL, qR, ionic, ok, g: gcdAll(coef) };
 }
-MC.countSides = countSides;
 const eqText = (eq, coef, opt = {}) => {
   const s = (arr, off) => arr.map(([f, st], i) => { const k = coef[off + i]; return (k === 1 ? "" : k) + fU(f) + (opt.noState ? "" : STATE[st]); }).join(" + ");
   return s(eq.r, 0) + " → " + s(eq.p, eq.r.length);
 };
-MC.eqText = eqText;
 const BL = { i: 0, coef: [], mode: "ex", checked: false, shown: false };
 let lrWas = false;
 function lrGated(){ return BL.mode === "pr" && !BL.checked; }
@@ -1261,7 +1245,6 @@ function lrClear(){
   stopLR();
   ["lr-eq", "lr-pctl", "lr-mctl", "lr-prod", "lr-svg", "lr-cap", "lr-tab", "lr-note", "lr-work", "lr-yfb"].forEach(id => { $(id).innerHTML = ""; });
 }
-MC.BL = BL;
 const qTxt = q => q === 0 ? "0" : (q > 0 ? "+" : MINUS) + Math.abs(q);
 function blTip(eq){
   if (eq.fx){
@@ -1322,8 +1305,6 @@ function blSet(i){
   blRender();
   lrSetEq(i);
 }
-MC.blSet = blSet;
-MC.blSetCoef = arr => { BL.coef = arr.slice(); BL.checked = true; blRender(); return countSides(EQS[BL.i], BL.coef); };
 function bindBL(){
   $("bl-eq").innerHTML = EQS.map((e, i) => `<option value="${i}">${e.name}</option>`).join("");
   $("bl-eq").onchange = e => blSet(+e.target.value);
@@ -1337,7 +1318,6 @@ function bindBL(){
 /* ---------- limiting reagent ---------- */
 const TOKC = ["#A9CFDC", "#D2B9DF", "#C7D0D5", "#6FA9BE", "#AE86C2", "#E3E7EA", "#8C9BA4"];   // Lab Book tints: teal, plum, grey
 const LR = { mode: "p", a: 6, b: 6, k: 0, timer: 0, mA: "", mB: "", uA: "g", uB: "g", eqi: 2, prod: 0, act: "" };
-MC.LR = LR;
 // pure: amounts (any unit) of the first two reactants → extent, limiting, after
 function limiting(eq, nA, nB){
   const cA = eq.c[0], cB = eq.c[1];
@@ -1349,7 +1329,6 @@ function limiting(eq, nA, nB){
   const after = sp.map((s, i) => before[i] == null ? null : before[i] + change[i]);
   return { x, lim, before, change, after, xA, xB };
 }
-MC.limiting = limiting;
 function lrCounts(){
   const eq = EQS[LR.eqi], E = Math.min(Math.floor(LR.a / eq.c[0]), Math.floor(LR.b / eq.c[1]));
   return { E, eq };
@@ -1524,7 +1503,6 @@ function lrPreset(){
   LR.mA = "5.40"; LR.mB = "14.2"; LR.uA = LR.uB = "g"; LR.prod = 0; LR.act = "15.0";
   lrBuildCtl(); lrRender();
 }
-MC.lrPreset = lrPreset;
 function bindLR(){
   $("lr-picks").innerHTML = `<button type="button">${H("5.40 g Al + 14.2 g Cl₂, actual yield 15.0 g")}</button>`;
   $("lr-picks").querySelector("button").onclick = lrPreset;
@@ -1545,14 +1523,14 @@ function bindLR(){
 /* =====================================================
    2. FORMULA FINDER
    ===================================================== */
-const RULE = { 1: "the ratio is already whole (within experimental error): round it", 2: "a ratio ending in .5: multiply by 2", 3: "a ratio ending in .33 or .67: multiply by 3", 4: "a ratio ending in .25 or .75: multiply by 4", 5: "multiply by 5", 6: "multiply by 6" };
+const RULE = { 1: "the ratio is already whole (within experimental error): round it", 2: "a ratio ending in .5: multiply by 2", 3: "a ratio ending in .33 or .67: multiply by 3", 4: "a ratio ending in .25 or .75: multiply by 4", 5: "multiply by 5", 6: "multiply by 6", 7: "multiply by 7" };
 // pure: elements + amounts (g or %) → moles, ratio, multiplier, whole numbers
 function empirical(els, vals){
   const mol = els.map((e, i) => vals[i] / AR[e]);
   const mn = Math.min(...mol);
   const ratio = mol.map(m => m / mn);
   let mult = 0;
-  for (const m of [1, 2, 3, 4, 5, 6]){ if (ratio.every(r => Math.abs(r * m - Math.round(r * m)) <= 0.1)){ mult = m; break; } }
+  for (const m of [1, 2, 3, 4, 5, 6, 7]){ const tol = m <= 4 ? 0.1 : 0.06; if (ratio.every(r => Math.abs(r * m - Math.round(r * m)) <= tol)){ mult = m; break; } }   // a larger multiplier gets a tighter tolerance, so a ratio that is only roughly whole at x6 is not accepted
   const ok = mult > 0, k = mult || 1;
   const ints = ratio.map(r => Math.max(1, Math.round(r * k)));
   const counts = {}; els.forEach((e, i) => { counts[e] = (counts[e] || 0) + ints[i]; });
@@ -1563,29 +1541,27 @@ function empirical(els, vals){
 function molecular(emp, Mr){
   const k = Mr / emp.empM, kr = Math.max(1, Math.round(k));
   const counts = {}; for (const e in emp.counts) counts[e] = emp.counts[e] * kr;
-  return { k, kr, ok: emp.ok !== false && Math.abs(k - kr) <= 0.08 * kr, counts, f: fmtF(counts, Object.keys(emp.counts)) };
+  return { k, kr, ok: emp.ok !== false && Math.abs(k - kr) <= 0.15, counts, f: fmtF(counts, Object.keys(emp.counts)) };
 }
-MC.empirical = empirical; MC.molecular = molecular;
 function empTable(els, vals, emp, unit){
   const head = `<tr><th>Element</th><th class="num">${unit === "pct" ? "%" : "mass / g"}</th><th class="num"><i>A</i><sub>r</sub></th><th class="num">moles (÷ <i>A</i><sub>r</sub>)</th><th class="num">÷ smallest</th>${emp.mult > 1 ? `<th class="num">× ${emp.mult}</th>` : ""}<th class="num">ratio</th></tr>`;
   return head + els.map((e, i) => `<tr><td>${e}</td><td class="num">${vals.s ? vals.s[i] : vals[i]}</td><td class="num">${AR[e].toFixed(1)}</td><td class="num">${H(num(emp.mol[i], 3))}</td><td class="num">${fx(emp.ratio[i], 3)}</td>${emp.mult > 1 ? `<td class="num">${fx(emp.ratio[i] * emp.mult, 3)}</td>` : ""}<td class="num"><b>${emp.ints[i]}</b></td></tr>`).join("");
 }
 function empResult(emp, Mr, ionic){
   let h = `<div class="readout">${st("Empirical formula", fH(emp.f))}${st("Empirical formula mass", emp.empM.toFixed(1))}`;
-  let w = `<p class="hint" style="margin:0">Rule used: ${RULE[emp.mult]}.${emp.ok ? "" : " No small multiplier gives whole numbers: check the data."}</p>`;
+  let w = `<p class="hint" style="margin:0">${emp.ok ? `Rule used: ${RULE[emp.mult]}.` : "No multiplier up to 7 gives whole numbers: check the data."}</p>`;
   if (Mr > 0 && !(Mr < 10000)){
     h += st("Molecular formula", "not found");
     w += `<p class="hint" style="margin:0">${H(`M_r = ${num(Mr, 3)} is not a realistic relative molecular mass: check the data.`).replace("M_r", "<i>M</i><sub>r</sub>")}</p>`;
   } else if (Mr > 0){
     const mo = molecular(emp, Mr);
-    h += st("Molecular formula", emp.ok ? fH(mo.f) : "not found");
-    w += `<p class="hint" style="margin:0">${H(`${fx(Mr, 3)} / ${emp.empM.toFixed(1)} = ${fx(mo.k, 3)} ≈ ${mo.kr}, ${mo.kr > 1 ? `so the molecular formula is (${fU(emp.f)})${toSub(mo.kr)} = ${fU(mo.f)}.` : `so the molecular formula is the same as the empirical formula, ${fU(mo.f)}.`}`)}${mo.ok ? "" : emp.ok ? " The ratio is not close to a whole number: check the data or the <i>M</i><sub>r</sub>." : " The empirical formula step failed, so this molecular formula cannot be trusted: check the data."}</p>`;
+    h += st("Molecular formula", mo.ok ? fH(mo.f) : "not found");
+    w += `<p class="hint" style="margin:0">${!emp.ok ? "The empirical formula step failed, so no molecular formula is given: check the data." : mo.ok ? H(`${fx(Mr, 3)} / ${emp.empM.toFixed(1)} = ${fx(mo.k, 3)} ≈ ${mo.kr}, ${mo.kr > 1 ? `so the molecular formula is (${fU(emp.f)})${toSub(mo.kr)} = ${fU(mo.f)}.` : `so the molecular formula is the same as the empirical formula, ${fU(mo.f)}.`}`) : H(`${fx(Mr, 3)} / ${emp.empM.toFixed(1)} = ${fx(mo.k, 3)} is not close to a whole number, so no molecular formula is given:`) + " check the data or the <i>M</i><sub>r</sub>."}</p>`;
   } else if (ionic) w += `<p class="hint" style="margin:0">An ionic compound has no molecules, so it has no molecular formula: the empirical formula is its formula.</p>`;
   return h + `</div>` + w;
 }
 /* ---------- (a) composition ---------- */
 const FC = { unit: "pct", rows: [["C", "40.0"], ["H", "6.7"], ["O", "53.3"]], mr: "60" };
-MC.FC = FC;
 const FC_PICKS = [
   { t: "C 40.0 %, H 6.7 %, O 53.3 %; Mr 60", unit: "pct", rows: [["C", "40.0"], ["H", "6.7"], ["O", "53.3"]], mr: "60" },
   { t: "Fe 69.9 %, O 30.1 %", unit: "pct", rows: [["Fe", "69.9"], ["O", "30.1"]], mr: "" },
@@ -1616,11 +1592,9 @@ function fcCalc(){
   FC.out = { emp, mol: Mr > 0 ? molecular(emp, Mr) : null };
 }
 function fcSet(p){ FC.unit = p.unit; FC.rows = p.rows.map(r => r.slice()); FC.mr = p.mr; document.querySelector(`input[name="fc-unit"][value="${p.unit}"]`).checked = true; $("fc-mr").value = p.mr; fcRows(); fcCalc(); }
-MC.fcSet = i => fcSet(FC_PICKS[i]);
 
 /* ---------- (b) combustion ---------- */
 const CB = { m: "0.230", co2: "0.440", h2o: "0.270", mr: "vap", mrv: "46", vm: "0.230", vv: "120", cond: "rtp" };
-MC.CB = CB;
 const CB_PICKS = [
   { t: "0.230 g of a gas → 0.440 g CO₂ + 0.270 g H₂O; 120 cm³ at r.t.p.", note: "The compound is a gas at room temperature, so C₂H₆O is <b>methoxymethane, CH₃OCH₃</b> (b.p. −24 °C, literature value), not its isomer ethanol, which is a liquid at room temperature.", m: "0.230", co2: "0.440", h2o: "0.270", mr: "vap", vm: "0.230", vv: "120", cond: "rtp" },
   { t: "0.580 g of a hydrocarbon → 1.76 g CO₂ + 0.900 g H₂O; Mr 58", m: "0.580", co2: "1.76", h2o: "0.900", mr: "given", mrv: "58" },
@@ -1632,7 +1606,6 @@ function combustion(m, mco2, mh2o){
   const els = hasO ? ["C", "H", "O"] : ["C", "H"], vals = hasO ? [mC, mH, mO] : [mC, mH];
   return { mC, mH, mO, hasO, bad: mO < -0.02 * m, els, vals, emp: empirical(els, vals) };
 }
-MC.combustion = combustion;
 function cbCalc(){
   ["m", "co2", "h2o", "mrv", "vm", "vv"].forEach(k => { CB[k] = $("cb-" + k).value; });
   $("cb-given").hidden = CB.mr !== "given"; $("cb-vap").hidden = CB.mr !== "vap";
@@ -1655,7 +1628,7 @@ function cbCalc(){
     }
   }
   if (Mr > 0 && !(Mr < 10000)){ W.push(`<i>M</i><sub>r</sub> = ${num(Mr, 3)} is not a realistic value for a compound: check the mass and the volume (or the given <i>M</i><sub>r</sub>).`); CB.out = { r, Mr, mol: null }; }
-  else if (Mr > 0){ const mo = molecular(r.emp, Mr); W.push(r.emp.ok ? `${num(Mr, 3)} / ${r.emp.empM.toFixed(1)} = ${fx(mo.k, 3)} ≈ ${mo.kr}, so the molecular formula is <b>${fU(mo.f)}</b>.` : `${num(Mr, 3)} / ${r.emp.empM.toFixed(1)} = ${fx(mo.k, 3)}: the empirical formula step failed, so the molecular formula is not found. Check the data.`); CB.out = { r, Mr, mol: mo }; }
+  else if (Mr > 0){ const mo = molecular(r.emp, Mr); W.push(!r.emp.ok ? `The empirical formula step failed, so no molecular formula is given. Check the data.` : mo.ok ? `${num(Mr, 3)} / ${r.emp.empM.toFixed(1)} = ${fx(mo.k, 3)} ≈ ${mo.kr}, so the molecular formula is <b>${fU(mo.f)}</b>.` : `${num(Mr, 3)} / ${r.emp.empM.toFixed(1)} = ${fx(mo.k, 3)} is not close to a whole number, so no molecular formula is given. Check the data or the <i>M</i><sub>r</sub>.`); CB.out = { r, Mr, mol: mo }; }
   else CB.out = { r, Mr: null, mol: null };
   $("cb-work").innerHTML = W.map(w => `<li>${H(w)}</li>`).join("");
   const vals = r.vals.slice(); vals.s = r.vals.map(v => num(v, 3));
@@ -1669,19 +1642,16 @@ function cbSet(p){
   document.querySelector(`input[name="cb-cond"][value="${CB.cond}"]`).checked = true;
   cbCalc();
 }
-MC.cbSet = i => cbSet(CB_PICKS[i]);
 
 /* ---------- (c) water of crystallisation ---------- */
 const SALTS = ["CuSO4", "MgSO4", "Na2CO3", "FeSO4", "ZnSO4", "BaCl2", "CaSO4"];
 const HY = { salt: "CuSO4", m1: "2.50", m2: "1.60" };
-MC.HY = HY;
 const HY_PICKS = [
   { t: "2.50 g CuSO₄·xH₂O → 1.60 g CuSO₄", salt: "CuSO4", m1: "2.50", m2: "1.60" },
-  { t: "4.93 g MgSO₄·xH₂O → 2.41 g MgSO₄", salt: "MgSO4", m1: "4.93", m2: "2.41" },
+  { t: "4.99 g CuSO₄·xH₂O → 3.19 g CuSO₄", salt: "CuSO4", m1: "4.99", m2: "3.19" },
   { t: "2.86 g Na₂CO₃·xH₂O → 1.06 g Na₂CO₃", salt: "Na2CO3", m1: "2.86", m2: "1.06" }
 ];
 function hydrate(salt, m1, m2){ const w = m1 - m2, nW = w / 18.0, nS = m2 / mrOf(salt); return { w, nW, nS, x: nW / nS }; }
-MC.hydrate = hydrate;
 function hyCalc(){
   HY.salt = $("hy-salt").value; HY.m1 = $("hy-m1").value; HY.m2 = $("hy-m2").value;
   $("hy-picks").querySelectorAll("button").forEach((b, i) => { const p = HY_PICKS[i]; b.setAttribute("aria-pressed", String(p.salt === HY.salt && p.m1 === HY.m1 && p.m2 === HY.m2)); });
@@ -1705,7 +1675,6 @@ function hyCalc(){
   $("hy-res").innerHTML = H(`Formula: ${S}·${xr}H₂O`) + (Math.abs(r.x - xr) <= 0.1 ? "" : " (x is not close to a whole number: was the salt heated to constant mass?)");
 }
 function hySet(p){ Object.assign(HY, p); $("hy-salt").value = p.salt; $("hy-m1").value = p.m1; $("hy-m2").value = p.m2; hyCalc(); }
-MC.hySet = i => hySet(HY_PICKS[i]);
 
 /* ---------- (d) practice ---------- */
 const CMPDS = [
@@ -1715,7 +1684,6 @@ const CMPDS = [
   ["C2H5Cl", "chloroethane"], ["C2H7N", "ethylamine (ethanamine)"], ["CH4N2O", "urea"]
 ];
 const FP = { kind: "any", q: null, right: 0, tried: 0 };
-MC.FP = FP;
 function fpGen(kind){
   for (let guard = 0; guard < 800; guard++){
     const [f, name, gas] = pick(CMPDS), p = parseF(f), M = mrOf(f);
@@ -1759,7 +1727,6 @@ function fpGen(kind){
     return q;
   }
 }
-MC.fpGen = fpGen;
 function fpRender(){
   const q = FP.q;
   $("fp-q").innerHTML = H(q.text);
@@ -1826,7 +1793,6 @@ function ffTab(t){
   ["comp", "comb", "hyd", "prac"].forEach(k => { $("ff-" + k).hidden = k !== t; });
   if (t === "hyd") hyCalc();
 }
-MC.ffTab = ffTab;
 function bindFF(){
   document.querySelectorAll("#ff-tabs button").forEach(b => b.onclick = () => ffTab(b.dataset.t));
   $("fc-picks").innerHTML = FC_PICKS.map(p => `<button type="button">${H(p.t.replace("Mr", "<i>M</i><sub>r</sub>"))}</button>`).join("");
@@ -1864,9 +1830,7 @@ function bindFF(){
 const HCS = [["CH4", "methane"], ["C2H2", "ethyne"], ["C2H4", "ethene"], ["C2H6", "ethane"], ["C3H6", "propene"], ["C3H8", "propane"], ["C4H10", "butane"]];
 // mystery hydrocarbons: all gases at r.t.p.
 const MYS_POOL = HCS.concat([["C4H8", "butene"], ["C3H4", "propyne"]]);
-MC.MYS_POOL = MYS_POOL;
 const GB = { hc: "C3H8", V: 20, O: 150, stage: 0, mys: false, q: null, solved: false };
-MC.GB = GB;
 const xyOf = f => { const p = parseF(f); return { x: p.el.C || 0, y: p.el.H || 0 }; };
 // pure: volumes (cm³) at r.t.p.
 function burn(x, y, V, O){
@@ -1874,7 +1838,6 @@ function burn(x, y, V, O){
   const O2left = O - need, CO2 = V * x;
   return { need, ok, O2left, CO2, before: V + O, after1: O2left + CO2, after2: O2left, contraction: V + O - (O2left + CO2), water: V * y / 2 };
 }
-MC.burn = burn;
 const fmtV = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toString());
 function gbCur(){ return GB.mys && GB.q ? GB.q : { f: GB.hc, V: GB.V, O: GB.O }; }
 function gbDraw(){
@@ -1987,7 +1950,6 @@ function gbMysNew(preset){
   $("gb-fb").hidden = true; $("gb-fb").innerHTML = ""; $("gb-work").hidden = true; $("gb-work").innerHTML = ""; $("gb-show").textContent = "Show working";
   gbRender();
 }
-MC.gbMysNew = gbMysNew;
 const GB_NONE = "There is no mystery yet. Press New mystery to get one.";
 function gbWork(){
   if (!$("gb-work").hidden){ $("gb-work").hidden = true; $("gb-work").innerHTML = ""; $("gb-show").textContent = "Show working"; return; }
@@ -2026,14 +1988,13 @@ function gbCheck(){
   if (okx && oky){ GB.solved = true; gbRender(); }
 }
 function gbSetHC(f){ GB.mys = false; GB.hc = f; GB.stage = 0; gbRender(); }
-MC.gbSet = (f, V, O) => { GB.mys = false; GB.hc = f; GB.V = V; GB.O = O; GB.stage = 0; gbRender(); };
-MC.gbStage = s => { GB.stage = s; gbRender(); };
+const gbSet = (f, V, O) => { GB.mys = false; GB.hc = f; GB.V = V; GB.O = O; GB.stage = 0; gbRender(); };
 function bindGB(){
   $("gb-hc").innerHTML = HCS.map(([f, n]) => `<button type="button" data-f="${f}" title="${n}">${fH(f)}</button>`).join("") + `<button type="button" data-f="mys">Mystery</button>`;
   $("gb-hc").querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.f === "mys") gbMysNew(false); else gbSetHC(b.dataset.f); });
   $("gb-picks").innerHTML = `<button type="button">${H("20 cm³ propane + 150 cm³ O₂")}</button><button type="button">${H("Mystery: 10 cm³ CₓHᵧ + 70 cm³ O₂")}</button>`;
   const pb = $("gb-picks").querySelectorAll("button");
-  pb[0].onclick = () => MC.gbSet("C3H8", 20, 150);
+  pb[0].onclick = () => gbSet("C3H8", 20, 150);
   pb[1].onclick = () => gbMysNew(true);
   $("gb-v").oninput = e => { GB.V = +e.target.value; GB.stage = 0; gbRender(); };
   $("gb-o").oninput = e => { GB.O = +e.target.value; GB.stage = 0; gbRender(); };
@@ -2090,7 +2051,6 @@ const TM = {
     notes: { Ve: 20.00, runs: [[0.00, 20.40], [20.40, 40.40], [0.00, 20.05], [20.05, 40.00]] }
   }
 };
-MC.TM = TM;
 // sample data for the calculation; notes values or a random practice sample
 const NOTES_S = {
   direct: { cA: 0.100, ali: 25.0 },
@@ -2112,7 +2072,6 @@ function titVe(mode, S){
   if (mode === "redox"){ const fe = S.mTab * S.pFe / 100 / AR.Fe; return fe * (S.ali / S.tot) / 5 / S.cK * 1000; }
   return S.cCu * S.ali / S.cT;
 }
-MC.titAnswer = titAnswer; MC.titVe = titVe;
 function titPractice(mode){
   for (let g = 0; g < 400; g++){
     let S;
@@ -2124,9 +2083,7 @@ function titPractice(mode){
     if (Ve >= 10 && Ve <= 40){ S.Ve = Ve; return S; }
   }
 }
-MC.titPractice = titPractice;
 const TI = { mode: "direct", sample: "notes", S: null, Ve: 0, runs: [], run: null, fast: false, raf: 0, swirlT: 0, dropT: 0, flash: null };
-MC.TI = TI;
 const round05 = x => Math.round(x * 20 + 1e-9) / 20;
 function newRun(){
   const first = TI.runs.length === 0;
@@ -2180,7 +2137,6 @@ function tiColour(){
   if (f > 0.15) return { c: mix(CL.paleyellow, CL.brown, Math.pow((f - 0.15) / 0.85, 0.7)), n: f > 0.5 ? "brown" : "yellow-brown" };
   return { c: mix(CL.cream, CL.paleyellow, f / 0.15 * 1.6), n: "pale yellow" };
 }
-MC.tiColour = () => tiColour();
 function flashColour(){
   const m = TI.mode;
   return m === "direct" ? CL.red : m === "back" ? CL.yellow : m === "redox" ? CL.pink : (TI.run.starch != null ? CL.cream : CL.cream);
@@ -2199,7 +2155,6 @@ function tiAdd(dv){
   if (TI.mode === "redox" && near > 0) TI.flash = { c: CL.purple, a: clamp(0.35 + (1 - near / 3) * 0.5, 0.3, 0.85) };
   return before !== R.v;
 }
-MC.tiAdd = v => { const r = tiAdd(v); tiDraw(); return r; };
 function stopFast(){ TI.fast = false; if (TI.raf) cancelAnimationFrame(TI.raf); TI.raf = 0; const b = $("ti-fast"); if (b) b.textContent = "Fast run"; }
 function startFast(){
   if (TI.run.recorded) return;
@@ -2207,6 +2162,7 @@ function startFast(){
   let last = performance.now();
   const step = now => {
     if (!TI.fast) return;
+    if (document.getElementById("titration").classList.contains("ls-off")){ stopFast(); return; }   // the section was closed: the run stops where it is
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (!tiAdd(1.6 * dt)){ stopFast(); tiDraw(); tiMsg(); return; }
     TI.dropT = now;
@@ -2259,7 +2215,6 @@ function concordant(runs){
   const mean = best.reduce((a, b) => a + b, 0) / best.length;
   return { set: best, mean: Math.round(mean * 100) / 100 };
 }
-MC.concordant = concordant;
 function tiTable(){
   const runs = TI.runs, con = concordant(runs);
   const used = con ? con.set.slice() : [];
@@ -2372,8 +2327,6 @@ function tiLoadNotes(){
   TI.run.recorded = true; stopFast();
   tiTable(); tiDraw(); tiMsg();
 }
-MC.tiLoadNotes = tiLoadNotes; MC.tiRecord = () => tiRecord(); MC.tiNew = () => { newRun(); tiDraw(); tiMsg(); }; MC.tiSetMode = tiSetMode;
-MC.tiCheck = v => { $("ti-ans").value = v; tiCheck(); return !$("ti-fb").classList.contains("no"); };
 /* ---------- drawing ---------- */
 function tiDraw(){
   const svg = $("ti-svg"), R = TI.run, T = TM[TI.mode];
@@ -2476,14 +2429,14 @@ function confirmLess(){ return true; }
    ===================================================== */
 const MOLS = [["H2O", "water"], ["CO2", "carbon dioxide"], ["NH3", "ammonia"], ["CH4", "methane"], ["C2H5OH", "ethanol"], ["C6H12O6", "glucose"], ["H2SO4", "sulfuric acid"], ["SO2", "sulfur dioxide"], ["C3H8", "propane"], ["Cl2", "chlorine"], ["O2", "oxygen"], ["C4H10", "butane"]];
 const IONIC = [["NaCl", "sodium chloride", [["Na^+", 1], ["Cl^-", 1]]], ["MgCl2", "magnesium chloride", [["Mg^2+", 1], ["Cl^-", 2]]], ["CaCl2", "calcium chloride", [["Ca^2+", 1], ["Cl^-", 2]]],
-  ["Na2SO4", "sodium sulfate", [["Na^+", 2], ["SO4^2-", 1]]], ["Al2O3", "aluminium oxide", [["Al^3+", 2], ["O^2-", 3]]], ["K2CO3", "potassium carbonate", [["K^+", 2], ["CO3^2-", 1]]],
+  ["Na2SO4", "sodium sulfate", [["Na^+", 2], ["SO4^2-", 1]]], ["Al2O3", "aluminium oxide", [["Al^3+", 2], ["O^2-", 3]]],
   ["Fe2O3", "iron(III) oxide", [["Fe^3+", 2], ["O^2-", 3]]], ["(NH4)2SO4", "ammonium sulfate", [["NH4^+", 2], ["SO4^2-", 1]]], ["AlCl3", "aluminium chloride", [["Al^3+", 1], ["Cl^-", 3]]]];
 const GASES = [["CO2", "carbon dioxide"], ["O2", "oxygen"], ["CH4", "methane"], ["NH3", "ammonia"], ["H2", "hydrogen"], ["Cl2", "chlorine"], ["SO2", "sulfur dioxide"], ["C3H8", "propane"], ["N2", "nitrogen"]];
 // solids suitable for weighing out as a standard solution
-const STD_OK = ["NaCl", "Na2CO3", "AgNO3", "H2C2O4.2H2O", "KIO3"];
+const STD_OK = ["NaCl", "Na2CO3", "AgNO3", "H2C2O4.2H2O"];
 // highest concentration (mol per dm³) the question may use where the solid is only moderately soluble at room temperature
-const SOLCAP = { KMnO4: 0.25, KIO3: 0.25, "H2C2O4.2H2O": 0.5, "CuSO4.5H2O": 1.0, Na2CO3: 1.0 };
-const SOLUTES = [["NaOH", "sodium hydroxide"], ["NaCl", "sodium chloride"], ["KMnO4", "potassium manganate(VII)"], ["Na2CO3", "sodium carbonate"], ["C6H12O6", "glucose"], ["KOH", "potassium hydroxide"], ["AgNO3", "silver nitrate"], ["CuSO4.5H2O", "hydrated copper(II) sulfate"], ["H2C2O4.2H2O", "hydrated ethanedioic acid"], ["KIO3", "potassium iodate"]];
+const SOLCAP = { KMnO4: 0.25, "H2C2O4.2H2O": 0.5, "CuSO4.5H2O": 1.0, Na2CO3: 1.0 };
+const SOLUTES = [["NaOH", "sodium hydroxide"], ["NaCl", "sodium chloride"], ["KMnO4", "potassium manganate(VII)"], ["Na2CO3", "sodium carbonate"], ["C6H12O6", "glucose"], ["KOH", "potassium hydroxide"], ["AgNO3", "silver nitrate"], ["CuSO4.5H2O", "hydrated copper(II) sulfate"], ["H2C2O4.2H2O", "hydrated ethanedioic acid"]];
 const ISOG = [
   { el: "Cl", iso: [[35.0, 75.8], [37.0, 24.2]] }, { el: "Br", iso: [[78.9, 50.7], [80.9, 49.3]] }, { el: "Mg", iso: [[24.0, 79.0], [25.0, 10.0], [26.0, 11.0]] },
   { el: "Cu", iso: [[62.9, 69.2], [64.9, 30.8]] }, { el: "B", iso: [[10.0, 19.9], [11.0, 80.1]] }, { el: "Li", iso: [[6.0, 7.6], [7.0, 92.4]] },
@@ -2517,7 +2470,7 @@ function genMol(sub){
       work: [`${mrLine(f)}, so <i>M</i> = ${M.toFixed(1)} g mol⁻¹`, `<i>m</i> = <i>n</i> × <i>M</i> = ${num(n, 3)} × ${M.toFixed(1)} = <b>${num(m, 3)} g</b>`] });
   }
   const n = r3(rnd(0.0100, 0.500)), m = r3(n * M), Mc = m / n;
-  return Q_({ type: "mol", sub, text: `${g3(m)} g of a compound X contains ${num(n, 3)} mol of X. Calculate the molar mass of X, in g mol⁻¹.`, label: "<i>M</i> / g mol<sup>−1</sup>", unit: "g mol⁻¹", answer: Mc, given: { m, n },
+  return Q_({ type: "mol", sub, text: `${g3(m)} g of a compound X contains ${num(n, 3)} mol of X. Calculate the molar mass of X, in g mol⁻¹.`, label: "<i>M</i> / g mol<sup>−1</sup>", unit: "g mol⁻¹", answer: Mc, given: { f, m, n },
     hints: [[n / m, "Upside down: M = m / n."]],
     work: [`<i>M</i> = <i>m</i> / <i>n</i> = ${g3(m)} / ${num(n, 3)} = <b>${num(Mc, 3)} g mol⁻¹</b> (so <i>M</i><sub>r</sub> = ${num(Mc, 3)}; X could be ${fU(f)}, <i>M</i><sub>r</sub> ${M.toFixed(1)}).`] });
 }
@@ -2573,7 +2526,7 @@ function genAr(sub){
 function genEmp(sub){
   sub = sub || (Math.random() < 0.5 ? "emp" : "mol");
   for (let g = 0; g < 300; g++){
-    const [f, name] = pick(CMPDS.concat([["Fe2O3", "iron(III) oxide"], ["Na2SO4", "sodium sulfate"], ["MgO", "magnesium oxide"], ["Al2O3", "aluminium oxide"], ["K2CO3", "potassium carbonate"], ["CaCl2", "calcium chloride"]]));
+    const [f, name] = pick(CMPDS.concat([["Fe2O3", "iron(III) oxide"], ["Na2SO4", "sodium sulfate"], ["MgO", "magnesium oxide"], ["Al2O3", "aluminium oxide"], ["CaCl2", "calcium chloride"]]));
     const p = parseF(f), M = mrOf(f), organic = "C" in p.el && "H" in p.el;
     if (sub === "mol" && !organic) continue;
     const els = Object.keys(p.el), pct = els.map(e => r3(AR[e] * p.el[e] / M * 100));
@@ -2753,7 +2706,7 @@ function genBack(){
     return Q_({ type: "back", text: `${g3(mass)} g of impure ${solid === "CaCO3" ? "calcium carbonate" : "magnesium oxide"} is added to ${fx(vH, 3)} cm³ of ${fx(cH, 3)} mol dm⁻³ HCl (an excess). The impurities do not react. ${made ? `The resulting solution is made up to ${fx(tot, 4)} cm³ with deionised water, and 25.0 cm³ portions are titrated` : "The whole of the resulting solution is titrated"} with ${num(cB, 3)} mol dm⁻³ NaOH using methyl orange. The mean titre is ${d2(t)} cm³. ${eqS}. Calculate the percentage purity of the ${fU(solid)}.`,
       label: "purity / %", unit: "%", answer: ans, given: { solid, mass, vH, cH, made, tot, ali, cB, t },
       hints: made ? [[(nH - ex1) / 2 * M / mass * 100, "Scale up the excess HCl from the 25.0 cm³ portion to the whole solution."], [mS, "That is the mass in g; percentage purity = (mass of pure solid / mass of sample) × 100."], [exT / 2 * M / mass * 100, "That uses the excess HCl. The HCl that reacted = (HCl added) − (excess)."]] : [[mS, "That is the mass in g; percentage purity = (mass of pure solid / mass of sample) × 100."]],
-      work: W });
+      work: W, reslv: () => (nH - exT) / 2 * mrOf(solid) / mass * 100 });
   }
 }
 const GEN = { mol: genMol, part: genPart, ar: genAr, emp: genEmp, rm: genRM, lim: genLim, gas: genGas, conc: genConc, tit: genTit, back: genBack };
@@ -2807,7 +2760,6 @@ function cleanHints(q){
   q.hints = keepHints(q.answer, q.sf, q.hints, q.slips);
   return q;
 }
-MC.cleanHints = cleanHints;
 function genQ(type, sub){
   if (type === "mix") type = pick(Object.keys(GEN));
   let q = null;
@@ -2821,9 +2773,7 @@ function genQ(type, sub){
   }
   return q ? cleanHints(q) : q;
 }
-MC.genQ = genQ;
 const GN = { type: "mol", q: null, right: 0, tried: 0 };
-MC.GN = GN;
 function gnRender(){
   const q = GN.q;
   document.querySelectorAll("#gn-tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.type === GN.type)));
@@ -2863,7 +2813,6 @@ function gradeValue(v, q){
   if ([2, 0.5, 3, 1 / 3, 4, 0.25, 5, 0.2, 6, 1 / 6].some(k => near(q.answer * k))) return { ok: false, scored: true, kind: "factor", msg: "Out by a simple factor: check the mole ratio from the equation (or the number of atoms or ions in the formula)." };
   return { ok: false, scored: true, kind: "other", msg: "Not within one unit of the last significant figure. Press Show working to compare." };
 }
-MC.gnGrade = gnGrade; MC.gradeValue = gradeValue; MC.keepHints = keepHints;
 function gnCheck(){
   const q = GN.q, r = gnGrade(q, $("gn-ans").value), fb = $("gn-fb");
   let note = "";
@@ -2891,7 +2840,6 @@ function bindGN(){
   };
   GN.q = genQ(GN.type); gnRender();
 }
-MC.gnSet = (type, q) => { GN.type = type; GN.q = q || genQ(type); gnRender(); };
 
 /* =====================================================
    6. FACT CARDS
@@ -2900,7 +2848,7 @@ function cardsHTML(){
   const C = [];
   C.push({ h: "The mole and the Avogadro constant", k: "6(b)", b: `<p style="margin-top:0">One <b>mole</b> is the amount of substance containing 6.02 × 10²³ elementary entities (atoms, molecules, ions, electrons or formula units). The <b>Avogadro constant</b>, <i>L</i> = 6.02 × 10²³ mol⁻¹ (Data Booklet), is the number of entities per mole.</p>
     <ul><li><i>n</i> = <i>m</i> / <i>M</i>; &nbsp;<i>N</i> = <i>n</i> × <i>L</i></li><li>Molar mass <i>M</i> in g mol⁻¹ has the same number as <i>M</i><sub>r</sub>: <i>M</i><sub>r</sub>(CO₂) = 44.0, <i>M</i> = 44.0 g mol⁻¹.</li><li>4.40 g CO₂ = 0.100 mol = 6.02 × 10²² molecules = 1.81 × 10²³ atoms.</li></ul>
-    <p>${ENR}Since 20/05/19 the SI fixes <i>L</i> at exactly 6.022 140 76 × 10²³ mol⁻¹ and defines the mole from this number. Before that, the mole was defined as the amount of substance containing as many entities as there are atoms in exactly 12 g of carbon-12.</p>` });
+    <p>${ENR}Since 20/05/19 the SI fixes <i>L</i> at exactly 6.022 140 76 × 10²³ mol⁻¹ and defines the mole from this number. Before that, the mole was defined as the amount of substance containing the number of atoms in exactly 12 g of carbon-12.</p>` });
   C.push({ h: "Four relative masses", k: "6(a)", b: `<p style="margin-top:0">Each is relative to 1/12 of the mass of one atom of carbon-12, so each has no units.</p>
     <ul><li><b>Relative isotopic mass:</b> the mass of one atom of an isotope relative to 1/12 of the mass of one atom of ¹²C.</li>
     <li><b>Relative atomic mass, <i>A</i><sub>r</sub>:</b> the weighted average mass of one atom of an element (over its naturally occurring isotopes) relative to 1/12 of the mass of one atom of ¹²C.</li>
@@ -2996,11 +2944,8 @@ const QZ = [
         ["1.5", "That divides the volumes only and ignores the different concentrations."],
         ["1", "That would need 12.50 cm³ of NaOH."]] }
 ];
-MC.QZ = QZ;
 const Q = { i: 0, score: 0, order: [], answered: false, t0: 0 };
-MC.Q = Q;
-let QGUARD = 350;   // a second click inside this many ms of a question being drawn is ignored (double click on Next)
-/*@t2*/
+const CLICK_GUARD = 350;   // a second click inside this many ms of a question being drawn is ignored (double click on Next)
 function startQuiz(){ Q.i = 0; Q.score = 0; Q.order = QZ.map(() => shuffle([0, 1, 2, 3])); renderQ(); }
 function renderQ(){
   const box = $("quiz-box");
@@ -3010,7 +2955,7 @@ function renderQ(){
     box.innerHTML = `<div class="qmeta"><span>Finished</span><span>${s} / ${QZ.length}</span></div><div class="qprog"><i style="width:100%"></i></div>
       <p class="qtext">You scored ${s} out of ${QZ.length}.</p><p class="hint" style="margin-top:0">${s === QZ.length ? "Full marks." : s >= 7 ? "Good. Retry to see the ones you missed." : "Review the sections above, then retry."}</p>
       <button class="btn primary" id="q-retry">Retry</button>`;
-    $("q-retry").onclick = () => { if (performance.now() - Q.t0 < QGUARD) return; startQuiz(); };
+    $("q-retry").onclick = () => { if (performance.now() - Q.t0 < CLICK_GUARD) return; startQuiz(); };
     return;
   }
   const q = QZ[Q.i], ord = Q.order[Q.i];
@@ -3021,7 +2966,7 @@ function renderQ(){
     <div class="opts">${ord.map((oi, j) => `<button class="opt"><b>${"ABCD"[j]}</b><span>${H(q.o[oi][0])}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
   box.querySelectorAll(".opt").forEach((b, j) => b.onclick = () => {
-    if (Q.answered || performance.now() - Q.t0 < QGUARD) return; Q.answered = true;
+    if (Q.answered || performance.now() - Q.t0 < CLICK_GUARD) return; Q.answered = true;
     const oi = ord[j], right = oi === 0;
     if (right) Q.score++;
     box.querySelectorAll(".opt").forEach((x, jj) => { x.disabled = true; if (ord[jj] === 0) x.classList.add("right"); });
@@ -3055,12 +3000,10 @@ function bindNav(){
 
 /* ---------- redraw on theme change ---------- */
 function redrawAll(){ drawMap(); isoDraw(); if (LR.mode === "p") drawLR(); else lrRender(); gbDraw(); tiDraw(); if (FF.tab === "hyd") hyCalc(); }
-MC.redrawAll = redrawAll;
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll); } catch (e) {}
 new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
 bindMap(); bindIso(); bindBL(); bindLR(); blSet(0); bindFF(); bindGB(); bindTI(); bindGN(); bindCards(); startQuiz(); bindNav();
-MC.ready = true;
 })();
 </script>
 <!-- labshell:start --><script>
