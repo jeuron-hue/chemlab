@@ -15,7 +15,7 @@
   --grid:#E9EDEF; --axis:#7A8A94; --line:#DDE3E6; --accent:#1F6F8B; --accent-ink:#FFFFFF; --accent-soft:#E3EEF2;
   --s1:#1F6F8B; --s1-wash:rgba(31,111,139,.20); --s2:#7B4B94; --s2-wash:rgba(123,75,148,.18); --s3:#5B6B75; --s4:#1E2A33; --ref:#7A8A94;
   --s1-ink:#1F6F8B; --s2-ink:#7B4B94; --s3-ink:#5B6B75; --s4-ink:#1E2A33; --s3-wash:rgba(91,107,117,.14); --s4-wash:rgba(30,42,51,.12);
-  --good:#2E7D4F; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
+  --good:#256640; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
   --band:rgba(31,111,139,.05);
   --plum:#6A3F82; --plum-bg:#F0E8F4;
   --shadow:none;
@@ -126,6 +126,7 @@ svg text{font-family:var(--sans); fill:var(--ink-2)}
 .field select, .field input, .inp{font:inherit; font-size:.92rem; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); width:100%; min-width:0; font-variant-numeric:tabular-nums}
 .inp[aria-invalid=true], .field input[aria-invalid=true]{border-color:var(--bad); background:var(--bad-bg)}
 .inp.ok{border-color:var(--good); background:var(--good-bg)}
+.ls-mapfoot button.ls-all2{min-height:24px; padding:3px 0}
 .fb{font-size:.88rem; border-radius:6px; padding:8px 11px; overflow-wrap:anywhere}
 .hint, .callout{overflow-wrap:anywhere}
 .fb.ok{background:var(--good-bg); color:var(--good)}
@@ -602,7 +603,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <div class="ctl"><label for="gb-o">Oxygen volume <output id="gb-oo"></output></label><input type="range" id="gb-o" min="0" max="300" step="5" value="150"></div>
       <div class="ctl"><span class="lab">Examples from the notes</span><div class="chips" id="gb-picks"></div></div>
       <div class="btnrow"><button class="btn primary" id="gb-next">Spark, then cool to r.t.p.</button><button class="btn" id="gb-all">Show all stages</button><button class="btn" id="gb-reset">Start again</button></div>
-      <p class="hint" style="margin:0">Simplifications: all volumes at r.t.p.; gases behave ideally; the water formed condenses to a liquid whose volume is negligible; NaOH(aq) absorbs all the CO<sub>2</sub>: 2NaOH + CO<sub>2</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O.</p>
+      <p class="hint" style="margin:0">Simplifications: all volumes at r.t.p.; gases behave ideally; the water formed condenses to a liquid whose volume is negligible (ignore the small amount of water vapour and dissolved CO<sub>2</sub>); NaOH(aq) absorbs all the CO<sub>2</sub>: 2NaOH + CO<sub>2</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O.</p>
     </div>
     <div class="stack">
       <div id="gb-warn" class="fb no" hidden></div>
@@ -689,7 +690,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Practice · <span class="nc">6(b), 6(c), 6(e), 6(g)</span></span>
     <h2>Worked-example generator</h2>
-    <p>Questions are generated at random with Data Booklet values. Give the final answer to the number of significant figures in the least precise data (usually 3), or to the number asked for. Keep the unrounded values between steps; round only at the end. An answer within one unit of the last significant figure is accepted.</p>
+    <p>Questions are generated at random with Data Booklet values. Give the final answer to the number of significant figures in the least precise data (usually 3), or to the number asked for. Keep the unrounded values between steps; round only at the end. The molar volumes 24 and 22.7 dm³ mol⁻¹ are treated as exact here, so gas answers keep 3 s.f. An answer within one unit of the last significant figure is accepted.</p>
   </div>
   <div class="stack">
     <div class="tabs" role="tablist" id="gn-tabs">
@@ -795,7 +796,7 @@ const XT = /*@tok*/function(text){
   let t = String(text).replace(/<[^>]+>/g, " ").replace(/_\{([^}]*)\}/g, "$1").replace(/\^\{([^}]*)\}/g, "^$1").replace(/\*\*/g, "").replace(/\\"/g, '"');
   const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", SUB = "₀₁₂₃₄₅₆₇₈₉";
   t = t.replace(/(\d+(?:\.\d+)?)\s*[×x*]\s*10\s*\^?\(?\s*([⁻−–-]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+|\d+)\)?/g, (m, a, s, e) => " " + String(Number(a + "e" + (s ? "-" : "") + [...e].map(c => SUP.indexOf(c) >= 0 ? SUP.indexOf(c) : c).join(""))) + " ");
-  t = t.replace(/[₀-₉]/g, c => SUB.indexOf(c)).replace(/[⁰-⁹]/g, c => SUP.indexOf(c)).replace(/[⁻−–]/g, "-").replace(/⁺/g, "+").replace(/·/g, ".").replace(/\u00a0/g, " ");
+  t = t.replace(/[₀-₉]/g, c => SUB.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => SUP.indexOf(c)).replace(/[⁻−–]/g, "-").replace(/⁺/g, "+").replace(/·/g, ".").replace(/\u00a0/g, " ");
   const TRIV = new Set(["6.02", "8.31", "22.7", "12", "44", "18", "16", "1", "2", "24", "100", "1000", "273", "10", "23", "101325", "85.7", "14.3", "6.02e+23"]);
   const nums = new Set(), forms = new Set();
   for (const m of t.matchAll(/(?<![A-Za-z0-9.^])(\d+(?:\.\d+)?(?:e[-+]?\d+)?)(?![A-Za-z])/g)) {
@@ -806,17 +807,21 @@ const XT = /*@tok*/function(text){
   return { nums: [...nums], forms: [...forms] };
 }/*@/tok*/;
 const XH = s => { let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-const XS = /*@xs*/"|1ie3mjp;|;1ylhenp,e3fkmh,1hwdh0v|;qj48rd,xqjs9n|;7kvkm4,9jk82h|;18pgw86,d4x2zh|lyxy9n;4lhe2f,bx92n7,b240d2,1stkqgg|;uohun0,9ptkwg,swul2n,ou0p0x,jg0t3r|;|;cbg907|;1u6xmbp,5tpkvr,c65kmx|6yt1s5,19h3ec5,14lxurx,n5mfjj;|1ie3mjp;1twy0mq,1fuu7bv,1g28ibt,1haqjob,11pur1y|;|80kzxg;byoscc|;15lsc9j,yv3bn5|1lfel3o,1bvh0j4,1bpiofy,5s10cc,80kzxg,1j6kke0;dby8y8,8wbwp1,5x4xn0,1vt3faa|80kzxg;xqjs9n,pww4tf,bhhfxa|;c3gxww|t507cj;xgh12p,1s3tq5z,7yh0lh,1b7yg2j|14lxurx,1bvh0j4,5s10cc;|;wsa76l,c65kmx|c6t0wn;|t507cj,qn0mlt;|n5mfjj;2h19o,dlxun7,1i6d2pu|13nl5i7,c6tuxp;e3fkmh,1ylhenp,1hwdh0v,in6iir,ef8ndx|13nl5i7,1524ako,15w33nl;dl6ot1,xqjs9n,16ouf8h,16eutji,drhpkp,qj48rd|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;ui3pn6,en7b14,bx92n7,9jk82h,zacz7d,13ror5f|13nl5i7,t507cj,lyxy9n;1dg5008,11mr0o2,iyunbm,172immx,8g3wys,53i06g,1psq0e0,18pgw86|13nl5i7,t507cj;b240d2,bx92n7,4lhe2f,1stkqgg,130z2kk|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;1trw6mg,fxetu,1wvevrp,1mx0wlw,uohun0,13f5l72,vywipa,ou0p0x,jg0t3r,i33ym4,1iabmvj,1f2nf4l,ckxvlj,7orgjr,1355zi3|13nl5i7,t507cj,1e5i7qu;|13nl5i7,14s7udo;cbg907,ez4p9w,rzpq2s,1m09l42,12y0eew,txqapw,147ccp1|13nl5i7,t507cj,aam0pk;1u6xmbp,13wnsak,1x08gc6,lkkj6c,1yn65p1,10xppuv,cgn5fj,iyco7z,lru3f1,18pzw73,1lvs3j9,as4eo3|13nl5i7,t507cj;|n5mfjj;osljwn,ha8r27,5u9ap5,cixdqf,l9ndkl,iyco7z,1twy0mq,i33ym4|13nl5i7,t507cj;115vjo0,19igmnp|13nl5i7,80kzxg;8jo1lp,6mwyd4,byoscc,hjs144,1298tua|13nl5i7,1c3t3g4,16np6de;15lsc9j,7gvrg1,vgx6k1,1m53388,191zhk1,1asik3x,1pvirsx,ha8r27,xzovfr,ch8a15,v1qw0e,1twj3ik,zmk1s|13nl5i7,1j6kke0,80kzxg,t507cj;tpcd96,16d6w40,ez4p9w,8wbwp1,pqic6e,1ey3m0y,5x4xn0,1vt3faa,1np6n7c,1gewk7s,7par8h|13nl5i7,80kzxg;pww4tf,bhhfxa,rb10ed,fe63gx,kk3rw5,ol0xs7,c78oc6,12vll62,1barcq4|13nl5i7,t507cj;c3gxww,1c1x95g|13nl5i7,t507cj,16q528h;1b7yg2j,sldyha,17h5avw,1l0d7tj,xgh12p,13mb4ys,1s3tq5z,7yh0lh,i7mcsb,smy4vn,wmi7zs,tpcd96,16d6w40,f4dzki,1x3hfk5,o5qmdo,ce7i72,m24o37,tpfir5,ba5xx7|13nl5i7,t507cj,80kzxg,lak834;|13nl5i7;wsa76l,1wguot5,1icts2l,1b7yg2j,1689bi7,c3gxww,1koxs26,1w0yvs1,j8c9wy,1goqcl4,161hd0t,4utpvg,1hip5o1,13mluaj|13nl5i7,8pp71r,11fi0yh,1iw21mw,4dyqb9,r5qfak,jemogy,t507cj,17k3vbe,16g5gji,3jzx8c,1bjtw26,lmutq5,1j6kke0,lak834,takgwg,nhnyue,1524ako,n7od5f,15w33nl,4gkp7m,lyxy9n,15w695k,80kzxg,ia9g3e,16q528h,14s7udo,1dzkl7t,1rrbbga,1dpkziu,17a49mf,1527g2n,1bk68zv,64izr9;6mwyd4,13wnsak,12jwpmu,11zucqx,1nn4bxt|;|;|;17z66mq,80uytz|;|aam0pk;1601qy7,ng2ok2,1uj24w7|r7lhcv,d2kg74;13dbusk,dba8m1|;1t3kc5f,upcfqj,1t2w21u,1axscvb,v4cl0r|t507cj;dby8y8,1cdlrkx|1q7q141,lak834;c65kmx|1wkw8u2,1sfwsyc,n5mfjj;|;|1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|;dby8y8|1n0vxdk,1atuw4q,m9ja7x;ezvv42,14if239|;vywipa|;ai4sz4,mc49s6,c3gxww|v0kzy1;11zxi8w,1mwv20l,1rvecr8,jh8dpd,1r1fjob,epw9f3,o9v4u7,gfcr2o,8k3sbq,dzxloz|1wpeq5w,6yt1s5,10e33fe,wdvr8f,m9ja7x;n632v3,10lb7og,ng2ok2,11zxi8w,1qrdycu,m24o37|;e5x215,ai4sz4,11zxi8w,fjwk0q,xgh12p|rpz36f,1unxm9q,lak834,piqjq8,1rrjmq,oajk7m,61wjwp,okj5wl,wdvr8f;11zxi8w,xgh12p,132oz7n|m53ag3,19fv8o6,1xfpc6f,wdvr8f,vzlbo8,45gtlf;wmi7zs,199g3m4,11zxi8w,xqgmro,mc49s6,c65kmx|cb6eaf,c6t0wn;|;|n5mfjj;|13nl5i7,5ohijj;15xjd92,35fwq3,ezxcms,e5yjjv,dcmst7,83io35,1mh7ucx,376863,14hgiuo,14rg4jn|13nl5i7;17z66mq,80uytz,m24o37,13dvipr,17dzrf2|13nl5i7;1pvirsx|13nl5i7,15w695k;1nn4bxt,1a01tul,1601qy7,m24o37,1r1vjpo,i05rja,1qwz8ef,ng2ok2,1l80c1u,1uj24w7,xqgmro,7gvrg1,tbef9o,18ufni2|13nl5i7,t9nebp,d2kg74,1gcrcbt,1ot74tt;8jo1lp,6mwyd4,13dbusk,11zucqx,1fhjibg,sysf9x,e7wssg,ni9x6q,3k3be9,ckxvlj,vec6pq,dba8m1|13nl5i7,1c3t3g4,16np6de,l6vdav,29x8f7;upcfqj,1u6xmbp,1t2w21u,y0g8gn,1t3kc5f,tkjfv4,xgh12p,wmi7zs,1axscvb,tgl7d3,1iqp8o1,1mx0wlw,tpcd96,16d6w40,1iucq1l|13nl5i7,tsx5d,t507cj,14q3ihr;13wnsak,1nn4bxt,8lwllo,1cdlrkx,1rv33ws,kb4qhq,dby8y8,bqz2im,s3qzq2,1eq3rzw,6bo2jy|13nl5i7,1e6ghrr,1q7q141,lak834;1nn4bxt,9xt4tk,6mwyd4,nof41o,62ulh7,8t44zw|13nl5i7,1wkw8u2,1sfwsyc;|n5mfjj;|13nl5i7,1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ydhyh5,80kzxg,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|13nl5i7,1mvvzd6,10e33fe,9qf3im,7ff4nd,1wpeq5w,6yt1s5,wdvr8f,m9ja7x,kwuwx6;j2ricc,1u1f9j9,2ne8lq,flut9b,1dlntyq,1t3h6ng,5np34z,c65kmx,1hsord0,dby8y8,1uta9q0,j0aif9,jq0esq|13nl5i7,e7fc40,vmobf6,1m8l06,8pp71r;ezvv42,13wnsak,1ftgpaw,1i8uthe,uol04z,y0g8gn,y14ik8,mosi76,qq27uj,j07ull,6gx5u8|13nl5i7,6yt1s5,19h3ec5,14lxurx,takgwg;1rbbxzg,vywipa|13nl5i7,3mtiwa,80kzxg,8pp71r,lak834,l8b0wx,16np6de;mc49s6,1twy0mq,o5qmdo,ce7i72,s2vrzq,vka61c,16k0f0g,ai4sz4,rzpq2s,18j5e0o,c3gxww,11zxi8w|13nl5i7,1h1w145,1524ako,15w33nl;o9v4u7,gfcr2o,jh8dpd,npvxg9,1diw155,15rbbhj,mc49s6,11zxi8w,1ejia6i,10jdqhs,tpcd96,16d6w40,15ohg61,1vs51rb,1yxu1hl,1oof9j|13nl5i7,v0kzy1,takgwg;m24o37,1qrdycu,1tpsg1c,19gnh4m,11zxi8w,1dptfzb,1b12gf9,ng2ok2,xqgmro,o5qmdo,ce7i72,1yas3j6,1kpj2ds,1co7eve,xzrejo,13wnsak,7gvrg1,12nlc1v,1hkes51,1h1vy17,n632v3,rfka8r|13nl5i7,cyi3m5,6yt1s5,19h3ec5,wdvr8f,1wz2yan,takgwg,9ymigj;xgh12p,fjwk0q,dqo5cg,pt9dia,11zxi8w,1dt84z0,1ighgx6,ai4sz4,winomm,k0n5p4,m2361t,1nn4bxt,5oz85m,nyciym,1ncvk1f,e5x215,1oez4ta|13nl5i7,1rrjmq,oajk7m,1unxm9q,lak834;xgh12p,11zxi8w,9hdm4c,6kecku,s1er3c,1814i9u,3wq79n,ccnef9,zczxgq,bepqcw|13nl5i7,19fv8o6,133isma,vzlbo8;1ftl1w,i33ym4,z605az,199g3m4,x6hfdq,wmi7zs,xqgmro,o5qmdo,ce7i72,owfaj7,1um9byl,mc49s6,1ejia6i,10jdqhs|13nl5i7,4pugno,8o1l2m,cb6eaf,1g85nn0,1wz2yan,1ysqse5,1hvir75;1icts2l,vywipa|uiqw8r,1ujx72x,1bvh0j4,m9ja7x,wdvr8f;vywipa|16np6de,80kzxg,8pp71r,1wz2yan"/*@/xs*/;
+const XS = /*@xs*/"uei8y1,13dvipr,s1er3c,1814i9u,129bzc9,1t8d9jh,16cim0f,1kzb12f,1mj7fuy,cs7f6s,1jp8r5l,jugbqi,1fssq9s,uf47a0,m018vc,mc49s6,1orn5n1,q3xpp7,sr6l46,mso5hr|13nl5i7,16nua82,wdvr8f,1mjk6g3,11fevgi,1l4hs8t;mc49s6,1ar7oog,1ooewf0,u8rnhq,11zxi8w,1mur8m9,1j3kphf,ai4sz4,1amzkdb,2p86yt,zf2j13,i33ym4,gzfno7,c8s1zf|13nl5i7,14jepbj,lak834,133isma,vzlbo8,45gtlf,4kb5es;11zxi8w,10lb7og,gw7hxa,s53ndg,124zi6z,pgquw1,624vad,xqgmro,e7wssg|13nl5i7,lak834,4borjx;w5i1ne,13sjz76,19cq7q2,o5qmdo,ce7i72,10lb7og,gw7hxa,3ve0bn,dpy000,x4xy7u,1moz547,7qs7n1,1k62atv,1s5z15y,dl6ot1,56rw6v,2i598t,3zept0,1i3vzv4|13nl5i7,i0587t,lak834,13xkr76,ewgbbv,wdvr8f,1tqr7rs,3re4pg;|1ie3mjp;|;1ylhenp,e3fkmh,1hwdh0v|;qj48rd,xqjs9n|;7kvkm4,9jk82h|;18pgw86,d4x2zh|lyxy9n;4lhe2f,bx92n7,b240d2,1stkqgg|;uohun0,9ptkwg,swul2n,ou0p0x,jg0t3r|;|;cbg907|;1u6xmbp,5tpkvr,c65kmx|6yt1s5,19h3ec5,14lxurx,n5mfjj;|1ie3mjp;1twy0mq,1fuu7bv,1g28ibt,1haqjob,11pur1y|;|80kzxg;14if239,13dvipr,e617dj|;15lsc9j,yv3bn5|1lfel3o,1bvh0j4,1bpiofy,5s10cc,80kzxg,1j6kke0;dby8y8,8wbwp1,5x4xn0,1vt3faa|80kzxg;xqjs9n,pww4tf,bhhfxa|;c3gxww|t507cj;xgh12p,1s3tq5z,7yh0lh,1b7yg2j|14lxurx,1bvh0j4,5s10cc;|;wsa76l,c65kmx|c6t0wn;|t507cj,qn0mlt;|n5mfjj;2h19o,dlxun7,1i6d2pu|13nl5i7,c6tuxp;e3fkmh,1ylhenp,1hwdh0v,in6iir,ef8ndx|13nl5i7,1524ako,15w33nl;dl6ot1,xqjs9n,16ouf8h,ebdrgo,drhpkp,qj48rd,dh4rt5,15uvm5k,eldd5n|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;ui3pn6,en7b14,bx92n7,9jk82h,zacz7d,13ror5f|13nl5i7,t507cj,lyxy9n;1dg5008,11mr0o2,iyunbm,172immx,8g3wys,53i06g,1psq0e0,18pgw86,5t6we5,237te7,dh4rt5,rritax,8ox4vz|13nl5i7,t507cj;b240d2,bx92n7,4lhe2f,1stkqgg,130z2kk|13nl5i7,1524ako,11q2r92,15w33nl,11g35k3;1trw6mg,fxetu,1wvevrp,1mx0wlw,uohun0,13f5l72,vywipa,5t6we5,237te7,w3igaw,13p56w1,ou0p0x,jg0t3r,i33ym4,1iabmvj,1f2nf4l,ckxvlj,8mcb02,b7bnsx,7orgjr,1355zi3|13nl5i7,t507cj,1e5i7qu;|13nl5i7,14s7udo;cbg907,ez4p9w,rzpq2s,1m09l42,12y0eew,txqapw,147ccp1,16yjex9,5t6we5,237te7,fn9unc,u7pwev|13nl5i7,t507cj,aam0pk;1u6xmbp,13wnsak,1x08gc6,lkkj6c,1yn65p1,10xppuv,cgn5fj,iyco7z,lru3f1,18pzw73,1lvs3j9,as4eo3|13nl5i7,t507cj;|n5mfjj;osljwn,ha8r27,5u9ap5,cixdqf,l9ndkl,iyco7z,1twy0mq,i33ym4,5t6we5,237te7,1a0vk2h,ix2rp1|13nl5i7,t507cj;115vjo0,19igmnp|13nl5i7,80kzxg;14if239,13dvipr,pcxsu2,6wwk23,e617dj,11pur1y|13nl5i7,1cdsp53,3mtiwa;15lsc9j,7gvrg1,vgx6k1,1m53388,191zhk1,1asik3x,1pvirsx,ha8r27,xzovfr,ch8a15,v1qw0e,1twj3ik,zmk1s|13nl5i7,1j6kke0,80kzxg,t507cj;tpcd96,16d6w40,ez4p9w,8wbwp1,pqic6e,1ey3m0y,5x4xn0,1vt3faa,1np6n7c,1gewk7s,7par8h,5t6we5,237te7,fn9unc,1f837px,5rdjdo|13nl5i7,80kzxg;pww4tf,bhhfxa,rb10ed,fe63gx,kk3rw5,ol0xs7,c78oc6,12vll62,1barcq4,5t6we5,237te7,irzn0q,12llzh3,1c4q5t1,bheafb|13nl5i7,t507cj;c3gxww,y6whr1,1c1x95g|13nl5i7,t507cj,16q528h;1b7yg2j,sldyha,17h5avw,1l0d7tj,xgh12p,13mb4ys,1s3tq5z,7yh0lh,i7mcsb,smy4vn,wmi7zs,tpcd96,16d6w40,f4dzki,1x3hfk5,o5qmdo,ce7i72,m24o37,tpfir5,ba5xx7|13nl5i7,t507cj,80kzxg,lak834;|13nl5i7;wsa76l,1wguot5,1icts2l,1b7yg2j,1689bi7,c3gxww,1koxs26,1w0yvs1,j8c9wy,1goqcl4,161hd0t,4utpvg,1hip5o1,13mluaj|13nl5i7,8pp71r,11fi0yh,1iw21mw,4dyqb9,r5qfak,jemogy,t507cj,17k3vbe,16g5gji,3jzx8c,1bjtw26,lmutq5,1j6kke0,lak834,takgwg,nhnyue,1524ako,n7od5f,15w33nl,4gkp7m,lyxy9n,15w695k,80kzxg,ia9g3e,16q528h,14s7udo,1dzkl7t,1rrbbga,1dpkziu,17a49mf,1527g2n,1bk68zv,64izr9;gbcjp9,17hrmkw,enbs1g,1yyv4xm,144010p,1rd77da,je3jb7,15fsob7,1i6d2pu,dlxun7,bqz2im,bop6nd,ezvv42,t6u6rm,e4bgzk,8exj70,c80u0r,17l1dwj|13nl5i7,u7vif6,q21ynm,3i2aga,2z4cyh,z738b2,1g3hksc,12kxnqz,7kjjqr,ebdpr0,1hq6y2w,fhnbnc,tos35u,1c3t3g4,1y9hfm1,3ptink;6mwyd4,13wnsak,12jwpmu,11zucqx,1nn4bxt|;|;|;17z66mq,80uytz|;|aam0pk;1601qy7,ng2ok2,1uj24w7|r7lhcv,d2kg74;13dbusk,dba8m1|;1t3kc5f,upcfqj,1t2w21u,1axscvb,v4cl0r|t507cj;dby8y8,1cdlrkx|1q7q141,lak834;c65kmx|1wkw8u2,1sfwsyc,n5mfjj;|;|1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|;dby8y8|1n0vxdk,1atuw4q,m9ja7x;ezvv42,14if239|;vywipa|;ai4sz4,mc49s6,c3gxww|v0kzy1;11zxi8w,1mwv20l,1rvecr8,jh8dpd,1r1fjob,epw9f3,o9v4u7,gfcr2o,8k3sbq,dzxloz|1wpeq5w,6yt1s5,10e33fe,wdvr8f,m9ja7x;n632v3,10lb7og,ng2ok2,11zxi8w,1qrdycu,m24o37|;e5x215,ai4sz4,11zxi8w,fjwk0q,xgh12p|rpz36f,1unxm9q,lak834,piqjq8,1rrjmq,oajk7m,61wjwp,okj5wl,wdvr8f;11zxi8w,xgh12p,132oz7n|m53ag3,19fv8o6,1xfpc6f,wdvr8f,vzlbo8,45gtlf;wmi7zs,199g3m4,11zxi8w,xqgmro,mc49s6,c65kmx|cb6eaf,c6t0wn;|;|n5mfjj;|13nl5i7,5ohijj;15xjd92,35fwq3,ezxcms,e5yjjv,dcmst7,83io35,1mh7ucx,376863,14hgiuo,14rg4jn|13nl5i7;17z66mq,80uytz,m24o37,13dvipr,17dzrf2|13nl5i7;1pvirsx|13nl5i7,15w695k;1nn4bxt,1a01tul,1601qy7,m24o37,1r1vjpo,i05rja,1qwz8ef,ng2ok2,1l80c1u,p9l37g,1sfymux,1uj24w7,xqgmro,7gvrg1,tbef9o,18ufni2|13nl5i7,t9nebp,d2kg74,1gcrcbt,1ot74tt;8jo1lp,6mwyd4,13dbusk,11zucqx,1fhjibg,sysf9x,e7wssg,ni9x6q,3k3be9,ckxvlj,vec6pq,dba8m1|13nl5i7,1c3t3g4,16np6de,l6vdav,29x8f7;upcfqj,1u6xmbp,1t2w21u,y0g8gn,1t3kc5f,tkjfv4,xgh12p,wmi7zs,1axscvb,tgl7d3,1iqp8o1,1mx0wlw,tpcd96,16d6w40,1iucq1l,16qbvn1,5t6we5,237te7,w3igaw|13nl5i7,tsx5d,t507cj,14q3ihr;13wnsak,1nn4bxt,8lwllo,1cdlrkx,1rv33ws,kb4qhq,dby8y8,bqz2im,s3qzq2,1eq3rzw,6bo2jy|13nl5i7,1e6ghrr,1q7q141,lak834;1nn4bxt,9xt4tk,6mwyd4,nof41o,62ulh7,8t44zw|13nl5i7,1wkw8u2,1sfwsyc;|n5mfjj;|13nl5i7,1bvh0j4,iceiqk,hhx2y4,m9ja7x,wdvr8f,ydhyh5,80kzxg,ob2ae2,twt7o5,14lxurx,124pxpw,1k0lfpc,1uhs6gk;|13nl5i7,1mvvzd6,10e33fe,9qf3im,7ff4nd,1wpeq5w,6yt1s5,wdvr8f,m9ja7x,kwuwx6;j2ricc,1u1f9j9,2ne8lq,flut9b,1dlntyq,1t3h6ng,5np34z,c65kmx,1hsord0,dby8y8,1uta9q0,j0aif9,jq0esq|13nl5i7,e7fc40,vmobf6,1m8l06,8pp71r;ezvv42,13wnsak,1ftgpaw,1i8uthe,uol04z,y0g8gn,y14ik8,mosi76,1pois5a,p3vyd0,1pej6gb,pxurfx,qq27uj,j07ull,6gx5u8|13nl5i7,6yt1s5,19h3ec5,14lxurx,takgwg,t507cj;1icts2l,vywipa|13nl5i7,1ujx72x,1bvh0j4,m9ja7x,wdvr8f,80kzxg,8pp71r,l8b0wx,lak834,16np6de,4ummu2;mc49s6,1twy0mq,o5qmdo,ce7i72,s2vrzq,vka61c,16k0f0g,ai4sz4,rzpq2s,18j5e0o,c3gxww,11zxi8w|13nl5i7,1h1w145,1524ako,15w33nl;o9v4u7,gfcr2o,jh8dpd,npvxg9,1diw155,15rbbhj,mc49s6,11zxi8w,1ejia6i,10jdqhs,tpcd96,16d6w40,15ohg61,1vs51rb,1yxu1hl,1oof9j|13nl5i7,v0kzy1,takgwg;m24o37,1qrdycu,1tpsg1c,19gnh4m,11zxi8w,1dptfzb,1b12gf9,ng2ok2,xqgmro,o5qmdo,ce7i72,1yas3j6,1kpj2ds,1co7eve,xzrejo,13wnsak,7gvrg1,12nlc1v,1hkes51,1h1vy17,n632v3,rfka8r|13nl5i7,cyi3m5,6yt1s5,19h3ec5,wdvr8f,1wz2yan,takgwg,9ymigj;xgh12p,fjwk0q,dqo5cg,pt9dia,11zxi8w,1dt84z0,1ighgx6,ai4sz4,winomm,k0n5p4,m2361t,1nn4bxt,5oz85m,nyciym,1ncvk1f,e5x215,1oez4ta|13nl5i7,1rrjmq,oajk7m,1unxm9q,lak834;xgh12p,11zxi8w,9hdm4c,6kecku,s1er3c,1814i9u,3wq79n,ccnef9,zczxgq,bepqcw|13nl5i7,19fv8o6,133isma,vzlbo8;1ftl1w,i33ym4,z605az,199g3m4,x6hfdq,wmi7zs,xqgmro,o5qmdo,ce7i72,owfaj7,1um9byl,mc49s6,1ejia6i,10jdqhs|13nl5i7,4pugno,8o1l2m,cb6eaf,1g85nn0,1wz2yan,1ysqse5,1hvir75;1hiak9,6mwyd4,dv9fzz,smy4vn,1hsukon,c3gxww,ai4sz4,e606hh,13sjz76|13nl5i7,wzrrc9,lbmm1l,ggqznt,32r4o7,11fevgi,lak834,xyda7b,takgwg,jemin5;byoscc,ai4sz4,11zxi8w,mkgp9s,xgh12p|oajk7m,piqjq8,1vohtor;1icts2l,vywipa|uiqw8r,1ujx72x,1bvh0j4,m9ja7x,wdvr8f;vywipa|16np6de,80kzxg,8pp71r,1wz2yan;14if239,13dvipr,e617dj,11pur1y|1cdsp53,3mtiwa"/*@/xs*/;
 const XC = XS.split(";").filter(Boolean).map(c => { const [a, b] = c.split("|"); return [new Set(a.split(",")), new Set((b || "").split(","))]; });
-const XK = /*@xk*/"lu0exb,1b3bd1o,1eb5td2,1in5tfp,1yuvia,utrm1h,gzu4y4,16gkizt"/*@/xk*/;
+const XK = /*@xk*/"lu0exb,1b3bd1o,1eb5td2,1in5tfp,1yuvia,utrm1h,gzu4y4,16gkizt,3icq1c"/*@/xk*/;
 const XKS = new Set(XK.split(",").filter(Boolean));
 let XOFF = false;
 /*@t1*/
 const kn = x => x == null || x === "" ? "" : String(+(+x).toPrecision(6));
 const keyHit = k => !XOFF && XKS.has(XH(k));
+function pctSig(text){
+  const m = [...String(text).matchAll(/(\d+(?:\.\d+)?) % ([A-Z][a-z]?)\b/g)];
+  return m.length < 2 ? "" : "pct/" + m.map(x => x[2] + ":" + kn(x[1])).sort().join(",");
+}
 function qKeys(q){
   const g = q.given || {}, f = g.f || "";
-  return [`${q.type}/${q.sub || ""}/${f}`, `${q.type}/${q.sub || ""}/${f}/${kn(g.m != null ? g.m : g.c)}/${kn(g.Vcm3 != null ? g.Vcm3 : g.N)}`];
+  return [pctSig(q.text), `${q.type}/${q.sub || ""}/${f}`, `${q.type}/${q.sub || ""}/${f}/${kn(g.m != null ? g.m : g.c)}/${kn(g.Vcm3 != null ? g.Vcm3 : g.N)}`];
 }
 function screened(text){
   if (XOFF || !XC.length) return false;
@@ -870,7 +875,7 @@ const d2 = x => x.toFixed(2);
 /* ---------- answer parsing: one parser for every answer box (S5, S6) ---------- */
 const NUMMSG = "Enter a number, for example 0.180, 2.40 or 6.02e23 (or 6.02 x 10^23).";
 const COUNT_NOUNS = ["molecules", "molecule", "atoms", "atom", "ions", "ion", "particles", "particle", "entities", "formula units"];
-// canonical key of a unit: mol dm⁻³, mol dm-3, mol/dm3 and mol per dm³ all give the same key
+// canonical key of a unit: mol dm⁻³, mol dm minus 3, mol/dm3 and mol per dm³ all give the same key
 function ukey(u){
   const t = String(u).toLowerCase().replace(/[−–]/g, "-").replace(/[{}]/g, "").replace(/\bper\b/g, "/").replace(/\bpercent\b/g, "%").replace(/[·.]/g, " ")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => [...m].map(c => c === "⁻" ? "-" : SUPD.indexOf(c)).join("")).replace(/\^/g, "").replace(/\bmoles?\b/g, "mol");
@@ -894,7 +899,7 @@ function parseAnswer(s, unit, o){
   const sm = rest.match(/^\s*(?:[eE]\s*([-+]?\d+)|[x×*]\s*10\s*(?:\^\s*)?\(?\s*([-+]?\d+|[-⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*\)?)/);
   if (sm){
     const e = sm[1] !== undefined ? sm[1] : sm[2];
-    exp = /[⁰-⁹]/.test(e) ? (/^[-⁻]/.test(e) ? -1 : 1) * +[...e].filter(c => c !== "⁻" && c !== "-").map(c => SUPD.indexOf(c)).join("") : +e;
+    exp = /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e) ? (/^[-⁻]/.test(e) ? -1 : 1) * +[...e].filter(c => c !== "⁻" && c !== "-").map(c => SUPD.indexOf(c)).join("") : +e;
     rest = rest.slice(sm[0].length);
   }
   if (/^\s*[\d.,]/.test(rest)) return { err: "Enter one number with no spaces or stray characters inside it, for example 0.418." };
@@ -1730,7 +1735,7 @@ function fpGen(kind){
       const mrShown = String(Math.round(M));
       if (molecular(emp, +mrShown).f !== molF) continue;
       q = { kind: "comp", f, name, els, pct: pct.map(x => fx(x, 3)), mr: mrShown, empF, molF,
-        text: `A compound contains ${els.map((e, i) => `${fx(pct[i], 3)} % ${e}`).join(", ")} by mass. Its relative molecular mass is ${mrShown}. Find its empirical and molecular formulae.` };
+        text: `A compound contains ${els.map((e, i) => `${fx(pct[i], 3)} % ${e}`).join(", ")} by mass, and its M<sub>r</sub> is ${mrShown}. Deduce its empirical and molecular formulae.` };
     } else {
       const m = r3(rnd(0.150, 0.600)), n = m / M;
       const mco2 = r3(n * p.el.C * 44.0), mh2o = r3(n * p.el.H / 2 * 18.0);
@@ -1750,7 +1755,7 @@ function fpGen(kind){
       Object.assign(q, { kind: "comb", f, name, m, mco2, mh2o, Mr, empF, molF,
         text: `${fx(m, 3)} g of a compound containing carbon and hydrogen, and possibly oxygen, burns completely in excess oxygen to give ${fx(mco2, 3)} g of CO₂ and ${fx(mh2o, 3)} g of H₂O. ${mrTxt}. Find its empirical and molecular formulae.` });
     }
-    if (screened(q.text)) continue;
+    if (screened(q.text) || keyHit(pctSig(q.text))) continue;
     return q;
   }
 }
@@ -1994,7 +1999,7 @@ function gbWork(){
     `CO₂ formed = ${fmtV(b.after1)} − ${fmtV(b.after2)} = ${fmtV(b.CO2)} cm³.`,
     `C<sub>x</sub>H<sub>y</sub> + (x + y/4)O₂ → xCO₂ + (y/2)H₂O. (At the same temperature and pressure, volume ratio = mole ratio.) ${q.V} cm³ C<sub>x</sub>H<sub>y</sub> gives ${q.V}x cm³ CO₂: ${q.V}x = ${fmtV(b.CO2)}, so <b>x = ${x}</b>.`,
     `O₂ used = ${q.O} − ${fmtV(b.after2)} = ${fmtV(b.need)} cm³ = ${q.V}(x + y/4), so x + y/4 = ${fmtV(b.need)} / ${q.V} = ${fmtV(b.need / q.V)}; y/4 = ${fmtV(b.need / q.V)} − ${x} = ${fmtV(y / 4)}, so <b>y = ${y}</b>.`,
-    `The hydrocarbon is <b>${fU(q.f)}</b>. Check with the contraction on cooling: ${fmtV(b.before)} − ${fmtV(b.after1)} = ${fmtV(b.contraction)} cm³ = ${q.V}(1 + y/4) = ${q.V} × ${fmtV(1 + y / 4)} ✓`
+    `The hydrocarbon is <b>${fU(q.f)}</b>. Check by working forwards: ${fU(q.f)} + ${fmtV(x + y / 4)}O₂ → ${x}CO₂ + ${fmtV(y / 2)}H₂O. ${q.V} cm³ uses ${q.V} × ${fmtV(x + y / 4)} = ${fmtV(b.need)} cm³ of O₂ and forms ${q.V} × ${x} = ${fmtV(b.CO2)} cm³ of CO₂, leaving ${q.O} − ${fmtV(b.need)} = ${fmtV(b.O2left)} cm³ of O₂. After cooling: ${fmtV(b.CO2)} + ${fmtV(b.O2left)} = ${fmtV(b.after1)} cm³; after NaOH(aq): ${fmtV(b.after2)} cm³ ✓`
   ];
   $("gb-work").innerHTML = W.map(w => `<li>${H(w)}</li>`).join(""); $("gb-work").hidden = false;
   GB.solved = true; gbRender();
@@ -2527,7 +2532,7 @@ function genPart(sub){
   const [f, name] = pick(MOLS), M = mrOf(f), p = parseF(f), at = Object.values(p.el).reduce((a, b) => a + b, 0);
   if (sub === "one"){
     const m1 = M / L_AV;
-    return Q_({ type: "part", sub, text: `Calculate the mass, in g, of one molecule of ${name}, ${fU(f)}.`, label: "mass / g", unit: "g", answer: m1, given: { f },
+    return Q_({ type: "part", sub, text: `Find the mass, in g, of a single ${name} molecule (${fU(f)}).`, label: "mass / g", unit: "g", answer: m1, given: { f },
       hints: [[M * L_AV, "Divide by L, do not multiply: one molecule is a tiny fraction of a mole."]],
       work: [`${mrLine(f)}: one mole, 6.02 × 10²³ molecules, has a mass of ${M.toFixed(1)} g.`, `Mass of one molecule = <i>M</i> / <i>L</i> = ${M.toFixed(1)} / (6.02 × 10²³) = <b>${sci(m1, 3)} g</b>`] });
   }
@@ -2583,7 +2588,7 @@ function genEmp(sub){
       `÷ smallest: ${emp.ratio.map(r => fx(r, 3)).join(" : ")}${emp.mult > 1 ? `; ${RULE[emp.mult]}: ${emp.ratio.map(r => fx(r * emp.mult, 3)).join(" : ")}` : ""} → ${emp.ints.join(" : ")}`,
       `Empirical formula = <b>${fU(emp.f)}</b>${sub === "mol" ? ` (empirical formula mass ${emp.empM.toFixed(1)})` : ""}`];
     if (sub === "mol") W.push(`${Mr} / ${emp.empM.toFixed(1)} = ${fx(Mr / emp.empM, 3)} ≈ ${molecular(emp, Mr).kr}, so the molecular formula is <b>${fU(ansF)}</b>`);
-    return Q_({ type: "emp", sub, fmt: "formula", text: `A compound contains ${els.map((e, i) => `${fx(pct[i], 3)} % ${e}`).join(", ")} by mass.${sub === "mol" ? ` Its relative molecular mass is ${Mr}.` : ""} Find its ${ask} formula.`,
+    return Q_({ type: "emp", sub, fmt: "formula", text: `A compound contains ${els.map((e, i) => `${fx(pct[i], 3)} % ${e}`).join(", ")} by mass${sub === "mol" ? `, and its M<sub>r</sub> is ${Mr}` : ""}. Deduce its ${ask} formula.`,
       label: `${ask} formula`, unit: "", answer: ansF, given: { els, pct: pct.map(x => +fx(x, 3)), Mr: sub === "mol" ? Mr : null }, name, work: W });
   }
 }
@@ -2629,7 +2634,12 @@ function genLim(sub){
     if (sub === "excess") W.splice(2, 1); else W.splice(3);   // the excess working does not need the product line
     if (sub === "yield") W.push(`Percentage yield = (actual / theoretical) × 100 = (${g3(q.act)} / ${num(mP, 3)}) × 100 = <b>${num(q.answer, 3)} %</b>`);
     if (sub === "product") W[2] = W[2].replace(`${num(mP, 3)} g`, `<b>${num(mP, 3)} g</b>`);
-    return Q_({ type: "lim", sub, text: text + q.ask, label: q.label, unit: q.unit, answer: q.answer, hints: q.hints, given: { id, mA, mB, pj, act: q.act || null }, work: W });
+    // slip re-solve: the same displayed masses with other data (the masses shown depend on A_r, so a replay would draw different ones)
+    const reslv = () => {
+      const r2 = limiting(eq, mA / mrOf(A), mB / mrOf(B)), mP2 = r2.after[eq.r.length + pj] * mrOf(P), ex2 = 1 - r2.lim;
+      return sub === "product" ? mP2 : sub === "excess" ? r2.after[ex2] * mrOf(spOf(eq, ex2)) : q.act / mP2 * 100;
+    };
+    return Q_({ type: "lim", sub, text: text + q.ask, label: q.label, unit: q.unit, answer: q.answer, hints: q.hints, given: { id, mA, mB, pj, act: q.act || null }, work: W, reslv });
   }
 }
 function genGas(sub){
@@ -2760,13 +2770,14 @@ function mergeSlips(raw, ans, sf){
   for (const r of raw){
     if (!isFinite(r.v) || r.v === 0 || within(r.v, ans, sf) || within(rsf(r.v, sf), ans, sf)) continue;   // a slip the marking window accepts cannot be told apart
     const hit = out.find(o => Math.abs(o.v / r.v - 1) < 0.01);
-    if (hit){ if (!hit.cl.includes(r.clause)) hit.cl.push(r.clause); } else out.push({ v: r.v, cl: [r.clause] });
+    if (hit){ if (!hit.cl.includes(r.clause)) hit.cl.push(r.clause); hit.vs.push(r.v); } else out.push({ v: r.v, vs: [r.v], cl: [r.clause] });
   }
-  return out.map(o => ({ v: o.v, msg: slipMsg(o.cl) }));
+  return out.map(o => ({ v: o.v, vs: o.vs, msg: slipMsg(o.cl) }));
 }
 function slipsFor(fn, sub, q, rec){
   const raw = [];
   for (const sl of SLIPSET){
+    if (q.reslv){ const undo = sl.on(); let v = NaN; try { v = q.reslv(); } finally { undo(); } raw.push({ v, clause: sl.clause }); continue; }
     const undo = sl.on(), orig = Math.random;
     let k = 0, over = false, q2 = null;
     Math.random = () => k < rec.length ? rec[k++] : (over = true, orig());
@@ -2844,7 +2855,7 @@ function gnGrade(q, s){
 const CLOSE_BAND = 0.01;
 function gradeValue(v, q){
   if (within(v, q.answer, q.sf)) return { ok: true, scored: true };
-  for (const s of q.slips || []) if (within(v, s.v, q.sf)) return { ok: false, scored: true, kind: "data", msg: s.msg };
+  for (const s of q.slips || []) if ((s.vs || [s.v]).some(x => within(v, x, q.sf))) return { ok: false, scored: true, kind: "data", msg: s.msg };
   const near = (x, tol = 0.012) => x !== 0 && isFinite(x) && Math.abs(v / x - 1) < tol;
   if (near(q.answer, CLOSE_BAND)) return { ok: false, scored: true, kind: "close", msg: `Close: round to ${q.sf} significant figures, as the data are given to ${q.sf} s.f.` };
   for (const [w, m] of q.hints || []) if (near(w)) return { ok: false, scored: true, kind: "hint", msg: m };

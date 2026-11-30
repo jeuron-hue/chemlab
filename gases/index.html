@@ -13,8 +13,9 @@
   --bg:#F7F8F6; --surface:#FFFFFF; --surface-2:#F7F8F6; --ink:#1E2A33; --ink-2:#5B6B75; --muted:#5B6B75;
   --grid:#E9EDEF; --axis:#7A8A94; --line:#DDE3E6; --accent:#1F6F8B; --accent-ink:#FFFFFF; --accent-soft:#E3EEF2;
   --s1:#1F6F8B; --s1-wash:rgba(31,111,139,.20); --s2:#7B4B94; --s2-wash:rgba(123,75,148,.18); --s3:#5B6B75; --ref:#7A8A94;
-  --c1:#1F6F8B; --c2:#7B4B94; --c3:#5B6B75; --c4:#1E2A33; --c5:#5FA9C2; --c6:#B58BCB;
-  --good:#2E7D4F; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
+  --c1:#1F6F8B; --c2:#7B4B94; --c3:#5B6B75; --c4:#1E2A33; --c5:#5FA9C2; --c6:#B58BCB; --c5t:#26738F; --c6t:#845AA0;
+  --tag-bg:#EDE6F2; --tag-ink:#6E3F87;
+  --good:#2A7347; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
   --shadow:none;
   --serif:var(--sans);
   --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -25,7 +26,8 @@
     --bg:#182026; --surface:#222C33; --surface-2:#182026; --ink:#E8EDF0; --ink-2:#9BAAB3; --muted:#9BAAB3;
     --grid:#2B363E; --axis:#6E7D87; --line:#34414A; --accent:#66BAD6; --accent-ink:#0E1B1F; --accent-soft:#1E3A45;
     --s1:#66BAD6; --s1-wash:rgba(102,186,214,.28); --s2:#C49AD8; --s2-wash:rgba(196,154,216,.26); --s3:#9BAAB3; --ref:#6E7D87;
-    --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5;
+    --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5; --c5t:#5BB0CE; --c6t:#B58BCB;
+    --tag-bg:#3B3045; --tag-ink:#D6B6E6;
     --good:#5BBF85; --good-bg:#1B2F24; --bad:#E57373; --bad-bg:#3A2327; --warn-bg:#33291A; --warn:#E0A84A;
     --shadow:none;
   }
@@ -35,7 +37,8 @@
   --bg:#182026; --surface:#222C33; --surface-2:#182026; --ink:#E8EDF0; --ink-2:#9BAAB3; --muted:#9BAAB3;
   --grid:#2B363E; --axis:#6E7D87; --line:#34414A; --accent:#66BAD6; --accent-ink:#0E1B1F; --accent-soft:#1E3A45;
   --s1:#66BAD6; --s1-wash:rgba(102,186,214,.28); --s2:#C49AD8; --s2-wash:rgba(196,154,216,.26); --s3:#9BAAB3; --ref:#6E7D87;
-  --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5;
+  --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5; --c5t:#5BB0CE; --c6t:#B58BCB;
+    --tag-bg:#3B3045; --tag-ink:#D6B6E6;
   --good:#5BBF85; --good-bg:#1B2F24; --bad:#E57373; --bad-bg:#3A2327; --warn-bg:#33291A; --warn:#E0A84A;
   --shadow:none;
 }
@@ -79,9 +82,9 @@ section.lab:last-of-type{border-bottom:0}
 .controls{display:flex; flex-direction:column; gap:14px}
 .ctl label, .ctl .lab{display:flex; justify-content:space-between; gap:8px; font-size:.86rem; color:var(--ink-2); font-weight:500}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; text-align:right}
-input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:22px}
+input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:24px}
 .hint{font-size:.78rem; color:var(--muted)}
-.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
+.switch{display:flex; align-items:center; gap:10px; min-height:24px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
 .switch input{appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
 .switch input::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:2px; background:#fff; transition:transform .15s}
 .switch input:checked{background:var(--accent)}
@@ -133,7 +136,7 @@ svg .axis{stroke:var(--axis); stroke-width:1}
 .stat.calc{box-shadow:inset 3px 0 0 var(--accent)}
 .notes{margin:0; padding-left:18px; color:var(--ink-2); font-size:.9rem; display:flex; flex-direction:column; gap:5px; max-width:78ch}
 .callout{font-size:.84rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:8px 11px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
+.beyond{display:inline-block; font-size:.7rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--tag-ink); background:var(--tag-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
 .eq{font-variant-numeric:tabular-nums}
 .pill{display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:none; padding:1px 7px; border-radius:3px; background:var(--accent-soft); color:var(--accent); vertical-align:1px}
 .pill.held{background:var(--surface-2); color:var(--muted)}
@@ -176,7 +179,7 @@ table.data tfoot td{font-weight:600; border-bottom:0}
 
 /* real gases */
 .chips{display:flex; flex-wrap:wrap; gap:6px}
-.chip{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:4px; padding:3px 10px 3px 8px; font-size:.84rem; cursor:pointer; background:var(--surface); color:var(--ink-2); position:relative; user-select:none}
+.chip{display:inline-flex; align-items:center; gap:6px; min-height:28px; border:1px solid var(--line); border-radius:4px; padding:3px 10px 3px 8px; font-size:.84rem; cursor:pointer; background:var(--surface); color:var(--ink-2); position:relative; user-select:none}
 .chip input{position:absolute; opacity:0; pointer-events:none}
 .chip .sw{width:10px; height:10px; border-radius:50%; flex:none; opacity:.35}
 .chip:has(input:checked){border-color:var(--ink-2); color:var(--ink); font-weight:500}
@@ -247,7 +250,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -259,7 +262,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -337,7 +340,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Simulation · 9476 3(a), 3(c)</span>
     <h2>Particle box and the gas laws</h2>
-    <p>An ideal gas in a cylinder with a movable piston. Pick a law: the held quantities stay fixed while you vary one, and the page solves <i>pV</i> = <i>nRT</i> for the last. Average kinetic energy ∝ <i>T</i>, so the particles move faster as <i>T</i> rises (speed ∝ √<i>T</i>).</p>
+    <p>An ideal gas in a cylinder with a movable piston. Pick a law: the held quantities stay fixed while you vary one, and the page solves <i>pV</i> = <i>nRT</i> (the general gas equation) for the last. Average kinetic energy ∝ <i>T</i>, so the particles move faster as <i>T</i> rises (speed ∝ √<i>T</i>).</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -435,7 +438,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <article class="panel card">
       <h3>Why the deviations grow</h3>
       <ul>
-        <li>At <b>very high pressure</b> the particles are pushed close together. Their own volume is no longer negligible compared with the volume of the container, so the gas takes up more space than an ideal gas would: <i>pV</i>/<i>RT</i> &gt; 1.</li>
+        <li>At <b>very high pressure</b> the particles are pushed close together. They now take up a significant fraction of the space in the container, so the gas occupies more volume than an ideal gas would: <i>pV</i>/<i>RT</i> &gt; 1.</li>
         <li>At <b>very low temperature</b> the particles move more slowly. Their kinetic energy is no longer large compared with the intermolecular forces of attraction, which pull on a particle as it approaches a wall. Collisions with the walls are less frequent and less forceful, so <i>p</i> is lower than ideal: <i>pV</i>/<i>RT</i> &lt; 1. Cool it enough and the gas condenses.</li>
         <li>At moderate pressures attractions usually win first (the dip below 1). At higher pressures particle volume takes over (the rise above 1).</li>
         <li>So a gas approaches ideal behaviour at <b>low pressure</b> and <b>high temperature</b>: particles far apart and moving fast.</li>
@@ -444,7 +447,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <article class="panel card">
       <h3>Which gases are most nearly ideal</h3>
       <ul>
-        <li><b>He and H<sub>2</sub></b> are closest to ideal. They have very few electrons, so small electron clouds that are hard to polarise and only very weak id-id attractions; the particles are also small. At 300 K their attractions are so weak that particle volume wins at every pressure.</li>
+        <li><b>He and H<sub>2</sub></b> stay close to ideal over the widest range of conditions. They have very few electrons, so small electron clouds that are hard to polarise and only very weak id-id attractions; the particles are also small. At 300 K their attractions are so weak that particle volume wins at every pressure. At moderate pressure, nitrogen at 313 K is closer to ideal still.</li>
         <li><b>NH<sub>3</sub></b> deviates most at moderate pressure: its molecules are polar and hydrogen bond to one another (on top of pd-pd and id-id), the strongest attractions here.</li>
         <li><b>CO<sub>2</sub></b> is non-polar, but it has a large electron cloud (22 electrons), so its id-id attractions are strong and the dip below 1 is deep.</li>
         <li>N<sub>2</sub> and CH<sub>4</sub> lie in between.</li>
@@ -456,7 +459,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <p><i>V</i><sub>m</sub> is the molar volume. The term <i>a</i>/<i>V</i><sub>m</sub><sup>2</sup> corrects for intermolecular attractions and <i>b</i> for the volume of the particles themselves. The page solves this equation for <i>V</i><sub>m</sub> (gas root) at each point and plots <i>pV</i><sub>m</sub>/<i>RT</i>. Below a gas's critical temperature, <i>T</i><sub>c</sub>, pressure alone can liquefy it; the gas curve then stops at the pressure where the model predicts condensation (equal-area rule) instead of showing the liquid.</p>
       <div class="tblwrap" style="margin-top:10px"><table class="data" id="rg-table"></table></div>
       <p class="hint">The van der Waals model is simple: it gets the shape right but overestimates condensation pressures (for example NH<sub>3</sub> at 300 K: about 3.0 MPa in the model, about 1.1 MPa in reality). The figures in the notes (Part 2) use a more accurate equation of state, so values differ slightly.</p>
-      <p class="hint">Literature constants. <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> = 0.0831 dm<sup>3</sup> bar K<sup>−1</sup> mol<sup>−1</sup>.</p>
+      <p class="hint">Literature values (not in the Data Booklet): the constants <i>a</i> and <i>b</i> and the real <i>T</i><sub>c</sub>. <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> is the Data Booklet value, which is 0.0831 dm<sup>3</sup> bar K<sup>−1</sup> mol<sup>−1</sup> in the units used here.</p>
     </article>
   </div>
 </section>
@@ -466,7 +469,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Mixer · 9476 3(d)</span>
     <h2>Dalton's Law of partial pressures</h2>
-    <p>In a mixture of gases that do not react, each gas exerts the pressure it would exert if it alone filled the container, <i>p</i><sub>i</sub> = <i>n</i><sub>i</sub><i>RT</i>/<i>V</i>. The total pressure is the sum: <i>p</i><sub>total</sub> = <i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> + … Dividing, <i>p</i><sub>i</sub>/<i>p</i><sub>total</sub> = <i>n</i><sub>i</sub>/<i>n</i><sub>total</sub> = <i>x</i><sub>i</sub>, the mole fraction, so <i>p</i><sub>i</sub> = <i>x</i><sub>i</sub> × <i>p</i><sub>total</sub>.</p>
+    <p>In a mixture of ideal gases that do not react, each gas behaves as if the others were not there: it exerts the pressure it would exert if it alone filled the container, <i>p</i><sub>i</sub> = <i>n</i><sub>i</sub><i>RT</i>/<i>V</i>. The total pressure is the sum: <i>p</i><sub>total</sub> = <i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> + … Dividing, <i>p</i><sub>i</sub>/<i>p</i><sub>total</sub> = <i>n</i><sub>i</sub>/<i>n</i><sub>total</sub> = <i>x</i><sub>i</sub>, the mole fraction, so <i>p</i><sub>i</sub> = <i>x</i><sub>i</sub> × <i>p</i><sub>total</sub>.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -484,7 +487,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div class="btnrow"><button class="btn" id="d-add">Add a gas</button></div>
         <div><span class="hint">Presets:</span>
           <div class="btnrow" style="margin-top:6px"><button class="btn" id="d-air">Dry air, 1 mol (real composition, includes CO<sub>2</sub>)</button><button class="btn" id="d-dive">Dive cylinder (three gases)</button></div>
-          <p class="hint" style="margin:6px 0 0">Dry air by moles: N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 %, Ar 0.93 %, CO<sub>2</sub> 0.04 % (approximate). The notes round this to N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 %, Ar 1.0 % and ignore CO<sub>2</sub>.</p></div>
+          <p class="hint" style="margin:6px 0 0">Dry air by moles: N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 %, Ar 0.93 %, CO<sub>2</sub> 0.04 % (approximate). The notes give N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 % and Ar 1.0 % (argon rounded up so that they add to 100 %) and ignore CO<sub>2</sub>.</p></div>
         <div id="d-err" class="err" hidden></div>
       </div>
       <div id="d-water" class="controls" hidden>
@@ -517,7 +520,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Practice · 9476 3(c), 3(d)</span>
     <h2>Calculations with <i>pV</i> = <i>nRT</i></h2>
-    <p>Questions are generated at random. Use <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> and Data Booklet <i>A</i><sub>r</sub> values. Answers within 1 % are accepted (within 0.5 for <i>M</i><sub>r</sub>).</p>
+    <p>Questions are generated at random. Take <i>R</i> as 8.31 J K<sup>−1</sup> mol<sup>−1</sup> and the Data Booklet <i>A</i><sub>r</sub> values. Answers within 1 % are accepted (for <i>M</i><sub>r</sub>, within 0.5 or 1 %, whichever is larger). A unit is optional; if you type one, use the unit the question asks for.</p>
   </div>
   <div class="stack">
     <div class="tabs" role="tablist" id="mr-tabs">
@@ -555,7 +558,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 3 The Gaseous State</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 18/10/26</span></div>
+  <span class="ls-updated">Last updated 30/11/26</span></div>
 </footer>
 
 <script>
@@ -789,9 +792,9 @@ function pbRead(){
     notes = ["Raise <i>T</i> and the particles move faster, so they hit the walls harder and more often. For <i>p</i> to stay the same, the gas must expand.",
       "<i>V</i> is proportional to <i>T</i> in kelvin, not to <i>θ</i> in °C. Plotted against °C, the line extrapolates to <i>V</i> = 0 at −273&nbsp;°C, which is 0&nbsp;K (absolute zero). A real gas liquefies long before that."];
   } else {
-    law = `<b>Avogadro's law.</b> At constant <i>p</i> and <i>T</i>, <i>V</i> ∝ <i>n</i>. Equal volumes of all gases at the same <i>T</i> and <i>p</i> contain equal numbers of particles. Here <i>V</i>/<i>n</i> = <i>RT</i>/<i>p</i> = ${num(R * PB.T / PB.p, 3)} dm<sup>3</sup> mol<sup>−1</sup>, the molar volume.`;
+    law = `<b>Avogadro's law.</b> At constant <i>p</i> and <i>T</i>, <i>V</i> ∝ <i>n</i>. Equal volumes of any ideal gas at the same <i>T</i> and <i>p</i> contain equal numbers of particles. Here <i>V</i>/<i>n</i> = <i>RT</i>/<i>p</i> = ${num(R * PB.T / PB.p, 3)} dm<sup>3</sup> mol<sup>−1</sup>, the molar volume.`;
     notes = ["More particles means more wall collisions each second. For <i>p</i> to stay the same, the volume must grow in proportion.",
-      "The molar volume does not depend on which gas it is: 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p. and 24 dm<sup>3</sup> mol<sup>−1</sup> at r.t.p."];
+      "Under the same conditions the molar volume is the same for any ideal gas: 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p., 24 dm<sup>3</sup> mol<sup>−1</sup> at r.t.p."];
   }
   $("pb-law").innerHTML = law;
   $("pb-notes").innerHTML = notes.map(s => `<li>${s}</li>`).join("");
@@ -1015,9 +1018,9 @@ const RG = [
   { id: "He", f: "He", h: "He", a: 0.0346, b: 0.0238, c: "--c3" },
   { id: "H2", f: "H_{2}", h: "H<sub>2</sub>", a: 0.2476, b: 0.02661, c: "--c1" },
   { id: "N2", f: "N_{2}", h: "N<sub>2</sub>", a: 1.370, b: 0.0387, c: "--c4" },
-  { id: "CH4", f: "CH_{4}", h: "CH<sub>4</sub>", a: 2.283, b: 0.04278, c: "--c5" },
+  { id: "CH4", f: "CH_{4}", h: "CH<sub>4</sub>", a: 2.283, b: 0.04278, c: "--c5", t: "--c5t" },
   { id: "CO2", f: "CO_{2}", h: "CO<sub>2</sub>", a: 3.640, b: 0.04267, c: "--c2" },
-  { id: "NH3", f: "NH_{3}", h: "NH<sub>3</sub>", a: 4.225, b: 0.0371, c: "--c6" }
+  { id: "NH3", f: "NH_{3}", h: "NH<sub>3</sub>", a: 4.225, b: 0.0371, c: "--c6", t: "--c6t" }
 ];
 const RV = { T: 450, sel: new Set(RG.map(g => g.id)), aOn: true, bOn: true, pmax: 100, pcmp: 5 };
 function vdwP(V, T, a, b){ return RB * T / (V - b) - a / (V * V); }
@@ -1123,7 +1126,7 @@ function drawReal(){
   const inner = ends.filter(e => e.inner).sort((a, b) => a.y - b.y);
   for (let i = 1; i < inner.length; i++) for (let j = 0; j < i; j++)
     if (Math.abs(inner[i].x - inner[j].x) < 34 && Math.abs(inner[i].y - inner[j].y) < 12) inner[i].y = inner[j].y + 12;
-  ends.forEach(e => T(top, e.x, e.y, e.c.g.f, { "font-size": 11.5, class: "halo", style: `fill:${cssVar(e.c.g.c)};font-weight:600` }));
+  ends.forEach(e => T(top, e.x, e.y, e.c.g.f, { "font-size": 11.5, class: "halo", style: `fill:${cssVar(e.c.g.t || e.c.g.c)};font-weight:600` }));
   // "ideal gas" label on the dashed Z = 1 line, as far right as possible, clear of every curve
   const cpx = curves.map(c => c.pts.map(([p, z]) => [X(p), Y(z)]));
   const lw = 52, lh = 12, xr = X(RV.pmax) - 4, yl = Y(1);
@@ -1156,18 +1159,18 @@ function drawReal(){
   $("rg-sub").innerHTML = `at ${RV.T} K` + (!RV.aOn || !RV.bOn ? ` · ${!RV.aOn && !RV.bOn ? "both effects off: ideal" : !RV.aOn ? "attractions off (<i>a</i> = 0)" : "particle volume off (<i>b</i> = 0)"}` : "");
   $("rg-legend").innerHTML = `<span><i class="key dash" style="border-color:${ref}"></i><span>ideal gas, <i>pV</i>/<i>RT</i> = 1</span></span>` +
     curves.map(c => `<span><i class="key" style="border-color:${cssVar(c.g.c)};border-top-style:${DASHG[c.g.c] ? "dashed" : "solid"}"></i><span>${c.g.h}</span></span>`).join("") +
-    (curves.some(c => c.end) ? `<span><i class="key ring" style="border-color:${ink2}"></i><span>gas curve stops (see note)</span></span>` : "");
+    (curves.some(c => c.end) ? `<span><i class="key ring" style="border-color:${ink2}"></i><span><span class="beyond">Enrichment</span>gas curve stops (see note)</span></span>` : "");
   // notes
   const notes = [];
   curves.forEach(c => {
     if (c.end === "liquid"){
       const rs = realSat(c.g.id, RV.T);
-      notes.push(`<b>${c.g.h}</b>: ${RV.T} K is below its critical temperature in this model (${Math.round(tcOf(c.g.a, c.g.b))} K), so the gas would condense at about ${fmtP(c.pEnd)} (real ${c.g.h}: ${rs ? "about " + fmtP(rs) : "above its real critical temperature, so it would not condense"}). The curve stops there; to the right the substance is a liquid.`);
+      notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: ${RV.T} K is below its critical temperature in this model (${Math.round(tcOf(c.g.a, c.g.b))} K), so the gas would condense at about ${fmtP(c.pEnd)} (real ${c.g.h}, literature: ${rs ? "about " + fmtP(rs) : "above its real critical temperature, so it would not condense"}). The curve stops there; to the right the substance is a liquid.`);
     }
-    if (c.end === "none") notes.push(`<b>${c.g.h}</b>: with particle volume switched off, nothing resists compression. Above about ${fmtP(c.pEnd)} the model has no gas solution at all, so the curve stops.`);
+    if (c.end === "none") notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: with particle volume switched off, nothing resists compression. Above about ${fmtP(c.pEnd)} the model has no gas solution at all, so the curve stops.`);
   });
-  if (curves.some(c => c.end === "liquid")) notes.push(`<span class="hint">Real gases condense at lower pressures than this simple model predicts (real values in brackets, from a standard vapour-pressure correlation). The figures in the notes (Part 2) use a more accurate equation of state, so values differ slightly.</span>`);
-  if (!notes.length) notes.push(!RV.aOn && !RV.bOn ? "Both corrections are off: every gas is ideal and <i>pV</i>/<i>RT</i> = 1 exactly." :
+  if (curves.some(c => c.end === "liquid")) notes.push(`<span class="hint">Real gases condense at lower pressures than this simple model predicts (real values in brackets are literature values, from a standard vapour-pressure correlation). The figures in the notes (Part 2) use a more accurate equation of state, so values differ slightly.</span>`);
+  if (!notes.length) notes.push(!curves.length ? "No gas is selected. Tick a gas above to draw its curve." : !RV.aOn && !RV.bOn ? "Both corrections are off: every gas is ideal and <i>pV</i>/<i>RT</i> = 1 exactly." :
     !RV.aOn ? "Attractions off: only particle volume acts, and it always pushes <i>pV</i>/<i>RT</i> above 1." :
     !RV.bOn ? "Particle volume off: only attractions act, and they always pull <i>pV</i>/<i>RT</i> below 1." :
     "Every curve starts at 1: as <i>p</i> → 0 all gases become ideal. Hover or tap the graph to read values.");
@@ -1237,7 +1240,7 @@ function bindReal(){
   $("rg-b").onchange = e => { RV.bOn = e.target.checked; drawReal(); };
   document.querySelectorAll('input[name="rg-range"]').forEach(r => r.onchange = e => { RV.pmax = +e.target.value; drawReal(); });
   $("rb-p").oninput = e => { RV.pcmp = +e.target.value; drawBars(); };
-  $("rg-table").innerHTML = `<thead><tr><th>Gas</th><th><i>a</i> / dm<sup>6</sup> bar mol<sup>−2</sup></th><th><i>b</i> / dm<sup>3</sup> mol<sup>−1</sup></th><th><i>T</i><sub>c</sub> in this model / K</th><th>real <i>T</i><sub>c</sub> / K</th></tr></thead><tbody>` +
+  $("rg-table").innerHTML = `<thead><tr><th>Gas</th><th><i>a</i> / dm<sup>6</sup> bar mol<sup>−2</sup></th><th><i>b</i> / dm<sup>3</sup> mol<sup>−1</sup></th><th><i>T</i><sub>c</sub> in this model / K</th><th>real <i>T</i><sub>c</sub> / K (literature)</th></tr></thead><tbody>` +
     RG.map(g => `<tr><td>${g.h}</td><td>${g.a}</td><td>${g.b}</td><td>${Math.round(tcOf(g.a, g.b))}</td><td>${Math.round(REALC[g.id].Tc)}</td></tr>`).join("") + "</tbody>";
   onResize($("rg-wrap"), drawReal);
 }
@@ -1463,17 +1466,17 @@ const HINT = {
   none: "Check your working step by step: the units (SI), the temperature in kelvin and how you rearranged the equation. Show working gives every step."
 };
 const PINNED = new Set(["d224"]);   // a named data slip (S20) is shown although it is under 3 % from the answer, because the window rejects it
-/* ----- tutorial exclusion by construction (S10): hashes only, built from the tutorial question files ----- */
-/*RH*/const RH = { items: [], keys: [] };/*/RH*/
+/* ----- exclusion by construction (S10): hashes only ----- */
+/*RH*/const RH = {"items":[["14r25e0n","btebbp1q","q4houce4","1yo4ex9f","610c8ly2","17gdsaxv","1v207uy1","3dx3f36f","1rkl43l1","hlt54m15","62gwsj19","1k6axrym","amc4oi12","1oj4x2o1","1oqzru7j","1q0oqwmp"],["1qxj4h61","c12ekmh6","szzcs012","1v207uy1","4mmhtx1l","pl6lmtk3","1uk83cfr","uz78vgxn","de3nej7a","v4p0ro11","nbyzxcz0","1kup4zlj","vbfv9v1o","e5skh7bs","1bplcxma","1q0oqwmp","8pnh3a1x","n1vnuc12","1j4ltyb1","rt4faw5f","1dvrw431","q57u091c","xeg29gbu","h05a7311","qeq6xmak","1gprekk1","j3p9tmgx","8ojrqxpn"],["4mmhtx1l","610c8ly2"],["1o6ayjfz","l4jcq01w","ga3ofgsb"],["62gwsj19","dnwftg18","ih4v6zq4","66c4ivrl"],["wuycaw1j","yqkwiq5d","hv6yqv1c","1egtpwa1","beffve15","u010l6hi","1qf2pxt5","y21whp1o","1c4gvm1n"],["1v207uy1","qv9rjb5b","16pywoku","17u00chb","1rtbqezz","yqkwiq5d","hv6yqv1c","u010l6hi","1egtpwa1","beffve15","1qf2pxt5","n1vnuc12","169l8ba1","2r3w3j1w","1f9y6ce8","17rxny21","1o6ayjfz","l4jcq01w","ga3ofgsb","4mmhtx1l","610c8ly2","m016v718","1wlhnozt","rt4faw5f","if3i0y4o","eaefyc17","zha2g31n","l24nhc1o"],["1ros4t4k","zam1kz1e"],["1ltp2baz","1bplcxma","1uau5vw1"],["dp8qos1b","7bss8tqf"],["txj5qq1x","169gi1r1"],["qv0ux1ed","1hfpweh1"],["1e4tejqx","1i7thz5q"],["gy09t114","5ti2cvp9"],["1rg2h411","1cwsy69c","lsiqhupr","1xdphsqw","1aiztug1","1xbk75n4"],["1ros4t4k","1bplcxma","zam1kz1e","1d6ukwjd"],["1w8p3m0f","1vv7hz69","16d5lyu8","847riwvw","1oylkzu1","1xdphsqw","11k4df1f"],["1uau5vw1","1bplcxma","1ltp2baz","1oiqqgu1"],["dp8qos1b","svwj11l5","o047kp19","1oylkzu1","uqfq8a1i","1jc9ua11","7bss8tqf","10cwckzo","19levs7s","2t12262c","vf89n11r","udc2xw1o","zfmtbx13"],["1osy0ri1","svlv8v1q","1vk6bicn","1oylkzu1","1eyx1w6j","1wykaym1"],["80aknk14","qfwid0dj","1oqzru7j","1txxb8bh","19levs7s"],["169gi1r1","14xccz41","txj5qq1x","1txxb8bh","1oylkzu1","5ixrn71v","f3p7pi4s"],["co724ne2","l5a0x912"],["56l0aarb","wnljxp88","nb167cqv","o1sn1kqa","1u792r71"],["qv0ux1ed","1hfpweh1","1ros4t4k","1ykt84ky","1oylkzu1","1eyx1w6j","1b60b6rv","3h3ud81w"],["1e4tejqx","1i7thz5q","5mzr3uz0","1rrf67p1","1oylkzu1","1tiimmq5","1bplcxma"],["l5a0x912","1wwaw891"],["1vva39y1","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"],["56pn2516","1v207uy1","1j343s4b","1xt3f6o1","93m2xn1a","sh0rfalv","cltkfycu","1i7thz5q","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","co724ne2","1rg2h411","1cwsy69c","1aiztug1","1xbk75n4","1xdphsqw","14dbol71","10cwckzo","19levs7s","2t12262c","vf89n11r","1vk6bicn","1osy0ri1","1sas0led","1wwaw891","1oylkzu1","11k4df1f","847riwvw","o047kp19","1jc9ua11","svlv8v1q","1wykaym1","f3p7pi4s","1b60b6rv","1ykt84ky","3h3ud81w","1bplcxma","1rrf67p1","xl7eqo13","17gdsaxv","eaefyc17","nh0awd1q","idva941v","1u792r71","1lo1oij5"],["1qxj4h61","k4dreo1v","13xm8e13","1tjo2nr4","ygfi8t1t","1mhrehm1","7th8cysd","155tuavg","txycmy85","1y2cna81","1483uxon","1vmslihh","w1h7ju18","j4jckr1u","16lstmac","hls3ng4u","hhpnzv39","1g916pzw","if3i0y4o"],["48jbxfnk","1bot6lbq","1yr7q7cp","yyqccq19","dp00jm36"],["y0fj731q","ga3ofgsb","10y493yj"],["1727q43f","nacs2p1x"],["6kcusyrf","14r25e0n","12cr59wx"],["12blu9w1","14ux5bv8","pxrmlj1v","1vkgd281","vqh08o1b","1gcclkiz"],["uz78vgxn","1xtyvtg1","c0xsnc1k"],["vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1tzzn1h1","d74ced12","1oea2p2l"],["15o4vwk1","n1vnuc12"],["juutbyph","1727q43f","ikn0a91g","zgulcnnt","qpva2c1e","1depnkv2","nacs2p1x","eo86rt1u"],["6kcusyrf","jccnatwx","1ajwb351","14r25e0n","1iau90w1","1bvc0ygh","qdmqkl1y","19levs7s","1l845cnx","12cr59wx"],["1q0oqwmp","svwj11l5","ifl95s1o","1oylkzu1","uqfq8a1i"],["80aknk14","1wa4amae","nh0awd1q","j83x7t1l","izqiuh10","16nreuw1","1hi1esz1"],["ws4y1o12","1f7eu701","1cfcmep1"],["z7zowl1k","12xrk5wb","njqeap1q","pk7xkokc","mm7th9g2"],["80aknk14","1522u551","mnmwwv1p","q7wnpe1h","1c0wr3rm","1gcclkiz"],["yiu3ci8e","17lfebs1"],["vqh08o1b","1gcclkiz","pxrmlj1v","143nh0o1","1ry9f5p9","c0xsnc1k"],["uz78vgxn","1rrf67p1","1ycaqbpq","1bubd7iw","ycu88zb3","80aknk14","1swsfkhl","rdbp55k9","1fqowp7u"],["1xtyvtg1","c764ncae","20t3071h","1t2p9ht1","12e39fw1","1hjpmnv1","mnmwwv1p"],["c0xsnc1k","814pmi5h"],["1how9s91","m4gb10pk","ygfi8t1t","1v207uy1","xl7eqo13","1i0eysw1","svtlgueo","1k0gu408","rwj6oh3j","31x3lt13","1s0lxayk","9pmi7w13","dp00jm36","1oi1wgu1","12gksa9u","otv5ixw2","7mjb8012","d74ced12","1oea2p2l","1ax6b0z1","n1vnuc12","qpva2c1e","ifl95s1o","1depnkv2","1oylkzu1","uqfq8a1i","mnmwwv1p","q7wnpe1h","hv6yqv1c","1uk83cfr","vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1yyfb8ll","1hvvhrm1","wba8thng"],["l5a0x912","co724ne2"],["1vn1xc91","1xdphsqw","iy4a263d","1pitirr1","1jv9wlp1","78dhp0rz","268c6p1s","uduvv91n","161gcty1","6742e11f","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","7qyjfuqw","y5n6qp1b","co724ne2","safxniuh","jq36x9d9","3o0e4m1y","1jqw05a1","n864b4n8","n1vnuc12","dp00jm36","l2998y1x","1aahpul1","beffve15","4mmhtx1l","1rkl43l1","19cq6nb7","1nzb8d21","hlltzerx","1rg2h411","1cwsy69c","mh83354k","x8phjm11","1ljaug4k","xlotie16","zl5ojy1q","1aiztug1","1xbk75n4","10cwckzo","19levs7s","2t12262c","vf89n11r","1bcohcb1","17yfske1","v8zl4n8c","1fwce5p1","1wzqvnk1","zxoy0j1g","1vk6bicn","1drzedr1","1osy0ri1","1sas0led","rbi6pf1c","1wwaw891","1fu3h501","tnx9fw1e","1i7thz5q","1oylkzu1","hx9zzlsg","847riwvw","19btmia1","11k4df1f","5rmz9gdm","o047kp19","186d11gt","1jc9ua11","f6s7hu17","svlv8v1q","1wykaym1","plaph01h","1ptqiegz","f3p7pi4s","1qf2qza1","1eseny2x","1j5al6ce","1iwzc8n9","yrj8j49q","sybaqgyz","1b60b6rv","1ykt84ky","3h3ud81w","1ros4t4k","5hvw6z18","1rrf67p1","1urd4cp1","1bplcxma","1d6ukwjd","1oqzru7j","1q0oqwmp","1u792r71","5kc376hh","v9zz42s3","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"]],"keys":["342uxq15","1ai192us","1leyma41"]};/*/RH*/
 function h53(s, seed = 7){ let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++){ const ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).slice(0, 8); }
-const COMMON = new Set(["1","2","3","4","5","6","7","8","9","273","293","298","831","227","24","602","101325","1013","12","16","14","355","399","321","10"]);
+const COMMON = new Set(["1","2","3","4","5","6","7","8","9","273","293","298","831","227","24","602","101325","1013","12","16","14","355","399","321","10","101","325"]);
 function digitRun(raw){ return raw.replace(/[^0-9]/g, "").replace(/^0+/, "").replace(/0+$/, ""); }
 function dataTokens(plain){
   const out = new Set();
   for (const m of plain.matchAll(/(?<![\w.^])(\d+(?:\.\d+)?)(?:\s*[×x]\s*10\^(-?\d+))?/g)){
     const d = digitRun(m[1]);
     if (!d || COMMON.has(d)) continue;
-    if (d.length >= 3 || (d.length >= 2 && m[1].includes("."))) out.add(h53(d));
+    if (d.length >= 3) out.add(h53(d));
   }
   return out;
 }
@@ -1554,7 +1557,7 @@ function genDens(){
   const cands = [g];
   for (const o of shuffle(DGAS)){ if (cands.length === 4) break; if (cands.every(x => Math.abs(mrOf(x.el) - mrOf(o.el)) >= 2)) cands.push(o); }
   const options = shuffle(cands), correct = options.indexOf(g);
-  const text = `A gas has a density of ${gv(rho)} g dm<sup>−3</sup> ${cond}. Calculate its relative molecular mass, <i>M</i><sub>r</sub>, and suggest its identity from: ${options.map(o => o.f).join(", ")}.`;
+  const text = `The density of a certain gas is ${gv(rho)} g dm<sup>−3</sup> ${cond}. Find its relative molecular mass, <i>M</i><sub>r</sub>, and pick its identity from: ${options.map(o => o.f).join(", ")}.`;
   const work = [
     `${ASIDE_SI} Consider 1.00 dm<sup>3</sup> of the gas: its mass is ${gv(rho)} g. <i>V</i> = 1.00 dm<sup>3</sup> = 1.00 × 10<sup>−3</sup> m<sup>3</sup>; ${P.conv}; ${Tt.conv}.`,
     `<i>n</i> = <i>pV</i>/<i>RT</i> = (${P.sub} × 1.00 × 10<sup>−3</sup>) / (8.31 × ${Tt.K}) = ${sci(n, 3)} mol`,
@@ -1679,11 +1682,11 @@ function genDal(sub){
     const ans = (ask === "A" ? pA : pt) / 1e3;
     const text = `A ${Vv.txt} vessel contains ${gv(nA)} mol of ${A.name} and ${gv(nB)} mol of ${B.name} at ${Tt.txt}. Calculate ${ask === "A" ? `the partial pressure of ${A.name}` : "the total pressure"}, in kPa.`;
     const work = [`${ASIDE_SI} ${Vv.conv}; ${Tt.conv}.`];
-    if (ask === "A") work.push(`Each gas behaves as if it were alone in the vessel, so <i>p</i>(${A.f}) = <i>n</i>(${A.f})<i>RT</i>/<i>V</i> = (${gv(nA)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(pA, 3)} Pa`);
+    if (ask === "A") work.push(`Each ideal gas behaves as if it were alone in the vessel, so <i>p</i>(${A.f}) = <i>n</i>(${A.f})<i>RT</i>/<i>V</i> = (${gv(nA)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(pA, 3)} Pa`);
     else work.push(`<i>n</i><sub>total</sub> = ${gv(nA)} + ${gv(nB)} = ${num(nA + nB, 4)} mol`, `<i>p</i><sub>total</sub> = <i>n</i><sub>total</sub><i>RT</i>/<i>V</i> = (${num(nA + nB, 4)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(pt, 3)} Pa. (Equivalently, add the two partial pressures.)`);
     work.push(`Convert to kPa (÷ 10<sup>3</sup>): <b>${gv(ans)} kPa</b>`);
     return { type: "dal", sub, ask, text, label: ask === "A" ? `<i>p</i>(${A.f})` : "<i>p</i><sub>total</sub>", unit: "kPa", answer: ans, tol: { rel: 0.01 }, work,
-      slips: ask === "A" ? [["pt", pt / 1e3], ["other", pB / 1e3]] : [["pa", pA / 1e3], ["other", pB / 1e3]],
+      slips: [["k", (ask === "A" ? nA : nA + nB) * R * th / Vv.m3 / 1e3], ...(ask === "A" ? [["pt", pt / 1e3], ["other", pB / 1e3]] : [["pa", pA / 1e3], ["other", pB / 1e3]])],
       given: { nA, nB, Vm3: Vv.m3, TK: Tt.K }, shown: [gv(nA), gv(nB), gv(Vd)] };
   }
   if (sub === "frac"){
@@ -1882,7 +1885,7 @@ function renderQ(){
     const ex = $("q-exp");
     ex.innerHTML = `<div class="fb ${right ? "ok" : "no"}">${right ? "Correct." : "Not quite."} ${q.e}</div><div class="btnrow" style="margin-top:10px"><button class="btn primary" id="q-next">${Q.i === QZ.length - 1 ? "See score" : "Next question"}</button></div>`;
     ex.hidden = false;
-    $("q-next").onclick = ev2 => { if (Q.nexting || ev2.detail > 1) return; Q.nexting = true; Q.i++; renderQ(); };
+    { const mine = Q.i; $("q-next").onclick = ev2 => { if (Q.i !== mine || ev2.detail > 1) return; Q.i++; renderQ(); }; }
   });
 }
 
@@ -1909,6 +1912,7 @@ function redrawAll(){ simPalette(); simDraw(); drawPBCharts(); drawReal(); drawD
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll); } catch (e) {}
 new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+/*hooks*/
 bindPB(); bindReal(); bindDalton(); bindMr(); startQuiz(); bindNav();
 drawReal();
 })();
