@@ -299,6 +299,20 @@ table.bhkey td.up, table.bhkey td.dn{white-space:nowrap}
 /* cards */
 .card .eqs .lab{margin-top:2px}
 .card ul{margin:8px 0 0; padding-left:18px; font-size:.88rem; color:var(--ink-2); display:flex; flex-direction:column; gap:3px}
+
+/* S33: Enrichment tag in plum (4.5 : 1 or better), feedback text in green at 4.5 : 1 or better */
+:root{ --tag-plum:#6A3C84; --tag-plum-bg:#EFE6F4; --ok-ink:#1F6B3E }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) } }
+:root[data-theme="dark"]{ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) }
+.beyond{color:var(--tag-plum); background:var(--tag-plum-bg)}
+.fb.ok{color:var(--ok-ink)}
+
+/* S33: 24 px tap targets on the switch and the sliders */
+.switch{min-height:28px}
+.switch input{width:40px; height:24px}
+.switch input::after{top:4px; left:3px}
+.switch input:checked::after{transform:translateX(20px)}
+input[type=range]{height:24px}
 /* Lab Book design system (05/10/26): entry-code eyebrows, title block on graph paper, borders not shadows */
 .eyebrow{font-family:var(--mono); font-variant-ligatures:none; font-size:11px; line-height:16px; font-weight:500; letter-spacing:.04em; color:var(--accent); text-transform:none}
 .stamp{font-family:var(--mono); font-variant-ligatures:none; font-size:11px; line-height:16px; font-weight:500; letter-spacing:.04em; color:var(--accent); margin:0 0 2px}
@@ -706,7 +720,7 @@ table.bhkey td.up, table.bhkey td.dn{white-space:nowrap}
   <div class="sechead">
     <span class="eyebrow">Practice · <span class="nc">7(d), 7(f), 7(j)(m)</span></span>
     <h2>Worked-example generator</h2>
-    <p>Questions are generated at random from the notes' data (calorimetry values are illustrative). Give the answer with its sign, to the precision of the data. A calorimetry answer within 0.5 % of the answer is accepted; any other answer within one unit of the last figure. Keep unrounded values between steps.</p>
+    <p>Questions are generated at random from the notes' data (calorimetry values are illustrative). Give the answer with its sign, to the precision of the data. A calorimetry answer within 0.5 % of the answer is accepted, but not one from using c = 4.2 in place of 4.18, or from adding the mass of the fuel or solid to the mass heated: the page names the slip. Any other answer is accepted within one unit of the last figure. Keep unrounded values between steps.</p>
     <p class="hint" style="margin-top:6px">Enthalpy changes of formation and combustion, lattice energies, atomisation values for metals, Br and I, and entropy changes are <span class="src lit">literature</span> values; bond energies and ionisation energies are from the <span class="src">Data Booklet</span>.</p>
   </div>
   <div class="stack">
@@ -752,6 +766,7 @@ table.bhkey td.up, table.bhkey td.dn{white-space:nowrap}
     <span class="eyebrow">Check yourself</span>
     <h2>Quick quiz</h2>
     <p>Ten questions. Pick an answer to see the explanation, including why each other option is wrong.</p>
+    <p class="hint" style="margin-top:6px">Lattice energies and other enthalpy values quoted in the questions are <span class="src lit">literature</span> values; bond energies and ionic radii are from the <span class="src">Data Booklet</span>.</p>
   </div>
   <div class="panel quiz" id="quiz-box"></div>
 </section>
@@ -921,7 +936,7 @@ const BE = { "H–H": 436, "N≡N": 944, "O=O": 496, "F–F": 158, "Cl–Cl": 24
 const IE = { Na: [494], K: [418], Li: [519], Mg: [736, 1450], Ca: [590, 1150] };   // DB
 const RAD = { "Li⁺": 0.060, "Na⁺": 0.095, "K⁺": 0.133, "Mg²⁺": 0.065, "Ca²⁺": 0.099, "F⁻": 0.136, "Cl⁻": 0.181, "Br⁻": 0.195, "I⁻": 0.216, "O²⁻": 0.140 };   // nm, DB
 const HF = { "CO₂(g)": -394, "H₂O(l)": -286, "H₂O(g)": -242, "CH₄(g)": -75, "C₂H₆(g)": -84, "C₂H₄(g)": 52, "C₃H₈(g)": -105, "C₂H₅OH(l)": -277, "NH₃(g)": -46, "HCl(g)": -92,
-  "NaCl(s)": -411, "KCl(s)": -437, "NaF(s)": -574, "NaBr(s)": -361, "NaI(s)": -288, "LiF(s)": -616, "KBr(s)": -394, "MgO(s)": -602, "MgCl₂(s)": -641, "CaO(s)": -635, "CaCl₂(s)": -796,
+  "NaCl(s)": -411, "KCl(s)": -437, "NaF(s)": -574, "NaBr(s)": -361, "NaI(s)": -288, "LiF(s)": -616, "KBr(s)": -394, "MgO(s)": -602, "CaO(s)": -635, "CaCl₂(s)": -796,
   "CaCO₃(s)": -1207, "Fe₂O₃(s)": -824, "Al₂O₃(s)": -1676 };   // lit
 const HC = { "C(graphite)": -394, "H₂(g)": -286, "CH₄(g)": -890, "C₂H₆(g)": -1560, "C₂H₄(g)": -1411, "C₃H₈(g)": -2219, "C₂H₅OH(l)": -1367, "CH₃OH(l)": -726 };   // lit
 // atomisation, per mole of gaseous atoms: metals and Br, I lit; H, O, F, Cl = ½ × DB bond energy
@@ -930,19 +945,19 @@ const HAT_SRC = { Li: "lit", Na: "lit", K: "lit", Mg: "lit", Ca: "lit", C: "lit"
 const EA1 = { F: -328, Cl: -349, Br: -325, I: -295, O: -141 }, EA2_O = 798;   // lit
 // lattice energies: Born-Haber value from the data above, literature value
 const LE = { NaCl: [-785, -787], KCl: [-717, -718], NaF: [-926, -930], NaBr: [-749, -751], NaI: [-701, -704], LiF: [-1045, -1037], KBr: [-688, -689],
-  MgO: [-3841, -3791], MgCl2: [-2521, -2526], CaO: [-3458, -3401], CaCl2: [-2260, -2258] };
+  MgO: [-3841, -3791], CaO: [-3458, -3401], CaCl2: [-2260, -2258] };
 const HYD = { "Li⁺": -519, "Na⁺": -406, "K⁺": -322, "Mg²⁺": -1920, "Ca²⁺": -1650, "F⁻": -506, "Cl⁻": -364, "Br⁻": -335, "I⁻": -293 };   // lit
 const HSOL = { NaCl: 4, NH4NO3: 25.7, NaOH: -44.5, CuSO4: -66, CuSO4_5H2O: 12 };   // lit
 // entropy changes ΔS⦵ / J K⁻¹ mol⁻¹ (given), with ΔH⦵ / kJ mol⁻¹
 const GRX = [
   { id: "caco3", eq: "CaCO₃(s) → CaO(s) + CO₂(g)", H: 178, S: 160, valid: "The states in this equation hold from about 195 K upwards: below that CO₂ is a solid, not a gas.", vlit: true, note: "Thermal decomposition: needs a high temperature. ΔG⦵ = 0 at 1110 K (about 840 °C)." },
   { id: "nh3", eq: "N₂(g) + 3H₂(g) → 2NH₃(g)", H: -92, S: -199, sfH: 2, valid: "The states in this equation hold from about 240 K upwards: below that NH₃ condenses to a liquid.", vlit: true, note: "Haber process: four moles of gas become two, so ΔS⦵ is negative. At 700 K, ΔG⦵ = −92 + 700 × 0.199 = +47 kJ mol⁻¹: not spontaneous at 1 bar and 700 K. The plant runs hot for rate (iron catalyst) and relies on high pressure and recycling the unreacted gases for a useful yield (Topic 9)." },
-  { id: "nh4no3", eq: "NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)", H: 25.7, S: 109, range: [250, 373], valid: "The states in this equation hold only over the range shown, 250 K to 373 K, where the solution is liquid water.", tcNote: "T = ΔH⦵/ΔS⦵ = 236 K is below the freezing point of the solution: in practice the dissolving is spontaneous wherever the solution exists.", note: "Dissolving is endothermic (the solution gets cold) but spontaneous: entropy-driven." },
+  { id: "nh4no3", eq: "NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)", H: 25.7, S: 109, range: [275, 373], valid: "The states in this equation hold only over the range shown, 275 K to 373 K, where the solution is liquid water. Below about 273 K the water freezes.", tcNote: "T = ΔH⦵/ΔS⦵ = 236 K is below the freezing point of the solution: in practice the dissolving is spontaneous wherever the solution exists.", note: "Dissolving is endothermic (the solution gets cold) but spontaneous: entropy-driven." },
   { id: "ice", eq: "H₂O(s) → H₂O(l)", H: 6.01, S: 22.0, range: [200, 350], valid: "Over the range shown, 200 K to 350 K, ΔG⦵ tells you which state is stable: the solid below 273 K, the liquid above it.", note: "Melting: ΔG⦵ = 0 at 273 K, the melting point. Above it ice melts spontaneously; below it water freezes." },
-  { id: "diamond", eq: "C(diamond) → C(graphite)", H: -1.9, S: 3.3, valid: "The states in this equation hold over the whole range shown: both forms of carbon are solids.", note: "Spontaneous at 298 K, but immeasurably slow: diamonds last." },
-  { id: "h2o2", eq: "2H₂O₂(l) → 2H₂O(l) + O₂(g)", H: -196, S: 126, range: [250, 373], valid: "The states in this equation hold only over the range shown, 250 K to 373 K, where H₂O₂ and H₂O are liquids.", note: "Spontaneous at all temperatures, but slow without a catalyst such as MnO₂." },
+  { id: "diamond", eq: "C(diamond) → C(graphite)", H: -1.9, S: 3.3, valid: "The states in this equation hold over the whole range shown: both forms of carbon are solids.", note: "Spontaneous at 298 K, but the activation energy is so high that diamonds do not change in practice." },
+  { id: "h2o2", eq: "2H₂O₂(l) → 2H₂O(l) + O₂(g)", H: -196, S: 126, range: [275, 373], valid: "The states in this equation hold only over the range shown, 275 K to 373 K, where H₂O₂ and H₂O are both liquids. Below about 273 K both solidify.", note: "Spontaneous at all temperatures, but slow without a catalyst such as MnO₂." },
   { id: "o3", eq: "3O₂(g) → 2O₃(g)", H: 285, S: -137, valid: "The states in this equation hold from about 165 K upwards: below that ozone is a liquid.", vlit: true, note: "Never spontaneous under standard conditions: ozone is made only with an energy input (UV light or an electric discharge)." },
-  { id: "ch4", eq: "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)", H: -890, S: -243, range: [250, 373], valid: "The states in this equation hold only over the range shown, 250 K to 373 K, where the water formed is a liquid.", tcNote: "Across this range, with the water liquid, ΔG⦵ stays strongly negative.", note: "ΔG⦵ = −890 − 298 × (−0.243) = −818 kJ mol⁻¹ at 298 K: strongly spontaneous, yet methane needs a spark (E{a})." }
+  { id: "ch4", eq: "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)", H: -890, S: -243, range: [275, 373], valid: "The states in this equation hold only over the range shown, 275 K to 373 K, where the water formed is a liquid. Below 273 K it is ice.", tcNote: "Across this range, with the water liquid, ΔG⦵ stays strongly negative.", note: "ΔG⦵ = −890 − 298 × (−0.243) = −818 kJ mol⁻¹ at 298 K: strongly spontaneous, yet methane needs a spark (E{a})." }
 ];
 EN.DATA = { C_WATER, BE, IE, RAD, HF, HC, HAT, EA1, EA2_O, LE, HYD, HSOL, GRX };
 
@@ -953,7 +968,7 @@ const dGof = (H, S, Tk) => H - Tk * S / 1000;
 EN.fmtG = fmtG; EN.dGof = dGof;
 
 /* Draws the Practice generators must not make: hashes of coarse cell keys, filled in when the page is built. */
-const RESH = new Set(["13b9qvk", "1b59v71", "1cyzjf7", "1dx0hu9", "1ecjnzt", "1p3dao2", "1ssvg7j", "1vqoncs", "3f8wp2", "b6z94m", "ezlzgt", "mwsurd", "nzkwe4"]);
+const RESH = new Set(["13b9qvk", "1b59v71", "1cyzjf7", "1dx0hu9", "1ecjnzt", "1p3dao2", "1ssvg7j", "1vqoncs", "3f8wp2", "b6z94m", "ezlzgt", "mwsurd", "nzkwe4", "zi23uv"]);
 function fnv(k){
   let h = 0x811c9dc5;
   for (let i = 0; i < k.length; i++){ h ^= k.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
@@ -1642,7 +1657,7 @@ const XST = { F: "g", Cl: "g", Br: "l", I: "s", O: "g" };
 const BHC = {
   NaCl: { M: "Na", z: 1, X: "Cl", nx: 1 }, KCl: { M: "K", z: 1, X: "Cl", nx: 1 }, NaF: { M: "Na", z: 1, X: "F", nx: 1 }, NaBr: { M: "Na", z: 1, X: "Br", nx: 1 },
   NaI: { M: "Na", z: 1, X: "I", nx: 1 }, LiF: { M: "Li", z: 1, X: "F", nx: 1 }, KBr: { M: "K", z: 1, X: "Br", nx: 1 },
-  MgO: { M: "Mg", z: 2, X: "O", nx: 1 }, MgCl2: { M: "Mg", z: 2, X: "Cl", nx: 2 }, CaO: { M: "Ca", z: 2, X: "O", nx: 1 }, CaCl2: { M: "Ca", z: 2, X: "Cl", nx: 2 }
+  MgO: { M: "Mg", z: 2, X: "O", nx: 1 }, CaO: { M: "Ca", z: 2, X: "O", nx: 1 }, CaCl2: { M: "Ca", z: 2, X: "Cl", nx: 2 }
 };
 const fU = k => k.replace(/2$/, "₂");
 Object.entries(BHC).forEach(([k, c]) => {
@@ -1854,7 +1869,7 @@ function lePlot(sel){
     const x = X(p.x), y = Y(p.y), on = p.k === sel;
     s += p.mx2 ? `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"><title>${p.f}</title></rect>` : `<circle cx="${x}" cy="${y}" r="5" fill="var(--s1)"><title>${p.f}</title></circle>`;
     if (on) s += `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
-    if (on || ["MgO", "CaO", "MgCl2", "CaCl2", "LiF"].includes(p.k)) s += T(x + (p.x > 15 ? -12 : 12), y + 4, p.f + (on ? "" : ""), on ? "lblb halo" : "lbl halo", p.x > 15 ? 'text-anchor="end"' : "", 11);
+    if (on || ["MgO", "CaO", "CaCl2", "LiF"].includes(p.k)) s += T(x + (p.x > 15 ? -12 : 12), y + 4, p.f + (on ? "" : ""), on ? "lblb halo" : "lbl halo", p.x > 15 ? 'text-anchor="end"' : "", 11);
   });
   s += T(X(3.3), Y(700) + 26, "Group 1 halides", "cap", 'text-anchor="middle"', 10.5);
   setSvg(svg, W, Hh, s);
@@ -1930,7 +1945,7 @@ const ESORT = [
   { eq: "N₂(g) + 3H₂(g) → 2NH₃(g)", s: -1, why: "4 mol of gas become 2 mol of gas: fewer particles, less disorder." },
   { eq: "2H₂(g) + O₂(g) → 2H₂O(l)", s: -1, why: "3 mol of gas become a liquid." },
   { eq: "CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)", s: 1, why: "A gas is produced: 0 → 1 mol of gas." },
-  { eq: "NaCl(s) + aq → Na⁺(aq) + Cl⁻(aq)", s: 1, why: "Usually positive: the ions leave the ordered lattice and spread through the solution.", enrWhy: "The increase is small, because each ion holds a shell of ordered water molecules around it." },
+  { eq: "NH₄NO₃(s) + aq → NH₄⁺(aq) + NO₃⁻(aq)", s: 1, why: "A solid dissolves: 1 → 2 particles, spread through the solution.", enrWhy: "The increase is small, because each ion holds a shell of ordered water molecules around it." },
   { txt: "Heating water from 20 °C to 60 °C", s: 1, why: "A higher temperature means faster particles and a wider spread of energies: more ways to arrange the energy." },
   { eq: "H₂O(s) → H₂O(l)", s: 1, why: "Melting: the particles leave their fixed positions in the lattice and can move past one another." },
   { txt: "Cooling nitrogen gas from 400 K to 300 K", s: -1, why: "A lower temperature means slower particles and a narrower spread of energies." },
@@ -2138,7 +2153,7 @@ function gbCases(){
 function gbLims(){
   const d = GRX.find(r => r.id === "diamond"), m = GRX.find(r => r.id === "ch4"), p = GRX.find(r => r.id === "h2o2");
   const L = [
-    { h: "It says nothing about rate", b: `${EQ(d.eq)}: ${H(`ΔG⦵ = ${fmtG(dGof(d.H, d.S, 298))} kJ mol⁻¹ at 298 K, so the change is spontaneous. The activation energy is so high that it is immeasurably slow: diamonds last.`)}` },
+    { h: "It says nothing about rate", b: `${EQ(d.eq)}: ${H(`ΔG⦵ = ${fmtG(dGof(d.H, d.S, 298))} kJ mol⁻¹ at 298 K, so the change is spontaneous. The activation energy is so high that diamonds do not change in practice.`)}` },
     { h: "A catalyst may be needed", b: `${EQ(p.eq)}: ${H(`ΔG⦵ = ${fmtG(dGof(p.H, p.S, 298))} kJ mol⁻¹ at 298 K and negative at every temperature, yet hydrogen peroxide keeps for months. Add MnO₂ and it fizzes at once.`)}` },
     { h: "Activation energy must be supplied", b: `${EQ(m.eq)}: ${H(`ΔG⦵ = ${fmtG(dGof(m.H, m.S, 298))} kJ mol⁻¹ at 298 K, but methane does not burn until a spark or flame supplies the activation energy.`)}` },
     { h: "Standard conditions only", b: H("ΔG⦵ applies at 1 bar with solutions at 1 mol dm⁻³. Under other pressures and concentrations ΔG is different, so a reaction with a small positive ΔG⦵ can still go.") },
@@ -2261,7 +2276,6 @@ const HFRX = [
   { r: [[1, "C₂H₄(g)"], [3, "O₂(g)"]], p: [[2, "CO₂(g)"], [2, "H₂O(l)"]] },
   { r: [[1, "C₃H₈(g)"], [5, "O₂(g)"]], p: [[3, "CO₂(g)"], [4, "H₂O(l)"]] },
   { r: [[4, "NH₃(g)"], [3, "O₂(g)"]], p: [[2, "N₂(g)"], [6, "H₂O(l)"]] },
-  { r: [[1, "MgO(s)"], [2, "HCl(g)"]], p: [[1, "MgCl₂(s)"], [1, "H₂O(l)"]] },
   { r: [[1, "CaO(s)"], [2, "HCl(g)"]], p: [[1, "CaCl₂(s)"], [1, "H₂O(l)"]] },
   { r: [[1, "Fe₂O₃(s)"], [3, "H₂(g)"]], p: [[2, "Fe(s)"], [3, "H₂O(g)"]] },
   { r: [[1, "H₂O(l)"]], p: [[1, "H₂O(g)"]] },
@@ -2520,7 +2534,7 @@ const QZ = [
         ["It lowers the activation energy and makes ΔH more negative.", "Only the activation energy changes; ΔH stays the same."]] },
   { k: "7(c)", q: "Which are standard conditions for enthalpy changes in 9476?",
     o: [["1 bar, with solutions at 1 mol dm⁻³ and each substance in its standard state; data are usually quoted at 298 K", "These are the standard conditions: the pressure and concentrations are fixed, and the temperature is stated (usually 298 K)."],
-        ["1 atm, with solutions at 1 mol dm⁻³, always at 0 °C (273 K) and with each substance as a gas", "0 °C and 1 atm are the s.t.p. conditions for gas volumes, not the standard conditions for ΔH⦵, and substances keep their normal states."],
+        ["1 bar, with solutions at 1 mol dm⁻³, always at 0 °C (273 K) and with each substance as a gas", "A fixed 0 °C belongs to s.t.p., the condition for molar gas volumes (Topic 3), not to standard conditions for ΔH⦵; each substance is in its standard state, not always a gas."],
         ["1 bar, with solutions at 0.1 mol dm⁻³ and each substance in its standard state; data are usually quoted at 298 K", "Standard solutions are 1 mol dm⁻³, not 0.1 mol dm⁻³."],
         ["Room temperature and pressure, with pure liquids and gases only; solutions are not included", "Solutions are included, at 1 mol dm⁻³, and the pressure is 1 bar."]] },
   { k: "7(c)", q: "Which equation represents the standard enthalpy change of formation of sodium chloride?",
@@ -2553,8 +2567,8 @@ const QZ = [
         ["1.11 K", "ΔS⦵ was not converted to kJ: divide 160 by 1000 first."],
         ["It is never spontaneous, because ΔH⦵ is positive.", "A positive ΔS⦵ makes −TΔS⦵ large and negative at high temperature, which outweighs ΔH⦵."],
         ["It is spontaneous at every temperature, because ΔS⦵ is positive.", "At 298 K, ΔG⦵ = 178 − 298 × 0.160 = +130 kJ mol⁻¹: not spontaneous."]] },
-  { k: "7(l)", q: "For C(diamond) → C(graphite), ΔG⦵ = −2.9 kJ mol⁻¹ at 298 K, yet diamonds last for ever. Why?",
-    o: [["The activation energy is so high that the change is immeasurably slow; ΔG⦵ says nothing about rate.", "Spontaneous (feasible) does not mean fast: kinetics, not thermodynamics, decides the rate."],
+  { k: "7(l)", q: "For C(diamond) → C(graphite), ΔG⦵ = −2.9 kJ mol⁻¹ at 298 K, yet diamonds do not change into graphite in practice. Why?",
+    o: [["The activation energy is so high that, in practice, the change does not happen; ΔG⦵ says nothing about rate.", "Spontaneous (feasible) does not mean fast: kinetics, not thermodynamics, decides the rate."],
         ["ΔG⦵ is positive at room temperature.", "It is negative (−2.9 kJ mol⁻¹), so the change is spontaneous."],
         ["Diamond is more stable than graphite.", "Graphite is the more stable form: ΔG⦵ for diamond → graphite is negative."],
         ["ΔG⦵ = ΔH⦵ − TΔS⦵ only applies above 1000 K.", "The equation applies at any temperature, including 298 K."]] }

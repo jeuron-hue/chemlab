@@ -124,7 +124,11 @@ svg .axis{stroke:var(--axis); stroke-width:1}
 .stat .v small{font-weight:400; color:var(--ink-2); font-size:.8rem}
 .notes{margin:0; padding-left:18px; color:var(--ink-2); font-size:.9rem; display:flex; flex-direction:column; gap:4px; max-width:78ch}
 .callout{font-size:.84rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:8px 11px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
+/* lab-local tokens: plum tag (as the energetics lab) and a darker feedback green */
+:root{ --tag-plum:#6A3C84; --tag-plum-bg:#EFE6F4; --ok-ink:#1F6B3E }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) } }
+:root[data-theme="dark"]{ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) }
+.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--tag-plum); background:var(--tag-plum-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
 .eq{font-variant-numeric:tabular-nums}
 .pill{display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:none; padding:1px 7px; border-radius:3px; background:var(--accent-soft); color:var(--accent)}
 
@@ -139,7 +143,7 @@ table.data tr.hard td{background:var(--surface-2)}
 .field{display:flex; flex-direction:column; gap:4px; font-size:.82rem; color:var(--ink-2); font-weight:500}
 .field input, .field select{font:inherit; font-size:.92rem; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); width:100%; min-width:0}
 .fb{font-size:.88rem; border-radius:6px; padding:8px 11px}
-.fb.ok{background:var(--good-bg); color:var(--good)}
+.fb.ok{background:var(--good-bg); color:var(--ok-ink)}
 .fb.no{background:var(--bad-bg); color:var(--bad)}
 .working{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:.92rem; max-width:80ch}
 .working li::marker{color:var(--muted); font-variant-numeric:tabular-nums}
@@ -1178,7 +1182,9 @@ function parseQty(raw, spec){
     if (/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(mant)) mant = mant.replace(/,/g, "");
     else return { st: "comma" };
   }
-  const rest = m[6].trim();
+  let rest = m[6].trim();
+  if (/^[eE][-+]?$/.test(rest) || /^[x×*]\s*10\s*\^\s*\(?[-+]?$/i.test(rest)) return { st: "incomplete" };
+  if (/^\.+$/.test(rest)) rest = "";
   if (/^[x×*]/i.test(rest)) return { st: "power" };
   if (/^(\d|\.\d|[eE][-+]?\d)/.test(rest)) return { st: "bad" };
   const exp = m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4] : m[5] !== undefined ? m[5] : "0";
@@ -1192,6 +1198,7 @@ const IR_MSG = {
   empty: "Enter k as a number, e.g. 8.85e4 or 8.85 × 10^4.",
   bad: "Enter k as one number, with no spaces inside it, e.g. 8.85e4 or 8.85 × 10^4.",
   comma: "Use a decimal point, not a comma, for example 0.0885.",
+  incomplete: "That number is incomplete: finish the power of ten, e.g. 8.85e4 or 8.85 × 10^4.",
   power: "Write the power of ten as 10^4 or 10⁴, or use e-notation such as 8.85e4."
 };
 function checkIR(){
@@ -1327,7 +1334,10 @@ function bindHL(){
     const spec = id === "h-k" ? { words: [HL.unit + "-1"] } : id === "h-th" || id === "h-t" ? { words: [HL.unit] } : null;
     const r = parseQty(e.target.value, spec), v = r.st === "ok" ? r.v : NaN;
     if (r.st === "comma"){ err.textContent = "Use a decimal point, not a comma, for example 0.5."; err.hidden = false; return; }
-    if (r.st === "unit"){ err.textContent = "Check the unit: this box is in " + (id === "h-k" ? HL.unit + "⁻¹" : id === "h-n" ? "no unit" : HL.unit) + ". Change the Time unit menu to convert."; err.hidden = false; return; }
+    if (r.st === "incomplete"){ err.textContent = "That number is incomplete: finish the power of ten, e.g. 2.5e3."; err.hidden = false; return; }
+    if (r.st === "bad" && /\d\s+\S/.test(e.target.value.trim())){ err.textContent = "Enter one number, with no spaces inside it, e.g. 2.5."; err.hidden = false; return; }
+    if (r.st === "unit" && id === "h-n"){ err.textContent = "The number of half-lives has no unit: enter just a number."; err.hidden = false; return; }
+    if (r.st === "unit"){ err.textContent = "Check the unit: this box is in " + (id === "h-k" ? HL.unit + "⁻¹" : HL.unit) + ". Change the Time unit menu to convert."; err.hidden = false; return; }
     if (isNaN(v) || v < 0 || ((id === "h-k" || id === "h-th") && v === 0)){ err.textContent = "Enter a positive number (k and t½ cannot be zero)."; err.hidden = false; return; }
     if (v > 1e6 || (v !== 0 && v < 1e-6)){ err.textContent = "That value is outside the range of this plot: use a number from 10⁻⁶ to 10⁶."; err.hidden = false; return; }
     err.hidden = true;
