@@ -387,10 +387,10 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <p class="hint" style="margin:4px 0 0;font-size:.84rem">The kinetic theory assumptions for an ideal gas (9476 3(a)). This is an ideal-gas simulation, so every one holds exactly here. Real gases break the second and third most: see <a href="#real">Real vs ideal</a>.</p>
     <ul class="checks" id="pb-checks">
       <li><span class="tickmark"></span><div><b>Particles are in rapid, random motion.</b><span class="hint">Each particle moves in a straight line until it hits a wall or another particle, in no preferred direction.</span></div></li>
-      <li><span class="tickmark"></span><div><b>The volume of the particles is negligible compared with the volume of the container.</b><span class="hint">The particles are tiny dots in a large box.</span></div></li>
-      <li><span class="tickmark"></span><div><b>There are no intermolecular forces between the particles.</b><span class="hint">Between collisions no particle attracts or repels any other.</span></div></li>
-      <li><span class="tickmark"></span><div><b>Collisions are perfectly elastic.</b><span class="hint">No kinetic energy is lost when particles hit each other or the walls.</span></div></li>
-      <li><span class="tickmark"></span><div><b>The average kinetic energy of the particles is proportional to the absolute temperature.</b><span class="hint">Doubling <i>T</i> (in K) doubles the average kinetic energy; speeds rise by √2.</span></div></li>
+      <li><span class="tickmark"></span><div><b>The gas particles have negligible volume compared with the volume of the container.</b><span class="hint">The particles are tiny dots in a large box.</span></div></li>
+      <li><span class="tickmark"></span><div><b>There are no intermolecular forces of attraction or repulsion between the particles.</b><span class="hint">Between collisions no particle attracts or repels any other.</span></div></li>
+      <li><span class="tickmark"></span><div><b>Collisions of gas particles with each other and with the walls of the container are perfectly elastic.</b><span class="hint">No kinetic energy is lost when particles hit each other or the walls.</span></div></li>
+      <li><span class="tickmark"></span><div><b>The average kinetic energy of the particles is proportional to the absolute temperature (the temperature in kelvin).</b><span class="hint">Doubling <i>T</i> (in K) doubles the average kinetic energy; speeds rise by √2.</span></div></li>
     </ul>
   </div>
 </section>
@@ -507,9 +507,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <div class="callout" id="d-check"></div>
       <ol class="working" id="w-work" hidden></ol>
       <div id="w-tbl-box" class="stack" hidden>
-        <h3 class="sub3" style="font-size:1rem"><span class="beyond">Enrichment</span>Vapour pressure of water (given data)</h3>
+        <h3 class="sub3" style="font-size:1rem"><span class="beyond">Enrichment</span>Vapour pressure of water (literature values; not in the Data Booklet)</h3>
         <div class="tblwrap"><table class="data" id="w-table" style="min-width:0"></table></div>
-        <p class="hint" style="margin:0">Beyond the 9476 syllabus: in an exam this value is always given.</p>
+        <p class="hint" style="margin:0">Beyond the 9476 syllabus: in an exam this value is always given. These values are literature values, not Data Booklet values.</p>
       </div>
     </div>
   </div>
@@ -1085,7 +1085,7 @@ function zCurve(g, T, aOn, bOn, pmax, N){
 }
 const gasById = id => RG.find(g => g.id === id);
 // Real saturation pressures for comparison: Lee-Kesler vapour-pressure correlation with literature critical constants.
-const REALC = { CH4: { Tc: 190.56, Pc: 4.599, w: 0.011 }, CO2: { Tc: 304.13, Pc: 7.377, w: 0.224 }, NH3: { Tc: 405.4, Pc: 11.33, w: 0.253 }, N2: { Tc: 126.2, Pc: 3.398, w: 0.037 }, H2: { Tc: 33.2, Pc: 1.297, w: -0.22 }, He: { Tc: 5.2, Pc: 0.228, w: -0.39 } };
+const REALC = { CH4: { Tc: 190.56, Pc: 4.599, w: 0.011 }, CO2: { Tc: 304.13, Pc: 7.377, w: 0.224, Tp: 216.6 }, NH3: { Tc: 405.4, Pc: 11.33, w: 0.253, Tp: 195.4 }, N2: { Tc: 126.2, Pc: 3.398, w: 0.037 }, H2: { Tc: 33.2, Pc: 1.297, w: -0.22 }, He: { Tc: 5.2, Pc: 0.228, w: -0.39 } };
 function realSat(id, T){          // MPa, or null above the real critical temperature
   const c = REALC[id]; if (!c || T >= c.Tc) return null;
   const Tr = T / c.Tc, L = Math.log(Tr), T6 = Math.pow(Tr, 6);
@@ -1164,8 +1164,8 @@ function drawReal(){
   const notes = [];
   curves.forEach(c => {
     if (c.end === "liquid"){
-      const rs = realSat(c.g.id, RV.T);
-      notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: ${RV.T} K is below its critical temperature in this model (${Math.round(tcOf(c.g.a, c.g.b))} K), so the gas would condense at about ${fmtP(c.pEnd)} (real ${c.g.h}, literature: ${rs ? "about " + fmtP(rs) : "above its real critical temperature, so it would not condense"}). The curve stops there; to the right the substance is a liquid.`);
+      const rc = REALC[c.g.id], solid = !!(rc && rc.Tp && RV.T < rc.Tp), rs = solid ? null : realSat(c.g.id, RV.T);
+      notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: ${RV.T} K is below its critical temperature in this model (${Math.round(tcOf(c.g.a, c.g.b))} K), so the gas would condense at about ${fmtP(c.pEnd)} (real ${c.g.h}, literature: ${solid ? "below its triple point, " + REALC[c.g.id].Tp + " K, the real substance is a solid at " + RV.T + " K, so there is no liquid and no condensation pressure to quote" : rs ? "about " + fmtP(rs) : "above its real critical temperature, so it would not condense"}). The curve stops there; to the right the model has a liquid${solid ? " (the real substance would be a solid)" : ""}.`);
     }
     if (c.end === "none") notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: with particle volume switched off, nothing resists compression. Above about ${fmtP(c.pEnd)} the model has no gas solution at all, so the curve stops.`);
   });
@@ -1333,7 +1333,7 @@ function drawDalton(){
     const w = waterCalc(), gz = DG[D.w.gas];
     $("d-bar-title").textContent = "Pressure inside the collecting vessel / kPa";
     $("d-read").innerHTML = [
-      ["<i>p</i>(H<sub>2</sub>O), given", `${w.pw.toFixed(2)} <small>kPa</small>`, "", "w-r-pw"],
+      ["<i>p</i>(H<sub>2</sub>O), literature value", `${w.pw.toFixed(2)} <small>kPa</small>`, "", "w-r-pw"],
       [`<i>p</i>(${gz.h}), dry gas`, `${num(w.pg, 3)} <small>kPa</small>`, "calc", "w-r-pg"],
       [`Amount of ${gz.h}`, `${sci(w.n, 3)} <small>mol</small>`, "calc", "w-r-n"],
       [`Mass of ${gz.h}`, `${num(w.m, 3)} <small>g</small>`, "", "w-r-m"]
@@ -1457,6 +1457,7 @@ const HINT = {
   massMol: "The mass is not the amount in moles. First find <i>n</i> = <i>m</i>/<i>M</i>.",
   massFrac: "Use mole fractions, not mass fractions: convert each mass to moles first (<i>n</i> = <i>m</i>/<i>M</i>).",
   d224: "Check the data: use the Data Booklet value, 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p. (22.4 dm<sup>3</sup> mol<sup>−1</sup> is for 273 K and 101 325 Pa).",
+  d224rtp: "Check the data: 22.4 dm<sup>3</sup> mol<sup>−1</sup> is the value at 273 K and 101 325 Pa. At r.t.p. the Data Booklet gives 24 dm<sup>3</sup> mol<sup>−1</sup>.",
   d24stp: "Check the data: 24 dm<sup>3</sup> mol<sup>−1</sup> is the r.t.p. value. At s.t.p. the Data Booklet gives 22.7 dm<sup>3</sup> mol<sup>−1</sup>.",
   d227rtp: "Check the data: 22.7 dm<sup>3</sup> mol<sup>−1</sup> is the s.t.p. value. At r.t.p. the Data Booklet gives 24 dm<sup>3</sup> mol<sup>−1</sup>.",
   pt: "That is the total pressure. A partial pressure is the mole fraction of that gas × the total pressure.",
@@ -1465,9 +1466,9 @@ const HINT = {
   pow: "You are out by a power of ten: check the unit conversions (cm<sup>3</sup> → m<sup>3</sup> × 10<sup>−6</sup>, dm<sup>3</sup> → m<sup>3</sup> × 10<sup>−3</sup>, kPa → Pa × 10<sup>3</sup>).",
   none: "Check your working step by step: the units (SI), the temperature in kelvin and how you rearranged the equation. Show working gives every step."
 };
-const PINNED = new Set(["d224"]);   // a named data slip (S20) is shown although it is under 3 % from the answer, because the window rejects it
+const PINNED = new Set(["d224", "d224rtp"]);   // a named data slip (S20) is shown although it is under 3 % from the answer, because the window rejects it
 /* ----- exclusion by construction (S10): hashes only ----- */
-/*RH*/const RH = {"items":[["14r25e0n","btebbp1q","q4houce4","1yo4ex9f","610c8ly2","17gdsaxv","1v207uy1","3dx3f36f","1rkl43l1","hlt54m15","62gwsj19","1k6axrym","amc4oi12","1oj4x2o1","1oqzru7j","1q0oqwmp"],["1qxj4h61","c12ekmh6","szzcs012","1v207uy1","4mmhtx1l","pl6lmtk3","1uk83cfr","uz78vgxn","de3nej7a","v4p0ro11","nbyzxcz0","1kup4zlj","vbfv9v1o","e5skh7bs","1bplcxma","1q0oqwmp","8pnh3a1x","n1vnuc12","1j4ltyb1","rt4faw5f","1dvrw431","q57u091c","xeg29gbu","h05a7311","qeq6xmak","1gprekk1","j3p9tmgx","8ojrqxpn"],["4mmhtx1l","610c8ly2"],["1o6ayjfz","l4jcq01w","ga3ofgsb"],["62gwsj19","dnwftg18","ih4v6zq4","66c4ivrl"],["wuycaw1j","yqkwiq5d","hv6yqv1c","1egtpwa1","beffve15","u010l6hi","1qf2pxt5","y21whp1o","1c4gvm1n"],["1v207uy1","qv9rjb5b","16pywoku","17u00chb","1rtbqezz","yqkwiq5d","hv6yqv1c","u010l6hi","1egtpwa1","beffve15","1qf2pxt5","n1vnuc12","169l8ba1","2r3w3j1w","1f9y6ce8","17rxny21","1o6ayjfz","l4jcq01w","ga3ofgsb","4mmhtx1l","610c8ly2","m016v718","1wlhnozt","rt4faw5f","if3i0y4o","eaefyc17","zha2g31n","l24nhc1o"],["1ros4t4k","zam1kz1e"],["1ltp2baz","1bplcxma","1uau5vw1"],["dp8qos1b","7bss8tqf"],["txj5qq1x","169gi1r1"],["qv0ux1ed","1hfpweh1"],["1e4tejqx","1i7thz5q"],["gy09t114","5ti2cvp9"],["1rg2h411","1cwsy69c","lsiqhupr","1xdphsqw","1aiztug1","1xbk75n4"],["1ros4t4k","1bplcxma","zam1kz1e","1d6ukwjd"],["1w8p3m0f","1vv7hz69","16d5lyu8","847riwvw","1oylkzu1","1xdphsqw","11k4df1f"],["1uau5vw1","1bplcxma","1ltp2baz","1oiqqgu1"],["dp8qos1b","svwj11l5","o047kp19","1oylkzu1","uqfq8a1i","1jc9ua11","7bss8tqf","10cwckzo","19levs7s","2t12262c","vf89n11r","udc2xw1o","zfmtbx13"],["1osy0ri1","svlv8v1q","1vk6bicn","1oylkzu1","1eyx1w6j","1wykaym1"],["80aknk14","qfwid0dj","1oqzru7j","1txxb8bh","19levs7s"],["169gi1r1","14xccz41","txj5qq1x","1txxb8bh","1oylkzu1","5ixrn71v","f3p7pi4s"],["co724ne2","l5a0x912"],["56l0aarb","wnljxp88","nb167cqv","o1sn1kqa","1u792r71"],["qv0ux1ed","1hfpweh1","1ros4t4k","1ykt84ky","1oylkzu1","1eyx1w6j","1b60b6rv","3h3ud81w"],["1e4tejqx","1i7thz5q","5mzr3uz0","1rrf67p1","1oylkzu1","1tiimmq5","1bplcxma"],["l5a0x912","1wwaw891"],["1vva39y1","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"],["56pn2516","1v207uy1","1j343s4b","1xt3f6o1","93m2xn1a","sh0rfalv","cltkfycu","1i7thz5q","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","co724ne2","1rg2h411","1cwsy69c","1aiztug1","1xbk75n4","1xdphsqw","14dbol71","10cwckzo","19levs7s","2t12262c","vf89n11r","1vk6bicn","1osy0ri1","1sas0led","1wwaw891","1oylkzu1","11k4df1f","847riwvw","o047kp19","1jc9ua11","svlv8v1q","1wykaym1","f3p7pi4s","1b60b6rv","1ykt84ky","3h3ud81w","1bplcxma","1rrf67p1","xl7eqo13","17gdsaxv","eaefyc17","nh0awd1q","idva941v","1u792r71","1lo1oij5"],["1qxj4h61","k4dreo1v","13xm8e13","1tjo2nr4","ygfi8t1t","1mhrehm1","7th8cysd","155tuavg","txycmy85","1y2cna81","1483uxon","1vmslihh","w1h7ju18","j4jckr1u","16lstmac","hls3ng4u","hhpnzv39","1g916pzw","if3i0y4o"],["48jbxfnk","1bot6lbq","1yr7q7cp","yyqccq19","dp00jm36"],["y0fj731q","ga3ofgsb","10y493yj"],["1727q43f","nacs2p1x"],["6kcusyrf","14r25e0n","12cr59wx"],["12blu9w1","14ux5bv8","pxrmlj1v","1vkgd281","vqh08o1b","1gcclkiz"],["uz78vgxn","1xtyvtg1","c0xsnc1k"],["vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1tzzn1h1","d74ced12","1oea2p2l"],["15o4vwk1","n1vnuc12"],["juutbyph","1727q43f","ikn0a91g","zgulcnnt","qpva2c1e","1depnkv2","nacs2p1x","eo86rt1u"],["6kcusyrf","jccnatwx","1ajwb351","14r25e0n","1iau90w1","1bvc0ygh","qdmqkl1y","19levs7s","1l845cnx","12cr59wx"],["1q0oqwmp","svwj11l5","ifl95s1o","1oylkzu1","uqfq8a1i"],["80aknk14","1wa4amae","nh0awd1q","j83x7t1l","izqiuh10","16nreuw1","1hi1esz1"],["ws4y1o12","1f7eu701","1cfcmep1"],["z7zowl1k","12xrk5wb","njqeap1q","pk7xkokc","mm7th9g2"],["80aknk14","1522u551","mnmwwv1p","q7wnpe1h","1c0wr3rm","1gcclkiz"],["yiu3ci8e","17lfebs1"],["vqh08o1b","1gcclkiz","pxrmlj1v","143nh0o1","1ry9f5p9","c0xsnc1k"],["uz78vgxn","1rrf67p1","1ycaqbpq","1bubd7iw","ycu88zb3","80aknk14","1swsfkhl","rdbp55k9","1fqowp7u"],["1xtyvtg1","c764ncae","20t3071h","1t2p9ht1","12e39fw1","1hjpmnv1","mnmwwv1p"],["c0xsnc1k","814pmi5h"],["1how9s91","m4gb10pk","ygfi8t1t","1v207uy1","xl7eqo13","1i0eysw1","svtlgueo","1k0gu408","rwj6oh3j","31x3lt13","1s0lxayk","9pmi7w13","dp00jm36","1oi1wgu1","12gksa9u","otv5ixw2","7mjb8012","d74ced12","1oea2p2l","1ax6b0z1","n1vnuc12","qpva2c1e","ifl95s1o","1depnkv2","1oylkzu1","uqfq8a1i","mnmwwv1p","q7wnpe1h","hv6yqv1c","1uk83cfr","vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1yyfb8ll","1hvvhrm1","wba8thng"],["l5a0x912","co724ne2"],["1vn1xc91","1xdphsqw","iy4a263d","1pitirr1","1jv9wlp1","78dhp0rz","268c6p1s","uduvv91n","161gcty1","6742e11f","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","7qyjfuqw","y5n6qp1b","co724ne2","safxniuh","jq36x9d9","3o0e4m1y","1jqw05a1","n864b4n8","n1vnuc12","dp00jm36","l2998y1x","1aahpul1","beffve15","4mmhtx1l","1rkl43l1","19cq6nb7","1nzb8d21","hlltzerx","1rg2h411","1cwsy69c","mh83354k","x8phjm11","1ljaug4k","xlotie16","zl5ojy1q","1aiztug1","1xbk75n4","10cwckzo","19levs7s","2t12262c","vf89n11r","1bcohcb1","17yfske1","v8zl4n8c","1fwce5p1","1wzqvnk1","zxoy0j1g","1vk6bicn","1drzedr1","1osy0ri1","1sas0led","rbi6pf1c","1wwaw891","1fu3h501","tnx9fw1e","1i7thz5q","1oylkzu1","hx9zzlsg","847riwvw","19btmia1","11k4df1f","5rmz9gdm","o047kp19","186d11gt","1jc9ua11","f6s7hu17","svlv8v1q","1wykaym1","plaph01h","1ptqiegz","f3p7pi4s","1qf2qza1","1eseny2x","1j5al6ce","1iwzc8n9","yrj8j49q","sybaqgyz","1b60b6rv","1ykt84ky","3h3ud81w","1ros4t4k","5hvw6z18","1rrf67p1","1urd4cp1","1bplcxma","1d6ukwjd","1oqzru7j","1q0oqwmp","1u792r71","5kc376hh","v9zz42s3","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"]],"keys":["342uxq15","1ai192us","1leyma41"]};/*/RH*/
+/*RH*/const RH = {"items":[["14r25e0n","btebbp1q","q4houce4","1yo4ex9f","610c8ly2","17gdsaxv","1v207uy1","3dx3f36f","1rkl43l1","hlt54m15","62gwsj19","1k6axrym","amc4oi12","1oj4x2o1","1oqzru7j","1q0oqwmp"],["1qxj4h61","c12ekmh6","szzcs012","1v207uy1","4mmhtx1l","pl6lmtk3","1uk83cfr","uz78vgxn","de3nej7a","v4p0ro11","nbyzxcz0","1kup4zlj","vbfv9v1o","e5skh7bs","1bplcxma","1q0oqwmp","8pnh3a1x","n1vnuc12","1j4ltyb1","rt4faw5f","1dvrw431","q57u091c","xeg29gbu","h05a7311","qeq6xmak","1gprekk1","j3p9tmgx","8ojrqxpn"],["4mmhtx1l","610c8ly2"],["1o6ayjfz","l4jcq01w","ga3ofgsb"],["62gwsj19","dnwftg18","ih4v6zq4","66c4ivrl"],["wuycaw1j","yqkwiq5d","hv6yqv1c","1egtpwa1","beffve15","u010l6hi","1qf2pxt5","y21whp1o","1c4gvm1n"],["1v207uy1","qv9rjb5b","16pywoku","17u00chb","1rtbqezz","yqkwiq5d","hv6yqv1c","u010l6hi","1egtpwa1","beffve15","1qf2pxt5","n1vnuc12","169l8ba1","2r3w3j1w","1f9y6ce8","17rxny21","1o6ayjfz","l4jcq01w","ga3ofgsb","4mmhtx1l","610c8ly2","m016v718","1wlhnozt","rt4faw5f","if3i0y4o","eaefyc17","zha2g31n","l24nhc1o"],["1ros4t4k","zam1kz1e"],["1ltp2baz","1bplcxma","1uau5vw1"],["dp8qos1b","7bss8tqf"],["txj5qq1x","169gi1r1"],["qv0ux1ed","1hfpweh1"],["1e4tejqx","1i7thz5q"],["gy09t114","5ti2cvp9"],["1rg2h411","1cwsy69c","lsiqhupr","1xdphsqw","1aiztug1","1xbk75n4"],["1ros4t4k","1bplcxma","zam1kz1e","1d6ukwjd"],["1w8p3m0f","1vv7hz69","16d5lyu8","847riwvw","1oylkzu1","1xdphsqw","11k4df1f"],["1uau5vw1","1bplcxma","1ltp2baz","1oiqqgu1"],["dp8qos1b","svwj11l5","o047kp19","1oylkzu1","uqfq8a1i","1jc9ua11","7bss8tqf","10cwckzo","19levs7s","2t12262c","vf89n11r","udc2xw1o","zfmtbx13"],["1osy0ri1","svlv8v1q","1vk6bicn","1oylkzu1","1eyx1w6j","1wykaym1"],["80aknk14","qfwid0dj","1oqzru7j","1txxb8bh","19levs7s"],["169gi1r1","14xccz41","txj5qq1x","1txxb8bh","1oylkzu1","5ixrn71v","f3p7pi4s"],["co724ne2","l5a0x912"],["56l0aarb","wnljxp88","nb167cqv","o1sn1kqa","1u792r71"],["qv0ux1ed","1hfpweh1","1ros4t4k","1ykt84ky","1oylkzu1","1eyx1w6j","1b60b6rv","3h3ud81w"],["1e4tejqx","1i7thz5q","5mzr3uz0","1rrf67p1","1oylkzu1","1tiimmq5","1bplcxma"],["l5a0x912","1wwaw891"],["1vva39y1","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"],["56pn2516","1v207uy1","1j343s4b","1xt3f6o1","93m2xn1a","sh0rfalv","cltkfycu","1i7thz5q","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","co724ne2","1rg2h411","1cwsy69c","1aiztug1","1xbk75n4","1xdphsqw","14dbol71","10cwckzo","19levs7s","2t12262c","vf89n11r","1vk6bicn","1osy0ri1","1sas0led","1wwaw891","1oylkzu1","11k4df1f","847riwvw","o047kp19","1jc9ua11","svlv8v1q","1wykaym1","f3p7pi4s","1b60b6rv","1ykt84ky","3h3ud81w","1bplcxma","1rrf67p1","xl7eqo13","17gdsaxv","eaefyc17","nh0awd1q","idva941v","1u792r71","1lo1oij5"],["1qxj4h61","k4dreo1v","13xm8e13","1tjo2nr4","ygfi8t1t","1mhrehm1","7th8cysd","155tuavg","txycmy85","1y2cna81","1483uxon","1vmslihh","w1h7ju18","j4jckr1u","16lstmac","hls3ng4u","hhpnzv39","1g916pzw","if3i0y4o"],["48jbxfnk","1bot6lbq","1yr7q7cp","yyqccq19","dp00jm36"],["y0fj731q","ga3ofgsb","10y493yj"],["1727q43f","nacs2p1x"],["6kcusyrf","14r25e0n","12cr59wx"],["12blu9w1","14ux5bv8","pxrmlj1v","1vkgd281","vqh08o1b","1gcclkiz"],["uz78vgxn","1xtyvtg1","c0xsnc1k"],["vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1tzzn1h1","d74ced12","1oea2p2l"],["15o4vwk1","n1vnuc12"],["juutbyph","1727q43f","ikn0a91g","zgulcnnt","qpva2c1e","1depnkv2","nacs2p1x","eo86rt1u"],["6kcusyrf","jccnatwx","1ajwb351","14r25e0n","1iau90w1","1bvc0ygh","qdmqkl1y","19levs7s","1l845cnx","12cr59wx"],["1q0oqwmp","svwj11l5","ifl95s1o","1oylkzu1","uqfq8a1i"],["80aknk14","1wa4amae","nh0awd1q","j83x7t1l","izqiuh10","16nreuw1","1hi1esz1"],["ws4y1o12","1f7eu701","1cfcmep1"],["z7zowl1k","12xrk5wb","njqeap1q","pk7xkokc","mm7th9g2"],["80aknk14","1522u551","mnmwwv1p","q7wnpe1h","1c0wr3rm","1gcclkiz"],["yiu3ci8e","17lfebs1"],["vqh08o1b","1gcclkiz","pxrmlj1v","143nh0o1","1ry9f5p9","c0xsnc1k"],["uz78vgxn","1rrf67p1","1ycaqbpq","1bubd7iw","ycu88zb3","80aknk14","1swsfkhl","rdbp55k9","1fqowp7u"],["1xtyvtg1","c764ncae","20t3071h","1t2p9ht1","12e39fw1","1hjpmnv1","mnmwwv1p"],["c0xsnc1k","814pmi5h"],["1how9s91","m4gb10pk","ygfi8t1t","1v207uy1","xl7eqo13","1i0eysw1","svtlgueo","1k0gu408","rwj6oh3j","31x3lt13","1s0lxayk","9pmi7w13","dp00jm36","1oi1wgu1","12gksa9u","otv5ixw2","7mjb8012","d74ced12","1oea2p2l","1ax6b0z1","n1vnuc12","qpva2c1e","ifl95s1o","1depnkv2","1oylkzu1","uqfq8a1i","mnmwwv1p","q7wnpe1h","hv6yqv1c","1uk83cfr","vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1yyfb8ll","1hvvhrm1","wba8thng"],["l5a0x912","co724ne2"],["1vn1xc91","1xdphsqw","iy4a263d","1pitirr1","1jv9wlp1","78dhp0rz","268c6p1s","uduvv91n","161gcty1","6742e11f","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","7qyjfuqw","y5n6qp1b","co724ne2","safxniuh","jq36x9d9","3o0e4m1y","1jqw05a1","n864b4n8","n1vnuc12","dp00jm36","l2998y1x","1aahpul1","beffve15","4mmhtx1l","1rkl43l1","19cq6nb7","1nzb8d21","hlltzerx","1rg2h411","1cwsy69c","mh83354k","x8phjm11","1ljaug4k","xlotie16","zl5ojy1q","1aiztug1","1xbk75n4","10cwckzo","19levs7s","2t12262c","vf89n11r","1bcohcb1","17yfske1","v8zl4n8c","1fwce5p1","1wzqvnk1","zxoy0j1g","1vk6bicn","1drzedr1","1osy0ri1","1sas0led","rbi6pf1c","1wwaw891","1fu3h501","tnx9fw1e","1i7thz5q","1oylkzu1","hx9zzlsg","847riwvw","19btmia1","11k4df1f","5rmz9gdm","o047kp19","186d11gt","1jc9ua11","f6s7hu17","svlv8v1q","1wykaym1","plaph01h","1ptqiegz","f3p7pi4s","1qf2qza1","1eseny2x","1j5al6ce","1iwzc8n9","yrj8j49q","sybaqgyz","1b60b6rv","1ykt84ky","3h3ud81w","1ros4t4k","5hvw6z18","1rrf67p1","1urd4cp1","1bplcxma","1d6ukwjd","1oqzru7j","1q0oqwmp","1u792r71","5kc376hh","v9zz42s3","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"]]};/*/RH*/
 function h53(s, seed = 7){ let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++){ const ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).slice(0, 8); }
 const COMMON = new Set(["1","2","3","4","5","6","7","8","9","273","293","298","831","227","24","602","101325","1013","12","16","14","355","399","321","10","101","325"]);
 function digitRun(raw){ return raw.replace(/[^0-9]/g, "").replace(/^0+/, "").replace(/0+$/, ""); }
@@ -1485,10 +1486,6 @@ function seenBefore(q){
   const tk = dataTokens(plainOf(q.text));
   tk.add(h53(digitRun(String(+q.answer.toPrecision(3)))));
   for (const it of RH.items){ let c = 0; for (const h of it) if (tk.has(h) && ++c >= 2) return true; }
-  if (q.type === "dens"){
-    const cond = q.cond === "other" ? `${q.given.TK - 273}|${q.given.pPa / 1e3}` : q.cond;
-    if (RH.keys.includes(h53(`dens|${q.identity.f.replace(/<\/?sub>/g, "")}|${cond}`))) return true;
-  }
   return false;
 }
 /* ----- marking window and slip bookkeeping ----- */
@@ -1546,12 +1543,17 @@ function genSyr(){
   }
 }
 function genDens(){
-  const g = pick(DGAS), M = mrOf(g.el);
-  const c = pick(["stp", "rtp", "other"]);
-  let Tt, P, cond;
+  let g, c, Tt, P, cond;
+  for (;;){   // the pool itself leaves out conditions that sit at or beside a printed question
+    g = pick(DGAS); c = pick(["stp", "rtp", "other"]);
+    if (c === "stp" && (g.f === "O<sub>2</sub>" || g.f === "C<sub>2</sub>H<sub>6</sub>")) continue;
+    if (c === "other" && g.f === "Cl<sub>2</sub>"){ Tt = presT(ri(15, 40), "C"); if (Tt.th >= 20 && Tt.th <= 30) continue; break; }
+    break;
+  }
+  const M = mrOf(g.el);
   if (c === "stp"){ Tt = presT(273, "K"); P = { pa: 1e5, txt: "1.00 × 10<sup>5</sup> Pa", conv: "<i>p</i> = 1.00 × 10<sup>5</sup> Pa (already in Pa)", sub: "1.00 × 10<sup>5</sup>" }; cond = "at s.t.p. (1.00 × 10<sup>5</sup> Pa and 273 K)"; }
   else if (c === "rtp"){ Tt = presT(293, "K"); P = { pa: 101325, txt: "101 325 Pa", conv: "<i>p</i> = 101 325 Pa (already in Pa)", sub: "101 325" }; cond = "at r.t.p. (101 325 Pa and 293 K)"; }
-  else { Tt = presT(ri(15, 40), "C"); P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
+  else { if (!Tt) Tt = presT(ri(15, 40), "C"); P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
   const rho = r3(P.pa * M / (R * Tt.K) / 1000);          // g dm-3
   const n = P.pa * 1e-3 / (R * Tt.K), ans = rho / n;
   const cands = [g];
@@ -1568,7 +1570,7 @@ function genDens(){
   const slips = [];
   if (c === "other") slips.push(["k", rho * 1000 * R * Tt.th / P.pa]);
   if (c === "stp") slips.push(["d224", rho * 22.4], ["d24stp", rho * 24]);
-  if (c === "rtp") slips.push(["d224", rho * 22.4], ["d227rtp", rho * 22.7]);
+  if (c === "rtp") slips.push(["d224rtp", rho * 22.4], ["d227rtp", rho * 22.7]);
   slips.push(["mn", 1 / ans]);
   return { type: "dens", cond: c, text, label: "<i>M</i><sub>r</sub>", unit: "", answer: ans, tol: { rel: 0.01, min: 10 ** (Math.floor(Math.log10(ans)) - 2), mr: true }, work, slips,
     given: { rho, TK: Tt.K, pPa: P.pa }, identity: { name: g.name, f: g.f, el: g.el, M }, options: options.map(o => ({ name: o.name, f: o.f, el: o.el })), correct, shown: [gv(rho)] };
@@ -1816,8 +1818,8 @@ const QZ = [
   { q: "Which of these is <b>not</b> an assumption of the kinetic theory for an ideal gas?",
     o: ["The particles attract one another weakly, which is why the gas can be liquefied.",
         "The particles are in rapid, random motion.",
-        "The volume of the particles is negligible compared with the volume of the container.",
-        "Collisions between particles, and with the walls, are perfectly elastic."],
+        "The gas particles have negligible volume compared with the volume of the container.",
+        "Collisions of gas particles with each other and with the walls of the container are perfectly elastic."],
     e: "An ideal gas has no intermolecular forces at all, so it could never be liquefied. Real gases do attract one another, which is one reason they deviate from ideal behaviour." },
   { q: "Under which conditions does a real gas behave most like an ideal gas?",
     o: ["High temperature and low pressure", "Low temperature and high pressure", "High temperature and high pressure", "Low temperature and low pressure"],
