@@ -76,21 +76,21 @@ section.lab:last-of-type{border-bottom:0}
 .controls{display:flex; flex-direction:column; gap:14px}
 .ctl label, .ctl .lab{display:flex; justify-content:space-between; gap:8px; font-size:.86rem; color:var(--ink-2); font-weight:500}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600}
-input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:22px}
+input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:24px}
 .hint{font-size:.78rem; color:var(--muted)}
-.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
-.switch input{appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
-.switch input::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:2px; background:#fff; transition:transform .15s}
+.switch{display:flex; align-items:center; gap:10px; min-height:24px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
+.switch input{appearance:none; -webkit-appearance:none; width:36px; height:24px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
+.switch input::after{content:""; position:absolute; top:4px; left:4px; width:16px; height:16px; border-radius:2px; background:#fff; transition:transform .15s}
 .switch input:checked{background:var(--accent)}
-.switch input:checked::after{transform:translateX(14px)}
+.switch input:checked::after{transform:translateX(12px)}
 .seg{display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--surface-2)}
-.seg label{flex:1; text-align:center; font-size:.85rem; padding:6px 4px; cursor:pointer; color:var(--ink-2); display:block; position:relative}
+.seg label{flex:1; min-height:24px; text-align:center; font-size:.85rem; padding:6px 4px; cursor:pointer; color:var(--ink-2); display:block; position:relative}
 .seg input{position:absolute; opacity:0; pointer-events:none}
 .seg label:has(input:checked){background:var(--accent); color:var(--accent-ink); font-weight:600}
 .seg label:has(input:focus-visible){outline:2px solid var(--accent); outline-offset:-2px}
 .sub-ctl{padding-left:12px; border-left:2px solid var(--line)}
 button{font:inherit}
-.btn{font-size:.88rem; font-weight:500; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.btn{min-height:24px; font-size:.88rem; font-weight:500; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
 .btn:hover{border-color:var(--axis)}
 .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
 .btn:disabled{opacity:.5; cursor:not-allowed}
@@ -99,7 +99,7 @@ button{font:inherit}
 /* charts */
 .charts{display:flex; flex-direction:column; gap:14px; min-width:0}
 .chart{position:relative; min-width:0}
-.chart svg{display:block; overflow:visible; touch-action:none}
+.chart svg{display:block; overflow:visible; touch-action:pan-y; width:100%; max-width:100%; height:auto}
 .chart-title{font-size:.84rem; font-weight:600; color:var(--ink-2); margin:0 0 4px; display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline}
 .chart-title .hint{font-weight:400}
 svg text{font-family:var(--sans); fill:var(--ink-2)}
@@ -124,7 +124,11 @@ svg .axis{stroke:var(--axis); stroke-width:1}
 .stat .v small{font-weight:400; color:var(--ink-2); font-size:.8rem}
 .notes{margin:0; padding-left:18px; color:var(--ink-2); font-size:.9rem; display:flex; flex-direction:column; gap:4px; max-width:78ch}
 .callout{font-size:.84rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:8px 11px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
+/* lab-local tokens: plum tag (as the energetics lab) and a darker feedback green */
+:root{ --tag-plum:#6A3C84; --tag-plum-bg:#EFE6F4; --ok-ink:#1F6B3E }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) } }
+:root[data-theme="dark"]{ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) }
+.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--tag-plum); background:var(--tag-plum-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
 .eq{font-variant-numeric:tabular-nums}
 .pill{display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:none; padding:1px 7px; border-radius:3px; background:var(--accent-soft); color:var(--accent)}
 
@@ -139,12 +143,13 @@ table.data tr.hard td{background:var(--surface-2)}
 .field{display:flex; flex-direction:column; gap:4px; font-size:.82rem; color:var(--ink-2); font-weight:500}
 .field input, .field select{font:inherit; font-size:.92rem; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); width:100%; min-width:0}
 .fb{font-size:.88rem; border-radius:6px; padding:8px 11px}
-.fb.ok{background:var(--good-bg); color:var(--good)}
+.fb.ok{background:var(--good-bg); color:var(--ok-ink)}
 .fb.no{background:var(--bad-bg); color:var(--bad)}
 .working{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:.92rem; max-width:80ch}
 .working li::marker{color:var(--muted); font-variant-numeric:tabular-nums}
 .tabs{display:flex; gap:6px; flex-wrap:wrap}
-.tabs button{font-size:.86rem; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer}
+.ls-mapfoot .ls-all2{min-height:24px}
+.tabs button{min-height:24px; font-size:.86rem; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .stack{display:flex; flex-direction:column; gap:14px}
 
@@ -223,7 +228,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -235,7 +240,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -312,7 +317,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Explorer</span>
     <h2>Boltzmann distribution</h2>
-    <p>Kinetic energies of gas molecules, <i>f</i>(<i>E</i>) ∝ √<i>E</i> · e<sup>−<i>E</i>/<i>RT</i></sup>. The area under every curve is the same: the same number of molecules.</p>
+    <p>Kinetic energies of gas molecules: the area under every curve is the same, the same number of molecules. <span class="beyond">Beyond the syllabus</span>The curve is drawn from <i>f</i>(<i>E</i>) ∝ √<i>E</i> · e<sup>−<i>E</i>/<i>RT</i></sup>.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -343,11 +348,12 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div class="chart-title">High-energy tail, magnified <span class="hint" id="b-mag"></span></div>
         <svg id="b-tail" role="img" aria-label="Magnified high-energy tail"></svg>
       </div>
+      <p class="callout" id="b-beyond"><span class="beyond">Beyond the syllabus</span>The numbers below, and the values shown when you hover over the graph, are worked out from that formula with <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> (Data Booklet). 9476 asks only for the shape of the curve.</p>
       <div class="readout" id="b-read"></div>
       <ul class="notes">
         <li>Higher <i>T</i> flattens the curve and moves the peak to the right; the area is unchanged. The fraction with <i>E</i> ≥ <i>E</i><sub>a</sub> rises sharply, so <i>k</i> increases. Collision frequency also rises, but that is the minor effect.</li>
-        <li>A catalyst does not change the curve. It provides an alternative reaction pathway with lower activation energy, so a larger fraction of molecules has <i>E</i> ≥ <i>E</i><sub>a</sub>(cat), giving a larger <i>k</i>.</li>
-        <li>The curve starts at the origin, is not symmetrical, and approaches the energy axis without ever touching it.</li>
+        <li>A catalyst does not change the curve. It provides an alternative reaction pathway with a lower activation energy, so a larger fraction of molecules has <i>E</i> ≥ <i>E</i><sub>a</sub>(cat), giving a larger <i>k</i>.</li>
+        <li>The curve starts at the origin and is not symmetrical; it approaches the energy axis without ever touching it.</li>
       </ul>
     </div>
   </div>
@@ -415,7 +421,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <div class="form" id="ir-form">
         <label class="field"><span id="ir-m-lab">Order in A, m</span><select id="ir-m"><option value="">choose</option><option>0</option><option>1</option><option>2</option></select></label>
         <label class="field"><span id="ir-n-lab">Order in B, n</span><select id="ir-n"><option value="">choose</option><option>0</option><option>1</option><option>2</option></select></label>
-        <label class="field">k (e.g. 8.85e4 or 8.85 x 10^4)<input id="ir-k" type="text" inputmode="decimal" autocomplete="off" placeholder="value of k"></label>
+        <label class="field">k (e.g. 8.85e4 or 8.85 × 10^4)<input id="ir-k" type="text" inputmode="text" autocomplete="off" placeholder="value of k"></label>
         <label class="field">Units of k<select id="ir-u"><option value="">choose</option><option value="0">mol dm⁻³ s⁻¹</option><option value="1">s⁻¹</option><option value="2">mol⁻¹ dm³ s⁻¹</option><option value="3">mol⁻² dm⁶ s⁻¹</option><option value="4">mol⁻³ dm⁹ s⁻¹</option></select></label>
       </div>
       <div class="btnrow"><button class="btn primary" id="ir-check">Check</button><button class="btn" id="ir-show">Show working</button></div>
@@ -434,7 +440,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   </div>
   <div class="hl-grid">
     <div class="panel stack">
-      <label class="field">Time unit<select id="h-unit"><option value="s">s</option><option value="min" selected>min</option><option value="h">h</option></select></label>
+      <label class="field">Time unit (converts the values below)<select id="h-unit"><option value="s">s</option><option value="min" selected>min</option><option value="h">h</option></select></label>
       <div class="form" style="grid-template-columns:1fr 1fr">
         <label class="field"><span>Rate constant, <i>k</i> / <span class="h-ku">min<sup>−1</sup></span></span><input id="h-k" type="text" inputmode="decimal" autocomplete="off"></label>
         <label class="field"><span>Half-life, <i>t</i><sub>½</sub> / <span class="h-tu">min</span></span><input id="h-th" type="text" inputmode="decimal" autocomplete="off"></label>
@@ -515,7 +521,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <li><b>Adsorption:</b> N<sub>2</sub> and H<sub>2</sub> adsorb onto active sites on the Fe surface.</li>
         <li><b>Weakening of bonds:</b> bonds within the adsorbed molecules, including N≡N, are weakened.</li>
         <li><b>Reaction on the surface:</b> adsorbed N and H atoms react to form NH<sub>3</sub>.</li>
-        <li><b>Desorption:</b> NH<sub>3</sub> leaves the surface, freeing the active sites.</li>
+        <li><b>Desorption:</b> the product, NH<sub>3</sub>, is desorbed and the active sites are free again.</li>
       </ol>
       <div class="btnrow" style="margin-top:10px"><button class="btn" data-steps="cat-haber">Next step</button><button class="btn" data-reset="cat-haber">Restart</button></div>
     </article>
@@ -571,13 +577,13 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 8 Reaction Kinetics</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 18/10/26</span></div>
+  <span class="ls-updated">Last updated 30/11/26</span></div>
 </footer>
 
 <script>
 (function(){
 "use strict";
-const R = 8.314e-3;            // kJ mol^-1 K^-1
+const R = 8.31e-3;             // kJ mol^-1 K^-1 (Data Booklet 8.31 J K^-1 mol^-1)
 const MINUS = "−";
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
@@ -748,7 +754,6 @@ function fracAbove(Ea, T){
   }
   return C * s * h / 3;
 }
-window.__kin = { fE, fracAbove, R };
 function curvePts(T, x0, x1, X, Y){
   const pts = [], N = 900;
   for (let i = 0; i <= N; i++){ const E = x0 + (x1 - x0) * i / N; pts.push([X(E), Y(fE(E, T))]); }
@@ -918,7 +923,6 @@ function halfLives(n, A0, k, count){
   }
   return out;
 }
-window.__kin.conc = conc; window.__kin.halfLives = halfLives; window.__kin.rateOf = rateOf;
 const ORD_NAME = ["zero", "first", "second"];
 function axisScale(max){       // returns exponent p so values/10^p are readable
   if (max >= 0.1 && max < 1000) return 0;
@@ -1099,7 +1103,6 @@ const EX = {
   m: 2, n: 1
 };
 const IR = { mode: "ex", gen: null };
-window.__kin.IR = IR;
 function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 function genReaction(){
@@ -1119,7 +1122,6 @@ function genReaction(){
   rows.forEach(r => { r.A = round3(r.A); r.B = round3(r.B); r.rate = round3(k * Math.pow(r.A, m) * Math.pow(r.B, n)); });
   return { m, n, k, rows };
 }
-window.__kin.genReaction = genReaction;
 function renderIR(){
   const ex = IR.mode === "ex";
   $("ir-tab-ex").setAttribute("aria-selected", ex); $("ir-tab-pr").setAttribute("aria-selected", !ex);
@@ -1141,21 +1143,68 @@ function renderIR(){
   }
   $("ir-table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
 }
-function parseNum(s){
-  if (!s) return NaN;
-  let t = String(s).trim().replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/,/g, "");
-  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/, m => "^" + [...m].map(c => c === "⁻" ? "-" : "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));   // 6.02 × 10²³ and 1.5 × 10⁻³
-  t = t.replace(/[x×*]10\^?\(?([-+]?\d+)\)?/i, "e$1");
-  t = t.replace(/⁻/g, "-");
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN;
-  const v = parseFloat(t);
-  return isFinite(v) ? v : NaN;
+/* One parser for every typed number (the k box and the four half-life boxes).
+   Reads 8.85e4, 8.85E4, 8.85 x 10^4, 8.85 × 10⁴, a plain decimal, a leading "k =", and thousands commas (1,000).
+   A lone comma is a decimal comma and is refused ("Use a decimal point"); so are spaces inside a number and a product
+   such as "2 × 1000" (a power of ten is 10^4, 10⁴ or the flat copy 104 of the page's own superscript, never a product). Text after the number is a unit: it is accepted
+   only if it is the unit the box expects ({ kUnit: p } for k, { words: [...] } for a time or a rate in the chosen unit). */
+const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const K_UNITS = [{ mol: 1, dm: -3, s: -1 }, { s: -1 }, { mol: -1, dm: 3, s: -1 }, { mol: -2, dm: 6, s: -1 }, { mol: -3, dm: 9, s: -1 }];
+function unitKey(t){
+  return t.toLowerCase().replace(/[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => (m[0] === "⁻" ? "-" : "") + [...m].filter(c => c !== "⁻" && c !== "⁺").map(c => SUPD.indexOf(c)).join(""))
+    .replace(/[−\u2013\u2014]/g, "-").replace(/[\s·.*⋅^()]/g, "");
 }
-window.__kin.parseNum = parseNum;
+function unitMatches(txt, spec){
+  const u = unitKey(txt);
+  if (spec && spec.words) return spec.words.some(w => unitKey(w) === u);
+  if (spec && spec.kUnit != null){
+    const want = K_UNITS[spec.kUnit], got = {}; let rest = u;
+    while (rest){
+      const m = /^(mol|dm|s)(-?\d+)?/.exec(rest);
+      if (!m || m[1] in got) return false;
+      got[m[1]] = m[2] === undefined ? 1 : +m[2]; rest = rest.slice(m[0].length);
+    }
+    const ks = Object.keys(want);
+    return Object.keys(got).length === ks.length && ks.every(k => got[k] === want[k]);
+  }
+  return false;
+}
+function parseQty(raw, spec){
+  let t = String(raw == null ? "" : raw).replace(/[−\u2013\u2014]/g, "-").replace(/[  ]/g, " ").trim();
+  if (!t) return { st: "empty" };
+  t = t.replace(/^k\s*=\s*/i, "");
+  t = t.replace(/[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + (m[0] === "⁻" ? "-" : "") + [...m].filter(c => c !== "⁻" && c !== "⁺").map(c => SUPD.indexOf(c)).join(""));
+  if (/^[-+]?,\d/.test(t)) return { st: "comma" };
+  const m = /^([-+]?)(\d[\d,]*\.?\d*|\.\d+)(?:[eE]([-+]?\d+)|\s*[x×*]\s*10(?:\s*\^\s*\(?\s*([-+]?\d+)\s*\)?|([-+]?[1-9]\d?)(?!\d)))?(.*)$/.exec(t);
+  if (!m) return { st: "bad" };
+  let mant = m[2];
+  if (mant.includes(",")){
+    if (/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(mant)) mant = mant.replace(/,/g, "");
+    else return { st: "comma" };
+  }
+  let rest = m[6].trim();
+  if (/^[eE][-+]?$/.test(rest) || /^[x×*]\s*10\s*\^\s*\(?[-+]?$/i.test(rest)) return { st: "incomplete" };
+  if (/^\.+$/.test(rest)) rest = "";
+  if (/^[x×*]/i.test(rest)) return { st: "power" };
+  if (/^(\d|\.\d|[eE][-+]?\d)/.test(rest)) return { st: "bad" };
+  const exp = m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4] : m[5] !== undefined ? m[5] : "0";
+  const v = parseFloat(`${m[1]}${mant}e${exp}`);
+  if (!isFinite(v)) return { st: "bad" };
+  if (rest && !unitMatches(rest, spec)) return { st: "unit", v };
+  return { st: "ok", v };
+}
+function parseNum(s){ const r = parseQty(s, null); return r.st === "ok" ? r.v : NaN; }
+const IR_MSG = {
+  empty: "Enter k as a number, e.g. 8.85e4 or 8.85 × 10^4.",
+  bad: "Enter k as one number, with no spaces inside it, e.g. 8.85e4 or 8.85 × 10^4.",
+  comma: "Use a decimal point, not a comma, for example 0.0885.",
+  incomplete: "That number is incomplete: finish the power of ten, e.g. 8.85e4 or 8.85 × 10^4.",
+  power: "Write the power of ten as 10^4 or 10⁴, or use e-notation such as 8.85e4."
+};
 function checkIR(){
   const ex = IR.mode === "ex";
   const m = ex ? EX.m : IR.gen.m, n = ex ? EX.n : IR.gen.n;
-  const um = $("ir-m").value, un = $("ir-n").value, uu = $("ir-u").value, uk = parseNum($("ir-k").value);
+  const um = $("ir-m").value, un = $("ir-n").value, uu = $("ir-u").value, pk = parseQty($("ir-k").value, { kUnit: m + n }), uk = pk.v;
   const msgs = []; let ok = true;
   const A = ex ? "NO" : "A", Bn = ex ? "H<sub>2</sub>" : "B";
   if (um === "" || un === ""){ ok = false; msgs.push("Choose both orders."); }
@@ -1164,16 +1213,17 @@ function checkIR(){
     if (+un !== n){ ok = false; msgs.push(`Order in ${Bn} is not ${un}. Compare two experiments where [${A}] is constant.`); }
   }
   let kOK = false;
-  if (isNaN(uk)){ ok = false; msgs.push("Enter k as a number, e.g. 8.85e4 or 8.85 x 10^4."); }
+  if (pk.st !== "ok" && pk.st !== "unit"){ ok = false; msgs.push(IR_MSG[pk.st]); }
   else {
     if (ex){
       const ks = EX.vals.map(r => r[2] / (Math.pow(r[0], EX.m) * Math.pow(r[1], EX.n)));
       kOK = ks.some(kk => Math.abs(uk - kk) / kk <= 0.05);
     } else kOK = Math.abs(uk - IR.gen.k) / IR.gen.k <= 0.05;
     if (!kOK){ ok = false; msgs.push("The value of k is not within 5 %. Substitute one row into your rate equation."); }
+    if (pk.st === "unit"){ ok = false; msgs.push("Check the unit."); }
   }
   if (uu === ""){ ok = false; msgs.push("Choose the units of k."); }
-  else if (+uu !== m + n){ ok = false; msgs.push(`Units: the reaction is order ${m + n} overall only if your orders are right. Units of k = (${U.rate}) ÷ (${U.conc})<sup>overall order</sup>.`); }
+  else if (+uu !== m + n){ ok = false; msgs.push(`Check the units of k. Units of k = (${U.rate}) ÷ (${U.conc})<sup>overall order</sup>. Work out the overall order from your own orders first.`); }
   const fb = $("ir-fb");
   fb.className = "fb " + (ok ? "ok" : "no");
   fb.innerHTML = ok ? `Correct. rate = <i>k</i>${rateEqHTML(m, n, ex)}, <i>k</i> = ${sci(uk, 3)} ${kUnit(m + n)}.` : msgs.join("<br>");
@@ -1203,7 +1253,7 @@ function showWorking(){
 <li>Substitute expt 3: <i>k</i> = rate ÷ ([NO]<sup>2</sup>[H<sub>2</sub>]) = 9.56 × 10<sup>−3</sup> ÷ ((6.00 × 10<sup>−3</sup>)<sup>2</sup> × 3.00 × 10<sup>−3</sup>) = <b>${sci(ks[2], 3)} ${U.k3}</b>.</li>
 <li>Units of <i>k</i> = (${U.rate}) ÷ (${U.conc})<sup>3</sup> = ${U.k3}.</li>
 <li>Each row gives: ${ks.map((k, i) => `expt ${i + 1}: ${sci(k, 3)}`).join("; ")}. The spread, 8.0 to 8.9 × 10<sup>4</sup>, reflects experimental error in the data.</li>
-<li><b>Use the rate equation:</b> for [NO] = 4.00 × 10<sup>−3</sup> and [H<sub>2</sub>] = 5.00 × 10<sup>−3</sup> mol dm<sup>−3</sup>, rate = 8.85 × 10<sup>4</sup> × (4.00 × 10<sup>−3</sup>)<sup>2</sup> × (5.00 × 10<sup>−3</sup>) = 7.08 × 10<sup>−3</sup> ${U.rate}.</li>`;
+<li><b>Use the rate equation:</b> for [NO] = 4.00 × 10<sup>−3</sup> and [H<sub>2</sub>] = 5.00 × 10<sup>−3</sup> mol dm<sup>−3</sup>, rate = 8.85 × 10<sup>4</sup> × (4.00 × 10<sup>−3</sup>)<sup>2</sup> × (5.00 × 10<sup>−3</sup>) = 7.08 × 10<sup>−3</sup> ${U.rate}. (Each row's own <i>k</i> gives ${sci(Math.min(...ks) * 8e-8, 3)} to ${sci(Math.max(...ks) * 8e-8, 3)} ${U.rate}, so any answer from ${sci(Math.min(...ks) * 8e-8, 2)} to ${sci(Math.max(...ks) * 8e-8, 2)} ${U.rate} is acceptable.)</li>`;
   } else {
     const g = IR.gen, rows = g.rows;
     const i0 = 0, iA = rows.findIndex(r => r.role === "A"), iB = rows.findIndex(r => r.role === "B"), iH = rows.findIndex(r => r.role === "both");
@@ -1281,7 +1331,13 @@ function drawHL(){
 function bindHL(){
   const err = $("h-err");
   const handle = (id) => (e) => {
-    const v = parseNum(e.target.value);
+    const spec = id === "h-k" ? { words: [HL.unit + "-1"] } : id === "h-th" || id === "h-t" ? { words: [HL.unit] } : null;
+    const r = parseQty(e.target.value, spec), v = r.st === "ok" ? r.v : NaN;
+    if (r.st === "comma"){ err.textContent = "Use a decimal point, not a comma, for example 0.5."; err.hidden = false; return; }
+    if (r.st === "incomplete"){ err.textContent = "That number is incomplete: finish the power of ten, e.g. 2.5e3."; err.hidden = false; return; }
+    if (r.st === "bad" && /\d\s+\S/.test(e.target.value.trim())){ err.textContent = "Enter one number, with no spaces inside it, e.g. 2.5."; err.hidden = false; return; }
+    if (r.st === "unit" && id === "h-n"){ err.textContent = "The number of half-lives has no unit: enter just a number."; err.hidden = false; return; }
+    if (r.st === "unit"){ err.textContent = "Check the unit: this box is in " + (id === "h-k" ? HL.unit + "⁻¹" : HL.unit) + ". Change the Time unit menu to convert."; err.hidden = false; return; }
     if (isNaN(v) || v < 0 || ((id === "h-k" || id === "h-th") && v === 0)){ err.textContent = "Enter a positive number (k and t½ cannot be zero)."; err.hidden = false; return; }
     if (v > 1e6 || (v !== 0 && v < 1e-6)){ err.textContent = "That value is outside the range of this plot: use a number from 10⁻⁶ to 10⁶."; err.hidden = false; return; }
     err.hidden = true;
@@ -1292,7 +1348,14 @@ function bindHL(){
     renderHL(id);
   };
   ["h-k", "h-th", "h-t", "h-n"].forEach(id => $(id).oninput = handle(id));
-  $("h-unit").onchange = e => { HL.unit = e.target.value; renderHL(); };
+  const SEC = { s: 1, min: 60, h: 3600 };
+  $("h-unit").onchange = e => {                 // convert the stored values, so 20 min becomes 1200 s
+    const nu = e.target.value, ou = HL.unit, f = SEC[ou] / SEC[nu];
+    const th = HL.th * f, t = HL.t * f, k = HL.k / f;
+    const out = v => v !== 0 && (v > 1e6 || v < 1e-6);
+    if (out(th) || out(t) || out(k)){ e.target.value = ou; err.textContent = "In " + nu + " a value would fall outside 10⁻⁶ to 10⁶, the range of this plot, so the unit was not changed."; err.hidden = false; return; }
+    HL.unit = nu; HL.th = th; HL.t = t; HL.k = k; err.hidden = true; renderHL();
+  };
   $("h-load").onclick = () => { HL.unit = "min"; $("h-unit").value = "min"; HL.th = 20; HL.k = Math.LN2 / 20; HL.t = 60; HL.n = 3; err.hidden = true; renderHL(); };
   renderHL();
   onResize($("h-c-wrap"), drawHL);
@@ -1331,10 +1394,10 @@ function profileValid(){
     if (!(P.EaC > 0)) errs.push("<i>E</i><sub>a</sub> (catalysed) must be greater than zero.");
     if (P.EaC >= P.Ea) errs.push("<i>E</i><sub>a</sub> (catalysed) must be lower than <i>E</i><sub>a</sub> (uncatalysed).");
     if (dH > 0 && P.EaC < dH) errs.push("For an endothermic reaction <i>E</i><sub>a</sub> (catalysed) must also be at least as large as Δ<i>H</i>.");
+    else if (P.shape === 2 && P.EaC - Math.max(0, dH) < 10) errs.push(`For the two-step pathway, <i>E</i><sub>a</sub> (catalysed) must be at least 10 kJ mol<sup>−1</sup> above ${dH > 0 ? "Δ<i>H</i>" : "the reactant level"}, so that the intermediate lies below the first peak.`);
   }
   return errs;
 }
-window.__kin.profileValid = () => profileValid();
 function drawProfile(){
   const wrap = $("p-wrap"), svg = $("p-svg");
   const W = widthOf(wrap), H = W < 520 ? 290 : 340;
@@ -1394,7 +1457,30 @@ function drawProfile(){
     for (const b of boxes) if (r.x0 < b.x + b.width && r.x1 > b.x && r.y0 < b.y + b.height && r.y1 > b.y) return true;
     return false;
   };
-  const place = (texts, cands, attrs) => {
+  // last resort: search the whole plot for the nearest free spot (grid of 4 px), with a leader line back to the arrow
+  const freeSpot = (txt, c0, attrs, anchor) => {
+    const t0 = T(svg, c0.x, c0.y, txt, Object.assign({ "text-anchor": "start", class: "halo" }, attrs));
+    const b0 = t0.getBBox(); t0.remove();
+    const dx = b0.x - c0.x, dy = b0.y - c0.y, w = b0.width, h = b0.height;
+    let best = null, bd = Infinity;
+    for (let by = 4; by + h < H - 18; by += 4) for (let bx = 2; bx + w < W - 2; bx += 4){
+      const bb = { x: bx, y: by, width: w, height: h };
+      if (hits(bb)) continue;
+      const d = Math.hypot(bx + w / 2 - c0.x, by + h / 2 - c0.y);
+      if (d < bd){ bd = d; best = bb; }
+    }
+    if (!best) return null;
+    const t = T(svg, best.x - dx, best.y - dy, txt, Object.assign({ "text-anchor": "start", class: "halo" }, attrs));
+    boxes.push(t.getBBox());
+    if (anchor){
+      const lx = anchor[0] < best.x ? best.x - 2 : anchor[0] > best.x + best.width ? best.x + best.width + 2 : anchor[0];
+      const ly = anchor[1] < best.y ? best.y - 1 : anchor[1] > best.y + best.height ? best.y + best.height + 1 : best.y + best.height / 2;
+      const ld = S("line", { x1: anchor[0], y1: anchor[1], x2: lx, y2: ly, stroke: muted, "stroke-width": 1 }, svg);
+      svg.insertBefore(ld, svg.firstChild.nextSibling);
+    }
+    return t;
+  };
+  const place = (texts, cands, attrs, anchor) => {
     for (const txt of texts) for (const c of cands){
       const t = T(svg, c.x, c.y, txt, Object.assign({ "text-anchor": c.a, class: "halo" }, attrs));
       const bb = t.getBBox();
@@ -1414,9 +1500,9 @@ function drawProfile(){
       }
       t.remove();
     }
-    window.__kin.labelFallbacks = (window.__kin.labelFallbacks || 0) + 1;
-    const c = cands[0], t = T(svg, c.x, c.y, texts[texts.length - 1], Object.assign({ "text-anchor": c.a, class: "halo" }, attrs));
-    boxes.push(t.getBBox()); return t;
+    const spot = freeSpot(texts[texts.length - 1], cands[0], attrs, anchor);
+    if (spot) return spot;
+    return null;                       // no clear place: the read-out below the graph still gives the value
   };
   const lab12 = { "font-size": 12, style: `fill:${ink}` };
   place(["reactants"], [{ x: X(0) + 4, y: Y(0) + (dH < 0 ? -8 : 16), a: "start" }, { x: X(0) + 4, y: Y(0) + (dH < 0 ? 16 : -8), a: "start" }], lab12);
@@ -1439,9 +1525,9 @@ function drawProfile(){
     if (P.shape === 1){ S("line", { x1: xc - 4, x2: X(xPk), y1: Y(P.EaC), y2: Y(P.EaC), stroke: s2, "stroke-width": 1, "stroke-dasharray": "3 3" }, svg); addLine(xc - 4, Y(P.EaC), X(xPk), Y(P.EaC)); }
     vArrow(xc, 0, P.EaC, "arS2", s2);
   }
-  place(wide ? [`*E*_{a} = ${P.Ea}`, "*E*_{a}"] : ["*E*_{a}"], arrowCands(X(xPk), P.Ea, ["r", "l"]), lab12);
+  place(wide ? [`*E*_{a} = ${P.Ea}`, "*E*_{a}"] : ["*E*_{a}"], arrowCands(X(xPk), P.Ea, ["r", "l"]), lab12, [X(xPk), Y(P.Ea / 2)]);
   if (P.cat){
-    place(wide ? [`*E*_{a}(cat) = ${P.EaC}`, "*E*_{a}(cat)"] : ["*E*_{a}(cat)"], arrowCands(xc, P.EaC, ["l", "r"]), lab12);
+    place(wide ? [`*E*_{a}(cat) = ${P.EaC}`, "*E*_{a}(cat)"] : ["*E*_{a}(cat)"], arrowCands(xc, P.EaC, ["l", "r"]), lab12, [xc, Y(P.EaC / 2)]);
     if (inter){
       const ix = X(inter[0]), iy = Y(inter[1]);
       place(["intermediate"], [
@@ -1503,59 +1589,59 @@ function bindSteps(){
    ===================================================== */
 const QZ = [
   { q: "Which statement defines the activation energy, <i>E</i><sub>a</sub>?",
-    o: ["The minimum energy that colliding particles must have for a reaction to occur.",
-        "The energy difference between the reactants and the products.",
-        "The average kinetic energy of the molecules at the reaction temperature.",
+    o: ["The minimum energy colliding particles need for a reaction to occur.",
+        "The difference in energy between the reactants and the products of the reaction.",
+        "The average kinetic energy of the molecules at the temperature of the reaction.",
         "The energy released when new bonds form in the products."],
     e: "<i>E</i><sub>a</sub> is a minimum energy for successful collisions. The reactant–product difference is Δ<i>H</i>." },
   { q: "A graph of [A] against time is a straight line with negative gradient until A is used up. What is the order with respect to A?",
     o: ["Zero", "First", "Second", "It cannot be found without the half-life"],
     e: "A constant gradient means a constant rate, independent of [A]: zero order." },
   { q: "For rate = <i>k</i>[X]<sup>2</sup>[Y], what are the units of the rate constant, <i>k</i>?",
-    o: ["mol<sup>−2</sup> dm<sup>6</sup> s<sup>−1</sup>", "mol<sup>−1</sup> dm<sup>3</sup> s<sup>−1</sup>", "mol<sup>2</sup> dm<sup>−6</sup> s<sup>−1</sup>", "mol dm<sup>−3</sup> s<sup>−1</sup>"],
+    o: ["mol<sup>−2</sup> dm<sup>6</sup> s<sup>−1</sup>", "mol<sup>−1</sup> dm<sup>3</sup> s<sup>−1</sup>", "mol<sup>2</sup> dm<sup>−6</sup> s<sup>−1</sup>", "mol dm<sup>−3</sup> s<sup>−1</sup>, the units of the rate"],
     e: "<i>k</i> = rate ÷ [X]<sup>2</sup>[Y] = (mol dm<sup>−3</sup> s<sup>−1</sup>) ÷ (mol dm<sup>−3</sup>)<sup>3</sup> = mol<sup>−2</sup> dm<sup>6</sup> s<sup>−1</sup>." },
   { q: "A first-order reaction has <i>k</i> = 3.47 × 10<sup>−3</sup> s<sup>−1</sup>. What is its half-life?",
     o: ["200 s", "288 s", "100 s", "2.40 × 10<sup>−3</sup> s"],
     e: "<i>t</i><sub>½</sub> = ln 2 / <i>k</i> = 0.693 ÷ 3.47 × 10<sup>−3</sup> = 200 s. 288 s is 1/<i>k</i>, which omits ln 2." },
   { q: "The temperature of a gas is raised. Which change to the Boltzmann distribution is correct?",
     o: ["The peak moves to higher energy and becomes lower; the area under the curve is unchanged.",
-        "The peak moves to higher energy and the area under the curve increases.",
-        "The peak becomes higher and moves to lower energy.",
+        "The peak moves to higher energy and the area under the curve increases, because more molecules are present.",
+        "The peak becomes higher and moves to lower energy, so fewer molecules have energy above <i>E</i><sub>a</sub>.",
         "The curve is unchanged, but <i>E</i><sub>a</sub> moves to a lower energy."],
     e: "The number of molecules is fixed, so the area is constant; the curve flattens and shifts right, and more molecules have <i>E</i> ≥ <i>E</i><sub>a</sub>." },
   { q: "In terms of the Boltzmann distribution, how does a catalyst increase the rate?",
-    o: ["It provides an alternative reaction pathway with lower activation energy, so a larger fraction of molecules has <i>E</i> ≥ <i>E</i><sub>a</sub>(cat). The distribution itself is unchanged.",
-        "It shifts the distribution to higher energies, so more molecules have <i>E</i> ≥ <i>E</i><sub>a</sub>.",
-        "It increases the kinetic energy of the molecules, so collisions are more energetic.",
-        "It makes Δ<i>H</i> more negative, so more molecules can react."],
+    o: ["It gives an alternative pathway with lower activation energy, so a larger fraction of molecules has <i>E</i> ≥ <i>E</i><sub>a</sub>(cat). The distribution is unchanged.",
+        "It shifts the distribution to higher energies, so more molecules have <i>E</i> ≥ <i>E</i><sub>a</sub>, in the same way as raising the temperature does.",
+        "It increases the kinetic energy of the molecules, so a larger fraction of the collisions are energetic enough to react.",
+        "It makes Δ<i>H</i> more negative, so more molecules can react once the reactants have collided."],
     e: "Of these, only temperature changes the shape of the curve. A catalyst moves the <i>E</i><sub>a</sub> line, not the distribution, and leaves Δ<i>H</i> unchanged." },
   { q: "NO<sub>2</sub>(g) + CO(g) → NO(g) + CO<sub>2</sub>(g) has rate = <i>k</i>[NO<sub>2</sub>]<sup>2</sup>. Which species appear in the rate equation, and why?",
     mech: "Mechanism: 2NO<sub>2</sub> → NO<sub>3</sub> + NO (slow); NO<sub>3</sub> + CO → NO<sub>2</sub> + CO<sub>2</sub> (fast)",
     o: ["Only NO<sub>2</sub>: the rate-determining step involves two NO<sub>2</sub> molecules, and CO reacts only after it.",
-        "NO<sub>2</sub> and CO: both are reactants in the overall equation.",
-        "NO<sub>3</sub> and CO: they react together in the fast step.",
-        "NO<sub>2</sub> and NO<sub>3</sub>: NO<sub>3</sub> is formed in the slow step."],
+        "NO<sub>2</sub> and CO: both are reactants in the overall equation, so both must appear in the rate equation.",
+        "NO<sub>3</sub> and CO: they react together in the fast step, which is the last step of the mechanism.",
+        "NO<sub>2</sub> and NO<sub>3</sub>: NO<sub>3</sub> is formed in the slow step, so it appears in the rate equation too."],
     e: "Species in the rate-determining step (and steps before it) appear in the rate equation. CO enters after the slow step, so it is zero order." },
   { q: "Which is an example of homogeneous catalysis?",
     o: ["Fe<sup>2+</sup>(aq) catalysing S<sub>2</sub>O<sub>8</sub><sup>2−</sup>(aq) + 2I<sup>−</sup>(aq) → 2SO<sub>4</sub><sup>2−</sup>(aq) + I<sub>2</sub>(aq)",
-        "Fe(s) in the Haber process",
-        "Pt/Pd/Rh in a catalytic converter",
+        "Fe(s) catalysing N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g) in the Haber process",
+        "Pt/Pd/Rh catalysing 2CO(g) + 2NO(g) → 2CO<sub>2</sub>(g) + N<sub>2</sub>(g) in a catalytic converter",
         "V<sub>2</sub>O<sub>5</sub>(s) in the Contact process"],
     e: "Homogeneous: the catalyst is in the same phase as the reactants, here all aqueous. In the others the solid catalyst is in a different phase from the gaseous reactants (heterogeneous)." },
   { q: "An enzyme-catalysed reaction is warmed from 37 °C to 70 °C and the rate falls sharply. What is the best explanation?",
-    o: ["The enzyme is denatured: its tertiary structure, and so the shape of the active site, is lost, so the substrate no longer binds.",
-        "Fewer molecules have energy greater than <i>E</i><sub>a</sub> at the higher temperature.",
-        "The activation energy of the reaction increases at higher temperature.",
-        "The enzyme becomes less specific and binds to other molecules instead."],
+    o: ["The enzyme is denatured: the active site loses its shape, so the substrate no longer binds.",
+        "Fewer molecules have energy greater than <i>E</i><sub>a</sub> at the higher temperature, so fewer collisions are successful.",
+        "The activation energy of the reaction increases at higher temperature, so fewer collisions can react.",
+        "The enzyme becomes less specific at the higher temperature and binds to other molecules instead of the substrate."],
     e: "Enzymes are proteins; high temperature (or the wrong pH) disrupts the interactions holding the active site in shape." },
-  { q: "H<sub>2</sub>O<sub>2</sub>(aq) + 2I<sup>−</sup>(aq) + 2H<sup>+</sup>(aq) → I<sub>2</sub>(aq) + 2H<sub>2</sub>O(l). Which method follows the reaction continuously, without removing samples?",
-    o: ["Colorimetry, measuring the absorbance due to I<sub>2</sub>",
-        "Collecting gas in a gas syringe",
-        "Quenching samples and titrating with sodium thiosulfate",
-        "Measuring the loss in mass on a balance"],
-    e: "I<sub>2</sub> is the only coloured species, so absorbance tracks [I<sub>2</sub>]. No gas forms. Quenching and titration works but removes samples at intervals." }
+  { q: "Br<sub>2</sub>(aq) + HCOOH(aq) → 2Br<sup>−</sup>(aq) + 2H<sup>+</sup>(aq) + CO<sub>2</sub>(g). Which method follows the reaction continuously, without removing samples?",
+    o: ["Colorimetry: the orange colour of Br<sub>2</sub> fades as it is used up",
+        "Quenching samples at intervals and titrating the remaining Br<sub>2</sub> with sodium thiosulfate",
+        "Timing how long a fixed amount of product takes to form, as in a clock method",
+        "Filtering off a solid product at intervals and weighing it"],
+    e: "Br<sub>2</sub> is coloured, so a colorimeter can follow its fading colour without taking any sample. Titrating samples removes them at intervals, a clock method gives one time rather than a continuous record, and no solid forms to be weighed." }
 ];
-const Q = { i: 0, score: 0, order: [], answered: false };
+const Q = { i: 0, score: 0, order: [], answered: false, armed: 0 };
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startQuiz(){ Q.i = 0; Q.score = 0; Q.order = QZ.map(q => shuffle([0, 1, 2, 3])); renderQ(); }
 function renderQ(){
@@ -1569,17 +1655,18 @@ function renderQ(){
     return;
   }
   const q = QZ[Q.i], ord = Q.order[Q.i];
-  Q.answered = false;
+  Q.answered = false; Q.armed = performance.now() + 450;      // a double click on "Next question" must not answer the next one
   box.innerHTML = `<div class="qmeta"><span>Question ${Q.i + 1} of ${QZ.length}</span><span>Score ${Q.score}</span></div>
     <div class="qprog"><i style="width:${Q.i / QZ.length * 100}%"></i></div>
     <p class="qtext">${q.q}${q.mech ? `<span class="mech">${q.mech}</span>` : ""}</p>
-    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-oi="${oi}"><b>${"ABCD"[j]}</b><span>${q.o[oi]}</span></button>`).join("")}</div>
+    <div class="opts">${ord.map((oi, j) => `<button class="opt"><b>${"ABCD"[j]}</b><span>${q.o[oi]}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
-  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    if (Q.answered) return; Q.answered = true;
-    const oi = +b.dataset.oi, right = oi === 0;
+  const btns = [...box.querySelectorAll(".opt")];
+  btns.forEach((b, j) => b.onclick = () => {
+    if (Q.answered || performance.now() < Q.armed) return; Q.answered = true;
+    const right = ord[j] === 0;
     if (right) Q.score++;
-    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add("right"); });
+    btns.forEach((x, jj) => { x.disabled = true; if (ord[jj] === 0) x.classList.add("right"); });
     if (!right) b.classList.add("wrong");
     const ex = $("q-exp");
     ex.innerHTML = `<div class="fb ${right ? "ok" : "no"}">${right ? "Correct." : "Not quite."} ${q.e}</div><div class="btnrow" style="margin-top:10px"><button class="btn primary" id="q-next">${Q.i === QZ.length - 1 ? "See score" : "Next question"}</button></div>`;
@@ -1609,7 +1696,6 @@ function bindNav(){
 
 /* ---------- theme change redraw ---------- */
 function redrawAll(){ drawBoltz(); drawOrders(); drawHL(); drawProfile(); }
-window.__kin.redrawAll = redrawAll;
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll); } catch (e) {}
 new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
