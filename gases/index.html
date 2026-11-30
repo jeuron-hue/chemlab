@@ -13,8 +13,9 @@
   --bg:#F7F8F6; --surface:#FFFFFF; --surface-2:#F7F8F6; --ink:#1E2A33; --ink-2:#5B6B75; --muted:#5B6B75;
   --grid:#E9EDEF; --axis:#7A8A94; --line:#DDE3E6; --accent:#1F6F8B; --accent-ink:#FFFFFF; --accent-soft:#E3EEF2;
   --s1:#1F6F8B; --s1-wash:rgba(31,111,139,.20); --s2:#7B4B94; --s2-wash:rgba(123,75,148,.18); --s3:#5B6B75; --ref:#7A8A94;
-  --c1:#1F6F8B; --c2:#7B4B94; --c3:#5B6B75; --c4:#1E2A33; --c5:#5FA9C2; --c6:#B58BCB;
-  --good:#2E7D4F; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
+  --c1:#1F6F8B; --c2:#7B4B94; --c3:#5B6B75; --c4:#1E2A33; --c5:#5FA9C2; --c6:#B58BCB; --c5t:#26738F; --c6t:#845AA0;
+  --tag-bg:#EDE6F2; --tag-ink:#6E3F87;
+  --good:#2A7347; --good-bg:#E5F1EA; --bad:#B23A3A; --bad-bg:#F7E7E7; --warn-bg:#F8F0E2; --warn:#8A5A12;
   --shadow:none;
   --serif:var(--sans);
   --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -25,7 +26,8 @@
     --bg:#182026; --surface:#222C33; --surface-2:#182026; --ink:#E8EDF0; --ink-2:#9BAAB3; --muted:#9BAAB3;
     --grid:#2B363E; --axis:#6E7D87; --line:#34414A; --accent:#66BAD6; --accent-ink:#0E1B1F; --accent-soft:#1E3A45;
     --s1:#66BAD6; --s1-wash:rgba(102,186,214,.28); --s2:#C49AD8; --s2-wash:rgba(196,154,216,.26); --s3:#9BAAB3; --ref:#6E7D87;
-    --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5;
+    --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5; --c5t:#5BB0CE; --c6t:#B58BCB;
+    --tag-bg:#3B3045; --tag-ink:#D6B6E6;
     --good:#5BBF85; --good-bg:#1B2F24; --bad:#E57373; --bad-bg:#3A2327; --warn-bg:#33291A; --warn:#E0A84A;
     --shadow:none;
   }
@@ -35,7 +37,8 @@
   --bg:#182026; --surface:#222C33; --surface-2:#182026; --ink:#E8EDF0; --ink-2:#9BAAB3; --muted:#9BAAB3;
   --grid:#2B363E; --axis:#6E7D87; --line:#34414A; --accent:#66BAD6; --accent-ink:#0E1B1F; --accent-soft:#1E3A45;
   --s1:#66BAD6; --s1-wash:rgba(102,186,214,.28); --s2:#C49AD8; --s2-wash:rgba(196,154,216,.26); --s3:#9BAAB3; --ref:#6E7D87;
-  --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5;
+  --c1:#66BAD6; --c2:#C49AD8; --c3:#9BAAB3; --c4:#E8EDF0; --c5:#2E8CAB; --c6:#9C6BB5; --c5t:#5BB0CE; --c6t:#B58BCB;
+    --tag-bg:#3B3045; --tag-ink:#D6B6E6;
   --good:#5BBF85; --good-bg:#1B2F24; --bad:#E57373; --bad-bg:#3A2327; --warn-bg:#33291A; --warn:#E0A84A;
   --shadow:none;
 }
@@ -79,9 +82,9 @@ section.lab:last-of-type{border-bottom:0}
 .controls{display:flex; flex-direction:column; gap:14px}
 .ctl label, .ctl .lab{display:flex; justify-content:space-between; gap:8px; font-size:.86rem; color:var(--ink-2); font-weight:500}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; text-align:right}
-input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:22px}
+input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:24px}
 .hint{font-size:.78rem; color:var(--muted)}
-.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
+.switch{display:flex; align-items:center; gap:10px; min-height:24px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
 .switch input{appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
 .switch input::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:2px; background:#fff; transition:transform .15s}
 .switch input:checked{background:var(--accent)}
@@ -133,7 +136,7 @@ svg .axis{stroke:var(--axis); stroke-width:1}
 .stat.calc{box-shadow:inset 3px 0 0 var(--accent)}
 .notes{margin:0; padding-left:18px; color:var(--ink-2); font-size:.9rem; display:flex; flex-direction:column; gap:5px; max-width:78ch}
 .callout{font-size:.84rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:8px 11px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
+.beyond{display:inline-block; font-size:.7rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--tag-ink); background:var(--tag-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
 .eq{font-variant-numeric:tabular-nums}
 .pill{display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:none; padding:1px 7px; border-radius:3px; background:var(--accent-soft); color:var(--accent); vertical-align:1px}
 .pill.held{background:var(--surface-2); color:var(--muted)}
@@ -176,7 +179,7 @@ table.data tfoot td{font-weight:600; border-bottom:0}
 
 /* real gases */
 .chips{display:flex; flex-wrap:wrap; gap:6px}
-.chip{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:4px; padding:3px 10px 3px 8px; font-size:.84rem; cursor:pointer; background:var(--surface); color:var(--ink-2); position:relative; user-select:none}
+.chip{display:inline-flex; align-items:center; gap:6px; min-height:28px; border:1px solid var(--line); border-radius:4px; padding:3px 10px 3px 8px; font-size:.84rem; cursor:pointer; background:var(--surface); color:var(--ink-2); position:relative; user-select:none}
 .chip input{position:absolute; opacity:0; pointer-events:none}
 .chip .sw{width:10px; height:10px; border-radius:50%; flex:none; opacity:.35}
 .chip:has(input:checked){border-color:var(--ink-2); color:var(--ink); font-weight:500}
@@ -247,7 +250,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -259,7 +262,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -337,7 +340,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Simulation · 9476 3(a), 3(c)</span>
     <h2>Particle box and the gas laws</h2>
-    <p>An ideal gas in a cylinder with a movable piston. Pick a law: the held quantities stay fixed while you vary one, and the page solves <i>pV</i> = <i>nRT</i> for the last. Average kinetic energy ∝ <i>T</i>, so the particles move faster as <i>T</i> rises (speed ∝ √<i>T</i>).</p>
+    <p>An ideal gas in a cylinder with a movable piston. Pick a law: the held quantities stay fixed while you vary one, and the page solves <i>pV</i> = <i>nRT</i> (the general gas equation) for the last. Average kinetic energy ∝ <i>T</i>, so the particles move faster as <i>T</i> rises (speed ∝ √<i>T</i>).</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -367,7 +370,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <span><i class="key dot" id="pb-key-p"></i><span>gas particle</span></span>
         <span><i class="key" id="pb-key-h" style="border-top-width:3px"></i><span>collision with a wall</span></span>
         <span class="hint" id="pb-drag-hint"><span>Drag the piston to change <i>V</i></span></span>
-        <button class="btn small" id="pb-play" aria-pressed="false" style="margin-left:auto">Pause</button>
+        <button class="btn small"  id="pb-play" style="margin-left:auto">Pause</button>
       </div>
       <div class="readout" id="pb-read"></div>
       <div class="callout" id="pb-law"></div>
@@ -384,10 +387,10 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <p class="hint" style="margin:4px 0 0;font-size:.84rem">The kinetic theory assumptions for an ideal gas (9476 3(a)). This is an ideal-gas simulation, so every one holds exactly here. Real gases break the second and third most: see <a href="#real">Real vs ideal</a>.</p>
     <ul class="checks" id="pb-checks">
       <li><span class="tickmark"></span><div><b>Particles are in rapid, random motion.</b><span class="hint">Each particle moves in a straight line until it hits a wall or another particle, in no preferred direction.</span></div></li>
-      <li><span class="tickmark"></span><div><b>The volume of the particles is negligible compared with the volume of the container.</b><span class="hint">The particles are tiny dots in a large box.</span></div></li>
-      <li><span class="tickmark"></span><div><b>There are no intermolecular forces between the particles.</b><span class="hint">Between collisions no particle attracts or repels any other.</span></div></li>
-      <li><span class="tickmark"></span><div><b>Collisions are perfectly elastic.</b><span class="hint">No kinetic energy is lost when particles hit each other or the walls.</span></div></li>
-      <li><span class="tickmark"></span><div><b>The average kinetic energy of the particles is proportional to the absolute temperature.</b><span class="hint">Doubling <i>T</i> (in K) doubles the average kinetic energy; speeds rise by √2.</span></div></li>
+      <li><span class="tickmark"></span><div><b>The gas particles have negligible volume compared with the volume of the container.</b><span class="hint">The particles are tiny dots in a large box.</span></div></li>
+      <li><span class="tickmark"></span><div><b>There are no intermolecular forces of attraction or repulsion between the particles.</b><span class="hint">Between collisions no particle attracts or repels any other.</span></div></li>
+      <li><span class="tickmark"></span><div><b>Collisions of gas particles with each other and with the walls of the container are perfectly elastic.</b><span class="hint">No kinetic energy is lost when particles hit each other or the walls.</span></div></li>
+      <li><span class="tickmark"></span><div><b>The average kinetic energy of the particles is proportional to the absolute temperature (the temperature in kelvin).</b><span class="hint">Doubling <i>T</i> (in K) doubles the average kinetic energy; speeds rise by √2.</span></div></li>
     </ul>
   </div>
 </section>
@@ -435,7 +438,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <article class="panel card">
       <h3>Why the deviations grow</h3>
       <ul>
-        <li>At <b>very high pressure</b> the particles are pushed close together. Their own volume is no longer negligible compared with the volume of the container, so the gas takes up more space than an ideal gas would: <i>pV</i>/<i>RT</i> &gt; 1.</li>
+        <li>At <b>very high pressure</b> the particles are pushed close together. They now take up a significant fraction of the space in the container, so the gas occupies more volume than an ideal gas would: <i>pV</i>/<i>RT</i> &gt; 1.</li>
         <li>At <b>very low temperature</b> the particles move more slowly. Their kinetic energy is no longer large compared with the intermolecular forces of attraction, which pull on a particle as it approaches a wall. Collisions with the walls are less frequent and less forceful, so <i>p</i> is lower than ideal: <i>pV</i>/<i>RT</i> &lt; 1. Cool it enough and the gas condenses.</li>
         <li>At moderate pressures attractions usually win first (the dip below 1). At higher pressures particle volume takes over (the rise above 1).</li>
         <li>So a gas approaches ideal behaviour at <b>low pressure</b> and <b>high temperature</b>: particles far apart and moving fast.</li>
@@ -444,7 +447,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <article class="panel card">
       <h3>Which gases are most nearly ideal</h3>
       <ul>
-        <li><b>He and H<sub>2</sub></b> are closest to ideal. They have very few electrons, so small electron clouds that are hard to polarise and only very weak id-id attractions; the particles are also small. At 300 K their attractions are so weak that particle volume wins at every pressure.</li>
+        <li><b>He and H<sub>2</sub></b> stay close to ideal over the widest range of conditions. They have very few electrons, so small electron clouds that are hard to polarise and only very weak id-id attractions; the particles are also small. At 300 K their attractions are so weak that particle volume wins at every pressure. At moderate pressure, nitrogen at 313 K is closer to ideal still.</li>
         <li><b>NH<sub>3</sub></b> deviates most at moderate pressure: its molecules are polar and hydrogen bond to one another (on top of pd-pd and id-id), the strongest attractions here.</li>
         <li><b>CO<sub>2</sub></b> is non-polar, but it has a large electron cloud (22 electrons), so its id-id attractions are strong and the dip below 1 is deep.</li>
         <li>N<sub>2</sub> and CH<sub>4</sub> lie in between.</li>
@@ -456,7 +459,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <p><i>V</i><sub>m</sub> is the molar volume. The term <i>a</i>/<i>V</i><sub>m</sub><sup>2</sup> corrects for intermolecular attractions and <i>b</i> for the volume of the particles themselves. The page solves this equation for <i>V</i><sub>m</sub> (gas root) at each point and plots <i>pV</i><sub>m</sub>/<i>RT</i>. Below a gas's critical temperature, <i>T</i><sub>c</sub>, pressure alone can liquefy it; the gas curve then stops at the pressure where the model predicts condensation (equal-area rule) instead of showing the liquid.</p>
       <div class="tblwrap" style="margin-top:10px"><table class="data" id="rg-table"></table></div>
       <p class="hint">The van der Waals model is simple: it gets the shape right but overestimates condensation pressures (for example NH<sub>3</sub> at 300 K: about 3.0 MPa in the model, about 1.1 MPa in reality). The figures in the notes (Part 2) use a more accurate equation of state, so values differ slightly.</p>
-      <p class="hint">Literature constants. <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> = 0.0831 dm<sup>3</sup> bar K<sup>−1</sup> mol<sup>−1</sup>.</p>
+      <p class="hint">Literature values (not in the Data Booklet): the constants <i>a</i> and <i>b</i> and the real <i>T</i><sub>c</sub>. <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> is the Data Booklet value, which is 0.0831 dm<sup>3</sup> bar K<sup>−1</sup> mol<sup>−1</sup> in the units used here.</p>
     </article>
   </div>
 </section>
@@ -466,7 +469,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Mixer · 9476 3(d)</span>
     <h2>Dalton's Law of partial pressures</h2>
-    <p>In a mixture of gases that do not react, each gas exerts the pressure it would exert if it alone filled the container, <i>p</i><sub>i</sub> = <i>n</i><sub>i</sub><i>RT</i>/<i>V</i>. The total pressure is the sum: <i>p</i><sub>total</sub> = <i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> + … Dividing, <i>p</i><sub>i</sub>/<i>p</i><sub>total</sub> = <i>n</i><sub>i</sub>/<i>n</i><sub>total</sub> = <i>x</i><sub>i</sub>, the mole fraction, so <i>p</i><sub>i</sub> = <i>x</i><sub>i</sub> × <i>p</i><sub>total</sub>.</p>
+    <p>In a mixture of ideal gases that do not react, each gas behaves as if the others were not there: it exerts the pressure it would exert if it alone filled the container, <i>p</i><sub>i</sub> = <i>n</i><sub>i</sub><i>RT</i>/<i>V</i>. The total pressure is the sum: <i>p</i><sub>total</sub> = <i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> + … Dividing, <i>p</i><sub>i</sub>/<i>p</i><sub>total</sub> = <i>n</i><sub>i</sub>/<i>n</i><sub>total</sub> = <i>x</i><sub>i</sub>, the mole fraction, so <i>p</i><sub>i</sub> = <i>x</i><sub>i</sub> × <i>p</i><sub>total</sub>.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -483,8 +486,8 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
           <div class="drows" id="d-rows" style="margin-top:6px"></div></div>
         <div class="btnrow"><button class="btn" id="d-add">Add a gas</button></div>
         <div><span class="hint">Presets:</span>
-          <div class="btnrow" style="margin-top:6px"><button class="btn" id="d-air">Dry air, 1 mol (real composition, includes CO<sub>2</sub>)</button><button class="btn" id="d-scuba">Scuba tank</button></div>
-          <p class="hint" style="margin:6px 0 0">Dry air by moles: N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 %, Ar 0.93 %, CO<sub>2</sub> 0.04 % (approximate). The notes round this to N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 %, Ar 1.0 % and ignore CO<sub>2</sub>.</p></div>
+          <div class="btnrow" style="margin-top:6px"><button class="btn" id="d-air">Dry air, 1 mol (real composition, includes CO<sub>2</sub>)</button><button class="btn" id="d-dive">Dive cylinder (three gases)</button></div>
+          <p class="hint" style="margin:6px 0 0">Dry air by moles: N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 %, Ar 0.93 %, CO<sub>2</sub> 0.04 % (approximate). The notes give N<sub>2</sub> 78.1 %, O<sub>2</sub> 20.9 % and Ar 1.0 % (argon rounded up so that they add to 100 %) and ignore CO<sub>2</sub>.</p></div>
         <div id="d-err" class="err" hidden></div>
       </div>
       <div id="d-water" class="controls" hidden>
@@ -504,9 +507,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <div class="callout" id="d-check"></div>
       <ol class="working" id="w-work" hidden></ol>
       <div id="w-tbl-box" class="stack" hidden>
-        <h3 class="sub3" style="font-size:1rem"><span class="beyond">Enrichment</span>Vapour pressure of water (given data)</h3>
+        <h3 class="sub3" style="font-size:1rem"><span class="beyond">Enrichment</span>Vapour pressure of water (literature values; not in the Data Booklet)</h3>
         <div class="tblwrap"><table class="data" id="w-table" style="min-width:0"></table></div>
-        <p class="hint" style="margin:0">Beyond the 9476 syllabus: in an exam this value is always given.</p>
+        <p class="hint" style="margin:0">Beyond the 9476 syllabus: in an exam this value is always given. These values are literature values, not Data Booklet values.</p>
       </div>
     </div>
   </div>
@@ -517,7 +520,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Practice · 9476 3(c), 3(d)</span>
     <h2>Calculations with <i>pV</i> = <i>nRT</i></h2>
-    <p>Questions are generated at random. Use <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup> and Data Booklet <i>A</i><sub>r</sub> values. Answers within 1 % are accepted (within 0.5 for <i>M</i><sub>r</sub>).</p>
+    <p>Questions are generated at random. Take <i>R</i> as 8.31 J K<sup>−1</sup> mol<sup>−1</sup> and the Data Booklet <i>A</i><sub>r</sub> values. Answers within 1 % are accepted (for <i>M</i><sub>r</sub>, within 0.5 or 1 %, whichever is larger). A unit is optional; if you type one, use the unit the question asks for.</p>
   </div>
   <div class="stack">
     <div class="tabs" role="tablist" id="mr-tabs">
@@ -555,7 +558,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 3 The Gaseous State</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 18/10/26</span></div>
+  <span class="ls-updated">Last updated 30/11/26</span></div>
 </footer>
 
 <script>
@@ -565,7 +568,7 @@ const R = 8.31;                 // J K^-1 mol^-1 (Data Booklet)
 const MINUS = "−";
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-const G = window.__gas = { R };
+let idealSpot = null;
 
 /* ---------- number formatting ---------- */
 function sciParts(x, sf){
@@ -582,9 +585,10 @@ function sci(x, sf = 3){
 function num(x, sf = 3){          // plain for 0.01..1000, else scientific (HTML)
   if (x === 0) return "0";
   const a = Math.abs(x);
-  if (a >= 0.01 && a < 1000){
+  if (a >= 0.01 && a < 1e4){
     const s = x.toPrecision(sf);
     if (!s.includes("e")) return s.replace("-", MINUS);
+    if (a >= 1000) return String(Math.round(+s)).replace("-", MINUS);   // 1.46e+3 is shown as 1460
   }
   return sci(x, sf);
 }
@@ -698,17 +702,6 @@ function pathD(pts){ return pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(2) 
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function widthOf(el){ return Math.max(280, Math.floor(el.clientWidth)); }
 function onResize(el, fn){ let w = 0; new ResizeObserver(() => { const nw = el.clientWidth; if (Math.abs(nw - w) > 1){ w = nw; fn(); } }).observe(el); }
-function parseNum(s){
-  if (s == null) return NaN;
-  let t = String(s).trim().replace(/\s+/g, "").replace(/[\u2212\u2013]/g, "-").replace(/,/g, "");
-  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/, m => "^" + [...m].map(c => c === "⁻" ? "-" : "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));   // 6.02 × 10²³ and 1.5 × 10⁻³
-  t = t.replace(/[x×*]10\^?\(?([-+]?\d+)\)?/i, "e$1");
-  t = t.replace(/⁻/g, "-");
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN;
-  const v = parseFloat(t);
-  return isFinite(v) ? v : NaN;
-}
-G.parseNum = parseNum;
 function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function rnd(a, b){ return a + Math.random() * (b - a); }
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
@@ -724,7 +717,6 @@ const PB = { mode: "boyle", n: 1, T: 273, V: 22.7, p: 100, cdeg: false, playing:
 const PBR = { n: { lo: 0.1, hi: 2, st: 0.05 }, T: { lo: 100, hi: 600, st: 1 }, V: { lo: 5, hi: 100, st: 0.1 }, p: { lo: 100, hi: 400, st: 1 } };
 const INDEP = { boyle: "V", charles: "T", avogadro: "n" };
 const DEP = { boyle: "p", charles: "V", avogadro: "V" };
-G.pb = PB;
 function snapTo(v, k){ const r = PBR[k]; v = Math.round(v / r.st) * r.st; return Math.min(r.hi, Math.max(r.lo, +v.toFixed(4))); }
 function pbSolve(){ if (PB.mode === "boyle") PB.p = PB.n * R * PB.T / PB.V; else PB.V = PB.n * R * PB.T / PB.p; }
 function pbSetMode(m){
@@ -742,7 +734,6 @@ function pbLoad(which){
   else PB.p = p;
   pbSolve(); pbSync();
 }
-G.pbSet = o => { Object.assign(PB, o); if (o.mode) pbSetMode(o.mode); else { pbSolve(); pbSync(); } };
 function pbOutputs(){
   $("pb-n-o").textContent = PB.n.toFixed(2) + " mol";
   $("pb-T-o").textContent = `${PB.T} K (${fmtInt(PB.T - 273)} °C)`;
@@ -801,9 +792,9 @@ function pbRead(){
     notes = ["Raise <i>T</i> and the particles move faster, so they hit the walls harder and more often. For <i>p</i> to stay the same, the gas must expand.",
       "<i>V</i> is proportional to <i>T</i> in kelvin, not to <i>θ</i> in °C. Plotted against °C, the line extrapolates to <i>V</i> = 0 at −273&nbsp;°C, which is 0&nbsp;K (absolute zero). A real gas liquefies long before that."];
   } else {
-    law = `<b>Avogadro's law.</b> At constant <i>p</i> and <i>T</i>, <i>V</i> ∝ <i>n</i>. Equal volumes of all gases at the same <i>T</i> and <i>p</i> contain equal numbers of particles. Here <i>V</i>/<i>n</i> = <i>RT</i>/<i>p</i> = ${num(R * PB.T / PB.p, 3)} dm<sup>3</sup> mol<sup>−1</sup>, the molar volume.`;
+    law = `<b>Avogadro's law.</b> At constant <i>p</i> and <i>T</i>, <i>V</i> ∝ <i>n</i>. Equal volumes of any ideal gas at the same <i>T</i> and <i>p</i> contain equal numbers of particles. Here <i>V</i>/<i>n</i> = <i>RT</i>/<i>p</i> = ${num(R * PB.T / PB.p, 3)} dm<sup>3</sup> mol<sup>−1</sup>, the molar volume.`;
     notes = ["More particles means more wall collisions each second. For <i>p</i> to stay the same, the volume must grow in proportion.",
-      "The molar volume does not depend on which gas it is: 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p. and 24 dm<sup>3</sup> mol<sup>−1</sup> at r.t.p."];
+      "Under the same conditions the molar volume is the same for any ideal gas: 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p., 24 dm<sup>3</sup> mol<sup>−1</sup> at r.t.p."];
   }
   $("pb-law").innerHTML = law;
   $("pb-notes").innerHTML = notes.map(s => `<li>${s}</li>`).join("");
@@ -813,7 +804,6 @@ function charlesIntercept(){        // θ where the V against θ line meets V = 
   const V1 = k * (th1 + 273), V2 = k * (th2 + 273);
   return th1 - V1 * (th2 - th1) / (V2 - V1);
 }
-G.charlesIntercept = charlesIntercept;
 function dotAt(F, x, y){
   const muted = cssVar("--muted");
   S("line", { x1: F.X(x), x2: F.X(x), y1: F.Y(y), y2: F.m.t + F.ph, stroke: muted, "stroke-width": 1, "stroke-dasharray": "3 3" }, F.plot);
@@ -879,7 +869,6 @@ function drawPBCharts(){
 
 /* ---- particle animation (canvas) ---- */
 const SIM = { parts: [], flashes: [], time: 0, last: 0, raf: 0, visible: true, frames: 0, simT: 273, col: {}, hits: 0 };
-G.sim = SIM;
 const RP = 3.2, SPEED0 = 0.55;   // particle radius (px); mean speed at 273 K in box heights per second
 function gauss(){ let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
 const sigmaFor = T => SPEED0 * Math.sqrt(T / 273) / 1.2533;   // 2D: mean speed = σ√(π/2)
@@ -998,7 +987,6 @@ function bindPB(){
   $("pb-play").onclick = () => {
     PB.playing = !PB.playing;
     $("pb-play").textContent = PB.playing ? "Pause" : "Play";
-    $("pb-play").setAttribute("aria-pressed", String(!PB.playing));
     simKick();
   };
   const cv = $("pb-canvas");
@@ -1010,7 +998,7 @@ function bindPB(){
   cv.onpointerup = cv.onpointercancel = () => { drag = false; };
   new IntersectionObserver(ents => { SIM.visible = ents[ents.length - 1].isIntersecting; simKick(); }).observe(cv);
   document.addEventListener("visibilitychange", simKick);
-  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches){ PB.playing = false; $("pb-play").textContent = "Play"; $("pb-play").setAttribute("aria-pressed", "true"); } } catch (e) {}
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches){ PB.playing = false; $("pb-play").textContent = "Play"; } } catch (e) {}
   document.querySelectorAll("#pb-checks .tickmark").forEach(s => s.outerHTML = TICK_SVG);
   simPalette(); simSize();
   pbLoad("stp");
@@ -1030,12 +1018,11 @@ const RG = [
   { id: "He", f: "He", h: "He", a: 0.0346, b: 0.0238, c: "--c3" },
   { id: "H2", f: "H_{2}", h: "H<sub>2</sub>", a: 0.2476, b: 0.02661, c: "--c1" },
   { id: "N2", f: "N_{2}", h: "N<sub>2</sub>", a: 1.370, b: 0.0387, c: "--c4" },
-  { id: "CH4", f: "CH_{4}", h: "CH<sub>4</sub>", a: 2.283, b: 0.04278, c: "--c5" },
+  { id: "CH4", f: "CH_{4}", h: "CH<sub>4</sub>", a: 2.283, b: 0.04278, c: "--c5", t: "--c5t" },
   { id: "CO2", f: "CO_{2}", h: "CO<sub>2</sub>", a: 3.640, b: 0.04267, c: "--c2" },
-  { id: "NH3", f: "NH_{3}", h: "NH<sub>3</sub>", a: 4.225, b: 0.0371, c: "--c6" }
+  { id: "NH3", f: "NH_{3}", h: "NH<sub>3</sub>", a: 4.225, b: 0.0371, c: "--c6", t: "--c6t" }
 ];
 const RV = { T: 450, sel: new Set(RG.map(g => g.id)), aOn: true, bOn: true, pmax: 100, pcmp: 5 };
-G.RG = RG; G.RV = RV;
 function vdwP(V, T, a, b){ return RB * T / (V - b) - a / (V * V); }
 function bisect(f, lo, hi){        // f(lo) > 0 > f(hi)
   for (let i = 0; i < 400; i++){
@@ -1096,10 +1083,9 @@ function zCurve(g, T, aOn, bOn, pmax, N){
   }
   return { pts, end, pEnd };
 }
-G.vdwSat = vdwSat; G.zAt = zAt; G.zCurve = zCurve; G.tcOf = tcOf;
 const gasById = id => RG.find(g => g.id === id);
 // Real saturation pressures for comparison: Lee-Kesler vapour-pressure correlation with literature critical constants.
-const REALC = { CH4: { Tc: 190.56, Pc: 4.599, w: 0.011 }, CO2: { Tc: 304.13, Pc: 7.377, w: 0.224 }, NH3: { Tc: 405.4, Pc: 11.33, w: 0.253 }, N2: { Tc: 126.2, Pc: 3.398, w: 0.037 }, H2: { Tc: 33.2, Pc: 1.297, w: -0.22 }, He: { Tc: 5.2, Pc: 0.228, w: -0.39 } };
+const REALC = { CH4: { Tc: 190.56, Pc: 4.599, w: 0.011 }, CO2: { Tc: 304.13, Pc: 7.377, w: 0.224, Tp: 216.6 }, NH3: { Tc: 405.4, Pc: 11.33, w: 0.253, Tp: 195.4 }, N2: { Tc: 126.2, Pc: 3.398, w: 0.037 }, H2: { Tc: 33.2, Pc: 1.297, w: -0.22 }, He: { Tc: 5.2, Pc: 0.228, w: -0.39 } };
 function realSat(id, T){          // MPa, or null above the real critical temperature
   const c = REALC[id]; if (!c || T >= c.Tc) return null;
   const Tr = T / c.Tc, L = Math.log(Tr), T6 = Math.pow(Tr, 6);
@@ -1107,7 +1093,6 @@ function realSat(id, T){          // MPa, or null above the real critical temper
   const f1 = 15.2518 - 15.6875 / Tr - 13.4721 * L + 0.43577 * T6;
   return c.Pc * Math.exp(f0 + c.w * f1);
 }
-G.realSat = realSat;
 function drawReal(){
   const wrap = $("rg-wrap"), svg = $("rg-svg");
   const W = widthOf(wrap), H = W < 520 ? 290 : 340;
@@ -1141,7 +1126,7 @@ function drawReal(){
   const inner = ends.filter(e => e.inner).sort((a, b) => a.y - b.y);
   for (let i = 1; i < inner.length; i++) for (let j = 0; j < i; j++)
     if (Math.abs(inner[i].x - inner[j].x) < 34 && Math.abs(inner[i].y - inner[j].y) < 12) inner[i].y = inner[j].y + 12;
-  ends.forEach(e => T(top, e.x, e.y, e.c.g.f, { "font-size": 11.5, class: "halo", style: `fill:${cssVar(e.c.g.c)};font-weight:600` }));
+  ends.forEach(e => T(top, e.x, e.y, e.c.g.f, { "font-size": 11.5, class: "halo", style: `fill:${cssVar(e.c.g.t || e.c.g.c)};font-weight:600` }));
   // "ideal gas" label on the dashed Z = 1 line, as far right as possible, clear of every curve
   const cpx = curves.map(c => c.pts.map(([p, z]) => [X(p), Y(z)]));
   const lw = 52, lh = 12, xr = X(RV.pmax) - 4, yl = Y(1);
@@ -1168,24 +1153,24 @@ function drawReal(){
     const lx = spot.x - lw / 2, ly = spot.yt > yl ? spot.yt - 1 : spot.yt + lh + 1;
     S("line", { x1: lx, x2: lx, y1: yl, y2: ly, stroke: ref, "stroke-width": 1 }, top);
   }
-  G.idealLabel = spot;
+  idealSpot = spot;
   T(top, spot.x, spot.y, "ideal gas", { "font-size": 11, "text-anchor": "end", class: "halo", style: `fill:${ink2}` });
   $("rg-T-o").textContent = `${RV.T} K (${fmtInt(RV.T - 273)} °C)`;
   $("rg-sub").innerHTML = `at ${RV.T} K` + (!RV.aOn || !RV.bOn ? ` · ${!RV.aOn && !RV.bOn ? "both effects off: ideal" : !RV.aOn ? "attractions off (<i>a</i> = 0)" : "particle volume off (<i>b</i> = 0)"}` : "");
   $("rg-legend").innerHTML = `<span><i class="key dash" style="border-color:${ref}"></i><span>ideal gas, <i>pV</i>/<i>RT</i> = 1</span></span>` +
     curves.map(c => `<span><i class="key" style="border-color:${cssVar(c.g.c)};border-top-style:${DASHG[c.g.c] ? "dashed" : "solid"}"></i><span>${c.g.h}</span></span>`).join("") +
-    (curves.some(c => c.end) ? `<span><i class="key ring" style="border-color:${ink2}"></i><span>gas curve stops (see note)</span></span>` : "");
+    (curves.some(c => c.end) ? `<span><i class="key ring" style="border-color:${ink2}"></i><span><span class="beyond">Enrichment</span>gas curve stops (see note)</span></span>` : "");
   // notes
   const notes = [];
   curves.forEach(c => {
     if (c.end === "liquid"){
-      const rs = realSat(c.g.id, RV.T);
-      notes.push(`<b>${c.g.h}</b>: ${RV.T} K is below its critical temperature in this model (${Math.round(tcOf(c.g.a, c.g.b))} K), so the gas would condense at about ${fmtP(c.pEnd)} (real ${c.g.h}: ${rs ? "about " + fmtP(rs) : "above its real critical temperature, so it would not condense"}). The curve stops there; to the right the substance is a liquid.`);
+      const rc = REALC[c.g.id], solid = !!(rc && rc.Tp && RV.T < rc.Tp), rs = solid ? null : realSat(c.g.id, RV.T);
+      notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: ${RV.T} K is below its critical temperature in this model (${Math.round(tcOf(c.g.a, c.g.b))} K), so the gas would condense at about ${fmtP(c.pEnd)} (real ${c.g.h}, literature: ${solid ? "below its triple point, " + REALC[c.g.id].Tp + " K, the real substance is a solid at " + RV.T + " K, so there is no liquid and no condensation pressure to quote" : rs ? "about " + fmtP(rs) : "above its real critical temperature, so it would not condense"}). The curve stops there; to the right the model has a liquid${solid ? " (the real substance would be a solid)" : ""}.`);
     }
-    if (c.end === "none") notes.push(`<b>${c.g.h}</b>: with particle volume switched off, nothing resists compression. Above about ${fmtP(c.pEnd)} the model has no gas solution at all, so the curve stops.`);
+    if (c.end === "none") notes.push(`<span class="beyond">Enrichment</span><b>${c.g.h}</b>: with particle volume switched off, nothing resists compression. Above about ${fmtP(c.pEnd)} the model has no gas solution at all, so the curve stops.`);
   });
-  if (curves.some(c => c.end === "liquid")) notes.push(`<span class="hint">Real gases condense at lower pressures than this simple model predicts (real values in brackets, from a standard vapour-pressure correlation). The figures in the notes (Part 2) use a more accurate equation of state, so values differ slightly.</span>`);
-  if (!notes.length) notes.push(!RV.aOn && !RV.bOn ? "Both corrections are off: every gas is ideal and <i>pV</i>/<i>RT</i> = 1 exactly." :
+  if (curves.some(c => c.end === "liquid")) notes.push(`<span class="hint">Real gases condense at lower pressures than this simple model predicts (real values in brackets are literature values, from a standard vapour-pressure correlation). The figures in the notes (Part 2) use a more accurate equation of state, so values differ slightly.</span>`);
+  if (!notes.length) notes.push(!curves.length ? "No gas is selected. Tick a gas above to draw its curve." : !RV.aOn && !RV.bOn ? "Both corrections are off: every gas is ideal and <i>pV</i>/<i>RT</i> = 1 exactly." :
     !RV.aOn ? "Attractions off: only particle volume acts, and it always pushes <i>pV</i>/<i>RT</i> above 1." :
     !RV.bOn ? "Particle volume off: only attractions act, and they always pull <i>pV</i>/<i>RT</i> below 1." :
     "Every curve starts at 1: as <i>p</i> → 0 all gases become ideal. Hover or tap the graph to read values.");
@@ -1255,7 +1240,7 @@ function bindReal(){
   $("rg-b").onchange = e => { RV.bOn = e.target.checked; drawReal(); };
   document.querySelectorAll('input[name="rg-range"]').forEach(r => r.onchange = e => { RV.pmax = +e.target.value; drawReal(); });
   $("rb-p").oninput = e => { RV.pcmp = +e.target.value; drawBars(); };
-  $("rg-table").innerHTML = `<thead><tr><th>Gas</th><th><i>a</i> / dm<sup>6</sup> bar mol<sup>−2</sup></th><th><i>b</i> / dm<sup>3</sup> mol<sup>−1</sup></th><th><i>T</i><sub>c</sub> in this model / K</th><th>real <i>T</i><sub>c</sub> / K</th></tr></thead><tbody>` +
+  $("rg-table").innerHTML = `<thead><tr><th>Gas</th><th><i>a</i> / dm<sup>6</sup> bar mol<sup>−2</sup></th><th><i>b</i> / dm<sup>3</sup> mol<sup>−1</sup></th><th><i>T</i><sub>c</sub> in this model / K</th><th>real <i>T</i><sub>c</sub> / K (literature)</th></tr></thead><tbody>` +
     RG.map(g => `<tr><td>${g.h}</td><td>${g.a}</td><td>${g.b}</td><td>${Math.round(tcOf(g.a, g.b))}</td><td>${Math.round(REALC[g.id].Tc)}</td></tr>`).join("") + "</tbody>";
   onResize($("rg-wrap"), drawReal);
 }
@@ -1274,7 +1259,6 @@ const DG = {
 const WVP = [[15, 1.71], [20, 2.34], [23, 2.81], [25, 3.17], [30, 4.25], [35, 5.63], [40, 7.38]];
 const AIR = [["N2", 0.781], ["O2", 0.209], ["Ar", 0.0093], ["CO2", 0.0004]];
 const D = { mode: "mix", V: 24.0, T: 293, rows: AIR.map(([g, n]) => ({ g, n })), w: { gas: "H2", theta: 23, patm: 101, Vcm3: 250 } };
-G.D = D; G.WVP = WVP;
 function daltonCalc(){
   const Vm3 = D.V * 1e-3;
   const rows = D.rows.map(r => ({ g: r.g, n: r.n, p: r.n * R * D.T / Vm3 }));   // Pa
@@ -1288,17 +1272,23 @@ function waterCalc(){
   const n = pg * 1e3 * D.w.Vcm3 * 1e-6 / (R * T);
   return { pw, pg, T, n, m: n * DG[D.w.gas].M };
 }
-G.daltonCalc = daltonCalc; G.waterCalc = waterCalc;
+function validateRows(){          // every box is checked on every input, so the one shared message is never stale
+  let bad = null;
+  $("d-rows").querySelectorAll("input").forEach(inp => {
+    const p = parseAnswer(inp.value, "mol"), ok = p.st === "ok" && p.v >= 0 && p.v <= 100;
+    inp.setAttribute("aria-invalid", String(!ok));
+    if (ok) D.rows[+inp.dataset.i].n = p.v;
+    else if (!bad) bad = p.st === "dec" ? DEC_MSG : p.st === "unit" ? unitMsg("mol") : "Enter an amount from 0 to 100 mol.";
+  });
+  $("d-err").hidden = !bad; $("d-err").textContent = bad ? bad + " The readouts keep the last valid amounts." : "";
+  drawDalton();
+}
 function renderRows(){
   const used = D.rows.map(r => r.g);
   $("d-rows").innerHTML = D.rows.map((r, i) => `<div class="drow"><select class="inp" data-i="${i}" aria-label="Gas ${i + 1}">${Object.keys(DG).map(k => `<option value="${k}"${k === r.g ? " selected" : ""}${k !== r.g && used.includes(k) ? " disabled" : ""}>${DG[k].h.replace(/<\/?sub>/g, "").replace(/(\d)/g, d => "₀₁₂₃₄₅₆₇₈₉"[d])}, ${DG[k].name}</option>`).join("")}</select><input class="inp" type="text" inputmode="decimal" autocomplete="off" data-i="${i}" value="${r.n}" aria-label="Amount of gas ${i + 1} in mol"><button class="btn" data-rm="${i}" aria-label="Remove gas ${i + 1}"${D.rows.length < 2 ? " disabled" : ""}>×</button></div>`).join("");
   $("d-rows").querySelectorAll("select").forEach(s => s.onchange = () => { D.rows[+s.dataset.i].g = s.value; renderRows(); drawDalton(); });
-  $("d-rows").querySelectorAll("input").forEach(inp => inp.oninput = () => {
-    const v = parseNum(inp.value), ok = isFinite(v) && v >= 0 && v <= 100;
-    inp.setAttribute("aria-invalid", String(!ok));
-    $("d-err").hidden = ok; $("d-err").textContent = ok ? "" : "Enter an amount from 0 to 100 mol.";
-    if (ok){ D.rows[+inp.dataset.i].n = v; drawDalton(); }
-  });
+  $("d-err").hidden = true; $("d-err").textContent = "";
+  $("d-rows").querySelectorAll("input").forEach(inp => inp.oninput = validateRows);
   $("d-rows").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { D.rows.splice(+b.dataset.rm, 1); renderRows(); drawDalton(); });
   $("d-add").disabled = D.rows.length >= 4;
 }
@@ -1343,7 +1333,7 @@ function drawDalton(){
     const w = waterCalc(), gz = DG[D.w.gas];
     $("d-bar-title").textContent = "Pressure inside the collecting vessel / kPa";
     $("d-read").innerHTML = [
-      ["<i>p</i>(H<sub>2</sub>O), given", `${w.pw.toFixed(2)} <small>kPa</small>`, "", "w-r-pw"],
+      ["<i>p</i>(H<sub>2</sub>O), literature value", `${w.pw.toFixed(2)} <small>kPa</small>`, "", "w-r-pw"],
       [`<i>p</i>(${gz.h}), dry gas`, `${num(w.pg, 3)} <small>kPa</small>`, "calc", "w-r-pg"],
       [`Amount of ${gz.h}`, `${sci(w.n, 3)} <small>mol</small>`, "calc", "w-r-n"],
       [`Mass of ${gz.h}`, `${num(w.m, 3)} <small>g</small>`, "", "w-r-m"]
@@ -1367,20 +1357,32 @@ function bindDalton(){
   $("d-V").oninput = e => { D.V = +e.target.value; drawDalton(); };
   $("d-T").oninput = e => { D.T = +e.target.value; drawDalton(); };
   $("d-add").onclick = () => { const free = Object.keys(DG).find(k => !D.rows.some(r => r.g === k)); if (free && D.rows.length < 4){ D.rows.push({ g: free, n: 0.1 }); renderRows(); drawDalton(); } };
-  $("d-air").onclick = () => { D.rows = AIR.map(([g, n]) => ({ g, n })); D.V = 24.0; D.T = 293; $("d-V").value = D.V; $("d-T").value = D.T; $("d-err").hidden = true; renderRows(); drawDalton(); };
-  $("d-scuba").onclick = () => { D.rows = [{ g: "O2", n: 1.05 }, { g: "He", n: 0.418 }]; D.V = 5.0; D.T = 298; $("d-V").value = D.V; $("d-T").value = D.T; $("d-err").hidden = true; renderRows(); drawDalton(); };
-  document.querySelectorAll('input[name="d-mode"]').forEach(r => r.onchange = e => { D.mode = e.target.value; drawDalton(); });
+  $("d-air").onclick = () => { D.rows = AIR.map(([g, n]) => ({ g, n })); D.V = 24.0; D.T = 293; $("d-V").value = D.V; $("d-T").value = D.T; renderRows(); drawDalton(); };
+  $("d-dive").onclick = () => { D.rows = [{ g: "O2", n: 0.72 }, { g: "He", n: 2.10 }, { g: "N2", n: 0.35 }]; D.V = 12.0; D.T = 288; $("d-V").value = D.V; $("d-T").value = D.T; renderRows(); drawDalton(); };
+  document.querySelectorAll('input[name="d-mode"]').forEach(r => r.onchange = e => {
+    D.mode = e.target.value; renderRows();
+    $("w-patm").value = D.w.patm; $("w-V").value = D.w.Vcm3;
+    ["w-patm", "w-V"].forEach(id => $(id).setAttribute("aria-invalid", "false"));
+    $("w-err").hidden = true; $("w-err").textContent = "";
+    drawDalton();
+  });
   $("w-theta").innerHTML = WVP.map(r => `<option value="${r[0]}"${r[0] === D.w.theta ? " selected" : ""}>${r[0]} °C</option>`).join("");
   $("w-theta").onchange = e => { D.w.theta = +e.target.value; drawDalton(); };
   $("w-gas").onchange = e => { D.w.gas = e.target.value; drawDalton(); };
-  const numIn = (id, key, lo, hi, msg) => { $(id).oninput = e => {
-    const v = parseNum(e.target.value), ok = isFinite(v) && v > lo && v <= hi;
-    e.target.setAttribute("aria-invalid", String(!ok));
-    $("w-err").hidden = ok; $("w-err").textContent = ok ? "" : msg;
-    if (ok){ D.w[key] = v; drawDalton(); }
-  }; };
-  numIn("w-patm", "patm", 10, 200, "Enter a total pressure between 10 and 200 kPa.");
-  numIn("w-V", "Vcm3", 0, 5000, "Enter a volume between 0 and 5000 cm³.");
+  const WBOX = [["w-patm", "patm", "kPa", v => v >= 10 && v <= 200, "Enter a total pressure from 10 to 200 kPa."],
+    ["w-V", "Vcm3", "cm3", v => v > 0 && v <= 5000, "Enter a volume above 0 and up to 5000 cm³."]];
+  const validateWater = () => {     // both boxes are checked on every input: the shared message is never stale
+    let bad = null;
+    WBOX.forEach(([id, key, u, inRange, msg]) => {
+      const p = parseAnswer($(id).value, u), ok = p.st === "ok" && inRange(p.v);
+      $(id).setAttribute("aria-invalid", String(!ok));
+      if (ok) D.w[key] = p.v;
+      else if (!bad) bad = p.st === "dec" ? DEC_MSG : p.st === "unit" ? unitMsg(u) : msg;
+    });
+    $("w-err").hidden = !bad; $("w-err").textContent = bad ? bad + " The readouts keep the last valid values." : "";
+    drawDalton();
+  };
+  WBOX.forEach(([id]) => { $(id).oninput = validateWater; });
   renderRows(); drawDalton();
   onResize($("d-bar-wrap"), drawDalton);
 }
@@ -1391,7 +1393,6 @@ function bindDalton(){
 const AR = { H: 1.0, He: 4.0, C: 12.0, N: 14.0, O: 16.0, Ne: 20.2, S: 32.1, Cl: 35.5, Ar: 39.9 };
 function mrOf(el){ let s = 0; for (const k in el) s += AR[k] * el[k]; return Math.round(s * 10) / 10; }
 function mrSum(el){ return Object.keys(el).map(k => el[k] === 1 ? AR[k].toFixed(1) : `${el[k]}(${AR[k].toFixed(1)})`).join(" + "); }
-G.AR = AR; G.mrOf = mrOf;
 const LIQ = [
   { name: "propanone", f: "CH<sub>3</sub>COCH<sub>3</sub>", el: { C: 3, H: 6, O: 1 } },
   { name: "ethanol", f: "C<sub>2</sub>H<sub>5</sub>OH", el: { C: 2, H: 6, O: 1 } },
@@ -1412,7 +1413,7 @@ const DGAS = [
   { name: "nitrogen", f: "N<sub>2</sub>", el: { N: 2 } }, { name: "ethane", f: "C<sub>2</sub>H<sub>6</sub>", el: { C: 2, H: 6 } },
   { name: "oxygen", f: "O<sub>2</sub>", el: { O: 2 } }, { name: "hydrogen sulfide", f: "H<sub>2</sub>S", el: { H: 2, S: 1 } },
   { name: "hydrogen chloride", f: "HCl", el: { H: 1, Cl: 1 } }, { name: "argon", f: "Ar", el: { Ar: 1 } },
-  { name: "carbon dioxide", f: "CO<sub>2</sub>", el: { C: 1, O: 2 } }, { name: "nitrogen dioxide", f: "NO<sub>2</sub>", el: { N: 1, O: 2 } },
+  { name: "carbon dioxide", f: "CO<sub>2</sub>", el: { C: 1, O: 2 } }, { name: "ethene", f: "C<sub>2</sub>H<sub>4</sub>", el: { C: 2, H: 4 } },
   { name: "butane", f: "C<sub>4</sub>H<sub>10</sub>", el: { C: 4, H: 10 } }, { name: "sulfur dioxide", f: "SO<sub>2</sub>", el: { S: 1, O: 2 } },
   { name: "chlorine", f: "Cl<sub>2</sub>", el: { Cl: 2 } }
 ];
@@ -1434,13 +1435,87 @@ function presV(val, unit){
   return { m3: val * f, txt: `${gv(val)} ${u}`, conv: `<i>V</i> = ${gv(val)} ${u} = ${gv(val)} × 10<sup>${e}</sup> m<sup>3</sup>`, sub: `${gv(val)} × 10<sup>${e}</sup>` };
 }
 function presT(val, unit){
-  if (unit === "C") return { K: val + 273, txt: `${fmtInt(val)} °C`, conv: `<i>T</i> = ${fmtInt(val)} °C = ${fmtInt(val)} + 273 = ${val + 273} K` };
-  return { K: val, txt: `${val} K`, conv: `<i>T</i> = ${val} K (already in K)` };
+  if (unit === "C") return { K: val + 273, th: val, txt: `${fmtInt(val)} °C`, conv: `<i>T</i> = ${fmtInt(val)} °C = ${fmtInt(val)} + 273 = ${val + 273} K` };
+  return { K: val, th: null, txt: `${val} K`, conv: `<i>T</i> = ${val} K (already in K)` };
 }
 const fmtMr = x => x.toPrecision(3);
 const ASIDE_SI = "(To answer this, first convert everything to SI units.)";
 const ASIDE_KEEP = "(Keep the unrounded value in your calculator and round only the final answer.)";
 
+/* ----- named hints (S20): each known slip gets its own message ----- */
+const HINT = {
+  k: "The temperature must be in kelvin: <i>T</i>/K = <i>θ</i>/°C + 273.",
+  tC: "The question asks for <i>T</i> in kelvin, not in °C: <i>T</i>/K = <i>θ</i>/°C + 273.",
+  wvSub: "The gas is collected over water, so the total pressure includes water vapour. Subtract it first: <i>p</i>(gas) = <i>p</i>(total) − <i>p</i>(H<sub>2</sub>O).",
+  wvAdd: "The vapour pressure of water is subtracted from the total, not added: <i>p</i>(gas) = <i>p</i>(total) − <i>p</i>(H<sub>2</sub>O).",
+  invB: "Check which way up the volume ratio goes: <i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>, so <i>p</i><sub>2</sub> = <i>p</i><sub>1</sub><i>V</i><sub>1</sub>/<i>V</i><sub>2</sub>.",
+  invC: "Check which way up the temperature ratio goes: <i>V</i><sub>2</sub> = <i>V</i><sub>1</sub> × <i>T</i><sub>2</sub>/<i>T</i><sub>1</sub>, with <i>T</i> in kelvin.",
+  invP: "Check which way up the pressure ratio goes: a higher final pressure gives a smaller volume, so <i>p</i><sub>1</sub>/<i>p</i><sub>2</sub> multiplies <i>V</i><sub>1</sub>.",
+  omit: "Both the pressure and the temperature change here. Use <i>p</i><sub>1</sub><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>/<i>T</i><sub>2</sub> (the combined gas law).",
+  mn: "That looks like <i>n</i>/<i>m</i>, the inverse. <i>M</i><sub>r</sub> = <i>m</i>/<i>n</i>: mass divided by amount.",
+  nm: "The amount of gas is <i>n</i> = <i>m</i>/<i>M</i>, mass divided by molar mass, not the other way up.",
+  massMol: "The mass is not the amount in moles. First find <i>n</i> = <i>m</i>/<i>M</i>.",
+  massFrac: "Use mole fractions, not mass fractions: convert each mass to moles first (<i>n</i> = <i>m</i>/<i>M</i>).",
+  d224: "Check the data: use the Data Booklet value, 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p. (22.4 dm<sup>3</sup> mol<sup>−1</sup> is for 273 K and 101 325 Pa).",
+  d224rtp: "Check the data: 22.4 dm<sup>3</sup> mol<sup>−1</sup> is the value at 273 K and 101 325 Pa. At r.t.p. the Data Booklet gives 24 dm<sup>3</sup> mol<sup>−1</sup>.",
+  d24stp: "Check the data: 24 dm<sup>3</sup> mol<sup>−1</sup> is the r.t.p. value. At s.t.p. the Data Booklet gives 22.7 dm<sup>3</sup> mol<sup>−1</sup>.",
+  d227rtp: "Check the data: 22.7 dm<sup>3</sup> mol<sup>−1</sup> is the s.t.p. value. At r.t.p. the Data Booklet gives 24 dm<sup>3</sup> mol<sup>−1</sup>.",
+  pt: "That is the total pressure. A partial pressure is the mole fraction of that gas × the total pressure.",
+  pa: "That is the partial pressure of one gas. The total pressure uses the total amount of gas, <i>n</i><sub>total</sub><i>RT</i>/<i>V</i>.",
+  other: "That is the partial pressure of the other gas in the mixture.",
+  pow: "You are out by a power of ten: check the unit conversions (cm<sup>3</sup> → m<sup>3</sup> × 10<sup>−6</sup>, dm<sup>3</sup> → m<sup>3</sup> × 10<sup>−3</sup>, kPa → Pa × 10<sup>3</sup>).",
+  none: "Check your working step by step: the units (SI), the temperature in kelvin and how you rearranged the equation. Show working gives every step."
+};
+const PINNED = new Set(["d224", "d224rtp"]);   // a named data slip (S20) is shown although it is under 3 % from the answer, because the window rejects it
+/* ----- exclusion by construction (S10): hashes only ----- */
+/*RH*/const RH = {"items":[["14r25e0n","btebbp1q","q4houce4","1yo4ex9f","610c8ly2","17gdsaxv","1v207uy1","3dx3f36f","1rkl43l1","hlt54m15","62gwsj19","1k6axrym","amc4oi12","1oj4x2o1","1oqzru7j","1q0oqwmp"],["1qxj4h61","c12ekmh6","szzcs012","1v207uy1","4mmhtx1l","pl6lmtk3","1uk83cfr","uz78vgxn","de3nej7a","v4p0ro11","nbyzxcz0","1kup4zlj","vbfv9v1o","e5skh7bs","1bplcxma","1q0oqwmp","8pnh3a1x","n1vnuc12","1j4ltyb1","rt4faw5f","1dvrw431","q57u091c","xeg29gbu","h05a7311","qeq6xmak","1gprekk1","j3p9tmgx","8ojrqxpn"],["4mmhtx1l","610c8ly2"],["1o6ayjfz","l4jcq01w","ga3ofgsb"],["62gwsj19","dnwftg18","ih4v6zq4","66c4ivrl"],["wuycaw1j","yqkwiq5d","hv6yqv1c","1egtpwa1","beffve15","u010l6hi","1qf2pxt5","y21whp1o","1c4gvm1n"],["1v207uy1","qv9rjb5b","16pywoku","17u00chb","1rtbqezz","yqkwiq5d","hv6yqv1c","u010l6hi","1egtpwa1","beffve15","1qf2pxt5","n1vnuc12","169l8ba1","2r3w3j1w","1f9y6ce8","17rxny21","1o6ayjfz","l4jcq01w","ga3ofgsb","4mmhtx1l","610c8ly2","m016v718","1wlhnozt","rt4faw5f","if3i0y4o","eaefyc17","zha2g31n","l24nhc1o"],["1ros4t4k","zam1kz1e"],["1ltp2baz","1bplcxma","1uau5vw1"],["dp8qos1b","7bss8tqf"],["txj5qq1x","169gi1r1"],["qv0ux1ed","1hfpweh1"],["1e4tejqx","1i7thz5q"],["gy09t114","5ti2cvp9"],["1rg2h411","1cwsy69c","lsiqhupr","1xdphsqw","1aiztug1","1xbk75n4"],["1ros4t4k","1bplcxma","zam1kz1e","1d6ukwjd"],["1w8p3m0f","1vv7hz69","16d5lyu8","847riwvw","1oylkzu1","1xdphsqw","11k4df1f"],["1uau5vw1","1bplcxma","1ltp2baz","1oiqqgu1"],["dp8qos1b","svwj11l5","o047kp19","1oylkzu1","uqfq8a1i","1jc9ua11","7bss8tqf","10cwckzo","19levs7s","2t12262c","vf89n11r","udc2xw1o","zfmtbx13"],["1osy0ri1","svlv8v1q","1vk6bicn","1oylkzu1","1eyx1w6j","1wykaym1"],["80aknk14","qfwid0dj","1oqzru7j","1txxb8bh","19levs7s"],["169gi1r1","14xccz41","txj5qq1x","1txxb8bh","1oylkzu1","5ixrn71v","f3p7pi4s"],["co724ne2","l5a0x912"],["56l0aarb","wnljxp88","nb167cqv","o1sn1kqa","1u792r71"],["qv0ux1ed","1hfpweh1","1ros4t4k","1ykt84ky","1oylkzu1","1eyx1w6j","1b60b6rv","3h3ud81w"],["1e4tejqx","1i7thz5q","5mzr3uz0","1rrf67p1","1oylkzu1","1tiimmq5","1bplcxma"],["l5a0x912","1wwaw891"],["1vva39y1","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"],["56pn2516","1v207uy1","1j343s4b","1xt3f6o1","93m2xn1a","sh0rfalv","cltkfycu","1i7thz5q","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","co724ne2","1rg2h411","1cwsy69c","1aiztug1","1xbk75n4","1xdphsqw","14dbol71","10cwckzo","19levs7s","2t12262c","vf89n11r","1vk6bicn","1osy0ri1","1sas0led","1wwaw891","1oylkzu1","11k4df1f","847riwvw","o047kp19","1jc9ua11","svlv8v1q","1wykaym1","f3p7pi4s","1b60b6rv","1ykt84ky","3h3ud81w","1bplcxma","1rrf67p1","xl7eqo13","17gdsaxv","eaefyc17","nh0awd1q","idva941v","1u792r71","1lo1oij5"],["1qxj4h61","k4dreo1v","13xm8e13","1tjo2nr4","ygfi8t1t","1mhrehm1","7th8cysd","155tuavg","txycmy85","1y2cna81","1483uxon","1vmslihh","w1h7ju18","j4jckr1u","16lstmac","hls3ng4u","hhpnzv39","1g916pzw","if3i0y4o"],["48jbxfnk","1bot6lbq","1yr7q7cp","yyqccq19","dp00jm36"],["y0fj731q","ga3ofgsb","10y493yj"],["1727q43f","nacs2p1x"],["6kcusyrf","14r25e0n","12cr59wx"],["12blu9w1","14ux5bv8","pxrmlj1v","1vkgd281","vqh08o1b","1gcclkiz"],["uz78vgxn","1xtyvtg1","c0xsnc1k"],["vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1tzzn1h1","d74ced12","1oea2p2l"],["15o4vwk1","n1vnuc12"],["juutbyph","1727q43f","ikn0a91g","zgulcnnt","qpva2c1e","1depnkv2","nacs2p1x","eo86rt1u"],["6kcusyrf","jccnatwx","1ajwb351","14r25e0n","1iau90w1","1bvc0ygh","qdmqkl1y","19levs7s","1l845cnx","12cr59wx"],["1q0oqwmp","svwj11l5","ifl95s1o","1oylkzu1","uqfq8a1i"],["80aknk14","1wa4amae","nh0awd1q","j83x7t1l","izqiuh10","16nreuw1","1hi1esz1"],["ws4y1o12","1f7eu701","1cfcmep1"],["z7zowl1k","12xrk5wb","njqeap1q","pk7xkokc","mm7th9g2"],["80aknk14","1522u551","mnmwwv1p","q7wnpe1h","1c0wr3rm","1gcclkiz"],["yiu3ci8e","17lfebs1"],["vqh08o1b","1gcclkiz","pxrmlj1v","143nh0o1","1ry9f5p9","c0xsnc1k"],["uz78vgxn","1rrf67p1","1ycaqbpq","1bubd7iw","ycu88zb3","80aknk14","1swsfkhl","rdbp55k9","1fqowp7u"],["1xtyvtg1","c764ncae","20t3071h","1t2p9ht1","12e39fw1","1hjpmnv1","mnmwwv1p"],["c0xsnc1k","814pmi5h"],["1how9s91","m4gb10pk","ygfi8t1t","1v207uy1","xl7eqo13","1i0eysw1","svtlgueo","1k0gu408","rwj6oh3j","31x3lt13","1s0lxayk","9pmi7w13","dp00jm36","1oi1wgu1","12gksa9u","otv5ixw2","7mjb8012","d74ced12","1oea2p2l","1ax6b0z1","n1vnuc12","qpva2c1e","ifl95s1o","1depnkv2","1oylkzu1","uqfq8a1i","mnmwwv1p","q7wnpe1h","hv6yqv1c","1uk83cfr","vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1yyfb8ll","1hvvhrm1","wba8thng"],["l5a0x912","co724ne2"],["1vn1xc91","1xdphsqw","iy4a263d","1pitirr1","1jv9wlp1","78dhp0rz","268c6p1s","uduvv91n","161gcty1","6742e11f","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","7qyjfuqw","y5n6qp1b","co724ne2","safxniuh","jq36x9d9","3o0e4m1y","1jqw05a1","n864b4n8","n1vnuc12","dp00jm36","l2998y1x","1aahpul1","beffve15","4mmhtx1l","1rkl43l1","19cq6nb7","1nzb8d21","hlltzerx","1rg2h411","1cwsy69c","mh83354k","x8phjm11","1ljaug4k","xlotie16","zl5ojy1q","1aiztug1","1xbk75n4","10cwckzo","19levs7s","2t12262c","vf89n11r","1bcohcb1","17yfske1","v8zl4n8c","1fwce5p1","1wzqvnk1","zxoy0j1g","1vk6bicn","1drzedr1","1osy0ri1","1sas0led","rbi6pf1c","1wwaw891","1fu3h501","tnx9fw1e","1i7thz5q","1oylkzu1","hx9zzlsg","847riwvw","19btmia1","11k4df1f","5rmz9gdm","o047kp19","186d11gt","1jc9ua11","f6s7hu17","svlv8v1q","1wykaym1","plaph01h","1ptqiegz","f3p7pi4s","1qf2qza1","1eseny2x","1j5al6ce","1iwzc8n9","yrj8j49q","sybaqgyz","1b60b6rv","1ykt84ky","3h3ud81w","1ros4t4k","5hvw6z18","1rrf67p1","1urd4cp1","1bplcxma","1d6ukwjd","1oqzru7j","1q0oqwmp","1u792r71","5kc376hh","v9zz42s3","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"]]};/*/RH*/
+function h53(s, seed = 7){ let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++){ const ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).slice(0, 8); }
+const COMMON = new Set(["1","2","3","4","5","6","7","8","9","273","293","298","831","227","24","602","101325","1013","12","16","14","355","399","321","10","101","325"]);
+function digitRun(raw){ return raw.replace(/[^0-9]/g, "").replace(/^0+/, "").replace(/0+$/, ""); }
+function dataTokens(plain){
+  const out = new Set();
+  for (const m of plain.matchAll(/(?<![\w.^])(\d+(?:\.\d+)?)(?:\s*[×x]\s*10\^(-?\d+))?/g)){
+    const d = digitRun(m[1]);
+    if (!d || COMMON.has(d)) continue;
+    if (d.length >= 3) out.add(h53(d));
+  }
+  return out;
+}
+const plainOf = html => html.replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<[^>]+>/g, "").replace(/−/g, "-");
+function seenBefore(q){
+  const tk = dataTokens(plainOf(q.text));
+  tk.add(h53(digitRun(String(+q.answer.toPrecision(3)))));
+  for (const it of RH.items){ let c = 0; for (const h of it) if (tk.has(h) && ++c >= 2) return true; }
+  return false;
+}
+/* ----- marking window and slip bookkeeping ----- */
+function windowOf(q){
+  const A = Math.abs(q.answer);
+  if (q.tol.abs) return Math.max(q.tol.abs, 0.01 * A);       // Mr from the syringe: 0.5 or 1 %, whichever is larger
+  return Math.max(q.tol.rel * A, q.tol.min || 0);
+}
+const roundSF = (x, n) => +x.toPrecision(n);
+const closeSet = A => [roundSF(A, 2), roundSF(A, 1)];
+const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
+function finish(q){                       // S8, S10, L12: returns null when the draw has to be redrawn
+  if (!isFinite(q.answer) || q.answer <= 0) return null;
+  if (seenBefore(q)) return null;
+  const A = q.answer;
+  q.win = windowOf(q);
+  q.win = Math.max(q.win, Math.abs(roundSF(A, 3) - A) * 1.0001);   // the displayed answer is always accepted
+  const C = closeSet(A);
+  const inWin = v => Math.abs(v - A) <= q.win, inClose = v => C.some(c => near(roundSF(v, 3), c, 1e-9) || near(v, c, 1e-9));
+  const kept = [];
+  for (const [key, v] of q.slips || []){
+    if (!isFinite(v) || v <= 0) continue;
+    if (inWin(v) || inWin(roundSF(v, 3)) || inClose(v)) return null;   // a slip that would score or read as rounding: new draw
+    if (!PINNED.has(key) && near(v, A, 0.03)) continue;                 // no hint within 3 % of the answer
+    if (kept.some(k => near(v, k[1], 0.025))) continue;                 // later hints not within 2.5 % of an earlier one
+    kept.push([key, v]);
+  }
+  q.slips = kept;
+  return q;
+}
 function genSyr(){
   for (let guard = 0; guard < 200; guard++){
     const L = pick(LIQ), M = mrOf(L.el);
@@ -1463,22 +1538,28 @@ function genSyr(){
       `Identity check: X is ${L.name}, ${L.f}, with <i>M</i><sub>r</sub> = ${mrSum(L.el)} = ${M.toFixed(1)}. This agrees with the experimental value.`
     ];
     return { type: "syr", text, label: "<i>M</i><sub>r</sub> of X", unit: "", answer: ans, tol: { abs: 0.5 }, work,
+      slips: [["k", m * R * theta / (P.pa * Vv.m3)], ["mn", n / m]],
       given: { m, Vcm3: Vc, thetaC: theta, pPa: P.pa }, identity: { name: L.name, el: L.el, M }, shown: [gv(m), gv(Vc), fmtInt(theta)] };
   }
 }
 function genDens(){
-  const g = pick(DGAS), M = mrOf(g.el);
-  const c = pick(["stp", "rtp", "other"]);
-  let Tt, P, cond;
+  let g, c, Tt, P, cond;
+  for (;;){   // the pool itself leaves out conditions that sit at or beside a printed question
+    g = pick(DGAS); c = pick(["stp", "rtp", "other"]);
+    if (c === "stp" && (g.f === "O<sub>2</sub>" || g.f === "C<sub>2</sub>H<sub>6</sub>")) continue;
+    if (c === "other" && g.f === "Cl<sub>2</sub>"){ Tt = presT(ri(15, 40), "C"); if (Tt.th >= 20 && Tt.th <= 30) continue; break; }
+    break;
+  }
+  const M = mrOf(g.el);
   if (c === "stp"){ Tt = presT(273, "K"); P = { pa: 1e5, txt: "1.00 × 10<sup>5</sup> Pa", conv: "<i>p</i> = 1.00 × 10<sup>5</sup> Pa (already in Pa)", sub: "1.00 × 10<sup>5</sup>" }; cond = "at s.t.p. (1.00 × 10<sup>5</sup> Pa and 273 K)"; }
   else if (c === "rtp"){ Tt = presT(293, "K"); P = { pa: 101325, txt: "101 325 Pa", conv: "<i>p</i> = 101 325 Pa (already in Pa)", sub: "101 325" }; cond = "at r.t.p. (101 325 Pa and 293 K)"; }
-  else { Tt = presT(ri(15, 40), "C"); P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
+  else { if (!Tt) Tt = presT(ri(15, 40), "C"); P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
   const rho = r3(P.pa * M / (R * Tt.K) / 1000);          // g dm-3
   const n = P.pa * 1e-3 / (R * Tt.K), ans = rho / n;
   const cands = [g];
   for (const o of shuffle(DGAS)){ if (cands.length === 4) break; if (cands.every(x => Math.abs(mrOf(x.el) - mrOf(o.el)) >= 2)) cands.push(o); }
   const options = shuffle(cands), correct = options.indexOf(g);
-  const text = `A gas has a density of ${gv(rho)} g dm<sup>−3</sup> ${cond}. Calculate its relative molecular mass, <i>M</i><sub>r</sub>, and suggest its identity from: ${options.map(o => o.f).join(", ")}.`;
+  const text = `The density of a certain gas is ${gv(rho)} g dm<sup>−3</sup> ${cond}. Find its relative molecular mass, <i>M</i><sub>r</sub>, and pick its identity from: ${options.map(o => o.f).join(", ")}.`;
   const work = [
     `${ASIDE_SI} Consider 1.00 dm<sup>3</sup> of the gas: its mass is ${gv(rho)} g. <i>V</i> = 1.00 dm<sup>3</sup> = 1.00 × 10<sup>−3</sup> m<sup>3</sup>; ${P.conv}; ${Tt.conv}.`,
     `<i>n</i> = <i>pV</i>/<i>RT</i> = (${P.sub} × 1.00 × 10<sup>−3</sup>) / (8.31 × ${Tt.K}) = ${sci(n, 3)} mol`,
@@ -1486,8 +1567,13 @@ function genDens(){
     `Identity: ${g.name}, ${g.f}, has <i>M</i><sub>r</sub> = ${mrSum(g.el)} = ${M.toFixed(1)}, the only option that matches.` +
       (c === "stp" ? ` (At s.t.p. the Data Booklet molar volume gives the same answer: <i>M</i><sub>r</sub> = ${gv(rho)} × 22.7 = ${fmtMr(rho * 22.7)}.)` : c === "rtp" ? ` (At r.t.p. the Data Booklet molar volume gives the same answer: <i>M</i><sub>r</sub> = ${gv(rho)} × 24 = ${fmtMr(rho * 24)}.)` : "")
   ];
-  return { type: "dens", text, label: "<i>M</i><sub>r</sub>", unit: "", answer: ans, tol: { rel: 0.02, min: 10 ** (Math.floor(Math.log10(ans)) - 2), mr: true }, work,
-    given: { rho, TK: Tt.K, pPa: P.pa }, identity: { name: g.name, el: g.el, M }, options: options.map(o => ({ name: o.name, f: o.f, el: o.el })), correct, shown: [gv(rho)] };
+  const slips = [];
+  if (c === "other") slips.push(["k", rho * 1000 * R * Tt.th / P.pa]);
+  if (c === "stp") slips.push(["d224", rho * 22.4], ["d24stp", rho * 24]);
+  if (c === "rtp") slips.push(["d224rtp", rho * 22.4], ["d227rtp", rho * 22.7]);
+  slips.push(["mn", 1 / ans]);
+  return { type: "dens", cond: c, text, label: "<i>M</i><sub>r</sub>", unit: "", answer: ans, tol: { rel: 0.01, min: 10 ** (Math.floor(Math.log10(ans)) - 2), mr: true }, work, slips,
+    given: { rho, TK: Tt.K, pPa: P.pa }, identity: { name: g.name, f: g.f, el: g.el, M }, options: options.map(o => ({ name: o.name, f: o.f, el: o.el })), correct, shown: [gv(rho)] };
 }
 function genPV(sub){
   sub = sub || pick(["p", "V", "n", "T", "mass", "comb"]);
@@ -1495,6 +1581,7 @@ function genPV(sub){
   const tVal = s => s === "C" ? ri(-20, 150) : ri(250, 450);
   const nRand = () => r3(Math.pow(10, rnd(Math.log10(0.02), Math.log10(3))));
   const pStyle = () => Math.random() < 0.65 ? "kPa" : "Pa";
+  const kslip = (th, f) => th == null ? ["k", NaN] : ["k", f(th)];
   if (sub === "p"){
     const n = nRand(), ts = tStyle(), Tt = presT(tVal(ts), ts);
     const Vm3 = n * R * Tt.K / (rnd(50, 600) * 1e3);
@@ -1503,6 +1590,7 @@ function genPV(sub){
     const ans = n * R * Tt.K / Vv.m3 / 1e3;
     return { type: "pv", sub, text: `Calculate the pressure, in kPa, exerted by ${gv(n)} mol of an ideal gas in a container of volume ${Vv.txt} at ${Tt.txt}.`,
       label: "<i>p</i>", unit: "kPa", answer: ans, tol: { rel: 0.01 }, given: { n, Vm3: Vv.m3, TK: Tt.K }, shown: [gv(n)],
+      slips: [kslip(Tt.th, th => n * R * th / Vv.m3 / 1e3)],
       work: [`${ASIDE_SI} ${Vv.conv}; ${Tt.conv}.`,
         `<i>pV</i> = <i>nRT</i>, so <i>p</i> = <i>nRT</i>/<i>V</i> = (${gv(n)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(ans * 1e3, 3)} Pa`,
         `Convert to kPa (÷ 10<sup>3</sup>): <i>p</i> = <b>${gv(ans)} kPa</b>`] };
@@ -1512,6 +1600,7 @@ function genPV(sub){
     const ans = n * R * Tt.K / P.pa * 1e3;
     return { type: "pv", sub, text: `Calculate the volume, in dm<sup>3</sup>, occupied by ${gv(n)} mol of an ideal gas at ${Tt.txt} and ${P.txt}.`,
       label: "<i>V</i>", unit: "dm<sup>3</sup>", answer: ans, tol: { rel: 0.01 }, given: { n, pPa: P.pa, TK: Tt.K }, shown: [gv(n)],
+      slips: [kslip(Tt.th, th => n * R * th / P.pa * 1e3)],
       work: [`${ASIDE_SI} ${P.conv}; ${Tt.conv}.`,
         `<i>V</i> = <i>nRT</i>/<i>p</i> = (${gv(n)} × 8.31 × ${Tt.K}) / (${P.sub}) = ${sci(ans / 1e3, 3)} m<sup>3</sup>`,
         `Convert to dm<sup>3</sup> (1 m<sup>3</sup> = 10<sup>3</sup> dm<sup>3</sup>): <i>V</i> = <b>${gv(ans)} dm<sup>3</sup></b>`] };
@@ -1524,6 +1613,7 @@ function genPV(sub){
     const ans = P.pa * Vv.m3 / (R * Tt.K);
     return { type: "pv", sub, text: `How many moles of gas are there in a ${Vv.txt} container at ${Tt.txt} and ${P.txt}?`,
       label: "<i>n</i>", unit: "mol", answer: ans, tol: { rel: 0.01 }, given: { pPa: P.pa, Vm3: Vv.m3, TK: Tt.K }, shown: [],
+      slips: [kslip(Tt.th, th => P.pa * Vv.m3 / (R * th))],
       work: [`${ASIDE_SI} ${Vv.conv}; ${P.conv}; ${Tt.conv}.`,
         `<i>n</i> = <i>pV</i>/<i>RT</i> = (${P.sub} × ${Vv.sub}) / (8.31 × ${Tt.K}) = <b>${num(ans, 3)} mol</b>`] };
   }
@@ -1535,6 +1625,7 @@ function genPV(sub){
     const ans = P.pa * Vv.m3 / (n * R);
     return { type: "pv", sub, text: `At what temperature, in K, does ${gv(n)} mol of an ideal gas occupy ${Vv.txt} at ${P.txt}?`,
       label: "<i>T</i>", unit: "K", answer: ans, tol: { rel: 0.01 }, given: { n, pPa: P.pa, Vm3: Vv.m3 }, shown: [gv(n)],
+      slips: [["tC", ans - 273]],
       work: [`${ASIDE_SI} ${Vv.conv}; ${P.conv}.`,
         `<i>T</i> = <i>pV</i>/<i>nR</i> = (${P.sub} × ${Vv.sub}) / (${gv(n)} × 8.31) = <b>${num(ans, 3)} K</b>`,
         `In °C: ${num(ans, 3)} − 273 = ${num(ans - 273, 3)} °C.`] };
@@ -1545,6 +1636,7 @@ function genPV(sub){
     const n = m / M, ans = n * R * Tt.K / P.pa * 1e3;
     return { type: "pv", sub, text: `Calculate the volume, in dm<sup>3</sup>, occupied by ${gv(m)} g of ${g.name}, ${g.f}, at ${Tt.txt} and ${P.txt}.`,
       label: "<i>V</i>", unit: "dm<sup>3</sup>", answer: ans, tol: { rel: 0.01 }, given: { m, el: g.el, pPa: P.pa, TK: Tt.K }, shown: [gv(m)],
+      slips: [kslip(Tt.th, th => n * R * th / P.pa * 1e3), ["nm", (M / m) * R * Tt.K / P.pa * 1e3], ["massMol", m * R * Tt.K / P.pa * 1e3]],
       work: [`<i>M</i><sub>r</sub>(${g.f}) = ${mrSum(g.el)} = ${M.toFixed(1)}, so <i>n</i> = <i>m</i>/<i>M</i> = ${gv(m)} / ${M.toFixed(1)} = ${num(n, 3)} mol`,
         `${ASIDE_SI} ${P.conv}; ${Tt.conv}.`,
         `<i>V</i> = <i>nRT</i>/<i>p</i> = (${num(n, 3)} × 8.31 × ${Tt.K}) / (${P.sub}) = ${sci(ans / 1e3, 3)} m<sup>3</sup>. ${ASIDE_KEEP}`,
@@ -1552,12 +1644,13 @@ function genPV(sub){
   }
   // change of conditions: p1V1/T1 = p2V2/T2 (n constant)
   const kind = pick(["boyle", "charles", "general"]);
-  const aside = "(Units only need to match on both sides here, because <i>n</i> and <i>R</i> cancel. <i>T</i> must still be in kelvin.)";
+  const aside = "(The units of <i>p</i> and <i>V</i> only have to be the same on both sides, since <i>n</i> and <i>R</i> cancel. <i>T</i> must still be in kelvin.)";
   if (kind === "boyle"){
     const p1 = r3(rnd(80, 300)), V1 = r3(rnd(20, 500)), V2 = r3(V1 * (Math.random() < 0.6 ? rnd(0.3, 0.8) : rnd(1.4, 3)));
     const ans = p1 * V1 / V2;
     return { type: "pv", sub: "boyle", text: `A gas occupies ${gv(V1)} cm<sup>3</sup> at ${gv(p1)} kPa. At constant temperature its volume is changed to ${gv(V2)} cm<sup>3</sup>. Calculate the new pressure, in kPa.`,
       label: "<i>p</i><sub>2</sub>", unit: "kPa", answer: ans, tol: { rel: 0.01 }, given: { p1, V1, V2 }, shown: [gv(p1), gv(V1), gv(V2)],
+      slips: [["invB", p1 * V2 / V1]],
       work: [`At constant <i>T</i> and <i>n</i>, Boyle's law: <i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>. ${aside}`,
         `<i>p</i><sub>2</sub> = <i>p</i><sub>1</sub><i>V</i><sub>1</sub>/<i>V</i><sub>2</sub> = (${gv(p1)} × ${gv(V1)}) / ${gv(V2)} = <b>${gv(ans)} kPa</b>`] };
   }
@@ -1567,6 +1660,7 @@ function genPV(sub){
     const ans = V1 * (t2 + 273) / (t1 + 273);
     return { type: "pv", sub: "charles", text: `A gas occupies ${gv(V1)} dm<sup>3</sup> at ${fmtInt(t1)} °C. It is ${t2 > t1 ? "heated" : "cooled"} to ${fmtInt(t2)} °C at constant pressure. Calculate its new volume, in dm<sup>3</sup>.`,
       label: "<i>V</i><sub>2</sub>", unit: "dm<sup>3</sup>", answer: ans, tol: { rel: 0.01 }, given: { V1, t1C: t1, t2C: t2 }, shown: [gv(V1), fmtInt(t1), fmtInt(t2)],
+      slips: [["k", V1 * t2 / t1], ["invC", V1 * (t1 + 273) / (t2 + 273)]],
       work: [`At constant <i>p</i> and <i>n</i>, Charles's law: <i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>V</i><sub>2</sub>/<i>T</i><sub>2</sub>. ${aside}`,
         `<i>T</i><sub>1</sub> = ${fmtInt(t1)} + 273 = ${t1 + 273} K; <i>T</i><sub>2</sub> = ${fmtInt(t2)} + 273 = ${t2 + 273} K`,
         `<i>V</i><sub>2</sub> = <i>V</i><sub>1</sub> × <i>T</i><sub>2</sub>/<i>T</i><sub>1</sub> = ${gv(V1)} × ${t2 + 273} / ${t1 + 273} = <b>${gv(ans)} dm<sup>3</sup></b>`] };
@@ -1575,7 +1669,8 @@ function genPV(sub){
   const ans = p1 * V1 * (t2 + 273) / ((t1 + 273) * p2);
   return { type: "pv", sub: "general", text: `A sample of gas occupies ${gv(V1)} dm<sup>3</sup> at ${gv(p1)} kPa and ${fmtInt(t1)} °C. Calculate its volume, in dm<sup>3</sup>, at ${gv(p2)} kPa and ${fmtInt(t2)} °C.`,
     label: "<i>V</i><sub>2</sub>", unit: "dm<sup>3</sup>", answer: ans, tol: { rel: 0.01 }, given: { p1, V1, t1C: t1, p2, t2C: t2 }, shown: [gv(V1), gv(p1), gv(p2)],
-    work: [`For a fixed amount of gas, <i>p</i><sub>1</sub><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>/<i>T</i><sub>2</sub>. ${aside}`,
+    slips: [["k", p1 * V1 * t2 / (t1 * p2)], ["invP", p2 * V1 * (t2 + 273) / ((t1 + 273) * p1)], ["omit", p1 * V1 / p2], ["omit", V1 * (t2 + 273) / (t1 + 273)]],
+    work: [`For a fixed amount of gas, <i>p</i><sub>1</sub><i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>/<i>T</i><sub>2</sub> (the combined gas law). ${aside}`,
       `<i>T</i><sub>1</sub> = ${fmtInt(t1)} + 273 = ${t1 + 273} K; <i>T</i><sub>2</sub> = ${fmtInt(t2)} + 273 = ${t2 + 273} K`,
       `<i>V</i><sub>2</sub> = <i>p</i><sub>1</sub><i>V</i><sub>1</sub><i>T</i><sub>2</sub>/(<i>T</i><sub>1</sub><i>p</i><sub>2</sub>) = (${gv(p1)} × ${gv(V1)} × ${t2 + 273}) / (${t1 + 273} × ${gv(p2)}) = <b>${gv(ans)} dm<sup>3</sup></b>`] };
 }
@@ -1585,14 +1680,15 @@ function genDal(sub){
     const [A, B] = shuffle(MGAS).slice(0, 2);
     const nA = r3(rnd(0.05, 2)), nB = r3(rnd(0.05, 2)), Vd = r3(rnd(1, 20)), th = ri(0, 50);
     const Vv = presV(Vd, "dm3"), Tt = presT(th, "C"), ask = pick(["A", "total"]);
-    const pA = nA * R * Tt.K / Vv.m3, pt = (nA + nB) * R * Tt.K / Vv.m3;
+    const pA = nA * R * Tt.K / Vv.m3, pt = (nA + nB) * R * Tt.K / Vv.m3, pB = nB * R * Tt.K / Vv.m3;
     const ans = (ask === "A" ? pA : pt) / 1e3;
     const text = `A ${Vv.txt} vessel contains ${gv(nA)} mol of ${A.name} and ${gv(nB)} mol of ${B.name} at ${Tt.txt}. Calculate ${ask === "A" ? `the partial pressure of ${A.name}` : "the total pressure"}, in kPa.`;
     const work = [`${ASIDE_SI} ${Vv.conv}; ${Tt.conv}.`];
-    if (ask === "A") work.push(`Each gas behaves as if it were alone in the vessel, so <i>p</i>(${A.f}) = <i>n</i>(${A.f})<i>RT</i>/<i>V</i> = (${gv(nA)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(pA, 3)} Pa`);
+    if (ask === "A") work.push(`Each ideal gas behaves as if it were alone in the vessel, so <i>p</i>(${A.f}) = <i>n</i>(${A.f})<i>RT</i>/<i>V</i> = (${gv(nA)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(pA, 3)} Pa`);
     else work.push(`<i>n</i><sub>total</sub> = ${gv(nA)} + ${gv(nB)} = ${num(nA + nB, 4)} mol`, `<i>p</i><sub>total</sub> = <i>n</i><sub>total</sub><i>RT</i>/<i>V</i> = (${num(nA + nB, 4)} × 8.31 × ${Tt.K}) / (${Vv.sub}) = ${sci(pt, 3)} Pa. (Equivalently, add the two partial pressures.)`);
     work.push(`Convert to kPa (÷ 10<sup>3</sup>): <b>${gv(ans)} kPa</b>`);
     return { type: "dal", sub, ask, text, label: ask === "A" ? `<i>p</i>(${A.f})` : "<i>p</i><sub>total</sub>", unit: "kPa", answer: ans, tol: { rel: 0.01 }, work,
+      slips: [["k", (ask === "A" ? nA : nA + nB) * R * th / Vv.m3 / 1e3], ...(ask === "A" ? [["pt", pt / 1e3], ["other", pB / 1e3]] : [["pa", pA / 1e3], ["other", pB / 1e3]])],
       given: { nA, nB, Vm3: Vv.m3, TK: Tt.K }, shown: [gv(nA), gv(nB), gv(Vd)] };
   }
   if (sub === "frac"){
@@ -1601,6 +1697,7 @@ function genDal(sub){
     const nA = mA / MA, nB = mB / MB, x = nA / (nA + nB), ans = x * pt;
     return { type: "dal", sub, text: `A mixture of ${gv(mA)} g of ${A.name}, ${A.f}, and ${gv(mB)} g of ${B.name}, ${B.f}, has a total pressure of ${gv(pt)} kPa. Calculate the partial pressure of ${A.name}, in kPa.`,
       label: `<i>p</i>(${A.f})`, unit: "kPa", answer: ans, tol: { rel: 0.01 }, given: { mA, elA: A.el, mB, elB: B.el, ptkPa: pt }, shown: [gv(mA), gv(mB), gv(pt)],
+      slips: [["massFrac", mA / (mA + mB) * pt], ["other", nB / (nA + nB) * pt], ["pt", pt]],
       work: [`<i>n</i>(${A.f}) = ${gv(mA)} / ${MA.toFixed(1)} = ${num(nA, 3)} mol; <i>n</i>(${B.f}) = ${gv(mB)} / ${MB.toFixed(1)} = ${num(nB, 3)} mol`,
         `Mole fraction <i>x</i>(${A.f}) = ${num(nA, 3)} / (${num(nA, 3)} + ${num(nB, 3)}) = ${num(x, 3)}`,
         `<i>p</i>(${A.f}) = <i>x</i>(${A.f}) × <i>p</i><sub>total</sub> = ${num(x, 3)} × ${gv(pt)} = <b>${gv(ans)} kPa</b>. ${ASIDE_KEEP} (No unit conversion needed: <i>p</i>(${A.f}) comes out in the same unit as <i>p</i><sub>total</sub>.)`] };
@@ -1609,51 +1706,97 @@ function genDal(sub){
   const patm = r3(rnd(98, 103)), Vc = r3(rnd(50, 500)), ask = pick(["p", "n"]);
   const Vv = presV(Vc, "cm3"), Tt = presT(th, "C");
   const pg = patm - pw, n = pg * 1e3 * Vv.m3 / (R * Tt.K), ans = ask === "p" ? pg : n;
+  const nOf = (p, T) => p * 1e3 * Vv.m3 / (R * T);
   const work = [`The gas is collected over water, so it is saturated with water vapour. By Dalton's Law, <i>p</i><sub>total</sub> = <i>p</i>(${GZ.h}) + <i>p</i>(H<sub>2</sub>O).`,
     `<i>p</i>(${GZ.h}) = ${gv(patm)} − ${pw.toFixed(2)} = ${num(pg, 4)} kPa` + (ask === "p" ? ` = <b>${gv(pg)} kPa</b> (3 s.f.)` : "")];
   if (ask === "n") work.push(`${ASIDE_SI} ${Vv.conv}; <i>p</i> = ${num(pg, 4)} kPa = ${num(pg, 4)} × 10<sup>3</sup> Pa; ${Tt.conv}.`,
     `<i>n</i> = <i>pV</i>/<i>RT</i> = (${num(pg, 4)} × 10<sup>3</sup> × ${Vv.sub}) / (8.31 × ${Tt.K}) = <b>${sci(n, 3)} mol</b>`);
   return { type: "dal", sub, ask, text: `${Vv.txt} of ${GZ.name} is collected over water at ${Tt.txt}, when the atmospheric pressure is ${gv(patm)} kPa. The vapour pressure of water at ${Tt.txt} is ${pw.toFixed(2)} kPa. Calculate ${ask === "p" ? `the partial pressure of the dry ${GZ.name}, in kPa` : `the amount, in mol, of ${GZ.name} collected`}.`,
     label: ask === "p" ? `<i>p</i>(${GZ.h})` : `<i>n</i>(${GZ.h})`, unit: ask === "p" ? "kPa" : "mol", answer: ans, tol: { rel: 0.01 }, work,
+    slips: ask === "p" ? [["wvSub", patm], ["wvAdd", patm + pw]] : [["wvSub", nOf(patm, Tt.K)], ["wvAdd", nOf(patm + pw, Tt.K)], ["k", nOf(pg, th)]],
     given: { patm, pw, Vm3: Vv.m3, TK: Tt.K }, shown: [gv(patm), pw.toFixed(2), gv(Vc)] };
 }
 function genQ(type){
-  if (type === "mix") type = pick(["syr", "dens", "pv", "dal"]);
-  return type === "syr" ? genSyr() : type === "dens" ? genDens() : type === "pv" ? genPV() : genDal();
+  let last = null;
+  for (let i = 0; i < 400; i++){
+    const t = type === "mix" ? pick(["syr", "dens", "pv", "dal"]) : type;
+    const q = t === "syr" ? genSyr() : t === "dens" ? genDens() : t === "pv" ? genPV() : genDal();
+    if (!q) continue;
+    last = q;
+    const f = finish(q);
+    if (f) return f;
+  }
+  return last;
 }
-G.gen = genQ;
 const MR = { type: "syr", q: null };
-G.MR = MR; G.checkMr = () => checkMr();   // checkMr is exposed for lab-test.js
+/* ----- one parser for every answer box: unit (S5), decimal comma (S6), junk ----- */
+const UNIT_OK = { kPa: ["kpa"], dm3: ["dm3"], cm3: ["cm3"], mol: ["mol", "moles"], K: ["k", "kelvin"], Mr: ["g/mol", "gmol-1", "g.mol-1"] };
+const UNIT_NAME = { kPa: "kPa", dm3: "dm³", cm3: "cm³", mol: "mol", K: "K", Mr: "g mol⁻¹, or no unit" };
+const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const unitKeyOf = u => u === "kPa" ? "kPa" : u === "dm<sup>3</sup>" ? "dm3" : u === "mol" ? "mol" : u === "K" ? "K" : "Mr";
+function parseAnswer(raw, unitKey){
+  const s = String(raw == null ? "" : raw).replace(/[−–]/g, "-").trim();
+  if (!s) return { st: "blank" };
+  const head = s.match(/^([+-]?)(\d[\d,]*(?:\.\d*)?|\.\d+)/);
+  if (!head) return { st: "num" };
+  let body = head[2], rest = s.slice(head[0].length);
+  if (body.includes(",")){
+    if (/^\d*,\d{1,2}$/.test(body) || /^0,/.test(body)) return { st: "dec" };           // 35,5 and 0,853 are decimal commas
+    if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(body)) body = body.replace(/,/g, "");        // 1,234 is a thousands comma
+    else return { st: "num" };
+  }
+  let exp = "0", m;
+  if ((m = rest.match(/^\s*[eE]\s*([+-]?\d+)/))){ exp = m[1]; rest = rest.slice(m[0].length); }
+  else if ((m = rest.match(/^\s*[x×*]\s*10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/))){ exp = m[1].replace("⁻", "-").replace("⁺", "").split("").map(c => c === "-" ? "-" : SUPD.indexOf(c)).join(""); rest = rest.slice(m[0].length); }
+  else if ((m = rest.match(/^\s*[x×*]\s*10\s*\^?\s*\(?\s*([+-]?\d+)\s*\)?/))){ exp = m[1]; rest = rest.slice(m[0].length); }
+  const v = parseFloat(head[1] + body + "e" + exp);
+  if (!isFinite(v)) return { st: "num" };
+  const tail = rest.trim().replace(/\.+$/, "");
+  if (tail){
+    if (!/^[A-Za-zµ°]/.test(tail)) return { st: "num" };                                 // "35.5 7", "35.5 .5": space junk
+    const t = tail.toLowerCase().replace(/\s+/g, "").replace(/\^/g, "").replace(/³/g, "3").replace(/⁻/g, "-").replace(/¹/g, "1");
+    if (!(UNIT_OK[unitKey] || []).includes(t)) return { st: "unit" };
+  }
+  return { st: "ok", v };
+}
+const NUM_MSG = "Enter a number, for example 58.1 or 2.48e5 or 2.48 x 10^5.";
+const DEC_MSG = "Use a decimal point, not a comma (for example 35.5).";
+const unitMsg = k => `Check the unit: this answer is in ${UNIT_NAME[k]}.`;
+const parseErr = (p, k) => p.st === "dec" ? DEC_MSG : p.st === "unit" ? unitMsg(k) : NUM_MSG;
+// grade(): the one marking function. Order: accepted, data slip, Close (rounding only), named hints, power of ten, general advice.
+function grade(q, p){
+  if (p.st !== "ok") return { kind: p.st, ok: false, msgs: [parseErr(p, unitKeyOf(q.unit))] };
+  const v = p.v, A = q.answer;
+  if (Math.abs(v - A) <= q.win) return { kind: "correct", ok: true, msgs: [] };
+  const lead = q.tol.abs ? "Not within 0.5 (or 1 %) of the answer." : `Not within ${+(q.tol.rel * 100).toFixed(1)} % of the answer.`;
+  for (const [key, sv] of q.slips) if (PINNED.has(key) && near(v, sv, 0.006)) return { kind: "hint:" + key, ok: false, msgs: [lead, HINT[key]] };
+  if (closeSet(A).some(c => near(v, c, 1e-9))) return { kind: "close", ok: false, msgs: ["Close: you have rounded too early. Keep the unrounded value in your calculator and give the final answer to 3 significant figures."] };
+  for (const [key, sv] of q.slips) if (!PINNED.has(key) && near(v, sv, 0.006)) return { kind: "hint:" + key, ok: false, msgs: [lead, HINT[key]] };
+  const ratio = v / A;
+  if ([1e3, 1e-3, 1e6, 1e-6].some(f => Math.abs(ratio / f - 1) < 0.02)) return { kind: "pow", ok: false, msgs: [lead, HINT.pow] };
+  return { kind: "none", ok: false, msgs: [lead, HINT.none] };
+}
 function renderMr(){
   const q = MR.q;
   document.querySelectorAll("#mr-tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.type === MR.type)));
   $("mr-q").innerHTML = q.text;
   $("mr-lab").innerHTML = `${q.label}${q.unit ? " / " + q.unit : ""}`;
   $("mr-ans").value = ""; $("mr-ans").removeAttribute("aria-invalid");
+  $("mr-ans").setAttribute("inputmode", q.negative ? "text" : "decimal");   // no answer here can be negative: decimal keypad
   $("mr-id-wrap").hidden = !q.options;
   if (q.options) $("mr-id").innerHTML = `<option value="">choose</option>` + q.options.map((o, i) => `<option value="${i}">${o.f.replace(/<sub>(\d+)<\/sub>/g, (m, d) => d.replace(/\d/g, c => "₀₁₂₃₄₅₆₇₈₉"[c]))} (${o.name})</option>`).join("");
-  $("mr-fb").hidden = true; $("mr-work").hidden = true;
+  $("mr-fb").hidden = true; $("mr-work").hidden = true; $("mr-work").innerHTML = "";
 }
 function checkMr(){
-  const q = MR.q, v = parseNum($("mr-ans").value), msgs = [];
-  let ok = true;
-  if (isNaN(v)){ ok = false; msgs.push("Enter a number, for example 58.1 or 2.48e5 or 2.48 x 10^5."); }
-  else {
-    const good = q.tol.abs ? Math.abs(v - q.answer) <= q.tol.abs : Math.abs(v - q.answer) <= Math.max(q.tol.rel * Math.abs(q.answer), q.tol.min || 0);   // dens: 2 %, never tighter than one unit of the last shown figure
-    if (!good){
-      ok = false;
-      const ratio = v / q.answer, off = [1e3, 1e-3, 1e6, 1e-6].find(f => Math.abs(ratio / f - 1) < 0.02);
-      msgs.push(q.tol.abs ? "Not within 0.5 of the answer." : `Not within ${+(q.tol.rel * 100).toFixed(1)} % of the answer.`);
-      msgs.push(off ? "You are out by a power of ten: check the unit conversions (cm<sup>3</sup> → m<sup>3</sup> × 10<sup>−6</sup>, dm<sup>3</sup> → m<sup>3</sup> × 10<sup>−3</sup>, kPa → Pa × 10<sup>3</sup>)." :
-        "Check the unit conversions (cm<sup>3</sup> → m<sup>3</sup> × 10<sup>−6</sup>, dm<sup>3</sup> → m<sup>3</sup> × 10<sup>−3</sup>, kPa → Pa × 10<sup>3</sup>, °C → K + 273).");
-    }
-  }
-  if (q.options){
+  const q = MR.q, p = parseAnswer($("mr-ans").value, unitKeyOf(q.unit));
+  const r = grade(q, p), msgs = r.msgs.slice();
+  let ok = r.ok;
+  if (q.options && p.st !== "blank"){
     const s = $("mr-id").value;
     if (s === ""){ ok = false; msgs.push("Choose the identity of the gas as well."); }
     else if (+s !== q.correct){ ok = false; msgs.push("That identity does not fit: pick the option whose <i>M</i><sub>r</sub> is closest to your value."); }
   }
-  $("mr-ans").setAttribute("aria-invalid", String(isNaN(v)));
+  $("mr-ans").setAttribute("aria-invalid", String(p.st !== "ok"));
   const fb = $("mr-fb");
   fb.className = "fb " + (ok ? "ok" : "no");
   fb.innerHTML = ok ? `Correct: ${q.tol.abs || q.tol.mr ? fmtMr(q.answer) : num(q.answer, 3)}${q.unit ? " " + q.unit : ""}${q.identity ? `. The gas is ${q.identity.name}.` : "."}` : msgs.join("<br>");
@@ -1675,8 +1818,8 @@ const QZ = [
   { q: "Which of these is <b>not</b> an assumption of the kinetic theory for an ideal gas?",
     o: ["The particles attract one another weakly, which is why the gas can be liquefied.",
         "The particles are in rapid, random motion.",
-        "The volume of the particles is negligible compared with the volume of the container.",
-        "Collisions between particles, and with the walls, are perfectly elastic."],
+        "The gas particles have negligible volume compared with the volume of the container.",
+        "Collisions of gas particles with each other and with the walls of the container are perfectly elastic."],
     e: "An ideal gas has no intermolecular forces at all, so it could never be liquefied. Real gases do attract one another, which is one reason they deviate from ideal behaviour." },
   { q: "Under which conditions does a real gas behave most like an ideal gas?",
     o: ["High temperature and low pressure", "Low temperature and high pressure", "High temperature and high pressure", "Low temperature and low pressure"],
@@ -1685,7 +1828,7 @@ const QZ = [
     o: ["He", "NH<sub>3</sub>", "CO<sub>2</sub>", "CH<sub>4</sub>"],
     e: "A He atom has only 2 electrons, so its electron cloud is small and hard to polarise: the id-id attractions are extremely weak, and the atoms are tiny. NH<sub>3</sub> forms hydrogen bonds; CO<sub>2</sub> and CH<sub>4</sub> have larger electron clouds and stronger id-id attractions." },
   { q: "At very high pressure, <i>pV</i>/<i>RT</i> for 1 mol of N<sub>2</sub> is greater than 1. What is the best explanation?",
-    o: ["The volume of the N<sub>2</sub> molecules themselves is no longer negligible compared with the volume of the container.",
+    o: ["The N<sub>2</sub> molecules take up a significant fraction of the space in the container, so the gas occupies more volume than an ideal gas would.",
         "Intermolecular attractions pull the molecules together, which raises the pressure.",
         "Collisions between the molecules are no longer elastic, which raises the pressure.",
         "The molecules move faster at high pressure, so they hit the walls harder."],
@@ -1693,9 +1836,9 @@ const QZ = [
   { q: "0.0500 mol of an ideal gas occupies 500 cm<sup>3</sup> at 300 K. Which expression gives the pressure in Pa?",
     o: ["(0.0500 × 8.31 × 300) / (500 × 10<sup>−6</sup>)", "(0.0500 × 8.31 × 300) / 500", "(0.0500 × 8.31 × 300) / (500 × 10<sup>−3</sup>)", "(0.0500 × 8.31 × 300) × (500 × 10<sup>−6</sup>)"],
     e: "With <i>R</i> = 8.31 J K<sup>−1</sup> mol<sup>−1</sup>, <i>V</i> must be in m<sup>3</sup>: 1 cm<sup>3</sup> = 10<sup>−6</sup> m<sup>3</sup> and 1 dm<sup>3</sup> = 10<sup>−3</sup> m<sup>3</sup>. <i>p</i> = 2.49 × 10<sup>5</sup> Pa." },
-  { q: "0.250 g of a gas occupies 215 cm<sup>3</sup> at 30 °C and 82.4 kPa. What is its <i>M</i><sub>r</sub>?",
-    o: ["35.5", "3.52", "0.0355", "3.55 × 10<sup>4</sup>"],
-    e: "<i>n</i> = <i>pV</i>/<i>RT</i> = (82.4 × 10<sup>3</sup> × 215 × 10<sup>−6</sup>) / (8.31 × 303) = 7.04 × 10<sup>−3</sup> mol, so <i>M</i><sub>r</sub> = 0.250 / 7.04 × 10<sup>−3</sup> = 35.5. The wrong answers come from using 30 instead of 303 K (3.52), leaving <i>V</i> in dm<sup>3</sup> (0.0355) and leaving <i>p</i> in kPa (3.55 × 10<sup>4</sup>)." },
+  { q: "0.180 g of a gas occupies 120 cm<sup>3</sup> at 27 °C and 101 kPa. What is its <i>M</i><sub>r</sub>?",
+    o: ["37.0", "3.33", "0.0370", "3.70 × 10<sup>4</sup>"],
+    e: "<i>n</i> = <i>pV</i>/<i>RT</i> = (101 × 10<sup>3</sup> × 120 × 10<sup>−6</sup>) / (8.31 × 300) = 4.86 × 10<sup>−3</sup> mol, so <i>M</i><sub>r</sub> = 0.180 / 4.86 × 10<sup>−3</sup> = 37.0. The wrong answers come from using 27 instead of 300 K (3.33), converting cm<sup>3</sup> with 10<sup>−3</sup> in place of 10<sup>−6</sup> (0.0370) and leaving <i>p</i> in kPa (3.70 × 10<sup>4</sup>)." },
   { q: "A mixture contains 0.200 mol of N<sub>2</sub> and 0.600 mol of O<sub>2</sub> at a total pressure of 120 kPa. What is the partial pressure of N<sub>2</sub>?",
     o: ["30.0 kPa", "40.0 kPa", "90.0 kPa", "60.0 kPa"],
     e: "<i>x</i>(N<sub>2</sub>) = 0.200 / (0.200 + 0.600) = 0.250, so <i>p</i>(N<sub>2</sub>) = 0.250 × 120 = 30.0 kPa. 40.0 kPa uses the ratio 0.200 : 0.600 instead of the mole fraction; 90.0 kPa is <i>p</i>(O<sub>2</sub>); 60.0 kPa is half the total, which would only be right for a mole fraction of 0.5." },
@@ -1705,43 +1848,46 @@ const QZ = [
   { q: "A fixed amount of gas at 27 °C is heated at constant pressure to 327 °C. What happens to its volume?",
     o: ["It doubles.", "It increases about 12 times.", "It stays the same.", "It halves."],
     e: "<i>V</i> ∝ <i>T</i> only with <i>T</i> in kelvin: 27 °C = 300 K and 327 °C = 600 K, so <i>T</i> doubles and <i>V</i> doubles. The ratio 327/27 ≈ 12 wrongly uses °C." },
-  { q: "Why does a gas exert a pressure on the walls of its container?",
-    o: ["Its particles collide with the walls. Each collision exerts a force, and pressure is the total force per unit area.",
+  { q: "What produces the pressure of a gas in a sealed flask?",
+    o: ["Its particles keep hitting the inside surface. Each impact pushes on the surface, and the pressure is the total push per unit area.",
         "The weight of the gas particles presses on the walls.",
         "The particles repel one another and push outwards on the walls.",
         "The walls attract the particles and pull them onto the surface."],
     e: "Pressure comes from collisions with the walls. More frequent or harder collisions (more particles per unit volume, or a higher temperature) mean a higher pressure." }
 ];
-const Q = { i: 0, score: 0, order: [], answered: false };
-G.Q = Q; G.QZ = QZ;
+const Q = { i: 0, score: 0, order: [], answered: false, shown: 0, nexting: false };
 function startQuiz(){ Q.i = 0; Q.score = 0; Q.order = QZ.map(() => shuffle([0, 1, 2, 3])); renderQ(); }
 function renderQ(){
   const box = $("quiz-box");
+  Q.nexting = false;
   if (Q.i >= QZ.length){
     const s = Q.score;
     box.innerHTML = `<div class="qmeta"><span>Finished</span><span>${s} / ${QZ.length}</span></div><div class="qprog"><i style="width:100%"></i></div>
       <p class="qtext">You scored ${s} out of ${QZ.length}.</p><p class="hint" style="margin-top:0">${s === QZ.length ? "Full marks." : s >= 7 ? "Good. Retry to see the ones you missed." : "Review the sections above, then retry."}</p>
       <button class="btn primary" id="q-retry">Retry</button>`;
-    $("q-retry").onclick = startQuiz;
+    $("q-retry").onclick = ev => { if (ev.detail > 1) return; startQuiz(); };
     return;
   }
   const q = QZ[Q.i], ord = Q.order[Q.i];
-  Q.answered = false;
+  Q.answered = false; Q.shown = performance.now();
   box.innerHTML = `<div class="qmeta"><span>Question ${Q.i + 1} of ${QZ.length}</span><span>Score ${Q.score}</span></div>
     <div class="qprog"><i style="width:${Q.i / QZ.length * 100}%"></i></div>
     <p class="qtext">${q.q}</p>
-    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-oi="${oi}"><b>${"ABCD"[j]}</b><span>${q.o[oi]}</span></button>`).join("")}</div>
+    <div class="opts">${ord.map((oi, j) => `<button class="opt" type="button"><b>${"ABCD"[j]}</b><span>${q.o[oi]}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
-  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    if (Q.answered) return; Q.answered = true;
-    const oi = +b.dataset.oi, right = oi === 0;
+  const opts = [...box.querySelectorAll(".opt")];
+  opts.forEach((b, j) => b.onclick = ev => {
+    if (Q.answered || ev.detail > 1 || performance.now() - Q.shown < 300) return;   // the second click of a double click on Next lands here
+    Q.answered = true;                                                                 // scored once per question
+    const right = ord[j] === 0;
     if (right) Q.score++;
-    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add("right"); });
+    opts.forEach(x => { x.disabled = true; });
+    opts[ord.indexOf(0)].classList.add("right");
     if (!right) b.classList.add("wrong");
     const ex = $("q-exp");
     ex.innerHTML = `<div class="fb ${right ? "ok" : "no"}">${right ? "Correct." : "Not quite."} ${q.e}</div><div class="btnrow" style="margin-top:10px"><button class="btn primary" id="q-next">${Q.i === QZ.length - 1 ? "See score" : "Next question"}</button></div>`;
     ex.hidden = false;
-    $("q-next").onclick = () => { Q.i++; renderQ(); };
+    { const mine = Q.i; $("q-next").onclick = ev2 => { if (Q.i !== mine || ev2.detail > 1) return; Q.i++; renderQ(); }; }
   });
 }
 
@@ -1765,10 +1911,10 @@ function bindNav(){
 
 /* ---------- theme change redraw ---------- */
 function redrawAll(){ simPalette(); simDraw(); drawPBCharts(); drawReal(); drawDalton(); }
-G.redrawAll = redrawAll;
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll); } catch (e) {}
 new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+/*hooks*/
 bindPB(); bindReal(); bindDalton(); bindMr(); startQuiz(); bindNav();
 drawReal();
 })();
