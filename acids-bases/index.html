@@ -270,6 +270,22 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .tag{font-size:12px; line-height:18px; letter-spacing:0; text-transform:none; font-weight:400; color:var(--accent); background:var(--accent-soft); border-color:transparent; padding:0 8px}
 .ctl output, .val{font-family:var(--mono); font-variant-ligatures:none; font-size:.92em}
 
+/* S34: Enrichment and Further-example tags in plum (4.5 : 1 or better); feedback text at 4.5 : 1 or better; 24 px tap targets */
+:root{ --tag-plum:#6A3C84; --tag-plum-bg:#EFE6F4; --ok-ink:#1F6B3E }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) } }
+:root[data-theme="dark"]{ --tag-plum:#D8B8E8; --tag-plum-bg:#2F2338; --ok-ink:var(--good) }
+.beyond{color:var(--tag-plum); background:var(--tag-plum-bg)}
+.fb.ok, .tcard.right .why, .tok.ok .mk{color:var(--ok-ink)}
+.fb.warn{background:var(--warn-bg); color:var(--warn)}
+.top p a{display:inline-block; min-height:24px; line-height:24px}
+.btn, .molbtns button{min-height:28px}
+.roles .btn{min-height:32px}
+input[type=range]{height:24px}
+.seg label{min-height:28px; display:flex; align-items:center; justify-content:center}
+.zlab:focus-visible, .tcard:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.ls-mapfoot .ls-all2{min-height:24px}
+.ctl label{min-height:24px; align-items:center}
+.zlab{min-height:24px; align-items:center}
 /* labshell:start */
 /* ChemLab lab shell (17/10/26): strand ink, topic icon, theme switch, numbered sections shown one at a time.
    Injected by apply_labshell.py between the labshell markers; edit here, then re-run the script on every lab. */
@@ -297,7 +313,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -309,7 +325,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -404,8 +420,8 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <h4>Limitations</h4>
       <ul>
         <li>Aqueous solutions only.</li>
-        <li>Cannot describe NH<sub>3</sub>(g) + HCl(g) → NH<sub>4</sub>Cl(s) as an acid-base reaction: there is no water, so no H<sup>+</sup>(aq) or OH<sup>−</sup>(aq).</li>
-        <li>Arrhenius pictured a base releasing OH<sup>−</sup> that it already contains; NH<sub>3</sub> produces OH<sup>−</sup> only by taking H<sup>+</sup> from water, which the theory cannot describe.</li>
+        <li>Cannot describe NH<sub>3</sub>(g) + HCl(g) → NH<sub>4</sub>Cl(s) as an acid-base reaction: with no water there is no H<sup>+</sup>(aq) or OH<sup>−</sup>(aq).</li>
+        <li>Arrhenius pictured a base releasing OH<sup>−</sup> ions that it already contains; NH<sub>3</sub> produces OH<sup>−</sup> only by taking H<sup>+</sup> from water, which the theory cannot describe.</li>
         <li>To fit ammonia into the Arrhenius picture it was written as “ammonium hydroxide”, NH<sub>4</sub>OH. No ionic compound NH<sub>4</sub><sup>+</sup>OH<sup>−</sup> has ever been isolated: aqueous ammonia is mostly NH<sub>3</sub> molecules hydrogen-bonded to water.</li>
       </ul>
     </article>
@@ -449,7 +465,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       </div>
       <ul>
         <li>The widest theory: no water and no proton are needed.</li>
-        <li>Every Brønsted-Lowry reaction is also a Lewis reaction: the base donates a lone pair to the proton, H<sup>+</sup>.</li>
+        <li>Every Brønsted-Lowry reaction is also a Lewis reaction: the base donates an electron pair to the proton, H<sup>+</sup>.</li>
       </ul>
     </article>
   </div>
@@ -519,7 +535,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
     <div class="panel controls">
       <div class="molbtns" id="lw-mols">
         <button data-m="bf3" aria-pressed="true"><span>BF<sub>3</sub> + NH<sub>3</sub></span> <span class="pill">9476 named example</span></button>
-        <button data-m="fe" aria-pressed="false"><span>Fe<sup>3+</sup> + 6H<sub>2</sub>O</span> <span class="beyond">Further example, links to Topic 13</span></button>
+        <button data-m="fe" aria-pressed="false"><span>Fe<sup>3+</sup> + 6H<sub>2</sub>O</span></button>
         <button data-m="nh4" aria-pressed="false"><span>H<sup>+</sup> + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup></span></button>
       </div>
       <div class="ctl"><label for="lw-s"><span>Reaction progress</span> <output id="lw-s-o">0 %</output></label>
@@ -539,6 +555,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div class="vhint">Drag to rotate · arrow keys also work</div>
       </div>
       <div class="readout" id="lw-read"></div>
+      <p class="hint" id="lw-lit" style="margin:0">The H–N–H angle of 107° in NH<sub>3</sub> is a literature value (not in the Data Booklet). The angles then change smoothly to the tetrahedral angle, 109.5°.</p>
       <ul class="notes" id="lw-notes"></ul>
     </div>
   </div>
@@ -549,11 +566,11 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Sorter</span>
     <h2>Which theory?</h2>
-    <p>Drag each card into the nested diagram (use the dotted grip on a touch screen), or tap a card and then tap a region. Rule for Arrhenius: in water, an acid gives <span class="nw">H<sup>+</sup>(aq)</span>, a base gives <span class="nw">OH<sup>−</sup>(aq)</span>, or <span class="nw">H<sup>+</sup>(aq)</span> and <span class="nw">OH<sup>−</sup>(aq)</span> neutralise.</p>
+    <p>Drag each card into the nested diagram (use the dotted grip on a touch screen), or tap a card and then tap a region. Rule for Arrhenius: in water, an acid gives <span class="nw">H<sup>+</sup>(aq)</span>, a base gives <span class="nw">OH<sup>−</sup>(aq)</span>, or <span class="nw">H<sup>+</sup>(aq)</span> and <span class="nw">OH<sup>−</sup>(aq)</span> neutralise. One card is Enrichment, beyond the 9476 syllabus: its tag appears with the feedback after Check.</p>
   </div>
   <p class="qline">Which is the narrowest theory that describes this as an acid-base reaction?</p>
   <div class="stack">
-    <div class="deck" id="so-deck" aria-label="Unplaced cards"></div>
+    <div class="deck" id="so-deck" aria-label="Unplaced cards" tabindex="-1"></div>
     <div class="zone" data-z="none">
       <div class="zlab">Not an acid-base reaction <small>outside all three theories</small></div>
       <div class="zdrop" data-z="none"></div>
@@ -570,7 +587,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         </div>
       </div>
     </div>
-    <div class="btnrow" style="align-items:center"><button class="btn primary" id="so-check">Check</button><button class="btn" id="so-reset">Reset</button><span class="hint" id="so-count"></span></div>
+    <div class="btnrow" style="align-items:center"><button class="btn primary" id="so-check">Check</button><button class="btn" id="so-reset">Reset</button><button class="btn" id="so-back" hidden>Return card to the deck</button><span class="hint" id="so-count" aria-live="polite"></span></div>
     <div id="so-fb" hidden></div>
   </div>
 </section>
@@ -619,10 +636,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div class="eqs" style="margin:0">
           <div>NH<sub>2</sub><sup>−</sup> + H<sub>2</sub>O → NH<sub>3</sub> + OH<sup>−</sup></div>
           <div>O<sup>2−</sup> + H<sub>2</sub>O → 2OH<sup>−</sup></div>
-          <div>C<sub>2</sub>H<sub>5</sub>O<sup>−</sup> + H<sub>2</sub>O → C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup></div>
         </div>
       </div>
-      <div class="callout"><b>In industry:</b> weak bases, for example amine drug substances, are titrated with perchloric acid in glacial ethanoic acid. There HClO<sub>4</sub> forms CH<sub>3</sub>COOH<sub>2</sub><sup>+</sup>, a stronger acid than H<sub>3</sub>O<sup>+</sup>, which gives a sharper end-point than a titration in water.</div>
+      <div class="callout"><b>In industry:</b> weak bases, for example amine drug substances, are assayed in glacial ethanoic acid, with perchloric acid as the titrant. There HClO<sub>4</sub> forms CH<sub>3</sub>COOH<sub>2</sub><sup>+</sup>, a stronger acid than H<sub>3</sub>O<sup>+</sup>, which gives a sharper end-point than a titration in water.</div>
     </div>
   </div>
 </section>
@@ -642,7 +658,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 4 Theories of Acids and Bases</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models drawn live in the page</span>
-  <span class="ls-updated">Last updated 18/10/26</span></div>
+  <span class="ls-updated">Last updated 09/12/26</span></div>
 </footer>
 
 <script>
@@ -652,7 +668,6 @@ const $ = id => document.getElementById(id);
 const MINUS = "−";
 const D2R = Math.PI / 180;
 const AB = {};
-window.__ab = AB;
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -725,17 +740,15 @@ const RX = [
   { id: "hcl", name: "HCl + H₂O", ar: "→", t: [T_("HCl", "(g)", "A"), T_("H₂O", "(l)", "B"), T_("H₃O⁺", "(aq)", "CA"), T_("Cl⁻", "(aq)", "CB")],
     note: "HCl reacts completely with water, so a single arrow is used. H₃O⁺ (hydronium ion) is the conjugate acid of H₂O." },
   { id: "bao", name: "BaO + H₂O", ar: "→", full: "BaO(s) + H₂O(l) → Ba²⁺(aq) + 2OH⁻(aq)", t: [T_("O²⁻", "", "B"), T_("H₂O", "(l)", "A"), T_("OH⁻", "(aq)", "CA"), T_("OH⁻", "(aq)", "CB")],
-    note: "Ba²⁺ is a spectator ion: it neither gives nor takes a proton, so it is not part of any conjugate pair. (Group 1 and 2 metal ions such as Na⁺, K⁺ and Ba²⁺ are spectators in proton-transfer reactions; metal ions can still be Lewis acids, see Lewis adducts below.) The two OH⁻ ions have different origins: one is O²⁻ that has gained a proton (the conjugate acid of O²⁻), the other is H₂O that has lost one (the conjugate base of H₂O)." },
+    note: "Ba²⁺ is a spectator ion: it neither gives nor takes a proton, so it is not part of any conjugate pair. (Na⁺, K⁺, Ba²⁺ and the other large Group 1 and 2 ions are spectators in proton-transfer reactions; Mg²⁺ is small enough to make its solution very slightly acidic, Topic 5 Part 2. Metal ions can still be Lewis acids: see Lewis adducts below.) The two OH⁻ ions have different origins: one is O²⁻ that has gained a proton (the conjugate acid of O²⁻), the other is H₂O that has lost one (the conjugate base of H₂O)." },
   { id: "nh3hcl", name: "NH₃(g) + HCl(g)", ar: "→", full: "NH₃(g) + HCl(g) → NH₄Cl(s), i.e. NH₄⁺Cl⁻", t: [T_("NH₃", "(g)", "B"), T_("HCl", "(g)", "A"), T_("NH₄⁺", "", "CA"), T_("Cl⁻", "", "CB")],
     note: "No water involved: Arrhenius cannot describe this. The products are the ions of solid ammonium chloride." },
-  { id: "nitr", name: "HNO₃ + H₂SO₄ (concentrated)", ar: "⇌", fx: 1, t: [T_("HNO₃", "", "B"), T_("H₂SO₄", "", "A"), T_("H₂NO₃⁺", "", "CA"), T_("HSO₄⁻", "", "CB")],
+  { id: "nitr", name: "HNO₃ + H₂SO₄ (concentrated)", ar: "⇌", t: [T_("HNO₃", "", "B"), T_("H₂SO₄", "", "A"), T_("H₂NO₃⁺", "", "CA"), T_("HSO₄⁻", "", "CB")],
     note: "Concentrated acids. The stronger acid, H₂SO₄, makes HNO₃ act as a base. This is the first step in making the nitronium ion, NO₂⁺, for nitrating benzene (Topic 11.4): H₂NO₃⁺ then loses H₂O to give NO₂⁺." },
   { id: "hco3oh", name: "HCO₃⁻ + OH⁻", ar: "→", t: [T_("HCO₃⁻", "(aq)", "A"), T_("OH⁻", "(aq)", "B"), T_("CO₃²⁻", "(aq)", "CB"), T_("H₂O", "(l)", "CA")],
     note: "HCO₃⁻ donates a proton to OH⁻: here it is the acid. Compare the next reaction." },
   { id: "hco3h", name: "HCO₃⁻ + H₃O⁺", ar: "→", t: [T_("HCO₃⁻", "(aq)", "B"), T_("H₃O⁺", "(aq)", "A"), T_("H₂CO₃", "(aq)", "CA"), T_("H₂O", "(l)", "CB")],
-    note: "HCO₃⁻ accepts a proton from H₃O⁺: here it is the base. HCO₃⁻ is amphoteric, like water." },
-  { id: "liqnh3", name: "NH₄⁺ + NH₂⁻ (liquid ammonia)", ar: "→", fx: 1, full: "NH₄⁺ + NH₂⁻ → 2NH₃ (in liquid ammonia)", t: [T_("NH₄⁺", "", "A"), T_("NH₂⁻", "", "B"), T_("NH₃", "", "CB"), T_("NH₃", "", "CA")],
-    note: "Liquid ammonia is a non-aqueous solvent. Both products are NH₃: one is the conjugate base of NH₄⁺, the other the conjugate acid of NH₂⁻. Compare H₃O⁺ + OH⁻ → 2H₂O in water." }
+    note: "HCO₃⁻ accepts a proton from H₃O⁺: here it is the base. HCO₃⁻ is amphoteric, like water." }
 ];
 const ROLE = { A: "acid", B: "base", CA: "conjugate acid", CB: "conjugate base" };
 const PAIR = { A: "CB", CB: "A", B: "CA", CA: "B" };
@@ -749,7 +762,7 @@ const tokTxt = t => t.f + (t.s || "");
 
 function renderEq(){
   const rx = PT.rx, pr = PT.mode === "pr";
-  $("pt-head").innerHTML = (rx.fx ? `<span class="beyond">Further example</span>` : "") + (rx.full ? `<p class="eqfull">${H(rx.full)}</p><p class="hint" style="margin:0">The species that take part in the proton transfer:</p>` : "");
+  $("pt-head").innerHTML = (rx.full ? `<p class="eqfull">${H(rx.full)}</p><p class="hint" style="margin:0">The species that take part in the proton transfer:</p>` : "");
   const tok = (t, i) => {
     let cls = "tok", lab = "", mk = "";
     if (pr){
@@ -763,12 +776,13 @@ function renderEq(){
   const t = rx.t;
   $("pt-eq").innerHTML = `${tok(t[0], 0)}<span class="op">+</span>${tok(t[1], 1)}<span class="op">${rx.ar}</span>${tok(t[2], 2)}<span class="op">+</span>${tok(t[3], 3)}`;
   if (pr && !PT.checked) $("pt-eq").querySelectorAll(".tok").forEach(b => b.onclick = () => { PT.sel = +b.dataset.i; renderEq(); });
-  $("pt-note").innerHTML = H(rx.note);
-  $("pt-note").hidden = pr && !PT.checked;     // the note would give the answer away
+  $("pt-note").innerHTML = pr && !PT.checked ? "" : H(rx.note);     // the note would give the answer away: not even written before Check
+  $("pt-note").hidden = pr && !PT.checked;
 }
 
 function drawStage(){
   const svg = $("pt-svg"), rx = PT.rx, t = PT.t;
+  if (PT.mode === "pr" && !PT.checked){ svg.innerHTML = ""; svg.setAttribute("aria-label", "Proton transfer animation, shown after Check"); return; }   // Predict: nothing drawn or labelled before the guess
   const W = Math.max(280, Math.floor($("pt-stage").clientWidth)), Hh = 256;
   svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); svg.setAttribute("height", Hh);
   const A = byRole(rx, "A"), B = byRole(rx, "B"), CA = byRole(rx, "CA"), CB = byRole(rx, "CB");
@@ -848,6 +862,10 @@ function gradePredict(rx, ans){
 AB.gradePredict = gradePredict;
 function checkPredict(){
   const rx = PT.rx;
+  if (PT.checked) return;
+  if (PT.ans.some(a => !a)){
+    const w = $("pt-fb"); w.className = "fb warn"; w.textContent = "Choose a role for every species first, then press Check."; w.hidden = false; return;
+  }
   PT.res = gradePredict(rx, PT.ans); PT.checked = true;
   const n = PT.res.filter(Boolean).length, fb = $("pt-fb");
   const wrong = rx.t.map((t, i) => i).filter(i => !PT.res[i]);
@@ -871,7 +889,7 @@ function setRx(id){
   else { $("pt-stage").hidden = true; PT.t = 0; drawStage(); renderEq(); }
 }
 function bindPT(){
-  $("pt-rx").innerHTML = RX.map(r => `<option value="${r.id}">${r.name}${r.fx ? " (further example)" : ""}</option>`).join("");
+  $("pt-rx").innerHTML = RX.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
   $("pt-rx").onchange = e => setRx(e.target.value);
   $("pt-play").onclick = playPT;
   document.querySelectorAll('input[name="pt-mode"]').forEach(r => r.onchange = () => {
@@ -898,20 +916,14 @@ function bindPT(){
 const D_ = (f, base, acid) => ({ f, base, acid });
 const DRILL = [
   D_("H₂SO₄", { a: "HSO₄⁻", d: [["SO₄²⁻", "two H⁺ removed, not one"], ["H₃SO₄⁺", "one H⁺ added: that is the conjugate acid"], ["SO₃", "H₂O removed, not H⁺"]] }),
-  D_("HSO₄⁻", { a: "SO₄²⁻", d: [["H₂SO₄", "one H⁺ added: that is the conjugate acid"], ["SO₄⁻", "an H is removed but the charge is not lowered"], ["SO₃", "OH⁻ removed, not H⁺"]] },
-              { a: "H₂SO₄", d: [["SO₄²⁻", "one H⁺ removed: that is the conjugate base"], ["H₂SO₄⁻", "an H is added but the charge is not raised"], ["H₃SO₄⁺", "two H⁺ added, not one"]] }),
   D_("H₂O", { a: "OH⁻", d: [["H₃O⁺", "one H⁺ added: that is the conjugate acid"], ["O²⁻", "two H⁺ removed, not one"], ["OH", "an H is removed but the charge is not lowered"]] },
             { a: "H₃O⁺", d: [["OH⁻", "one H⁺ removed: that is the conjugate base"], ["H₄O²⁺", "two H⁺ added, not one"], ["H₃O", "an H is added but the charge is not raised"]] }),
-  D_("NH₃", { a: "NH₂⁻", d: [["NH₄⁺", "one H⁺ added: that is the conjugate acid"], ["NH²⁻", "two H⁺ removed, not one"], ["NH₂", "an H is removed but the charge is not lowered"]] },
+  D_("NH₃", { a: "NH₂⁻", d: [["NH₄⁺", "one H⁺ added: that is the conjugate acid"], ["N³⁻", "three H⁺ removed, not one"], ["NH₂", "an H is removed but the charge is not lowered"]] },
             { a: "NH₄⁺", d: [["NH₂⁻", "one H⁺ removed: that is the conjugate base"], ["NH₄OH", "H₂O added, not H⁺ (the old “ammonium hydroxide”; no ionic compound NH₄⁺OH⁻ has ever been isolated)"], ["NH₄", "an H is added but the charge is not raised"]] }),
   D_("OH⁻", { a: "O²⁻", d: [["H₂O", "one H⁺ added: that is the conjugate acid"], ["O⁻", "an H is removed but the charge is not lowered"], ["H₃O⁺", "two H⁺ added: the wrong direction, twice"]] },
              { a: "H₂O", d: [["O²⁻", "one H⁺ removed: that is the conjugate base"], ["H₃O⁺", "two H⁺ added, not one"], ["H₂O⁻", "an H is added but the charge is not raised"]] }),
   D_("HCO₃⁻", { a: "CO₃²⁻", d: [["H₂CO₃", "one H⁺ added: that is the conjugate acid"], ["CO₃⁻", "an H is removed but the charge is not lowered"], ["CO₂", "OH⁻ removed, not H⁺"]] },
                { a: "H₂CO₃", d: [["CO₃²⁻", "one H⁺ removed: that is the conjugate base"], ["H₂CO₃⁻", "an H is added but the charge is not raised"], ["CO₂", "CO₂ forms when H₂CO₃ decomposes; it is not the conjugate acid"]] }),
-  D_("H₂PO₄⁻", { a: "HPO₄²⁻", d: [["H₃PO₄", "one H⁺ added: that is the conjugate acid"], ["PO₄³⁻", "two H⁺ removed, not one"], ["HPO₄⁻", "an H is removed but the charge is not lowered"]] },
-                { a: "H₃PO₄", d: [["HPO₄²⁻", "one H⁺ removed: that is the conjugate base"], ["PO₄³⁻", "two H⁺ removed: the wrong direction, twice"], ["H₃PO₄⁻", "an H is added but the charge is not raised"]] }),
-  D_("HPO₄²⁻", { a: "PO₄³⁻", d: [["H₂PO₄⁻", "one H⁺ added: that is the conjugate acid"], ["PO₄²⁻", "an H is removed but the charge is not lowered"], ["PO₃⁻", "OH⁻ removed, not H⁺"]] },
-                { a: "H₂PO₄⁻", d: [["PO₄³⁻", "one H⁺ removed: that is the conjugate base"], ["H₃PO₄", "two H⁺ added, not one"], ["H₂PO₄²⁻", "an H is added but the charge is not raised"]] }),
   D_("CH₃COOH", { a: "CH₃COO⁻", d: [["CH₃COOH₂⁺", "one H⁺ added: that is the conjugate acid"], ["CH₃CO⁺", "OH⁻ removed, not H⁺"], ["CH₂COO²⁻", "two H⁺ removed, not one"]] }),
   D_("CH₃COO⁻", null, { a: "CH₃COOH", d: [["CH₃COOH₂⁺", "two H⁺ added, not one"], ["CH₃COOH⁻", "an H is added but the charge is not raised"], ["CH₂COO²⁻", "one H⁺ removed: the wrong direction"]] }),
   D_("HNO₃", { a: "NO₃⁻", d: [["H₂NO₃⁺", "one H⁺ added: that is the conjugate acid"], ["NO₂⁺", "OH⁻ removed, not H⁺ (this is the nitronium ion)"], ["NO₃", "an H is removed but the charge is not lowered"]] }),
@@ -1118,9 +1130,10 @@ function sceneNH4(s){
   const Hn = atom("H", [-d, 0, 0], g.bond > 0.5 ? "H" : "H⁺");
   const Hs = cone([-1, 0, 0], alphaFor(phi), 1.01, [60, 180, 300]).map(v => atom("H", v));
   const atoms = [N, Hn, ...Hs];
-  const bonds = [...Hs.map(x => bondOf(N, x)), bondOf(N, Hn, "dat", g.bond)];
+  const done = s >= 0.999;     // all four N–H bonds identical: the new one is then drawn as an ordinary bond
+  const bonds = [...Hs.map(x => bondOf(N, x)), done ? bondOf(N, Hn) : bondOf(N, Hn, "dat", g.bond)];
   const lobes = [{ o0: [0, 0, 0], d: [-1, 0, 0], a: 0.48, b: 0.3, cls: "lp", o: 1 - g.bond }];
-  return { id: "nh4", atoms, bonds, lobes, R: 3.4, idx: { N: 0, Hn: 1, H: [2, 3, 4] }, g };
+  return { id: "nh4", atoms, bonds, lobes, R: 3.4, idx: { N: 0, Hn: 1, H: [2, 3, 4] }, g, done };
 }
 // camera radius follows the actual extent, so the adduct fills the view once formed
 function extent(sc){ let R = 0; sc.atoms.forEach(a => { R = Math.max(R, len(a.p) + a.r); }); (sc.lobes || []).forEach(L => { if (L.o == null || L.o > 0.05) R = Math.max(R, len(add(L.o0, mul(L.d, 2 * L.a)))); }); return Math.max(2.3, R + 0.15); }
@@ -1163,17 +1176,19 @@ function lwReadout(sc){
   } else {
     const hnh = angAt(sc, 0, 2, 3), hnhn = angAt(sc, 0, 1, 2);
     LW.read = { HNH: hnh, HNHnew: hnhn };
+    const same = sc.done && Math.abs(hnh - hnhn) < 0.05;          // the shape is called tetrahedral only when the angles are equal
     cap = bonded ? "NH₄⁺" : "H⁺ + NH₃";
-    r = st("H–N–H (original H atoms)", deg(hnh)) + st("H–N–H (to the new H)", deg(hnhn)) + st("Shape", bonded ? "tetrahedral" : "trigonal pyramidal");
+    r = st("H–N–H (original H atoms)", deg(hnh)) + st(bonded ? "H–N–H (to the new H)" : "H–N–H (to the lone-pair axis)", deg(hnhn)) + st("Shape", same ? "tetrahedral" : sc.g.b < 0.02 ? "trigonal pyramidal" : "changing");
     notes = [
       "Every Brønsted-Lowry reaction is also a Lewis reaction: the base (NH₃) donates its lone pair to the proton (H⁺, the electron-pair acceptor).",
-      "Once formed, all four N–H bonds in NH₄⁺ are identical, and the ion is tetrahedral, 109.5°."
     ];
+    if (same) notes.push("All four N–H bonds in NH₄⁺ are now identical, and the ion is tetrahedral, 109.5°.");
   }
   $("lw-read").innerHTML = H(r);
   $("lw-cap").innerHTML = H(cap);
   $("lw-notes").innerHTML = notes.map(n => `<li>${H(n)}</li>`).join("");
   $("lw-eo-key").hidden = sc.id !== "bf3";
+  $("lw-lit").hidden = sc.id === "fe";
 }
 function showLW(resetView){
   const sc = SCENES[LW.m](LW.s);
@@ -1216,22 +1231,20 @@ function bindLW(){
    ===================================================== */
 const ZONES = { arr: "Arrhenius", bl: "Brønsted-Lowry", lewis: "Lewis", none: "Not an acid-base reaction" };
 const S_ = (eq, z, why, fx) => ({ eq, z, why, fx });
-const SORT = [
+const SORT = shuffle([
   S_("HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)", "arr", "Arrhenius: in water HCl gives H⁺(aq) and NaOH gives OH⁻(aq); the ionic equation is H⁺(aq) + OH⁻(aq) → H₂O(l). It is also Brønsted-Lowry (H⁺ is transferred to OH⁻) and Lewis (OH⁻ donates a lone pair to H⁺)."),
-  S_("H₂SO₄(aq) + 2KOH(aq) → K₂SO₄(aq) + 2H₂O(l)", "arr", "Arrhenius: an acid and a base in water; the ionic equation is H⁺(aq) + OH⁻(aq) → H₂O(l). It is also Brønsted-Lowry and Lewis."),
-  S_("HNO₃(l) + H₂O(l) → H₃O⁺(aq) + NO₃⁻(aq)", "arr", "Arrhenius: an acid giving H⁺(aq), written as H₃O⁺(aq), in water. It is also Brønsted-Lowry (HNO₃ donates a proton to H₂O) and Lewis (H₂O donates a lone pair to H⁺)."),
+  S_("HNO₃(aq) + KOH(aq) → KNO₃(aq) + H₂O(l)", "arr", "Arrhenius: an acid and a base in water; the ionic equation is H⁺(aq) + OH⁻(aq) → H₂O(l). It is also Brønsted-Lowry and Lewis."),
+  S_("HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq)", "arr", "Arrhenius: an acid giving H⁺(aq), written as H₃O⁺(aq), in water. It is also Brønsted-Lowry (HCl donates a proton to H₂O) and Lewis (H₂O donates an electron pair to H⁺)."),
   S_("BaO(s) + H₂O(l) → Ba²⁺(aq) + 2OH⁻(aq)", "arr", "Arrhenius: a base giving OH⁻(aq) in water. It is also Brønsted-Lowry (O²⁻ accepts a proton from H₂O) and Lewis (O²⁻ donates a lone pair to H⁺)."),
   S_("NH₃(g) + HCl(g) → NH₄Cl(s)", "bl", "Brønsted-Lowry: HCl donates a proton to NH₃. There is no water, so Arrhenius cannot describe it. It is also Lewis: NH₃ donates its lone pair to H⁺."),
-  S_("HNO₃ + H₂SO₄ ⇌ H₂NO₃⁺ + HSO₄⁻ (concentrated acids)", "bl", "Brønsted-Lowry: H₂SO₄ donates a proton to HNO₃, which acts as the base. There is no water, so it is not Arrhenius. It is also Lewis.", 1),
-  S_("NH₄⁺ + NH₂⁻ → 2NH₃ (in liquid ammonia)", "bl", "Brønsted-Lowry: NH₄⁺ donates a proton to NH₂⁻. The solvent is liquid ammonia, with no H⁺(aq) or OH⁻(aq), so it is not Arrhenius. It is also Lewis.", 1),
-  S_("HClO₄ + CH₃COOH ⇌ CH₃COOH₂⁺ + ClO₄⁻ (in glacial ethanoic acid)", "bl", "Brønsted-Lowry: HClO₄ donates a proton to CH₃COOH, which acts as the base (only partly, hence ⇌). The solvent is ethanoic acid, not water, so it is not Arrhenius. It is also Lewis.", "enr"),
+  S_("HNO₃ + H₂SO₄ ⇌ H₂NO₃⁺ + HSO₄⁻ (concentrated acids)", "bl", "Brønsted-Lowry: H₂SO₄ donates a proton to HNO₃, which acts as the base. There is no water, so it is not Arrhenius. It is also Lewis."),
+  S_("HBr + CH₃COOH ⇌ CH₃COOH₂⁺ + Br⁻ (in glacial ethanoic acid)", "bl", "Brønsted-Lowry: HBr donates a proton to CH₃COOH, which acts as the base (only partly, hence ⇌). The solvent is ethanoic acid, not water, so it is not Arrhenius. It is also Lewis.", "enr"),
   S_("BF₃ + NH₃ → H₃N→BF₃", "lewis", "Lewis: NH₃ donates its lone pair to B, which has an empty orbital, forming the dative covalent bond N→B. No proton is transferred and there is no water, so it is neither Brønsted-Lowry nor Arrhenius."),
-  S_("AlCl₃ + Cl⁻ → AlCl₄⁻", "lewis", "Lewis: Cl⁻ donates a lone pair to Al, which has only 6 outer electrons in AlCl₃. No proton is transferred, so it is not Brønsted-Lowry.", 1),
-  S_("Fe³⁺ + 6H₂O → [Fe(H₂O)₆]³⁺", "lewis", "Lewis: each H₂O donates a lone pair from O to Fe³⁺, forming six dative covalent bonds; Fe³⁺ is the Lewis acid. Written like this, a bare Fe³⁺ ion accepts six lone pairs; no proton is transferred, so it is not Brønsted-Lowry. (In water [Fe(H₂O)₆]³⁺ can itself then donate a proton: Topics 10.1 and 13.)", 1),
-  S_("Cu²⁺(aq) + 4NH₃(aq) → [Cu(NH₃)₄]²⁺(aq)", "lewis", "Lewis: each NH₃ donates its lone pair to Cu²⁺. No proton is transferred, so it is not Brønsted-Lowry, even though it happens in water. (Simplified: really a ligand exchange from [Cu(H₂O)₆]²⁺, Topic 13.)", 1),
-  S_("Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)", "none", "Not an acid-base reaction: it is redox. Mg is oxidised to Mg²⁺ and H⁺ is reduced to H₂. Electrons are transferred; no electron pair is shared and no proton is passed to a base."),
+  S_("AlCl₃ + Cl⁻ → AlCl₄⁻", "lewis", "Lewis: Cl⁻ donates a lone pair to Al, which has only 6 outer electrons in AlCl₃. No proton is transferred, so it is not Brønsted-Lowry."),
+  S_("Fe³⁺ + 6H₂O → [Fe(H₂O)₆]³⁺", "lewis", "Lewis: each H₂O donates a lone pair from O to Fe³⁺, forming six dative covalent bonds; Fe³⁺ is the Lewis acid. Written like this, a bare Fe³⁺ ion accepts six lone pairs; no proton is transferred, so it is not Brønsted-Lowry. (In water [Fe(H₂O)₆]³⁺ is itself a weak acid: Topic 13.)"),
+  S_("Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)", "none", "Not an acid-base reaction: it is redox. Mg is oxidised to Mg²⁺ and H⁺ is reduced to H₂. Electrons move from Mg to H⁺, so no electron pair is shared in a dative bond and no proton goes to a base."),
   S_("Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)", "none", "Not an acid-base reaction: it is redox. Zn loses two electrons to Cu²⁺. Electrons are transferred; no electron pair is shared and no proton is involved.")
-];
+]);   // shuffled once at load, so a card's index (data-i) says nothing about its answer
 AB.SORT = SORT;
 const SO = { place: {}, sel: null, checked: false, order: [] };
 AB.SO = SO;
@@ -1240,15 +1253,17 @@ function cardHtml(i){
   let cls = "tcard" + (SO.sel === i ? " sel" : ""), why = "";
   if (SO.checked && a){
     const ok = a === c.z; cls += ok ? " right" : " wrong";
-    why = `<span class="why">${ok ? "Correct. " : (c.z === "none" ? "Not quite: this is not an acid-base reaction. " : `Not quite: the narrowest is ${ZONES[c.z]}. `)}${H(c.why)}</span>`;
+    const tag = c.fx ? `<span class="beyond">${c.fx === "enr" ? "Enrichment: beyond the 9476 syllabus" : "Further example"}</span>` : "";
+    why = `<span class="why">${tag}${ok ? "Correct. " : (c.z === "none" ? "Not quite: this is not an acid-base reaction. " : `Not quite: the narrowest is ${ZONES[c.z]}. `)}${H(c.why)}</span>`;
   }
-  return `<div class="${cls}" data-i="${i}" role="button" tabindex="0" aria-pressed="${SO.sel === i}"><span class="grip" aria-hidden="true"></span><span class="tx">${H(c.eq)}${c.fx ? `<span class="beyond">${c.fx === "enr" ? "Enrichment" : "Further example"}</span>` : ""}${why}</span></div>`;
+  return `<div class="${cls}" data-i="${i}" role="button" tabindex="0" aria-pressed="${SO.sel === i}"><span class="grip" aria-hidden="true"></span><span class="tx">${H(c.eq)}${why}</span></div>`;
 }
 function renderSort(){
   $("so-deck").innerHTML = SO.order.filter(i => !SO.place[i]).map(cardHtml).join("");
   document.querySelectorAll(".zdrop").forEach(d => { d.innerHTML = SO.order.filter(i => SO.place[i] === d.dataset.z).map(cardHtml).join(""); });
   const n = Object.keys(SO.place).length;
-  $("so-count").textContent = `${n} of ${SORT.length} placed`;
+  $("so-count").textContent = `${n} of ${SORT.length} placed` + (SO.sel != null ? ". A card is selected: Tab to a region name and press Enter to place it." : "");
+  $("so-back").hidden = !(SO.sel != null && SO.place[SO.sel]);
   document.querySelectorAll(".tcard").forEach(bindCard);
 }
 function place(i, z){
@@ -1263,7 +1278,7 @@ function bindCard(el){
     if (suppressClick){ suppressClick = false; return; }
     SO.sel = SO.sel === i ? null : i; renderSort();
   });
-  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); SO.sel = SO.sel === i ? null : i; renderSort(); } });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); SO.sel = SO.sel === i ? null : i; renderSort(); const again = document.querySelector(`.tcard[data-i="${i}"]`); if (again) again.focus(); } });
   el.addEventListener("pointerdown", e => {
     const grip = e.target.closest(".grip");
     if (e.pointerType !== "mouse" && !grip) return;     // on touch, drag only from the grip so the page still scrolls
@@ -1296,11 +1311,12 @@ function bindCard(el){
 }
 function zoneAt(x, y){ const t = document.elementFromPoint(x, y); return t ? t.closest(".zone") : null; }
 function checkSort(){
+  const fb = $("so-fb");
+  if (!Object.keys(SO.place).length){ fb.className = "fb warn"; fb.textContent = "Place at least one card first, then press Check."; fb.hidden = false; return; }
   SO.checked = true; SO.sel = null; renderSort();
   const placed = Object.keys(SO.place).map(Number), right = placed.filter(i => SO.place[i] === SORT[i].z).length;
-  const fb = $("so-fb");
   fb.className = "fb " + (right === SORT.length ? "ok" : "no");
-  fb.innerHTML = `Score: ${right} of ${SORT.length} correct${placed.length < SORT.length ? ` (${SORT.length - placed.length} not yet placed)` : ""}. ${right === SORT.length ? "All correct." : "Each card now shows the reason."}`;
+  fb.innerHTML = `Score: ${right} of ${SORT.length} correct${placed.length < SORT.length ? ` (${SORT.length - placed.length} not yet placed)` : ""}. ${right === SORT.length ? "All correct." : "Each placed card now shows the reason."}`;
   fb.hidden = false;
   AB.sortScore = right;
 }
@@ -1312,6 +1328,12 @@ function bindSort(){
     if (SO.sel != null) place(SO.sel, z.dataset.z);
   }));
   $("so-deck").addEventListener("click", e => { if (!e.target.closest(".tcard") && SO.sel != null) place(SO.sel, null); });
+  document.querySelectorAll(".zlab").forEach(l => {
+    const z = l.closest(".zone").dataset.z;
+    l.tabIndex = 0; l.setAttribute("role", "button"); l.setAttribute("aria-label", "Place the selected card in " + ZONES[z]);
+    l.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); if (SO.sel != null){ place(SO.sel, z); l.focus(); } } });
+  });
+  $("so-back").onclick = () => { if (SO.sel != null && SO.place[SO.sel]) place(SO.sel, null); $("so-deck").focus(); };
   $("so-check").onclick = checkSort;
   $("so-reset").onclick = () => { SO.place = {}; SO.sel = null; SO.checked = false; SO.order = shuffle(SO.order); $("so-fb").hidden = true; renderSort(); };
   AB.place = place; AB.checkSort = checkSort;
@@ -1365,11 +1387,11 @@ function drawLV(){
 }
 function renderLV(){
   const water = LVS.solv === "w";
-  $("lv-hint").innerHTML = H(water ? "All five are “strong” acids in water." : "Ethanoic acid is a much weaker base than water, so these acids react only partly with it and their strengths can be told apart.");
-  $("lv-tab").innerHTML = `<tr><th>Acid</th><th>Reaction with the solvent</th></tr>` + LV.map(a => `<tr><td>${H(a.f)}</td><td>${H(water ? `${a.f} + H₂O → H₃O⁺ + ${a.x}` : `${a.f} + CH₃COOH ⇌ CH₃COOH₂⁺ + ${a.x}`)}</td></tr>`).join("");
+  $("lv-hint").innerHTML = H(water ? "All five are “strong” acids in water." : "Ethanoic acid is a far weaker base than water: these acids react with it only partly, and their strengths can be told apart.");
+  $("lv-tab").innerHTML = `<tr><th>Acid</th><th>Reaction with the solvent</th></tr>` + LV.map(a => `<tr><td>${H(a.f)}</td><td>${H(water ? `${a.f} + H₂O → H₃O⁺ + ${a.x}` : "protonates CH₃COOH, but only partly")}</td></tr>`).join("");
   $("lv-note").innerHTML = H(water
     ? "In water, each of these acids gives up its first proton completely to give H₃O⁺, so at equal concentration they look equally strong (H₂SO₄’s second proton is only partly given up). They are <b>levelled</b> to H₃O⁺, the strongest acid that can exist in water: any stronger acid simply protonates water."
-    : "In glacial ethanoic acid the reactions are partial and the acids differ. Order of strength from measurements in ethanoic acid: HClO₄ > HBr > H₂SO₄ > HCl > HNO₃. Here the strongest acid that can exist is CH₃COOH₂⁺.");
+    : "In glacial ethanoic acid the reactions are partial and the acids differ. Order of strength from measurements in ethanoic acid (literature values, not in the Data Booklet): HClO₄ > HBr > H₂SO₄ > HCl > HNO₃. In general, HX + CH₃COOH ⇌ CH₃COOH₂⁺ + X⁻. Here the strongest acid that can exist is CH₃COOH₂⁺.");
   drawLV();
 }
 function bindLV(){
@@ -1385,58 +1407,58 @@ function bindLV(){
    ===================================================== */
 const QZ = [
   { q: "Which statement about the Arrhenius theory is correct?",
-    o: [["An acid produces H⁺(aq) in water, so the theory cannot describe NH₃(g) + HCl(g) → NH₄Cl(s), where there is no water.", "Arrhenius acids and bases are defined by the ions they give in water, so reactions without water are outside the theory."],
-        ["An acid is a proton donor, so the theory covers reactions in any solvent.", "“Proton donor” is the Brønsted-Lowry definition. Arrhenius theory is limited to aqueous solutions."],
-        ["A base is an electron-pair donor, which explains why NH₃ is a base.", "That is the Lewis definition. Arrhenius pictured a base releasing OH⁻ it already contains, so it cannot describe how NH₃ takes H⁺ from water."],
-        ["A base is any substance that neutralises an acid, so it covers every acid-base reaction.", "An Arrhenius base must produce OH⁻(aq) in water. It is the narrowest of the three theories."]] },
-  { q: "In CH₃NH₂(aq) + H₂O(l) ⇌ CH₃NH₃⁺(aq) + OH⁻(aq), which species is the Brønsted-Lowry acid?",
-    o: [["H₂O", "H₂O donates a proton to CH₃NH₂ and becomes OH⁻, its conjugate base."],
-        ["CH₃NH₂", "CH₃NH₂ accepts the proton: it is the base."],
-        ["CH₃NH₃⁺", "CH₃NH₃⁺ is the conjugate acid of CH₃NH₂, on the product side. It is not the acid in the forward reaction."],
+    o: [["An acid produces H⁺(aq) in water, so the theory cannot describe a reaction with no water in it.", "Arrhenius acids and bases are defined by the ions they give in water, so reactions without water, such as NH₃(g) + HCl(g) → NH₄Cl(s), are outside the theory."],
+        ["An acid is a proton donor, so the theory also covers reactions in any solvent, or in none.", "“Proton donor” is the Brønsted-Lowry definition. Arrhenius theory is limited to aqueous solutions."],
+        ["A base is an electron-pair donor, so the theory explains why NH₃ is a base although it contains no OH.", "That is the Lewis definition. Arrhenius pictured a base releasing OH⁻ it already contains, so it cannot describe how NH₃ takes H⁺ from water."],
+        ["A base is any substance that neutralises an acid, so the theory covers every acid-base reaction.", "An Arrhenius base must produce OH⁻(aq) in water. It is the narrowest of the three theories."]] },
+  { q: "In NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq), which species is the Brønsted-Lowry acid?",
+    o: [["H₂O", "H₂O donates a proton to NH₃ and becomes OH⁻, its conjugate base."],
+        ["NH₃", "NH₃ accepts the proton: it is the base."],
+        ["NH₄⁺", "NH₄⁺ is the conjugate acid of NH₃, on the product side. It is not the acid in the forward reaction."],
         ["OH⁻", "OH⁻ is the conjugate base of H₂O: what is left after water donates its proton."]] },
-  { q: "What is the conjugate base of HSO₄⁻?",
-    o: [["SO₄²⁻", "Removing one H⁺ from HSO₄⁻ gives SO₄²⁻: one fewer H, and the charge falls by 1."],
-        ["H₂SO₄", "H₂SO₄ is HSO₄⁻ plus one H⁺: it is the conjugate acid of HSO₄⁻, not its conjugate base."],
-        ["SO₃", "SO₃ is HSO₄⁻ minus OH⁻, not minus H⁺. A conjugate pair differs by exactly one H⁺."],
-        ["SO₄⁻", "An H has been removed but the charge has not fallen by 1. Removing H⁺ must lower the charge."]] },
+  { q: "What is the conjugate base of H₂SO₄?",
+    o: [["HSO₄⁻", "Removing one H⁺ from H₂SO₄ gives HSO₄⁻: one fewer H, and the charge falls by 1."],
+        ["H₃SO₄⁺", "H₃SO₄⁺ is H₂SO₄ plus one H⁺: it is the conjugate acid of H₂SO₄, not its conjugate base."],
+        ["SO₄²⁻", "Two H⁺ have been removed, not one. A conjugate pair differs by exactly one H⁺."],
+        ["SO₃", "SO₃ is H₂SO₄ minus H₂O, not minus H⁺. A conjugate pair differs by exactly one H⁺."]] },
   { q: "BaO(s) + H₂O(l) → Ba²⁺(aq) + 2OH⁻(aq). Which statement is correct?",
-    o: [["O²⁻ is the base and one OH⁻ is its conjugate acid; Ba²⁺ is a spectator ion in this proton transfer and is not part of any conjugate pair.", "O²⁻ accepts a proton from H₂O. Ba²⁺ neither gains nor loses H⁺, so it cannot be in a conjugate pair."],
-        ["Ba²⁺ is the conjugate acid of BaO.", "Ba²⁺ and BaO do not differ by one H⁺. Ba²⁺ is a spectator ion."],
-        ["H₂O is the base, because it is converted into OH⁻.", "Turning H₂O into OH⁻ means losing H⁺, so H₂O is the acid here."],
-        ["Both OH⁻ ions are the conjugate base of H₂O.", "Only one OH⁻ comes from H₂O. The other is O²⁻ that has gained a proton: the conjugate acid of O²⁻."]] },
+    o: [["O²⁻ is the base because it gains H⁺ from water, and Ba²⁺ is a spectator ion.", "O²⁻ accepts a proton from H₂O. Ba²⁺ neither gains nor loses H⁺, so it cannot be in a conjugate pair."],
+        ["Ba²⁺ is the conjugate acid of BaO, because BaO is the base and Ba²⁺ is what it becomes.", "Ba²⁺ and BaO do not differ by one H⁺. Ba²⁺ is a spectator ion."],
+        ["H₂O is the base, because it is converted into OH⁻ when the oxide dissolves in it.", "Turning H₂O into OH⁻ means losing H⁺, so H₂O is the acid here."],
+        ["Both OH⁻ ions are the conjugate base of H₂O, because both come from water molecules.", "Only one OH⁻ comes from H₂O. The other is O²⁻ that has gained a proton: the conjugate acid of O²⁻."]] },
   { q: "Which pair of reactions shows that water is amphoteric?",
     o: [["H₂O + HCl → H₃O⁺ + Cl⁻ and H₂O + NH₃ ⇌ NH₄⁺ + OH⁻", "Water accepts a proton from HCl (base) and donates one to NH₃ (acid)."],
-        ["H₂O + HCl → H₃O⁺ + Cl⁻ and H₂O + HNO₃ → H₃O⁺ + NO₃⁻", "Water is the base in both, so this shows only one role."],
-        ["H₂O + NH₃ ⇌ NH₄⁺ + OH⁻ and H₂O + CH₃NH₂ ⇌ CH₃NH₃⁺ + OH⁻", "Water is the acid in both, so this shows only one role."],
-        ["2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)", "This is a redox reaction: Na is oxidised and H in water is reduced. It is not acid-base."]] },
+        ["H₂O + HCl → H₃O⁺ + Cl⁻ and H₂O + HBr → H₃O⁺ + Br⁻", "Water is the base in both, so this shows only one role."],
+        ["H₂O + NH₃ ⇌ NH₄⁺ + OH⁻ and H₂O + CH₃COO⁻ ⇌ CH₃COOH + OH⁻", "Water is the acid in both, so this shows only one role."],
+        ["2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)", "This is a redox reaction: K is oxidised and H in water is reduced. It is not acid-base."]] },
   { q: "Why is BF₃ a Lewis acid?",
-    o: [["B has only 6 electrons in its outer shell and an empty orbital that can accept a lone pair.", "An electron-pair acceptor needs room for a pair: B is electron-deficient."],
-        ["BF₃ releases H⁺ ions in water.", "BF₃ contains no hydrogen, so it cannot release H⁺."],
-        ["F is very electronegative, so BF₃ donates a lone pair from F.", "Donating a lone pair would make it a Lewis base. In the adduct, B accepts the lone pair from N."],
-        ["BF₃ is a proton donor.", "BF₃ has no proton to donate. This is why Brønsted-Lowry theory cannot describe BF₃ + NH₃."]] },
+    o: [["B has only 6 electrons in its outer shell, so it has an empty orbital that can accept a pair of electrons.", "An electron-pair acceptor needs room for a pair: B is electron-deficient."],
+        ["BF₃ contains H⁺ ions, so it releases H⁺ when it dissolves in water.", "BF₃ contains no hydrogen at all, so it has no H⁺ to release."],
+        ["F is very electronegative, so BF₃ can donate a lone pair from one of its F atoms.", "Donating a lone pair would make it a Lewis base. In the adduct, B accepts the lone pair from N."],
+        ["BF₃ is a proton donor, because its B–F bonds are strongly polar.", "BF₃ has no proton to donate. This is why Brønsted-Lowry theory cannot describe BF₃ + NH₃."]] },
   { q: "What is the arrangement of bonds about B in the adduct H₃N→BF₃?",
     o: [["Approximately tetrahedral, bond angles about 109.5°", "B now has four bond pairs (three B–F and the dative N→B) and no lone pair."],
         ["Trigonal planar, 120°", "That is BF₃ before it reacts, with only three bond pairs."],
-        ["Trigonal pyramidal, about 107°", "That shape needs a lone pair on the central atom. B has none."],
+        ["Trigonal pyramidal, bond angles below 109.5°", "That shape needs a lone pair on the central atom. B has none."],
         ["Square planar, 90°", "Four bond pairs and no lone pairs repel to the tetrahedral arrangement, not square planar."]] },
   { q: "“Every Brønsted-Lowry base is also a Lewis base.” Is this true?",
-    o: [["True: to accept a proton, the base donates a lone pair to H⁺, forming a dative covalent bond.", "H⁺ has no electrons, so the new bond is made entirely from the base’s lone pair."],
-        ["False: a Brønsted-Lowry base accepts a proton, and no electron pair is involved.", "Accepting the proton is done by donating a lone pair to it, so an electron pair is involved."],
+    o: [["True, because to accept a proton the base must donate an electron pair to H⁺.", "H⁺ has no electrons, so the new bond is made entirely from the base’s electron pair, forming a dative covalent bond."],
+        ["False: a Brønsted-Lowry base only accepts a proton, and no electron pair is involved in doing so.", "Accepting the proton is done by donating an electron pair to it, so an electron pair is involved."],
         ["False: Lewis theory only applies to reactions that involve no hydrogen.", "Lewis theory includes proton transfers: H⁺ is an electron-pair acceptor."],
-        ["True, but only in aqueous solution.", "Neither Brønsted-Lowry nor Lewis theory needs water."]] },
+        ["True, but only in aqueous solution, because Lewis theory needs water.", "Neither Brønsted-Lowry nor Lewis theory needs water."]] },
   { q: "How should Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g) be classified?",
-    o: [["Redox, not acid-base: Mg is oxidised and H⁺ is reduced; electrons are transferred and no pair is shared.", "Mg → Mg²⁺ + 2e⁻ and 2H⁺ + 2e⁻ → H₂. No proton is passed to a base and no dative bond forms."],
-        ["An Arrhenius acid-base reaction, because HCl gives H⁺(aq).", "HCl is an acid, but here H⁺ is reduced to H₂, not neutralised by OH⁻(aq)."],
-        ["A Brønsted-Lowry reaction: H⁺ is transferred to Mg.", "Mg does not accept a proton; it loses electrons."],
-        ["A Lewis reaction: Mg donates an electron pair to H⁺.", "Mg transfers electrons outright. No electron pair is shared in a dative bond."]] },
+    o: [["Redox, not acid-base, because Mg is oxidised and H⁺ is reduced.", "Mg → Mg²⁺ + 2e⁻ and 2H⁺ + 2e⁻ → H₂. Electrons move from Mg to H⁺, so there is no proton transfer to a base and no dative bond."],
+        ["An Arrhenius acid-base reaction, because HCl gives H⁺(aq) when it dissolves in water.", "HCl is an acid, but here H⁺ is reduced to H₂, not neutralised by OH⁻(aq)."],
+        ["A Brønsted-Lowry reaction, because HCl donates a proton to the Mg atoms.", "Mg does not accept a proton; it loses electrons."],
+        ["A Lewis reaction, because Mg donates an electron pair to H⁺ and forms a dative bond.", "Mg transfers electrons outright. No electron pair is shared in a dative bond."]] },
   { q: "In Fe³⁺ + 6H₂O → [Fe(H₂O)₆]³⁺, which statement is correct?",
-    o: [["Fe³⁺ is a Lewis acid: it accepts a lone pair from the O atom of each H₂O, forming six dative covalent bonds.", "Each H₂O is a Lewis base, donating a lone pair from O."],
-        ["H₂O is the Lewis acid because it accepts electrons from Fe³⁺.", "The roles are reversed: H₂O donates the lone pairs and Fe³⁺ accepts them."],
-        ["Fe³⁺ is a Brønsted-Lowry acid in this step because it donates a proton.", "Fe³⁺ has no proton to donate. No proton is transferred in this step."],
-        ["Each H₂O donates a lone pair from one of its H atoms.", "H atoms in H₂O have no lone pairs. The lone pairs are on O."]] }
+    o: [["Fe³⁺ is a Lewis acid, because it receives a lone pair from each H₂O.", "Each H₂O is a Lewis base, donating a lone pair from O, so six dative covalent bonds form."],
+        ["H₂O is the Lewis acid, because it accepts a pair of electrons from Fe³⁺.", "The roles are reversed: H₂O donates the lone pairs and Fe³⁺ accepts them."],
+        ["Fe³⁺ is a Brønsted-Lowry acid in this step, because it donates a proton to water.", "Fe³⁺ has no proton to donate. No proton is transferred in this step."],
+        ["Each H₂O donates a lone pair from one of its H atoms to the Fe³⁺ ion.", "H atoms in H₂O have no lone pairs. The lone pairs are on O."]] }
 ];
 AB.QZ = QZ;
-const Q = { i: 0, score: 0, order: [], answered: false };
+const Q = { i: 0, score: 0, order: [], answered: false, t0: 0 };
 AB.Q = Q;
 function startQuiz(){ Q.i = 0; Q.score = 0; Q.order = QZ.map(() => shuffle([0, 1, 2, 3])); renderQ(); }
 function renderQ(){
@@ -1446,21 +1468,22 @@ function renderQ(){
     box.innerHTML = `<div class="qmeta"><span>Finished</span><span>${s} / ${QZ.length}</span></div><div class="qprog"><i style="width:100%"></i></div>
       <p class="qtext">You scored ${s} out of ${QZ.length}.</p><p class="hint" style="margin-top:0">${s === QZ.length ? "Full marks." : s >= 7 ? "Good. Retry to see the ones you missed." : "Review the sections above, then retry."}</p>
       <button class="btn primary" id="q-retry">Retry</button>`;
-    $("q-retry").onclick = startQuiz;
+    Q.t0 = performance.now();
+    $("q-retry").onclick = () => { if (performance.now() - Q.t0 < 350) return; startQuiz(); };     // a double click on "See score" must not restart the quiz
     return;
   }
   const q = QZ[Q.i], ord = Q.order[Q.i];
-  Q.answered = false;
+  Q.answered = false; Q.t0 = performance.now();
   box.innerHTML = `<div class="qmeta"><span>Question ${Q.i + 1} of ${QZ.length}</span><span>Score ${Q.score}</span></div>
     <div class="qprog"><i style="width:${Q.i / QZ.length * 100}%"></i></div>
     <p class="qtext">${H(q.q)}</p>
-    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-oi="${oi}"><b>${"ABCD"[j]}</b><span>${H(q.o[oi][0])}</span></button>`).join("")}</div>
+    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-j="${j}"><b>${"ABCD"[j]}</b><span>${H(q.o[oi][0])}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
   box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-    if (Q.answered) return; Q.answered = true;
-    const oi = +b.dataset.oi, right = oi === 0;
+    if (Q.answered || performance.now() - Q.t0 < 350) return; Q.answered = true;     // the second click of a double click on "Next question" answers nothing
+    const oi = ord[+b.dataset.j], right = oi === 0;
     if (right) Q.score++;
-    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add("right"); });
+    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (ord[+x.dataset.j] === 0) x.classList.add("right"); });
     if (!right) b.classList.add("wrong");
     const others = ord.map((k, j) => [k, j]).filter(([k]) => k !== 0).map(([k, j]) => `<li><b>${"ABCD"[j]}</b> is wrong: ${H(q.o[k][1])}</li>`).join("");
     const ex = $("q-exp");
