@@ -81,7 +81,7 @@ section.lab:last-of-type{border-bottom:0}
 .ctl output, .val{font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600}
 input[type=range]{width:100%; accent-color:var(--accent); margin:6px 0 0; height:22px}
 .hint{font-size:.78rem; color:var(--muted)}
-.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none}
+.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem; color:var(--ink); user-select:none; min-height:28px}
 .switch input{appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:4px; background:var(--axis); position:relative; margin:0; flex:none; cursor:pointer; transition:background .15s}
 .switch input::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:2px; background:#fff; transition:transform .15s}
 .switch input:checked{background:var(--accent)}
@@ -114,7 +114,7 @@ svg text.halo{paint-order:stroke; stroke:var(--surface); stroke-width:4px; strok
 .stat.wide{grid-column:1 / -1}
 .notes{margin:0; padding-left:18px; color:var(--ink-2); font-size:.9rem; display:flex; flex-direction:column; gap:5px; max-width:78ch}
 .callout{font-size:.84rem; color:var(--ink-2); background:var(--surface-2); border-radius:6px; padding:8px 11px}
-.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--warn); background:var(--warn-bg); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
+.beyond{display:inline-block; font-size:.66rem; letter-spacing:0; text-transform:none; font-weight:600; color:var(--plum-ink); background:var(--s2-wash); padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
 .pill{display:inline-block; font-size:.7rem; font-weight:600; letter-spacing:.04em; text-transform:none; padding:1px 7px; border-radius:3px; background:var(--accent-soft); color:var(--accent); vertical-align:1px}
 .tblwrap{overflow-x:auto}
 table.data{border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.86rem; min-width:100%}
@@ -128,7 +128,7 @@ table.data th{font-weight:600; color:var(--ink-2); font-size:.78rem; vertical-al
 .working{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:.9rem; max-width:80ch}
 .working li::marker{color:var(--muted); font-variant-numeric:tabular-nums}
 .tabs{display:flex; gap:6px; flex-wrap:wrap}
-.tabs button{font-size:.86rem; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer}
+.tabs button{font-size:.86rem; min-height:28px; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .stack{display:flex; flex-direction:column; gap:14px; min-width:0}
 h3.sub3{font-size:1.15rem; margin:0}
@@ -222,6 +222,12 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .sechead h2{font-size:18px; line-height:24px}
 .tag{font-size:12px; line-height:18px; letter-spacing:0; text-transform:none; font-weight:400; color:var(--accent); background:var(--accent-soft); border-color:transparent; padding:0 8px}
 .ctl output, .val{font-family:var(--mono); font-variant-ligatures:none; font-size:.92em}
+:root{--good-ink:#2A7348; --plum-ink:#7B4B94}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--good-ink:var(--good); --plum-ink:#DDBDEC} }
+:root[data-theme="dark"]{--good-ink:var(--good); --plum-ink:#DDBDEC}
+.fb.ok, .btn.right, .scard.right .why{color:var(--good-ink)}
+.top p a{display:inline-block; min-height:24px; line-height:24px}
+.ls-all2{min-height:24px}
 
 /* labshell:start */
 /* ChemLab lab shell (17/10/26): strand ink, topic icon, theme switch, numbered sections shown one at a time.
@@ -250,7 +256,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .top .title-block > .stamp{color:var(--ls-s)}
 .ls-tr{display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px}
 .themesw{display:inline-flex; border:1px solid var(--ls-line-strong); border-radius:4px; overflow:hidden; background:var(--surface)}
-.themesw button{font:inherit; font-size:12px; line-height:18px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
+.themesw button{font:inherit; font-size:12px; line-height:20px; min-width:24px; min-height:24px; padding:2px 9px; border:0; border-left:1px solid var(--line); background:transparent; color:var(--ink-2); cursor:pointer}
 .themesw button:first-child{border-left:0}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
@@ -262,7 +268,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
-.secnav .ls-all{flex:none; margin-left:auto; align-self:center; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
+.secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
 .secnav .ls-all:hover{color:var(--ink); border-color:var(--axis)}
 
 /* In this lab: one card per section */
@@ -337,7 +343,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">3D viewer · VSEPR</span>
     <h2>Shapes of molecules</h2>
-    <p>Electron pairs around the central atom repel and get as far apart as possible. Lone pairs repel more than bond pairs: lone pair–lone pair &gt; lone pair–bond pair &gt; bond pair–bond pair. Drag the model to rotate it.</p>
+    <p>Electron pairs around the central atom repel and get as far apart as possible. Lone pairs repel more than bond pairs: lone pair–lone pair &gt; lone pair–bond pair &gt; bond pair–bond pair. Drag the model to rotate it. Some Predict items are Enrichment (beyond the 9476 syllabus); an item&#39;s tag is shown with the feedback after you check, not before.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -363,6 +369,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div id="p-fb" hidden></div>
         <div class="btnrow"><button class="btn primary" id="p-next">Next formula</button></div>
       </div>
+      <p class="hint" id="m-lit" style="margin:0">Measured bond angles of real molecules and ions are literature values, not Data Booklet data.</p>
     </div>
     <div class="stack">
       <div class="viewer" id="m-wrap">
@@ -397,7 +404,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       </div>
       <div id="e-sl" class="ctl" hidden><label for="e-d"><span>ΔEN</span> <output id="e-d-o"></output></label>
         <input type="range" id="e-d" min="0" max="3.2" step="0.05" value="1"></div>
-      <p class="hint" style="margin:0">Pauling electronegativities. 9476 does not require quantitative treatment of electronegativity: the numbers are for illustration.</p>
+      <p class="hint" style="margin:0">Pauling electronegativities (literature values; not in the Data Booklet). 9476 does not require quantitative treatment of electronegativity: the numbers are for illustration.</p>
     </div>
     <div class="stack">
       <div class="panel svgbox" id="e-wrap"><svg id="e-svg" role="img" aria-label="Bond with electron density cloud"></svg>
@@ -420,7 +427,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div class="ctl"><span class="lab">Cation</span><div class="seg" role="radiogroup" aria-label="Cation" id="f-cat"></div></div>
         <div class="ctl"><span class="lab">Anion</span><div class="seg" role="radiogroup" aria-label="Anion" id="f-an"></div></div>
         <div><span class="hint">Headline example:</span><div class="btnrow" style="margin-top:6px" id="f-quick"></div></div>
-        <p class="hint" style="margin:0">Ionic radii from the Data Booklet. Charge density taken as charge ÷ radius<sup>2</sup>.</p>
+        <p class="hint" style="margin:0">Ionic radii from the Data Booklet. Charge density taken as charge ÷ ionic radius, in nm<sup>−1</sup>, as in Topic 5.</p>
       </div>
       <div class="stack">
         <div class="panel svgbox" id="f-wrap"><svg id="f-svg" role="img" aria-label="Cation polarising an anion"></svg>
@@ -429,6 +436,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         </div>
         <div class="readout" id="f-read"></div>
         <div class="tblwrap"><table class="data" id="f-table"></table></div>
+        <p class="hint" style="margin:0">Sublimation and melting points are literature values (not in the Data Booklet).</p>
       </div>
     </div>
   </div>
@@ -459,6 +467,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
           <div class="vhint">Drag to rotate</div>
         </div>
         <ul class="notes" id="l-props"></ul>
+        <p class="hint" style="margin:0">Melting points, boiling points, densities and bond lengths here are literature values (not in the Data Booklet).</p>
       </div>
     </div>
   </div>
@@ -469,7 +478,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Practice</span>
     <h2>Structure from properties</h2>
-    <p>Deduce the type of structure from melting point, electrical conductivity and solubility. Temperatures in °C at 1 atm.</p>
+    <p>Deduce the type of structure from melting point, electrical conductivity and solubility. Temperatures in °C at 1 atm. Melting and boiling points on the cards are literature values (not in the Data Booklet).</p>
   </div>
   <div class="stack">
     <div class="tabs" role="tablist">
@@ -477,14 +486,14 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
       <button role="tab" id="s-tab-mys" aria-selected="false">Mystery substances</button>
     </div>
     <div id="s-sort" class="stack">
-      <p class="hint" style="margin:0;font-size:.86rem">Tap a card, then tap a structure type in the tray. Tap a card again to move it. Check when every card is placed.</p>
+      <p class="hint" style="margin:0;font-size:.86rem">Tap a card, then tap a structure type in the tray. Tap a card again to move it. Check when every card is placed. Melting and boiling points are literature values (not in the Data Booklet).</p>
       <div class="scards" id="s-cards"></div>
       <div class="tray" id="s-tray"></div>
       <div class="btnrow"><button class="btn primary" id="s-check">Check</button><button class="btn" id="s-reset">Reset</button></div>
       <div id="s-fb" hidden></div>
     </div>
     <div id="s-mys" class="stack" hidden>
-      <p class="hint" style="margin:0;font-size:.86rem">Four unnamed substances, real data. Choose the structure of each, then check.</p>
+      <p class="hint" style="margin:0;font-size:.86rem">Four unnamed substances, real data (melting and boiling points are literature values, not in the Data Booklet). Choose the structure of each, then check.</p>
       <div class="scards" id="y-cards"></div>
       <div class="btnrow"><button class="btn primary" id="y-check">Check</button><button class="btn" id="y-new">New set</button></div>
       <div id="y-fb" hidden></div>
@@ -507,7 +516,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 2 Chemical Bonding</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models drawn live in the page</span>
-  <span class="ls-updated">Last updated 29/09/26</span></div>
+  <span class="ls-updated">Last updated 09/12/26</span></div>
 </footer>
 
 <script>
@@ -516,8 +525,8 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 const $ = id => document.getElementById(id);
 const MINUS = "−";
 const D2R = Math.PI / 180;
-const W_ = {};
-window.__bond = W_;
+const LAB_TEST = false;
+const W_ = LAB_TEST ? (window.__bond = {}) : {};
 
 /* ---------- vector helpers ---------- */
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -732,9 +741,8 @@ const MOL = [
   M_("H2S", "H_2S", "S", "H H", "AX2E2", { ang: 92, about: 1, note: "The measured angle is much smaller than in H<sub>2</sub>O. VSEPR predicts only “less than 109.5°”." }),
   M_("PCl3", "PCl_3", "P", "Cl Cl Cl", "AX3E", { ang: 100, about: 1 }),
   M_("NH4+", "NH_4^+", "N", "H H H H", "AX4", { q: 1, note: "One N–H bond is a dative covalent (co-ordinate) bond, formed when the N lone pair of NH<sub>3</sub> is donated to H<sup>+</sup>. Once formed, all four N–H bonds are identical." }),
-  M_("H3O+", "H_3O^+", "O", "H H H", "AX3E", { q: 1, ang: 107, about: 1, note: "Formed when H<sub>2</sub>O donates a lone pair to H<sup>+</sup> (dative covalent bond)." }),
+  M_("H3O+", "H_3O^+", "O", "H H H", "AX3E", { q: 1, ang: 107, about: 1, at: "about 107° (as NH<sub>3</sub>)", note: "Formed when H<sub>2</sub>O donates a lone pair to H<sup>+</sup> (dative covalent bond)." }),
   M_("CHCl3", "CHCl_3", "C", "H Cl Cl Cl", "AX4", { at: "about 109.5°" }),
-  M_("CH2Cl2", "CH_2Cl_2", "C", "H H Cl Cl", "AX4", { at: "about 109.5°" }),
   M_("CCl4", "CCl_4", "C", "Cl Cl Cl Cl", "AX4"),
   M_("PCl5", "PCl_5", "P", "Cl Cl Cl Cl Cl", "AX5", { enr: 1, note: "P has 10 electrons in its valence shell: an expanded octet, possible for Period 3 elements. This is the gas-phase molecule." }),
   M_("SF4", "SF_4", "S", "F F F F", "AX4E", { enr: 1, note: "The lone pair takes an equatorial position, where it has more room (only two neighbours at 90°), and pushes the bonds closer together." }),
@@ -752,7 +760,7 @@ const PRED = [
   M_("SeF6", "SeF_6", "Se", "F F F F F F", "AX6", { like: "SF<sub>6</sub>" }),
   M_("BCl3", "BCl_3", "B", "Cl Cl Cl", "AX3", { like: "BF<sub>3</sub>" }),
   M_("CS2", "CS_2", "C", "S S", "AX2", { dbl: 1, like: "CO<sub>2</sub>" }),
-  M_("NF3", "NF_3", "N", "F F F", "AX3E", { ang: 102, about: 1, like: "NH<sub>3</sub>", meas: "about 102°" }),
+  M_("PCl3", "PCl_3", "P", "Cl Cl Cl", "AX3E", { ang: 100, about: 1, like: "NH<sub>3</sub>", meas: "about 100°" }),
   M_("OF2", "OF_2", "O", "F F", "AX2E2", { ang: 103, about: 1, like: "H<sub>2</sub>O", meas: "about 103°" }),
   M_("ICl4-", "ICl_4^-", "I", "Cl Cl Cl Cl", "AX4E2", { q: -1, enr: 1, like: "XeF<sub>4</sub>" }),
   M_("I3-", "I_3^-", "I", "I I", "AX2E3", { q: -1, enr: 1, like: "XeF<sub>2</sub>" }),
@@ -787,6 +795,7 @@ function molOverlay(B){
   return (v, P) => {
     let s = "";
     const c0 = P[0];
+    const labs = [];
     if (SH.arc && B.arcs){
       B.arcs.forEach(([i, j, lab]) => {
         const u = unit(B.atoms[i].p), w = unit(B.atoms[j].p), om = Math.acos(Math.max(-1, Math.min(1, dot(u, w))));
@@ -795,13 +804,14 @@ function molOverlay(B){
         if (om > 179 * D2R){ perp = unit(cross([0, 0, 1], u)); if (!isFinite(perp[0])) perp = [0, 1, 0]; }
         const pt = t => perp ? add(mul(u, Math.cos(Math.PI * t)), mul(perp, Math.sin(Math.PI * t))) : add(mul(u, Math.sin((1 - t) * om) / Math.sin(om)), mul(w, Math.sin(t * om) / Math.sin(om)));
         const pts = []; for (let n = 0; n <= 20; n++){ const q = v.proj(mul(pt(n / 20), rA)); pts.push(f1(q[0]) + "," + f1(q[1])); }
+        s += `<polyline points="${pts.join(" ")}" class="arc"/>`;
         // label: pushed outwards in screen space from the arc midpoint
         const M = v.proj(mul(pt(0.5), rA));
         let ux = M[0] - c0[0], uy = M[1] - c0[1], ul = Math.hypot(ux, uy);
         if (ul < 6){ ux = 0; uy = -1; ul = 1; }
         ux /= ul; uy /= ul;
         const tw = lab.length * 3.6 + 6, lx = Math.max(tw, Math.min(v.W - tw, M[0] + ux * (tw + 4))), ly = M[1] + uy * 12;
-        s += `<polyline points="${pts.join(" ")}" class="arc"/><text x="${f1(lx)}" y="${f1(ly + 4.5)}" text-anchor="middle" class="anglab" data-i="${i}" data-j="${j}">${lab.replace("<", "&lt;")}</text>`;
+        labs.push({ x: lx, y: ly, hw: tw, i, j, lab, cls: "anglab" });
       });
     }
     const dipOK = !B.m.q;
@@ -821,8 +831,40 @@ function molOverlay(B){
       s += arrowSvg(a[0], a[1], b[0], b[1], "net", v.id + "mn", 3, 6);
       let ux = b[0] - a[0], uy = b[1] - a[1]; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
       const nx = Math.max(36, Math.min(v.W - 36, b[0] + ux * 38)), ny = Math.max(14, Math.min(v.H - 24, b[1] + uy * 16 + 4));
-      s += `<text x="${f1(nx)}" y="${f1(ny)}" text-anchor="middle" class="netlab">net dipole</text>`;
+      labs.push({ x: nx, y: ny - 4.5, hw: 33, lab: "net dipole", cls: "netlab", net: true });
     }
+    // push overlapping labels apart (boxes 2 hw wide and 17 px high), then keep them inside the viewer
+    const HH = 17, top = 12, bot = v.H - 22;
+    for (let it = 0; it < 60; it++){
+      let moved = false;
+      for (let a = 0; a < labs.length; a++) for (let b = a + 1; b < labs.length; b++){
+        const A = labs[a], Bq = labs[b], dx = Bq.x - A.x, dy = Bq.y - A.y;
+        const ox = A.hw + Bq.hw + 2 - Math.abs(dx), oy = HH + 1 - Math.abs(dy);
+        if (ox > 0 && oy > 0){
+          moved = true;
+          const sy = dy === 0 ? (b % 2 ? 1 : -1) : Math.sign(dy);
+          const push = (oy + 1) / 2;
+          if (A.net) Bq.y += sy * (oy + 1); else if (Bq.net) Bq.y += sy * (oy + 1); else { A.y -= sy * push; Bq.y += sy * push; }
+          A.y = Math.max(top, Math.min(bot, A.y)); Bq.y = Math.max(top, Math.min(bot, Bq.y));
+        }
+      }
+      if (!moved) break;
+    }
+    // labels that are still on top of each other (pinned at the edge) spread sideways
+    for (let it = 0; it < 60; it++){
+      let moved = false;
+      for (let a = 0; a < labs.length; a++) for (let b = a + 1; b < labs.length; b++){
+        const A = labs[a], Bq = labs[b], dx = Bq.x - A.x, dy = Bq.y - A.y;
+        const ox = A.hw + Bq.hw + 2 - Math.abs(dx), oy = HH + 1 - Math.abs(dy);
+        if (ox > 0 && oy > 0){
+          moved = true; const sx = dx === 0 ? 1 : Math.sign(dx);
+          Bq.x = Math.max(Bq.hw, Math.min(v.W - Bq.hw, Bq.x + sx * (ox + 1)));
+          if (Bq.x === v.W - Bq.hw || Bq.x === Bq.hw) A.x = Math.max(A.hw, Math.min(v.W - A.hw, A.x - sx * (ox + 1)));
+        }
+      }
+      if (!moved) break;
+    }
+    for (const L of labs) s += `<text x="${f1(L.x)}" y="${f1(L.y + 4.5)}" text-anchor="middle" class="${L.cls}"${L.net ? "" : ` data-i="${L.i}" data-j="${L.j}"`}>${L.lab.replace("<", "&lt;")}</text>`;
     return s;
   };
 }
@@ -894,15 +936,16 @@ function renderShapes(){
 function renderPredict(){
   const P = SH.p, m = PRED[P.order[P.i]];
   $("p-count").textContent = `· ${P.right} correct of ${P.tried}`;
-  $("p-f").innerHTML = subHtml(m.f) + (m.enr ? ` <span class="beyond" style="font-size:.6rem;vertical-align:6px">Enrichment</span>` : "");
+  $("p-f").innerHTML = subHtml(m.f);
   $("p-central").innerHTML = `Central atom: ${m.c}. Count the bond pairs and lone pairs, then pick the shape.`;
   const A = AXE[m.axe];
   $("p-choices").innerHTML = SHAPES.map(s => `<button class="btn" data-s="${s}">${s}</button>`).join("");
   const fb = $("p-fb");
   if (P.ans == null){
-    fb.hidden = true;
+    fb.hidden = true; fb.innerHTML = "";
     mv.set({ atoms: [], bonds: [], R: 2, id: "?", back: v => `<text x="${v.cx}" y="${v.cy + 20}" class="qmark">?</text><text x="${v.cx}" y="${v.cy + 50}" text-anchor="middle" font-size="13">Pick a shape to reveal the 3D model</text>` });
     $("m-cap").innerHTML = "";
+    $("m-read").innerHTML = ""; $("m-work").innerHTML = "";
     $("m-read").hidden = $("m-work").hidden = true;
   } else {
     const ok = P.ans === A.s;
@@ -910,8 +953,9 @@ function renderPredict(){
     const B = buildMol(m);
     const angle = m.meas ? `less than 109.5°, as in ${m.like} (measured: ${m.meas})` : angleText(m);
     fb.className = "fb " + (ok ? "ok" : "no");
-    fb.innerHTML = `${ok ? "Correct." : "Not quite."} ${subHtml(m.f)}: ${A.n} bond pair${A.n > 1 ? "s" : ""}, ${A.e} lone pair${A.e === 1 ? "" : "s"} → <b>${A.s}</b>, bond angle ${angle}. Analogous to ${m.like}.`;
+    fb.innerHTML = `${ok ? "Correct." : "Not quite."} ${subHtml(m.f)}: ${A.n} bond pair${A.n > 1 ? "s" : ""}, ${A.e} lone pair${A.e === 1 ? "" : "s"} → <b>${A.s}</b>, bond angle ${angle}. Analogous to ${m.like}.${m.enr ? ` <span class="beyond">Enrichment</span> beyond the 9476 syllabus.` : ""}`;
     fb.hidden = false;
+    SH.lp = true; SH.arc = true; $("m-lp").checked = true; $("m-arc").checked = true;
     showMol(m);
     $("m-read").innerHTML = molReadout(m, B);
     $("m-work").innerHTML = working(m, B);
@@ -940,14 +984,13 @@ function bindShapes(){
    2. POLARITY
    ===================================================== */
 const EP = { mode: "el", a: "H", b: "Cl", d: 1.0 };
+const GUIDE = "A guide only: Topic 5 Part 2 gives the bonding of each Period 3 chloride and oxide.";
+function isMetalNonmetal(pair){ return !!pair && (METAL.has(pair[0]) !== METAL.has(pair[1])); }
 function bondWords(d, pair){
   if (d < 0.005) return "Non-polar covalent: the bonding electrons are shared equally.";
-  const nonmet = pair && !METAL.has(pair[0]) && !METAL.has(pair[1]);
-  if (d < 0.5) return "Covalent, only slightly polar.";
-  if (d < 1.0) return "Polar covalent.";
-  if (nonmet) return "Very polar covalent (both atoms are non-metals, so the bond is still covalent).";
-  if (d < 2.0) return "Intermediate: strongly polar covalent, with considerable ionic character.";
-  return "Mainly ionic: electron transfer, giving positive and negative ions.";
+  if (!pair) return "ΔEN alone does not give the type of bonding. Between two non-metals the bond is polar covalent, and the larger the ΔEN, the more polar it is. " + GUIDE;
+  if (isMetalNonmetal(pair)) return GUIDE;
+  return "Polar covalent: the bonding electrons are drawn towards the more electronegative atom, and the larger the ΔEN, the more polar the bond.";
 }
 function drawEN(){
   const wrap = $("e-wrap"), svg = $("e-svg");
@@ -958,7 +1001,8 @@ function drawEN(){
   else { A = "A"; B = "B"; d = EP.d; ea = 2.0; eb = 2.0 + d; }
   d = Math.abs(eb - ea);
   const bothMetal = pair && METAL.has(A) && METAL.has(B);
-  const ic = 1 - Math.exp(-d * d / 4);     // Pauling's ionic-character curve, used only to shape the picture
+  const covOnly = !!pair && !METAL.has(A) && !METAL.has(B);   // two non-metals: always drawn as a polar covalent bond
+  const ic = covOnly ? Math.min(0.55, 1 - Math.exp(-d * d / 4)) : 1 - Math.exp(-d * d / 4);     // Pauling's ionic-character curve, used only to shape the picture
   const toB = eb >= ea;                     // electrons pulled towards B
   const xa = W * 0.3, xb = W * 0.7, y = 100, sep = xb - xa;
   const share = 0.5 + 0.5 * ic;             // fraction of bonding density on the more electronegative atom
@@ -995,18 +1039,18 @@ function drawEN(){
   else cells.push(["ΔEN", d.toFixed(2)]);
   if (bothMetal) cells.push(["Bonding", "Both are metals: metallic bonding in the elements or an alloy, not a polar A–B bond."]);
   else {
-    cells.push(["Suggested by ΔEN alone", bondWords(d, pair)]);
-    if (d >= 0.005) cells.push(["δ− on", pair ? `${eb > ea ? B : A} <small>(${ENAME[eb > ea ? B : A]}, the more electronegative)</small>` : "B"]);
+    cells.push([isMetalNonmetal(pair) ? "Metal with a non-metal" : "Suggested by ΔEN alone", bondWords(d, pair)]);
+    if (d >= 0.005) cells.push([isMetalNonmetal(pair) ? "More electronegative atom" : "δ− on", pair ? `${eb > ea ? B : A} <small>(${ENAME[eb > ea ? B : A]}, the more electronegative)</small>` : "B"]);
   }
   $("e-read").innerHTML = cells.map((c, i) => `<div class="stat"><div class="l">${c[0]}</div><div class="v">${c[1]}</div></div>`).join("");
 }
 // ionic radii / nm from the 9476 Data Booklet
-const CAT = { "Li+": [1, 0.060, "Li"], "Na+": [1, 0.095, "Na"], "K+": [1, 0.133, "K"], "Mg2+": [2, 0.065, "Mg"], "Al3+": [3, 0.050, "Al"] };
+const CAT = { "Li+": [1, 0.060, "Li"], "K+": [1, 0.133, "K"], "Mg2+": [2, 0.065, "Mg"], "Al3+": [3, 0.050, "Al"] };
 const AN = { "F-": 0.136, "Cl-": 0.181, "Br-": 0.195, "I-": 0.216 };
 const FJ = { c: "Al3+", a: "Cl-" };
 const ionHtml = k => k.replace(/(\d?)([+-])$/, (m, n, s) => `<sup>${n}${s === "-" ? MINUS : "+"}</sup>`);
 function fajansIndex(c, a){
-  const [z, r] = CAT[c], P = (z / (r * r)) / (3 / (0.050 * 0.050));    // cation charge density relative to Al3+
+  const [z, r] = CAT[c], P = (z / r) / (3 / 0.050);    // cation charge density (charge ÷ radius) relative to Al3+
   const alpha = Math.pow(AN[a] / 0.216, 3);                                // anion polarisability, taken as proportional to r^3
   return Math.sqrt(P * alpha);                                          // 0 to 1, qualitative
 }
@@ -1035,10 +1079,10 @@ function drawFajans(){
   s += `<text x="${f1(xa)}" y="${f1(H - 6)}" text-anchor="middle" font-size="11.5" style="fill:var(--ink-2)">dashed: undistorted anion</text>`;
   svg.innerHTML = s;
   $("f-mark").style.left = (idx * 100).toFixed(1) + "%";
-  const cd = (z / (rcn * rcn)) / (1 / (0.095 * 0.095));
-  const word = idx < 0.55 ? "Mainly ionic" : idx < 0.72 ? "Ionic, with noticeable covalent character" : "Considerable covalent character";
+  const cd = z / rcn;
+  const word = idx < 0.65 ? "Mainly ionic" : idx < 0.72 ? "Ionic, with noticeable covalent character" : "Considerable covalent character";
   $("f-read").innerHTML = [
-    [`Cation charge density <small>(relative to Na<sup>+</sup> = 1)</small>`, `${cd.toFixed(2)} <small>${el}${ionHtml(FJ.c.slice(el.length))}: charge ${z}+, radius ${rcn.toFixed(3)} nm</small>`],
+    [`Cation charge density <small>(charge ÷ radius)</small>`, `${cd.toFixed(1)} nm<sup>${MINUS}1</sup> <small>${el}${ionHtml(FJ.c.slice(el.length))}: charge ${z}+, radius ${rcn.toFixed(3)} nm</small>`],
     ["Anion", `radius ${ran.toFixed(3)} nm <small>${ran >= 0.195 ? "large: easily polarised" : ran >= 0.181 ? "fairly large" : "small: hard to polarise"}</small>`],
     ["Covalent character (qualitative)", word]
   ].map((c, i) => `<div class="stat${i === 2 ? " wide" : ""}"><div class="l">${c[0]}</div><div class="v">${c[1]}</div></div>`).join("");
@@ -1111,7 +1155,7 @@ const LB = {
     return { atoms, bonds, bw: 0.11 };
   },
   i2(){
-    const a = 7.2, bl = 2.67, atoms = [], bonds = [], mols = [];
+    const a = 8.6, bl = 2.67, atoms = [], bonds = [], mols = [];   // a chosen so that no I···I contact between molecules is shorter than 0.350 nm (literature)
     const dA = unit([0.55, 0, 0.835]), dB = unit([-0.55, 0, 0.835]);
     for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) for (let k = 0; k <= 2; k++) if ((i + j + k) % 2 === 0){
       const c = [(i - 1) * a / 2, (j - 1) * a / 2, (k - 1) * a / 2], dd = j % 2 === 0 ? dA : dB;
@@ -1193,7 +1237,7 @@ const LAT = {
     hi: n => `A Cl<sup>${MINUS}</sup> ion and its ${n} nearest neighbours, all Na<sup>+</sup>.`,
     props: ["<b>High melting point (801 °C):</b> a lot of energy is needed to overcome the strong electrostatic attractions between the many oppositely charged ions.",
       "<b>Conducts only when molten or in aqueous solution:</b> the ions are then free to move. In the solid, the ions are held in fixed positions.",
-      "<b>Hard but brittle:</b> a small displacement brings ions of like charge next to each other, and the repulsion splits the crystal.",
+      "<b>Hard but brittle:</b> a small shift of one layer lines up ions of the same charge, and the repulsion between them splits the crystal.",
       "<b>Soluble in water, not in hexane:</b> polar water molecules hydrate the ions (ion-dipole interactions), releasing energy to overcome the attractions in the lattice. Non-polar hexane cannot."] },
   mgo: { tab: "MgO", name: "Magnesium oxide", t: "Giant ionic", M: [0.35, -0.55],
     leg: [["Mg", "Mg<sup>2+</sup>"], ["O", `O<sup>2${MINUS}</sup>`]],
@@ -1218,9 +1262,9 @@ const LAT = {
     parts: "C atoms", forces: "Strong covalent bonds throughout the whole structure",
     cn: "4: each C is covalently bonded to 4 others, arranged tetrahedrally (109.5°)",
     hi: n => `One C atom and the ${n} C atoms bonded to it.`,
-    props: ["<b>Very high melting point (above 3500 °C):</b> a very large number of strong covalent bonds must be broken.",
+    props: ["<b>Very high melting point (above 3500 °C):</b> every C is held by four strong covalent bonds, and an enormous number of them must be broken to melt it.",
       "<b>Extremely hard:</b> the rigid three-dimensional network of strong bonds; used in cutting tools and drill tips.",
-      "<b>Does not conduct electricity:</b> all four valence electrons of each C are held in localised covalent bonds.",
+      "<b>Does not conduct electricity:</b> each C uses all four valence electrons in localised bonds, so none is free to move.",
       "<b>Insoluble</b> in water and in hexane."] },
   graphite: { tab: "Graphite", name: "Graphite", t: "Giant molecular", M: [0.42, -0.4],
     leg: [["C", "carbon atom"]],
@@ -1234,7 +1278,7 @@ const LAT = {
   i2: { tab: "Iodine", name: "Iodine", t: "Simple molecular", M: [0.3, -0.55],
     leg: [["I", "I atom (each pair is one I<sub>2</sub> molecule)"]],
     parts: "I<sub>2</sub> molecules", forces: "Weak id-id between the molecules; a strong covalent bond within each molecule",
-    cn: "Each I<sub>2</sub> molecule has 12 neighbouring molecules in the idealised face-centred arrangement shown",
+    cn: "Each I<sub>2</sub> molecule has 12 neighbouring molecules in the idealised face-centred arrangement shown (schematic: real iodine is orthorhombic, with the closest I···I contact between molecules about 0.35 nm, well beyond the I–I bond of 0.267 nm)",
     hi: n => `One I<sub>2</sub> molecule and the ${n} neighbouring molecules inside this block (the other ${12 - n} lie outside it).`,
     props: ["<b>Low melting point (114 °C); sublimes on gentle warming:</b> only the weak id-id between molecules is overcome. The I–I bonds do not break.",
       "<b>Does not conduct:</b> there are no mobile charged particles.",
@@ -1245,8 +1289,8 @@ const LAT = {
     parts: "H<sub>2</sub>O molecules", forces: "Hydrogen bonding between molecules (and id-id); covalent O–H bonds within each molecule",
     cn: "4: each O is tetrahedrally surrounded by 4 other O atoms, 2 through its own H atoms and 2 through hydrogen bonds to its lone pairs",
     hi: n => `One O atom and its ${n} nearest O neighbours, tetrahedrally arranged.`,
-    props: ["<b>Less dense than liquid water (0.92 against 1.00 g cm<sup>−3</sup>):</b> the hydrogen bonds hold the molecules in an open tetrahedral structure with large spaces. On melting, some hydrogen bonds break, the structure partly collapses and the molecules pack more closely. Ice floats.",
-      "<b>High melting and boiling points for its size (0 °C and 100 °C; H<sub>2</sub>S boils at −60 °C):</b> hydrogen bonds must be overcome as well as id-id.",
+    props: ["<b>Less dense than liquid water (0.92 against 1.00 g cm<sup>−3</sup>):</b> the hydrogen bonds hold the molecules in an open tetrahedral structure with large spaces. On melting, some hydrogen bonds break and the open structure partly collapses, so the molecules end up closer together. Ice floats.",
+      "<b>High melting and boiling points for its size (0 °C and 100 °C):</b> hydrogen bonds must be overcome as well as id-id.",
       "<b>Does not conduct:</b> no mobile charged particles.",
       "<b>Distances:</b> O–H 0.100 nm (covalent), H…O 0.176 nm (hydrogen bond), O…O 0.276 nm."] }
 };
@@ -1310,26 +1354,26 @@ const TYPES = ["Giant ionic", "Giant metallic", "Giant molecular", "Simple molec
 const X_ = (n, f, t, mp, bp, c, w, h, x, y) => ({ n, f, t, mp, bp, c, w, h, x, y });
 const SUB = [
   X_("Sodium chloride", "NaCl", 0, "801 °C", "1413 °C", ["no", "yes", "yes"], "soluble", "insoluble", "hard, brittle crystals", "High mp; conducts only when molten or dissolved, when the ions are free to move: giant ionic."),
-  X_("Magnesium oxide", "MgO", 0, "2852 °C", "3600 °C", ["no", "yes", "insoluble"], "almost insoluble", "insoluble", "hard, brittle; lines furnaces", "Very high mp; conducts when molten but not as a solid: giant ionic, with Mg²⁺ and O²⁻ ions."),
+  X_("Magnesium oxide", "MgO", 0, "2852 °C", "3600 °C", ["no", "yes", "no (insoluble)"], "almost insoluble", "insoluble", "hard, brittle; lines furnaces", "Very high mp; conducts when molten but not as a solid: giant ionic, with Mg²⁺ and O²⁻ ions."),
   X_("Potassium bromide", "KBr", 0, "734 °C", "1435 °C", ["no", "yes", "yes"], "soluble", "insoluble", "hard, brittle crystals", "High mp; conducts when molten or in solution but not as a solid: giant ionic."),
-  X_("Copper", "Cu", 1, "1085 °C", "2562 °C", ["yes", "yes", "insoluble"], "insoluble", "insoluble", "malleable and ductile", "Conducts as a solid and when molten; malleable: giant metallic."),
-  X_("Iron", "Fe", 1, "1538 °C", "2862 °C", ["yes", "yes", "insoluble"], "insoluble", "insoluble", "strong, malleable", "Conducts as a solid and when molten; high mp: giant metallic."),
-  X_("Sodium", "Na", 1, "98 °C", "883 °C", ["yes", "yes", "reacts"], "reacts, giving H₂", "insoluble", "soft: cuts with a knife", "Conducts as a solid, so giant metallic, even with a low mp: one delocalised electron per atom and a large ion give weaker metallic bonding."),
-  X_("Diamond", "C", 2, "above 3500 °C (sublimes)", "n/a", ["no", "n/a", "insoluble"], "insoluble", "insoluble", "extremely hard", "Extremely high mp, very hard, does not conduct: giant molecular, every C covalently bonded to 4 others."),
-  X_("Graphite", "C", 2, "about 3650 °C (sublimes)", "n/a", ["yes, along the layers", "n/a", "insoluble"], "insoluble", "insoluble", "soft, slippery", "Very high mp, yet conducts as a solid through delocalised electrons within the layers: giant molecular, not metallic."),
-  X_("Silicon dioxide (quartz)", "SiO₂", 2, "about 1710 °C", "2230 °C", ["no", "no", "insoluble"], "insoluble", "insoluble", "hard", "Very high mp and no conduction even when molten: giant molecular, each Si covalently bonded to 4 O."),
+  X_("Copper", "Cu", 1, "1085 °C", "2562 °C", ["yes", "yes", "no (insoluble)"], "insoluble", "insoluble", "malleable and ductile", "Conducts as a solid and when molten; malleable: giant metallic."),
+  X_("Iron", "Fe", 1, "1538 °C", "2862 °C", ["yes", "yes", "no (insoluble)"], "insoluble", "insoluble", "strong, malleable", "Conducts as a solid and when molten; high mp: giant metallic."),
+  X_("Sodium", "Na", 1, "98 °C", "883 °C", ["yes", "yes", "n/a (reacts with water)"], "reacts, giving H₂", "insoluble", "soft: cuts with a knife", "Conducts as a solid, so giant metallic, even with a low mp: one delocalised electron per atom and a large ion give weaker metallic bonding."),
+  X_("Diamond", "C", 2, "above 3500 °C (sublimes)", "n/a", ["no", "n/a", "no (insoluble)"], "insoluble", "insoluble", "extremely hard", "Extremely high mp, very hard, does not conduct: giant molecular, every C covalently bonded to 4 others."),
+  X_("Graphite", "C", 2, "about 3650 °C (sublimes)", "n/a", ["yes, along the layers", "n/a", "no (insoluble)"], "insoluble", "insoluble", "soft, slippery", "Very high mp, yet conducts as a solid through delocalised electrons within the layers: giant molecular, not metallic."),
+  X_("Silicon dioxide (quartz)", "SiO₂", 2, "about 1710 °C", "2230 °C", ["no", "no", "no (insoluble)"], "insoluble", "insoluble", "hard", "Very high mp and no conduction even when molten: giant molecular, each Si covalently bonded to 4 O."),
   X_("Iodine", "I₂", 3, "114 °C", "184 °C", ["no", "no", "no"], "very slightly soluble", "soluble (violet)", "soft; sublimes on warming", "Low mp, non-conductor, dissolves in a non-polar solvent: simple molecular, id-id between I₂ molecules."),
-  X_("Sulfur", "S₈", 3, "115 °C", "445 °C", ["no", "no", "insoluble"], "insoluble", "slightly soluble", "brittle yellow solid", "Low mp and non-conductor: simple molecular, id-id between S₈ rings."),
-  X_("Methane", "CH₄", 3, "−182 °C", "−162 °C", ["no", "no", "no"], "very slightly soluble", "soluble", "gas at room temperature", "Very low mp and bp: simple molecular, only weak id-id between CH₄ molecules."),
+  X_("Sulfur", "S₈", 3, "115 °C", "445 °C", ["no", "no", "no (insoluble)"], "insoluble", "slightly soluble", "brittle yellow solid", "Low mp and non-conductor: simple molecular, id-id between S₈ rings."),
+  X_("Methane", "CH₄", 3, "−182 °C", "−161.5 °C", ["no", "no", "no"], "very slightly soluble", "soluble", "gas at room temperature", "Very low mp and bp: simple molecular, only weak id-id between CH₄ molecules."),
   X_("Water", "H₂O", 3, "0 °C", "100 °C", ["no", "very poor", "n/a"], "n/a", "immiscible", "ice is less dense than water", "Low mp and bp, though high for its size: simple molecular with hydrogen bonding between the molecules."),
   X_("Glucose", "C₆H₁₂O₆", 3, "decomposes at about 146 °C", "n/a", ["no", "n/a", "no"], "very soluble", "insoluble", "white crystals", "Decomposes at a low temperature; dissolves in water without conducting (neutral molecules that hydrogen bond with water): simple molecular."),
-  X_("Naphthalene", "C₁₀H₈", 3, "80 °C", "218 °C", ["no", "no", "insoluble"], "insoluble", "soluble", "soft, volatile", "Low mp, non-conductor, soluble in a non-polar solvent: simple molecular (id-id)."),
+  X_("Naphthalene", "C₁₀H₈", 3, "80 °C", "218 °C", ["no", "no", "no (insoluble)"], "insoluble", "soluble", "soft, volatile", "Low mp, non-conductor, soluble in a non-polar solvent: simple molecular (id-id)."),
   X_("Aluminium chloride", "AlCl₃", 3, "sublimes at about 180 °C", "n/a", ["no", "n/a", "yes (reacts with water)"], "reacts, giving an acidic solution", "n/a", "fumes in moist air", "Low sublimation point and no conduction: covalent, small Al₂Cl₆ molecules held by weak forces. The solution conducts only because AlCl₃ reacts with water to form ions."),
-  X_("White phosphorus", "P₄", 3, "44 °C", "280 °C", ["no", "no", "insoluble"], "insoluble", "soluble in CS₂", "soft, waxy", "Low mp and non-conductor: simple molecular, id-id between P₄ molecules."),
-  X_("Tetrachloromethane", "CCl₄", 3, "−23 °C", "77 °C", ["no", "no", "immiscible"], "immiscible", "miscible", "colourless liquid", "Low mp and bp, non-conductor, mixes with non-polar solvents: simple molecular (id-id).")
+  X_("White phosphorus", "P₄", 3, "44 °C", "280 °C", ["no", "no", "no (insoluble)"], "insoluble", "slightly soluble", "soft, waxy", "Low mp and non-conductor: simple molecular, id-id between P₄ molecules."),
+  X_("Tetrachloromethane", "CCl₄", 3, "−23 °C", "77 °C", ["no", "no", "no (immiscible)"], "immiscible", "miscible", "colourless liquid", "Low mp and bp, non-conductor, mixes with non-polar solvents: simple molecular (id-id).")
 ];
 const SORT_IDS = SUB.slice(0, 16).map((_, i) => i);
-const SO = { assign: {}, sel: null, checked: false, mys: [], mysAns: {}, mysChecked: false };
+const SO = { assign: {}, sel: null, checked: false, mys: [], mysAns: {}, mysChecked: false, order: shuffle(SORT_IDS) };
 // card data is written with Unicode sub/superscripts for brevity; render them as <sub>/<sup>
 const U2H = t => t.replace(/[₀-₉]+/g, m => `<sub>${[...m].map(c => c.charCodeAt(0) - 8320).join("")}</sub>`)
   .replace(/[⁰¹²³⁴-⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => ({ "⁰": 0, "¹": 1, "²": 2, "³": 3, "⁺": "+", "⁻": MINUS })[c] ?? (c.charCodeAt(0) - 8304)).join("")}</sup>`);
@@ -1338,24 +1382,25 @@ function cardBody(s, named){
   return U2H(`${nm}<dl><dt>mp</dt><dd>${s.mp}</dd><dt>bp</dt><dd>${s.bp}</dd><dt>conducts</dt><dd>solid: ${s.c[0]} · molten: ${s.c[1]} · aqueous: ${s.c[2]}</dd><dt>in water</dt><dd>${s.w}</dd><dt>in hexane</dt><dd>${s.h}</dd><dt>other</dt><dd>${s.x}</dd></dl>`);
 }
 function renderSort(){
-  $("s-cards").innerHTML = SORT_IDS.map(i => {
+  $("s-cards").innerHTML = SO.order.map((i, p) => {
     const s = SUB[i], a = SO.assign[i];
     let cls = "scard" + (SO.sel === i ? " sel" : "");
     let extra = a != null ? `<span class="as">${TYPES[a]}</span>` : "";
     if (SO.checked && a != null){ const ok = a === s.t; cls += ok ? " right" : " wrong"; extra += `<div class="why">${ok ? "Correct. " : `Not quite: ${TYPES[s.t].toLowerCase()}. `}${U2H(s.y)}</div>`; }
-    return `<button class="${cls}" data-i="${i}" aria-pressed="${SO.sel === i}">${cardBody(s, true)}${extra}</button>`;
+    return `<button class="${cls}" data-p="${p}" aria-pressed="${SO.sel === i}">${cardBody(s, true)}${extra}</button>`;
   }).join("");
-  $("s-cards").querySelectorAll(".scard").forEach(b => b.onclick = () => { const i = +b.dataset.i; SO.sel = SO.sel === i ? null : i; renderSort(); });
+  $("s-cards").querySelectorAll(".scard").forEach(b => b.onclick = () => { const i = SO.order[+b.dataset.p]; SO.sel = SO.sel === i ? null : i; renderSort(); });
   const counts = TYPES.map((_, t) => SORT_IDS.filter(i => SO.assign[i] === t).length);
   $("s-tray").innerHTML = TYPES.map((t, k) => `<button data-t="${k}"${SO.sel == null ? " disabled" : ""}>${t} <b>${counts[k]}</b></button>`).join("");
   $("s-tray").querySelectorAll("button").forEach(b => b.onclick = () => { if (SO.sel == null) return; SO.assign[SO.sel] = +b.dataset.t; SO.sel = null; SO.checked = false; $("s-fb").hidden = true; renderSort(); });
 }
 function checkSort(){
-  const placed = SORT_IDS.filter(i => SO.assign[i] != null);
+  const placed = SORT_IDS.filter(i => SO.assign[i] != null), fb = $("s-fb");
+  if (!placed.length){ SO.checked = false; renderSort(); fb.className = "fb no"; fb.textContent = "Place at least one card first: tap a card, then tap a structure type in the tray."; fb.hidden = false; return; }
   SO.checked = true; renderSort();
-  const right = placed.filter(i => SO.assign[i] === SUB[i].t).length, fb = $("s-fb");
+  const right = placed.filter(i => SO.assign[i] === SUB[i].t).length;
   fb.className = "fb " + (right === SORT_IDS.length ? "ok" : "no");
-  fb.innerHTML = `${right} of ${SORT_IDS.length} correct${placed.length < SORT_IDS.length ? ` (${SORT_IDS.length - placed.length} not yet placed)` : ""}. ${right === SORT_IDS.length ? "All correct." : right < placed.length ? "Wrong cards are marked in red with the reason." : ""} Water and glucose are simple molecular, with hydrogen bonding between their molecules.`;
+  fb.innerHTML = `${right} of ${SORT_IDS.length} correct${placed.length < SORT_IDS.length ? ` (${SORT_IDS.length - placed.length} not yet placed)` : ""}. ${right === SORT_IDS.length ? "All correct." : right < placed.length ? "Wrong cards are marked in red with the reason." : ""}${placed.length === SORT_IDS.length ? " Water and glucose are simple molecular, with hydrogen bonding between their molecules." : ""}`;
   fb.hidden = false;
 }
 function newMystery(){
@@ -1371,17 +1416,25 @@ function renderMystery(){
     return `<div class="${cls}" style="cursor:default"><div class="nm"><span>Substance ${"ABCD"[k]}</span></div>${cardBody(s, false)}
       <select data-k="${k}" aria-label="Structure of substance ${"ABCD"[k]}" style="font:inherit;font-size:.88rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%"><option value="">Choose structure</option>${TYPES.map((t, j) => `<option value="${j}"${a === j ? " selected" : ""}>${t}</option>`).join("")}</select>${extra}</div>`;
   }).join("");
-  $("y-cards").querySelectorAll("select").forEach(sel => sel.onchange = () => { SO.mysAns[+sel.dataset.k] = sel.value === "" ? undefined : +sel.value; });
+  $("y-cards").querySelectorAll("select").forEach(sel => sel.onchange = () => {
+    SO.mysAns[+sel.dataset.k] = sel.value === "" ? undefined : +sel.value;
+    if (SO.mysChecked){      // a changed choice clears the old marks and the old feedback
+      SO.mysChecked = false; $("y-fb").hidden = true;
+      $("y-cards").querySelectorAll(".scard").forEach(c => { c.classList.remove("right", "wrong"); const w = c.querySelector(".why"); if (w) w.remove(); });
+    }
+  });
 }
 function bindSort(){
   const tab = mode => { $("s-tab-sort").setAttribute("aria-selected", mode === "s"); $("s-tab-mys").setAttribute("aria-selected", mode === "m"); $("s-sort").hidden = mode !== "s"; $("s-mys").hidden = mode !== "m"; if (mode === "m" && !SO.mys.length) newMystery(); };
   $("s-tab-sort").onclick = () => tab("s"); $("s-tab-mys").onclick = () => tab("m");
   $("s-check").onclick = checkSort;
-  $("s-reset").onclick = () => { SO.assign = {}; SO.sel = null; SO.checked = false; $("s-fb").hidden = true; renderSort(); };
+  $("s-reset").onclick = () => { SO.assign = {}; SO.sel = null; SO.checked = false; SO.order = shuffle(SORT_IDS); $("s-fb").hidden = true; renderSort(); };
   $("y-new").onclick = newMystery;
   $("y-check").onclick = () => {
+    const left = SO.mys.filter((i, k) => SO.mysAns[k] == null).length, fb = $("y-fb");
+    if (left){ fb.className = "fb no"; fb.textContent = `Choose a structure for each card first (${left} still to choose).`; fb.hidden = false; return; }
     SO.mysChecked = true; renderMystery();
-    const r = SO.mys.filter((i, k) => SO.mysAns[k] === SUB[i].t).length, fb = $("y-fb");
+    const r = SO.mys.filter((i, k) => SO.mysAns[k] === SUB[i].t).length;
     fb.className = "fb " + (r === 4 ? "ok" : "no"); fb.textContent = `${r} of 4 correct. Press New set for another four.`; fb.hidden = false;
   };
   W_.SUB = SUB; W_.SO = SO; W_.tab = tab;
@@ -1394,54 +1447,54 @@ function bindSort(){
 const QZ = [
   { q: "How many dative covalent (co-ordinate) bonds are there in one Al<sub>2</sub>Cl<sub>6</sub> molecule?",
     o: ["Two: a lone pair on each bridging Cl atom is donated to the Al atom of the other AlCl<sub>3</sub> unit.",
-        "One: a single Cl atom bridges the two Al atoms.",
-        "Four: every bond to a bridging Cl atom is dative.",
-        "None: Al already has an octet in AlCl<sub>3</sub>."],
+        "One: a single Cl atom bridges the two Al atoms and donates one of its lone pairs to the second Al atom.",
+        "Four: each of the two bridging Cl atoms forms two bonds to Al, and all four of those bonds are dative.",
+        "None: Al already has a full octet in AlCl<sub>3</sub>, so it has no need to accept a lone pair from another molecule."],
     e: "In AlCl<sub>3</sub>, Al has only 6 electrons in its valence shell. In the dimer, two bridging Cl atoms each donate a lone pair to the other Al, so each Al gains an octet: 2 dative bonds." },
   { q: "How many σ and π bonds are there in the N<sub>2</sub> molecule?",
-    o: ["1 σ and 2 π", "3 σ", "2 σ and 1 π", "1 σ and 1 π"],
+    o: ["One σ bond and two π bonds", "Three σ bonds and no π bonds", "Two σ bonds and one π bond", "One σ bond and one π bond"],
     e: "N≡N is a triple bond: one σ bond (head-on overlap) and two π bonds (side-on overlap of p orbitals). Its very high bond energy (944 kJ mol<sup>−1</sup>) is why N<sub>2</sub> is so unreactive." },
   { q: "What is the shape of NH<sub>4</sub><sup>+</sup>, and what is its H–N–H bond angle?",
     o: ["Tetrahedral, 109.5°", "Trigonal pyramidal, 107°", "Square planar, 90°", "Tetrahedral, but one angle is smaller because one bond is dative"],
     e: "N has 4 bond pairs and no lone pairs. The dative bond, once formed, is identical to the other three N–H bonds, so all angles are 109.5°." },
   { q: "CO<sub>2</sub> contains polar C=O bonds. Why is the molecule non-polar?",
-    o: ["It is linear, so the two equal bond dipoles point in opposite directions and cancel.",
-        "C and O have the same electronegativity.",
-        "The π bonds cancel the polarity of the σ bonds.",
-        "The lone pairs on C balance the bond dipoles."],
+    o: ["It is linear, so the two equal bond dipoles act in opposite directions and cancel out.",
+        "C and O have almost the same electronegativity, so the C=O bonds have no dipole to cancel.",
+        "The π bonds cancel the polarity of the σ bonds, leaving no overall dipole along the C=O axis.",
+        "The lone pairs on C balance the bond dipoles, so the molecule has no overall dipole moment."],
     e: "O is more electronegative than C, so each C=O bond is polar, but in the linear molecule the two bond dipoles are equal and opposite. C in CO<sub>2</sub> has no lone pairs." },
   { q: "Which of these molecules is polar?",
-    o: ["CHCl<sub>3</sub>", "CCl<sub>4</sub>", "BF<sub>3</sub>", "SF<sub>6</sub>"],
+    o: ["CHCl<sub>3</sub> (trichloromethane)", "CCl<sub>4</sub> (tetrachloromethane)", "BF<sub>3</sub> (boron trifluoride)", "SF<sub>6</sub> (sulfur hexafluoride)"],
     e: "CHCl<sub>3</sub> is tetrahedral, but the C–H and C–Cl bond dipoles differ, so they do not cancel. The other three are symmetrical with identical bonds, so their bond dipoles cancel." },
-  { q: "Why does Br<sub>2</sub> (bp 59 °C) have a higher boiling point than Cl<sub>2</sub> (bp −34 °C)?",
-    o: ["Br<sub>2</sub> has more electrons, so its larger electron cloud is more easily polarised and the id-id between molecules is stronger.",
-        "The Br–Br bond is stronger than the Cl–Cl bond.",
-        "Br<sub>2</sub> has pd-pd, but Cl<sub>2</sub> does not.",
-        "Br<sub>2</sub> forms hydrogen bonds."],
+  { q: "Why does Br<sub>2</sub> (b.p. 59 °C) have a higher boiling point than Cl<sub>2</sub> (b.p. −34 °C)? (Boiling points are literature values.)",
+    o: ["Br<sub>2</sub> has more electrons, so its electron cloud is more easily polarised and its id-id is stronger.",
+        "The Br–Br bond is stronger than the Cl–Cl bond, so more energy is needed to separate the Br<sub>2</sub> molecules.",
+        "Br<sub>2</sub> molecules have a permanent dipole, so pd-pd acts between them as well as id-id, but Cl<sub>2</sub> molecules do not.",
+        "Br<sub>2</sub> molecules form hydrogen bonds with each other, whereas Cl<sub>2</sub> molecules attract only through id-id."],
     e: "Boiling overcomes the forces between molecules, not the covalent bond. In fact Br–Br (193 kJ mol<sup>−1</sup>) is weaker than Cl–Cl (244 kJ mol<sup>−1</sup>). Both molecules are non-polar." },
-  { q: "Propanone, CH<sub>3</sub>COCH<sub>3</sub> (bp 56 °C), and butane, C<sub>4</sub>H<sub>10</sub> (bp −1 °C), have the same <i>M</i><sub>r</sub> of 58. What best explains the difference?",
+  { q: "Propanone, CH<sub>3</sub>COCH<sub>3</sub> (b.p. 56 °C), and butane, C<sub>4</sub>H<sub>10</sub> (b.p. −0.5 °C), have the same <i>M</i><sub>r</sub> of 58. What best explains the difference? (Boiling points are literature values.)",
     o: ["Propanone is polar, so it has pd-pd in addition to id-id; butane has only id-id.",
-        "Propanone forms hydrogen bonds between its molecules.",
-        "Propanone has more electrons, so its id-id is stronger.",
-        "The C=O bond must be broken when propanone boils."],
+        "Propanone forms hydrogen bonds between its molecules, but butane cannot form hydrogen bonds at all.",
+        "Propanone has more electrons than butane, so its larger electron cloud gives it stronger id-id.",
+        "The C=O bond has to be broken when propanone boils, but butane has no such bond to break."],
     e: "The polar C=O group gives propanone a permanent dipole. It has no H bonded to O, N or F, so it cannot hydrogen bond with itself. Butane actually has slightly more electrons (34 against 32)." },
   { q: "Why is ice less dense than liquid water?",
-    o: ["In ice each molecule is hydrogen-bonded to 4 others in an open tetrahedral structure that holds the molecules further apart than in the liquid.",
-        "The covalent O–H bonds lengthen when water freezes.",
-        "Ice contains trapped air.",
-        "The molecules in ice have more kinetic energy."],
-    e: "On melting, some hydrogen bonds break, the open structure partly collapses and the molecules pack more closely, so the liquid is denser." },
+    o: ["In ice each molecule is hydrogen-bonded to 4 others in an open structure that holds the molecules further apart than in the liquid.",
+        "The covalent O–H bonds lengthen when water freezes, so each molecule takes up more space in the solid.",
+        "Ice contains trapped air bubbles, which lower its mass per unit volume compared with the liquid.",
+        "The molecules in ice have more kinetic energy than those in the liquid, so they are further apart."],
+    e: "On melting, some hydrogen bonds break and the open structure partly collapses, so the molecules end up closer together and the liquid is denser." },
   { q: "Iodoalkanes are hydrolysed faster than chloroalkanes. Which statement best explains this?",
     o: ["The C–I bond is longer and weaker than the C–Cl bond, so it is broken more easily.",
-        "The C–I bond is more polar than the C–Cl bond.",
-        "I is more electronegative than Cl.",
-        "The C–I bond is shorter, so the nucleophile reaches C more easily."],
+        "The C–I bond is more polar than the C–Cl bond, so the carbon atom is more strongly attacked.",
+        "I is more electronegative than Cl, so the C–I bond is more strongly polarised towards carbon.",
+        "The C–I bond is shorter than the C–Cl bond, so the nucleophile can reach the carbon atom more easily."],
     e: "Bond energies: C–Cl 340, C–I 240 kJ mol<sup>−1</sup>. C–Cl is actually the more polar bond, so bond strength, not polarity, decides the rate." },
   { q: "Why does graphite conduct electricity while diamond does not?",
     o: ["Each C in graphite is bonded to only 3 others; its fourth valence electron is delocalised over the layer.",
-        "Graphite contains mobile ions between its layers.",
-        "Graphite has a giant metallic structure.",
-        "The weak id-id between the layers lets electrons flow."],
+        "Graphite contains mobile ions held between its layers, and these carry the current.",
+        "Graphite has a giant metallic structure, with positive ions in a sea of delocalised electrons.",
+        "The weak id-id between the layers lets electrons move freely from one layer to the next."],
     e: "In diamond all four valence electrons of each C are in localised σ bonds. In graphite the delocalised electrons move along the layers, but not easily between them." }
 ];
 const Q = { i: 0, score: 0, order: [], answered: false };
@@ -1461,13 +1514,14 @@ function renderQ(){
   box.innerHTML = `<div class="qmeta"><span>Question ${Q.i + 1} of ${QZ.length}</span><span>Score ${Q.score}</span></div>
     <div class="qprog"><i style="width:${Q.i / QZ.length * 100}%"></i></div>
     <p class="qtext">${q.q}</p>
-    <div class="opts">${ord.map((oi, j) => `<button class="opt" data-oi="${oi}"><b>${"ABCD"[j]}</b><span>${q.o[oi]}</span></button>`).join("")}</div>
+    <div class="opts">${ord.map((oi, j) => `<button class="opt"${LAB_TEST ? ` data-oi="${oi}"` : ""}><b>${"ABCD"[j]}</b><span>${q.o[oi]}</span></button>`).join("")}</div>
     <div class="explain" id="q-exp" hidden></div>`;
-  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+  const optEls = [...box.querySelectorAll(".opt")];
+  optEls.forEach((b, j) => b.onclick = () => {
     if (Q.answered) return; Q.answered = true;
-    const oi = +b.dataset.oi, right = oi === 0;
+    const right = ord[j] === 0;            // the answer key stays in this closure, not in the page
     if (right) Q.score++;
-    box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.oi === 0) x.classList.add("right"); });
+    optEls.forEach((x, k) => { x.disabled = true; if (ord[k] === 0) x.classList.add("right"); });
     if (!right) b.classList.add("wrong");
     const ex = $("q-exp");
     ex.innerHTML = `<div class="fb ${right ? "ok" : "no"}">${right ? "Correct." : "Not quite."} ${q.e}</div><div class="btnrow" style="margin-top:10px"><button class="btn primary" id="q-next">${Q.i === QZ.length - 1 ? "See score" : "Next question"}</button></div>`;
