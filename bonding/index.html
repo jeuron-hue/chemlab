@@ -228,6 +228,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .fb.ok, .btn.right, .scard.right .why{color:var(--good-ink)}
 .top p a{display:inline-block; min-height:24px; line-height:24px}
 .ls-all2{min-height:24px}
+.fb .beyond{color:var(--ink)}
 
 /* labshell:start */
 /* ChemLab lab shell (17/10/26): strand ink, topic icon, theme switch, numbered sections shown one at a time.
@@ -1001,7 +1002,8 @@ function drawEN(){
   else { A = "A"; B = "B"; d = EP.d; ea = 2.0; eb = 2.0 + d; }
   d = Math.abs(eb - ea);
   const bothMetal = pair && METAL.has(A) && METAL.has(B);
-  const covOnly = !!pair && !METAL.has(A) && !METAL.has(B);   // two non-metals: always drawn as a polar covalent bond
+  const covOnly = !!pair && !(METAL.has(A) && METAL.has(B));   // any pair of atoms with a bond: one neutral polar picture (δ+, δ−); ΔEN alone does not decide ionic or covalent
+  const mnPair = isMetalNonmetal(pair);
   const ic = covOnly ? Math.min(0.55, 1 - Math.exp(-d * d / 4)) : 1 - Math.exp(-d * d / 4);     // Pauling's ionic-character curve, used only to shape the picture
   const toB = eb >= ea;                     // electrons pulled towards B
   const xa = W * 0.3, xb = W * 0.7, y = 100, sep = xb - xa;
@@ -1032,7 +1034,9 @@ function drawEN(){
   }
   const enl = (x, e) => `<text x="${x}" y="${y + 44}" text-anchor="middle" font-size="12" style="fill:var(--ink-2)">EN ${e.toFixed(2)}</text>`;
   if (EP.mode === "el") s += enl(xa, ea) + enl(xb, eb);
+  if (mnPair) s += `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" font-size="12" style="fill:var(--ink-2)">schematic: ΔEN alone does not give the type of bonding</text>`;
   svg.innerHTML = s;
+  $("e-wrap").querySelectorAll(".meter, .mscale").forEach(e => { e.style.display = mnPair ? "none" : ""; });
   $("e-mark").style.left = Math.min(100, d / 3.3 * 100) + "%";
   const cells = [];
   if (EP.mode === "el") cells.push(["ΔEN", `|${eb.toFixed(2)} − ${ea.toFixed(2)}| = ${d.toFixed(2)}`]);
@@ -1045,7 +1049,7 @@ function drawEN(){
   $("e-read").innerHTML = cells.map((c, i) => `<div class="stat"><div class="l">${c[0]}</div><div class="v">${c[1]}</div></div>`).join("");
 }
 // ionic radii / nm from the 9476 Data Booklet
-const CAT = { "Li+": [1, 0.060, "Li"], "K+": [1, 0.133, "K"], "Mg2+": [2, 0.065, "Mg"], "Al3+": [3, 0.050, "Al"] };
+const CAT = { "Li+": [1, 0.060, "Li"], "Na+": [1, 0.095, "Na"], "K+": [1, 0.133, "K"], "Mg2+": [2, 0.065, "Mg"], "Al3+": [3, 0.050, "Al"] };
 const AN = { "F-": 0.136, "Cl-": 0.181, "Br-": 0.195, "I-": 0.216 };
 const FJ = { c: "Al3+", a: "Cl-" };
 const ionHtml = k => k.replace(/(\d?)([+-])$/, (m, n, s) => `<sup>${n}${s === "-" ? MINUS : "+"}</sup>`);
@@ -1400,7 +1404,7 @@ function checkSort(){
   SO.checked = true; renderSort();
   const right = placed.filter(i => SO.assign[i] === SUB[i].t).length;
   fb.className = "fb " + (right === SORT_IDS.length ? "ok" : "no");
-  fb.innerHTML = `${right} of ${SORT_IDS.length} correct${placed.length < SORT_IDS.length ? ` (${SORT_IDS.length - placed.length} not yet placed)` : ""}. ${right === SORT_IDS.length ? "All correct." : right < placed.length ? "Wrong cards are marked in red with the reason." : ""}${placed.length === SORT_IDS.length ? " Water and glucose are simple molecular, with hydrogen bonding between their molecules." : ""}`;
+  fb.innerHTML = `${right} of ${SORT_IDS.length} correct${placed.length < SORT_IDS.length ? ` (${SORT_IDS.length - placed.length} not yet placed)` : ""}. ${right === SORT_IDS.length ? "All correct." : right < placed.length ? "Wrong cards say Not quite, with the reason." : ""}${placed.length === SORT_IDS.length ? " Water and glucose are simple molecular, with hydrogen bonding between their molecules." : ""}`;
   fb.hidden = false;
 }
 function newMystery(){

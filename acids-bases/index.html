@@ -636,7 +636,6 @@ input[type=range]{height:24px}
         <div class="eqs" style="margin:0">
           <div>NH<sub>2</sub><sup>−</sup> + H<sub>2</sub>O → NH<sub>3</sub> + OH<sup>−</sup></div>
           <div>O<sup>2−</sup> + H<sub>2</sub>O → 2OH<sup>−</sup></div>
-          <div>C<sub>2</sub>H<sub>5</sub>O<sup>−</sup> + H<sub>2</sub>O → C<sub>2</sub>H<sub>5</sub>OH + OH<sup>−</sup></div>
         </div>
       </div>
       <div class="callout"><b>In industry:</b> weak bases, for example amine drug substances, are assayed in glacial ethanoic acid, with perchloric acid as the titrant. There HClO<sub>4</sub> forms CH<sub>3</sub>COOH<sub>2</sub><sup>+</sup>, a stronger acid than H<sub>3</sub>O<sup>+</sup>, which gives a sharper end-point than a titration in water.</div>
@@ -1239,7 +1238,7 @@ const SORT = shuffle([
   S_("BaO(s) + H₂O(l) → Ba²⁺(aq) + 2OH⁻(aq)", "arr", "Arrhenius: a base giving OH⁻(aq) in water. It is also Brønsted-Lowry (O²⁻ accepts a proton from H₂O) and Lewis (O²⁻ donates a lone pair to H⁺)."),
   S_("NH₃(g) + HCl(g) → NH₄Cl(s)", "bl", "Brønsted-Lowry: HCl donates a proton to NH₃. There is no water, so Arrhenius cannot describe it. It is also Lewis: NH₃ donates its lone pair to H⁺."),
   S_("HNO₃ + H₂SO₄ ⇌ H₂NO₃⁺ + HSO₄⁻ (concentrated acids)", "bl", "Brønsted-Lowry: H₂SO₄ donates a proton to HNO₃, which acts as the base. There is no water, so it is not Arrhenius. It is also Lewis."),
-  S_("HClO₄ + CH₃COOH ⇌ CH₃COOH₂⁺ + ClO₄⁻ (in glacial ethanoic acid)", "bl", "Brønsted-Lowry: HClO₄ donates a proton to CH₃COOH, which acts as the base (only partly, hence ⇌). The solvent is ethanoic acid, not water, so it is not Arrhenius. It is also Lewis.", "enr"),
+  S_("HBr + CH₃COOH ⇌ CH₃COOH₂⁺ + Br⁻ (in glacial ethanoic acid)", "bl", "Brønsted-Lowry: HBr donates a proton to CH₃COOH, which acts as the base (only partly, hence ⇌). The solvent is ethanoic acid, not water, so it is not Arrhenius. It is also Lewis.", "enr"),
   S_("BF₃ + NH₃ → H₃N→BF₃", "lewis", "Lewis: NH₃ donates its lone pair to B, which has an empty orbital, forming the dative covalent bond N→B. No proton is transferred and there is no water, so it is neither Brønsted-Lowry nor Arrhenius."),
   S_("AlCl₃ + Cl⁻ → AlCl₄⁻", "lewis", "Lewis: Cl⁻ donates a lone pair to Al, which has only 6 outer electrons in AlCl₃. No proton is transferred, so it is not Brønsted-Lowry."),
   S_("Fe³⁺ + 6H₂O → [Fe(H₂O)₆]³⁺", "lewis", "Lewis: each H₂O donates a lone pair from O to Fe³⁺, forming six dative covalent bonds; Fe³⁺ is the Lewis acid. Written like this, a bare Fe³⁺ ion accepts six lone pairs; no proton is transferred, so it is not Brønsted-Lowry. (In water [Fe(H₂O)₆]³⁺ is itself a weak acid: Topic 13.)"),
@@ -1279,7 +1278,7 @@ function bindCard(el){
     if (suppressClick){ suppressClick = false; return; }
     SO.sel = SO.sel === i ? null : i; renderSort();
   });
-  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); SO.sel = SO.sel === i ? null : i; renderSort(); } });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); SO.sel = SO.sel === i ? null : i; renderSort(); const again = document.querySelector(`.tcard[data-i="${i}"]`); if (again) again.focus(); } });
   el.addEventListener("pointerdown", e => {
     const grip = e.target.closest(".grip");
     if (e.pointerType !== "mouse" && !grip) return;     // on touch, drag only from the grip so the page still scrolls
@@ -1389,10 +1388,10 @@ function drawLV(){
 function renderLV(){
   const water = LVS.solv === "w";
   $("lv-hint").innerHTML = H(water ? "All five are “strong” acids in water." : "Ethanoic acid is a far weaker base than water: these acids react with it only partly, and their strengths can be told apart.");
-  $("lv-tab").innerHTML = `<tr><th>Acid</th><th>Reaction with the solvent</th></tr>` + LV.map(a => `<tr><td>${H(a.f)}</td><td>${H(water ? `${a.f} + H₂O → H₃O⁺ + ${a.x}` : `${a.f} + CH₃COOH ⇌ CH₃COOH₂⁺ + ${a.x}`)}</td></tr>`).join("");
+  $("lv-tab").innerHTML = `<tr><th>Acid</th><th>Reaction with the solvent</th></tr>` + LV.map(a => `<tr><td>${H(a.f)}</td><td>${H(water ? `${a.f} + H₂O → H₃O⁺ + ${a.x}` : "protonates CH₃COOH, but only partly")}</td></tr>`).join("");
   $("lv-note").innerHTML = H(water
     ? "In water, each of these acids gives up its first proton completely to give H₃O⁺, so at equal concentration they look equally strong (H₂SO₄’s second proton is only partly given up). They are <b>levelled</b> to H₃O⁺, the strongest acid that can exist in water: any stronger acid simply protonates water."
-    : "In glacial ethanoic acid the reactions are partial and the acids differ. Order of strength from measurements in ethanoic acid (literature values, not in the Data Booklet): HClO₄ > HBr > H₂SO₄ > HCl > HNO₃. Here the strongest acid that can exist is CH₃COOH₂⁺.");
+    : "In glacial ethanoic acid the reactions are partial and the acids differ. Order of strength from measurements in ethanoic acid (literature values, not in the Data Booklet): HClO₄ > HBr > H₂SO₄ > HCl > HNO₃. In general, HX + CH₃COOH ⇌ CH₃COOH₂⁺ + X⁻. Here the strongest acid that can exist is CH₃COOH₂⁺.");
   drawLV();
 }
 function bindLV(){
@@ -1423,7 +1422,7 @@ const QZ = [
         ["SO₄²⁻", "Two H⁺ have been removed, not one. A conjugate pair differs by exactly one H⁺."],
         ["SO₃", "SO₃ is H₂SO₄ minus H₂O, not minus H⁺. A conjugate pair differs by exactly one H⁺."]] },
   { q: "BaO(s) + H₂O(l) → Ba²⁺(aq) + 2OH⁻(aq). Which statement is correct?",
-    o: [["O²⁻ is the base, and Ba²⁺ is a spectator ion that is not part of any conjugate pair.", "O²⁻ accepts a proton from H₂O. Ba²⁺ neither gains nor loses H⁺, so it cannot be in a conjugate pair."],
+    o: [["O²⁻ is the base because it gains H⁺ from water, and Ba²⁺ is a spectator ion.", "O²⁻ accepts a proton from H₂O. Ba²⁺ neither gains nor loses H⁺, so it cannot be in a conjugate pair."],
         ["Ba²⁺ is the conjugate acid of BaO, because BaO is the base and Ba²⁺ is what it becomes.", "Ba²⁺ and BaO do not differ by one H⁺. Ba²⁺ is a spectator ion."],
         ["H₂O is the base, because it is converted into OH⁻ when the oxide dissolves in it.", "Turning H₂O into OH⁻ means losing H⁺, so H₂O is the acid here."],
         ["Both OH⁻ ions are the conjugate base of H₂O, because both come from water molecules.", "Only one OH⁻ comes from H₂O. The other is O²⁻ that has gained a proton: the conjugate acid of O²⁻."]] },
@@ -1433,7 +1432,7 @@ const QZ = [
         ["H₂O + NH₃ ⇌ NH₄⁺ + OH⁻ and H₂O + CH₃COO⁻ ⇌ CH₃COOH + OH⁻", "Water is the acid in both, so this shows only one role."],
         ["2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)", "This is a redox reaction: K is oxidised and H in water is reduced. It is not acid-base."]] },
   { q: "Why is BF₃ a Lewis acid?",
-    o: [["B has only 6 outer electrons and an empty orbital that can accept a pair of electrons.", "An electron-pair acceptor needs room for a pair: B is electron-deficient."],
+    o: [["B has only 6 electrons in its outer shell, so it has an empty orbital that can accept a pair of electrons.", "An electron-pair acceptor needs room for a pair: B is electron-deficient."],
         ["BF₃ contains H⁺ ions, so it releases H⁺ when it dissolves in water.", "BF₃ contains no hydrogen at all, so it has no H⁺ to release."],
         ["F is very electronegative, so BF₃ can donate a lone pair from one of its F atoms.", "Donating a lone pair would make it a Lewis base. In the adduct, B accepts the lone pair from N."],
         ["BF₃ is a proton donor, because its B–F bonds are strongly polar.", "BF₃ has no proton to donate. This is why Brønsted-Lowry theory cannot describe BF₃ + NH₃."]] },
@@ -1443,17 +1442,17 @@ const QZ = [
         ["Trigonal pyramidal, bond angles below 109.5°", "That shape needs a lone pair on the central atom. B has none."],
         ["Square planar, 90°", "Four bond pairs and no lone pairs repel to the tetrahedral arrangement, not square planar."]] },
   { q: "“Every Brønsted-Lowry base is also a Lewis base.” Is this true?",
-    o: [["True: to accept a proton, the base donates an electron pair to H⁺.", "H⁺ has no electrons, so the new bond is made entirely from the base’s electron pair, forming a dative covalent bond."],
+    o: [["True, because to accept a proton the base must donate an electron pair to H⁺.", "H⁺ has no electrons, so the new bond is made entirely from the base’s electron pair, forming a dative covalent bond."],
         ["False: a Brønsted-Lowry base only accepts a proton, and no electron pair is involved in doing so.", "Accepting the proton is done by donating an electron pair to it, so an electron pair is involved."],
         ["False: Lewis theory only applies to reactions that involve no hydrogen.", "Lewis theory includes proton transfers: H⁺ is an electron-pair acceptor."],
         ["True, but only in aqueous solution, because Lewis theory needs water.", "Neither Brønsted-Lowry nor Lewis theory needs water."]] },
   { q: "How should Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g) be classified?",
-    o: [["Redox, not acid-base: Mg is oxidised and H⁺ is reduced.", "Mg → Mg²⁺ + 2e⁻ and 2H⁺ + 2e⁻ → H₂. Electrons move from Mg to H⁺, so there is no proton transfer to a base and no dative bond."],
+    o: [["Redox, not acid-base, because Mg is oxidised and H⁺ is reduced.", "Mg → Mg²⁺ + 2e⁻ and 2H⁺ + 2e⁻ → H₂. Electrons move from Mg to H⁺, so there is no proton transfer to a base and no dative bond."],
         ["An Arrhenius acid-base reaction, because HCl gives H⁺(aq) when it dissolves in water.", "HCl is an acid, but here H⁺ is reduced to H₂, not neutralised by OH⁻(aq)."],
         ["A Brønsted-Lowry reaction, because HCl donates a proton to the Mg atoms.", "Mg does not accept a proton; it loses electrons."],
         ["A Lewis reaction, because Mg donates an electron pair to H⁺ and forms a dative bond.", "Mg transfers electrons outright. No electron pair is shared in a dative bond."]] },
   { q: "In Fe³⁺ + 6H₂O → [Fe(H₂O)₆]³⁺, which statement is correct?",
-    o: [["Fe³⁺ is a Lewis acid: it accepts a lone pair from each H₂O.", "Each H₂O is a Lewis base, donating a lone pair from O, so six dative covalent bonds form."],
+    o: [["Fe³⁺ is a Lewis acid, because it receives a lone pair from each H₂O.", "Each H₂O is a Lewis base, donating a lone pair from O, so six dative covalent bonds form."],
         ["H₂O is the Lewis acid, because it accepts a pair of electrons from Fe³⁺.", "The roles are reversed: H₂O donates the lone pairs and Fe³⁺ accepts them."],
         ["Fe³⁺ is a Brønsted-Lowry acid in this step, because it donates a proton to water.", "Fe³⁺ has no proton to donate. No proton is transferred in this step."],
         ["Each H₂O donates a lone pair from one of its H atoms to the Fe³⁺ ion.", "H atoms in H₂O have no lone pairs. The lone pairs are on O."]] }
