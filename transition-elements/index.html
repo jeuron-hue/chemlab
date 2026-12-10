@@ -762,7 +762,7 @@ svg .egh{fill:var(--ink-2); opacity:.55}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 13 Transition Elements</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · radii, ionisation energies, <i>E</i><sup>⦵</sup>, h, c and L from the Data Booklet · melting points, densities, absorption wavelengths and the CO binding ratio are literature values · generator wavelengths and energies are illustrative</span>
-  <span class="ls-updated">Last updated 30/10/26</span></div>
+  <span class="ls-updated">Last updated 10/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -2261,7 +2261,7 @@ const EP_CAT = [[0, 0.9], [0.22, 0.9], [0.36, 1.6], [0.5, 0.2], [0.64, 1.15], [0
 LAB.EP = { un: profPts(EP_UN), cat: profPts(EP_CAT) };
 function epDraw(){
   const svg = $("ep-svg"), un = LAB.EP.un, cat = LAB.EP.cat;
-  lineChart(svg, { x: [0, 1], y: [-0.35, 2.7], h: widthOf(svg.parentElement) < 520 ? 250 : 270, xticks: [], yticks: [], ml: 26, mb: 26, xlab: "Reaction pathway", ylab: "Energy",
+  lineChart(svg, { x: [0, 1], y: [-0.35, 2.7], h: widthOf(svg.parentElement) < 520 ? 250 : 270, xticks: [], yticks: [], ml: 26, mb: 26, xlab: "Progress of reaction", ylab: "Energy",
     series: [{ pts: un, col: "var(--s2)", dash: "6 4", cls: "un" }, { pts: cat, col: "var(--s1)", cls: "cat" }],
     over: (X, Y) => {
       let s = T(X(0.01), Y(0.9) - 8, "S₂O₈²⁻ + 2I⁻", "cap halo", "") + T(X(0.995), Y(0.0) + 16, "2SO₄²⁻ + I₂", "cap halo", 'text-anchor="end"');
@@ -2416,7 +2416,7 @@ function hcDraw(){
   if (HC.str === "weak") cap = "Adsorption too weak: the molecules hit the surface and bounce off. Few stay long enough for their bonds to weaken, so there is little reaction.";
   else if (bounce) cap = HC.rx === "haber" ? "Poisoned: sulfur atoms (from sulfur compounds in the feed) are adsorbed so strongly that they block sites. Molecules arriving over them cannot be adsorbed and bounce off." : "Poisoned: lead (from leaded petrol) is adsorbed so strongly that it blocks sites. Molecules arriving over them bounce off.";
   else if (blocked) cap = "Adsorption too strong: the products are held so strongly that they do not desorb. The sites stay covered, new molecules cannot be adsorbed, and the reaction stops.";
-  else cap = ph >= 0 ? ["Reactant molecules diffuse to the catalyst surface.", "Adsorption: the molecules form weak bonds to the metal atoms (using partly filled d (and s) orbitals). They are held close together in a suitable orientation.", "Bonds in the reactants weaken and break.", "The atoms react on the surface to form the product.", "Desorption: the product leaves the surface, freeing the sites for more reactant molecules."][ph] : "The sites are free again: the cycle repeats.";
+  else cap = ph >= 0 ? ["Reactant molecules diffuse to the catalyst surface.", "Adsorption: the molecules form bonds to the metal atoms (using partly filled d (and s) orbitals). They are held close together in a suitable orientation.", "Bonds in the reactants weaken and break.", "The atoms react on the surface to form the product.", "Desorption: the product leaves the surface, freeing the sites for more reactant molecules."][ph] : "The sites are free again: the cycle repeats.";
   $("hc-cap").innerHTML = H(cap);
   document.querySelectorAll("#hc-steps button").forEach((b, i) => b.setAttribute("aria-pressed", String(HC.str !== "weak" && !bounce && !blocked && i === ph)));
   const nprod = hcProducts(HC.rx, HC.str, HC.poison, HC.t);
@@ -2452,7 +2452,7 @@ function hcRender(){
   $("hc-eqs").innerHTML = `<div>${EQ(haber ? "N₂(g) + 3H₂(g) ⇌ 2NH₃(g)" : "2CO(g) + 2NO(g) → 2CO₂(g) + N₂(g)")}<span class="lab">${H(haber ? "Haber process, iron catalyst (Topic 9)" : "catalytic converter, Pt/Pd/Rh catalyst (Topic 8)")}</span></div>`;
   $("hc-notes").innerHTML = [
     "Heterogeneous: the catalyst is in a different phase from the reactants (a solid with gases).",
-    "Partly filled d (and s) orbitals let the metal form weak bonds to the reactant molecules: adsorption. This weakens bonds in the reactants and holds them close together in a suitable orientation.",
+    "Partly filled d (and s) orbitals let the metal form bonds to the reactant molecules: adsorption. This weakens bonds in the reactants and holds them close together in a suitable orientation.",
     "The strength of adsorption must be suitable: strong enough to weaken the bonds, weak enough for the products to desorb.",
     haber ? "Sulfur compounds are removed from the feed gases, because they poison the iron catalyst (Topic 8). CO also poisons the Haber iron (Topic 9)." : "Leaded petrol poisons a catalytic converter: lead blocks the active sites (Topic 8).",
     "<span class=\"fex\">Further example</span>Nickel catalyses the hydrogenation of alkenes (Topic 11.4) in the same way."
@@ -2793,7 +2793,7 @@ const FC = [
   { cat: "rc", h: "Predicting with E⦵", k: "13(h)", d: "E⦵{cell} = E⦵(reduction) − E⦵(oxidation). If E⦵{cell} is positive, the reaction is energetically feasible (spontaneous) under standard conditions. Never multiply E⦵ by coefficients.",
     list: ["MnO₄⁻ + Cl⁻: 1.52 − 1.36 = +0.16 V, feasible. Cr₂O₇²⁻ + Cl⁻: 1.33 − 1.36 = −0.03 V, marginal, so dichromate does not oxidise chloride appreciably.", "Zinc reduces Cr₂O₇²⁻ to Cr³⁺ (+2.09 V) and Cr³⁺ to Cr²⁺ (+0.35 V), but not Cr²⁺ to Cr (−0.15 V).", "Limitations: E⦵ says nothing about rate, and different concentrations change E (Topic 12)."] },
   { cat: "rc", h: "Why transition elements are good catalysts", k: "13(m)", d: "A catalyst provides an alternative reaction pathway with lower activation energy.",
-    list: ["Variable oxidation states: the metal ion can accept and give back electrons, forming an intermediate and being regenerated (homogeneous catalysis, same phase).", "Partly filled d (and s) orbitals let reactant molecules be adsorbed on the metal surface by forming weak bonds. This weakens bonds in the reactants and holds them close together in a suitable orientation. The adsorption must be neither too weak nor too strong (heterogeneous catalysis, different phase)."] },
+    list: ["Variable oxidation states: the metal ion can accept and give back electrons, forming an intermediate and being regenerated (homogeneous catalysis, same phase).", "Partly filled d (and s) orbitals let reactant molecules be adsorbed on the metal surface by forming bonds to it. This weakens bonds in the reactants and holds them close together in a suitable orientation. The adsorption must be neither too weak nor too strong (heterogeneous catalysis, different phase)."] },
   { cat: "rc", h: "Fe²⁺ in the S₂O₈²⁻/I⁻ reaction", k: "13(m), 8(j)", e: [["S₂O₈²⁻(aq) + 2Fe²⁺(aq) → 2SO₄²⁻(aq) + 2Fe³⁺(aq)", "step 1: 2.01 − 0.77 = +1.24 V"], ["2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(aq)", "step 2: 0.77 − 0.54 = +0.23 V"]],
     d: "Both steps are feasible because E⦵(Fe³⁺/Fe²⁺) lies between the two couples: +0.54 < +0.77 < +2.01 V. Either Fe²⁺ or Fe³⁺ starts the cycle. Uncatalysed, the reaction is feasible (+1.47 V) but slow: two negative ions must collide (Topic 8)." },
   { cat: "rc", h: "Heterogeneous catalysts", k: "13(m), 8(j)", list: ["Haber process: iron, N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (Topic 9).", "Catalytic converter: Pt/Pd/Rh, 2CO(g) + 2NO(g) → 2CO₂(g) + N₂(g) (Topic 8).", "<span class=\"fex\">Further example</span>Nickel catalyses the hydrogenation of alkenes (Topic 11.4).", "Poisoning: substances such as sulfur compounds or lead are adsorbed so strongly that they block the active sites (Topic 8). CO also poisons the Haber iron (Topic 9)."] },
