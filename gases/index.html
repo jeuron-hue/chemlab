@@ -558,7 +558,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 3 The Gaseous State</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 30/11/26</span></div>
+  <span class="ls-updated">Last updated 11/12/26</span></div>
 </footer>
 
 <script>
@@ -741,9 +741,9 @@ function pbOutputs(){
   $("pb-p-o").innerHTML = `${num(PB.p, 4)} kPa`;
 }
 const MODE_HINT = {
-  boyle: "Boyle's law: <i>T</i> and <i>n</i> held constant. Vary <i>V</i> with the slider or drag the piston; <i>p</i> is calculated.",
-  charles: "Charles's law: <i>p</i> and <i>n</i> held constant. Vary <i>T</i>; <i>V</i> is calculated and the piston moves.",
-  avogadro: "Avogadro's law: <i>p</i> and <i>T</i> held constant. Vary <i>n</i>; <i>V</i> is calculated and the piston moves."
+  boyle: "Boyle's Law: <i>T</i> and <i>n</i> held constant. Vary <i>V</i> with the slider or drag the piston; <i>p</i> is calculated.",
+  charles: "Charles's Law: <i>p</i> and <i>n</i> held constant. Vary <i>T</i>; <i>V</i> is calculated and the piston moves.",
+  avogadro: "Avogadro's Law: <i>p</i> and <i>T</i> held constant. Vary <i>n</i>; <i>V</i> is calculated and the piston moves."
 };
 function pbSync(){
   const m = PB.mode;
@@ -784,15 +784,15 @@ function pbRead(){
   $("pb-read").innerHTML = cells.map(statHTML).join("");
   let law, notes;
   if (m === "boyle"){
-    law = `<b>Boyle's law.</b> At constant <i>T</i> and <i>n</i>, <i>p</i> ∝ 1/<i>V</i>, so <i>pV</i> = constant. Here <i>pV</i> = <i>nRT</i> = ${Math.round(PB.n * R * PB.T)} J (kPa × dm<sup>3</sup> = J).`;
+    law = `<b>Boyle's Law.</b> At constant <i>T</i> and <i>n</i>, <i>p</i> ∝ 1/<i>V</i>, so <i>pV</i> = constant. Here <i>pV</i> = <i>nRT</i> = ${Math.round(PB.n * R * PB.T)} J (kPa × dm<sup>3</sup> = J).`;
     notes = ["Halve <i>V</i> and there are twice as many particles in each unit of volume. They hit the walls twice as often, so <i>p</i> doubles.",
       "<i>p</i> against <i>V</i> is a curve (a hyperbola); <i>p</i> against 1/<i>V</i> is a straight line through the origin."];
   } else if (m === "charles"){
-    law = `<b>Charles's law.</b> At constant <i>p</i> and <i>n</i>, <i>V</i> ∝ <i>T</i> (with <i>T</i> in kelvin). Here <i>V</i>/<i>T</i> = <i>nR</i>/<i>p</i> = ${sci(PB.n * R / PB.p, 3)} dm<sup>3</sup> K<sup>−1</sup>.`;
+    law = `<b>Charles's Law.</b> At constant <i>p</i> and <i>n</i>, <i>V</i> ∝ <i>T</i> (with <i>T</i> in kelvin). Here <i>V</i>/<i>T</i> = <i>nR</i>/<i>p</i> = ${sci(PB.n * R / PB.p, 3)} dm<sup>3</sup> K<sup>−1</sup>.`;
     notes = ["Raise <i>T</i> and the particles move faster, so they hit the walls harder and more often. For <i>p</i> to stay the same, the gas must expand.",
       "<i>V</i> is proportional to <i>T</i> in kelvin, not to <i>θ</i> in °C. Plotted against °C, the line extrapolates to <i>V</i> = 0 at −273&nbsp;°C, which is 0&nbsp;K (absolute zero). A real gas liquefies long before that."];
   } else {
-    law = `<b>Avogadro's law.</b> At constant <i>p</i> and <i>T</i>, <i>V</i> ∝ <i>n</i>. Equal volumes of any ideal gas at the same <i>T</i> and <i>p</i> contain equal numbers of particles. Here <i>V</i>/<i>n</i> = <i>RT</i>/<i>p</i> = ${num(R * PB.T / PB.p, 3)} dm<sup>3</sup> mol<sup>−1</sup>, the molar volume.`;
+    law = `<b>Avogadro's Law.</b> At constant <i>p</i> and <i>T</i>, <i>V</i> ∝ <i>n</i>. Equal volumes of any ideal gas at the same <i>T</i> and <i>p</i> contain equal numbers of particles. Here <i>V</i>/<i>n</i> = <i>RT</i>/<i>p</i> = ${num(R * PB.T / PB.p, 3)} dm<sup>3</sup> mol<sup>−1</sup>, the molar volume.`;
     notes = ["More particles means more wall collisions each second. For <i>p</i> to stay the same, the volume must grow in proportion.",
       "Under the same conditions the molar volume is the same for any ideal gas: 22.7 dm<sup>3</sup> mol<sup>−1</sup> at s.t.p., 24 dm<sup>3</sup> mol<sup>−1</sup> at r.t.p."];
   }
@@ -1651,7 +1651,7 @@ function genPV(sub){
     return { type: "pv", sub: "boyle", text: `A gas occupies ${gv(V1)} cm<sup>3</sup> at ${gv(p1)} kPa. At constant temperature its volume is changed to ${gv(V2)} cm<sup>3</sup>. Calculate the new pressure, in kPa.`,
       label: "<i>p</i><sub>2</sub>", unit: "kPa", answer: ans, tol: { rel: 0.01 }, given: { p1, V1, V2 }, shown: [gv(p1), gv(V1), gv(V2)],
       slips: [["invB", p1 * V2 / V1]],
-      work: [`At constant <i>T</i> and <i>n</i>, Boyle's law: <i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>. ${aside}`,
+      work: [`At constant <i>T</i> and <i>n</i>, Boyle's Law: <i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>. ${aside}`,
         `<i>p</i><sub>2</sub> = <i>p</i><sub>1</sub><i>V</i><sub>1</sub>/<i>V</i><sub>2</sub> = (${gv(p1)} × ${gv(V1)}) / ${gv(V2)} = <b>${gv(ans)} kPa</b>`] };
   }
   if (kind === "charles"){
@@ -1661,7 +1661,7 @@ function genPV(sub){
     return { type: "pv", sub: "charles", text: `A gas occupies ${gv(V1)} dm<sup>3</sup> at ${fmtInt(t1)} °C. It is ${t2 > t1 ? "heated" : "cooled"} to ${fmtInt(t2)} °C at constant pressure. Calculate its new volume, in dm<sup>3</sup>.`,
       label: "<i>V</i><sub>2</sub>", unit: "dm<sup>3</sup>", answer: ans, tol: { rel: 0.01 }, given: { V1, t1C: t1, t2C: t2 }, shown: [gv(V1), fmtInt(t1), fmtInt(t2)],
       slips: [["k", V1 * t2 / t1], ["invC", V1 * (t1 + 273) / (t2 + 273)]],
-      work: [`At constant <i>p</i> and <i>n</i>, Charles's law: <i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>V</i><sub>2</sub>/<i>T</i><sub>2</sub>. ${aside}`,
+      work: [`At constant <i>p</i> and <i>n</i>, Charles's Law: <i>V</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>V</i><sub>2</sub>/<i>T</i><sub>2</sub>. ${aside}`,
         `<i>T</i><sub>1</sub> = ${fmtInt(t1)} + 273 = ${t1 + 273} K; <i>T</i><sub>2</sub> = ${fmtInt(t2)} + 273 = ${t2 + 273} K`,
         `<i>V</i><sub>2</sub> = <i>V</i><sub>1</sub> × <i>T</i><sub>2</sub>/<i>T</i><sub>1</sub> = ${gv(V1)} × ${t2 + 273} / ${t1 + 273} = <b>${gv(ans)} dm<sup>3</sup></b>`] };
   }
