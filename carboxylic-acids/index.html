@@ -749,7 +749,7 @@ svg .crv2{fill:none; stroke:var(--s1); stroke-width:2.2; stroke-dasharray:6 4}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.8 Carboxylic Acids and Derivatives</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub> and bond energies from the Data Booklet · <i>K</i><sub>a</sub>, p<i>K</i><sub>a</sub>, boiling and melting points and bond lengths are literature values · generator data and bench times are illustrative</span>
-  <span class="ls-updated">Last updated 16/11/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -2012,7 +2012,7 @@ function hyText(){
   $("hy-why").innerHTML = show ? [
     card(HYT[0], "acyl", "The carbonyl carbon is bonded to two electronegative atoms, O and Cl, so it is strongly δ+. It is sp² and planar, so water can approach freely from above or below the plane.", "(The π electrons of C=O can move onto the oxygen to make room for the new bond; addition comes first, and the Cl leaves afterwards.)", "Low activation energy: fast even with cold water."),
     card(HYT[1], "alkyl", "The carbon is sp³ and bonded to only one electronegative atom, so it is less δ+. The C–Cl bond (340 kJ mol⁻¹, Data Booklet) has to break as the new bond forms", "(there is no π bond to accept the incoming electrons)", ", with attack from the side opposite the Cl (S_{N}2; Topic 11.3, 11.5). Slow with water; needs heat or OH⁻."),
-    card(HYT[2], "aryl", "A lone pair on Cl overlaps with the delocalised π system of the ring, so the C–Cl bond has partial double-bond character: stronger and shorter (about 0.174 nm, against about 0.178 nm in chloroethane; literature values) and less polar. Not hydrolysed.")
+    card(HYT[2], "aryl", "A lone pair on Cl overlaps with the delocalised π system of the ring, so the C–Cl bond has partial double-bond character: stronger and shorter (about 0.174 nm, against about 0.179 nm in chloroethane; literature values) and less polar. Not hydrolysed.")
   ].join("") + `<div class="callout" style="grid-column:1/-1"><p><b>${H("Ease of hydrolysis: acyl chloride > alkyl chloride > aryl chloride.")}</b> ${H("Two electronegative atoms on an sp² carbon: hydrolysed at once by cold water. One on an sp³ carbon: slow, needs heat. A C–Cl bond with partial double-bond character on a benzene ring: not hydrolysed.")}</p></div>` : `<div class="callout" style="grid-column:1/-1">${H(HY.step === 0 ? "Add the chlorides to see which give Cl⁻ at once. The explanations appear after the warming step." : "Now warm the tubes in a water bath.")}</div>`;
   if (show){
     const S = { acyl: acylSpec("me", "cl"), alkyl: chlorobutaneSpec(), aryl: chlorobenzeneSpec() };

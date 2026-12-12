@@ -517,7 +517,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 2 Chemical Bonding</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models drawn live in the page</span>
-  <span class="ls-updated">Last updated 09/12/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 
 <script>
@@ -1112,7 +1112,7 @@ function bindPolarity(){
   $("f-quick").querySelectorAll("button").forEach(b => b.onclick = () => { FJ.c = "Al3+"; FJ.a = b.dataset.a; sync(); });
   $("f-table").innerHTML = `<thead><tr><th>Compound</th><th>Behaviour on heating</th><th>Structure</th></tr></thead><tbody>
 <tr><td>AlF<sub>3</sub></td><td>sublimes at about 1290 °C</td><td>giant ionic: F<sup>${MINUS}</sup> is small and hard to polarise</td></tr>
-<tr><td>AlCl<sub>3</sub></td><td>sublimes at about 180 °C</td><td>considerable covalent character; Al<sub>2</sub>Cl<sub>6</sub> dimers (two dative bonds) in the vapour</td></tr>
+<tr><td>AlCl<sub>3</sub></td><td>sublimes at 178 °C</td><td>considerable covalent character; Al<sub>2</sub>Cl<sub>6</sub> dimers (two dative bonds) in the vapour</td></tr>
 <tr><td>AlBr<sub>3</sub></td><td>melts at about 98 °C</td><td>covalent: Al<sub>2</sub>Br<sub>6</sub> molecules</td></tr></tbody>`;
   const ro = (el, fn) => { let w = 0; new ResizeObserver(() => { const nw = el.clientWidth; if (Math.abs(nw - w) > 1){ w = nw; fn(); } }).observe(el); };
   ro($("e-wrap"), drawEN); ro($("f-wrap"), drawFajans);
@@ -1372,7 +1372,7 @@ const SUB = [
   X_("Water", "H₂O", 3, "0 °C", "100 °C", ["no", "very poor", "n/a"], "n/a", "immiscible", "ice is less dense than water", "Low mp and bp, though high for its size: simple molecular with hydrogen bonding between the molecules."),
   X_("Glucose", "C₆H₁₂O₆", 3, "decomposes at about 146 °C", "n/a", ["no", "n/a", "no"], "very soluble", "insoluble", "white crystals", "Decomposes at a low temperature; dissolves in water without conducting (neutral molecules that hydrogen bond with water): simple molecular."),
   X_("Naphthalene", "C₁₀H₈", 3, "80 °C", "218 °C", ["no", "no", "no (insoluble)"], "insoluble", "soluble", "soft, volatile", "Low mp, non-conductor, soluble in a non-polar solvent: simple molecular (id-id)."),
-  X_("Aluminium chloride", "AlCl₃", 3, "sublimes at about 180 °C", "n/a", ["no", "n/a", "yes (reacts with water)"], "reacts, giving an acidic solution", "n/a", "fumes in moist air", "Low sublimation point and no conduction: covalent, small Al₂Cl₆ molecules held by weak forces. The solution conducts only because AlCl₃ reacts with water to form ions."),
+  X_("Aluminium chloride", "AlCl₃", 3, "sublimes at 178 °C", "n/a", ["no", "n/a", "yes (reacts with water)"], "reacts, giving an acidic solution", "n/a", "fumes in moist air", "Low sublimation point and no conduction: covalent, small Al₂Cl₆ molecules held by weak forces. The solution conducts only because AlCl₃ reacts with water to form ions."),
   X_("White phosphorus", "P₄", 3, "44 °C", "280 °C", ["no", "no", "no (insoluble)"], "insoluble", "slightly soluble", "soft, waxy", "Low mp and non-conductor: simple molecular, id-id between P₄ molecules."),
   X_("Tetrachloromethane", "CCl₄", 3, "−23 °C", "77 °C", ["no", "no", "no (immiscible)"], "immiscible", "miscible", "colourless liquid", "Low mp and bp, non-conductor, mixes with non-polar solvents: simple molecular (id-id).")
 ];
