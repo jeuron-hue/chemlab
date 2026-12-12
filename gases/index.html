@@ -1470,27 +1470,18 @@ const HINT = {
   none: "Check your working step by step: the units (SI), the temperature in kelvin and how you rearranged the equation. Show working gives every step."
 };
 const PINNED = new Set(["d224", "d224rtp"]);   // a named data slip (S20) is shown although it is under 3 % from the answer, because the window rejects it
-/* ----- exclusion by construction (S10): hashes only ----- */
-/*RH*/const RH = {"items":[["14r25e0n","btebbp1q","q4houce4","1yo4ex9f","610c8ly2","17gdsaxv","1v207uy1","3dx3f36f","1rkl43l1","hlt54m15","62gwsj19","1k6axrym","amc4oi12","1oj4x2o1","1oqzru7j","1q0oqwmp"],["1qxj4h61","c12ekmh6","szzcs012","1v207uy1","4mmhtx1l","pl6lmtk3","1uk83cfr","uz78vgxn","de3nej7a","v4p0ro11","nbyzxcz0","1kup4zlj","vbfv9v1o","e5skh7bs","1bplcxma","1q0oqwmp","8pnh3a1x","n1vnuc12","1j4ltyb1","rt4faw5f","1dvrw431","q57u091c","xeg29gbu","h05a7311","qeq6xmak","1gprekk1","j3p9tmgx","8ojrqxpn"],["4mmhtx1l","610c8ly2"],["1o6ayjfz","l4jcq01w","ga3ofgsb"],["62gwsj19","dnwftg18","ih4v6zq4","66c4ivrl"],["wuycaw1j","yqkwiq5d","hv6yqv1c","1egtpwa1","beffve15","u010l6hi","1qf2pxt5","y21whp1o","1c4gvm1n"],["1v207uy1","qv9rjb5b","16pywoku","17u00chb","1rtbqezz","yqkwiq5d","hv6yqv1c","u010l6hi","1egtpwa1","beffve15","1qf2pxt5","n1vnuc12","169l8ba1","2r3w3j1w","1f9y6ce8","17rxny21","1o6ayjfz","l4jcq01w","ga3ofgsb","4mmhtx1l","610c8ly2","m016v718","1wlhnozt","rt4faw5f","if3i0y4o","eaefyc17","zha2g31n","l24nhc1o"],["1ros4t4k","zam1kz1e"],["1ltp2baz","1bplcxma","1uau5vw1"],["dp8qos1b","7bss8tqf"],["txj5qq1x","169gi1r1"],["qv0ux1ed","1hfpweh1"],["1e4tejqx","1i7thz5q"],["gy09t114","5ti2cvp9"],["1rg2h411","1cwsy69c","lsiqhupr","1xdphsqw","1aiztug1","1xbk75n4"],["1ros4t4k","1bplcxma","zam1kz1e","1d6ukwjd"],["1w8p3m0f","1vv7hz69","16d5lyu8","847riwvw","1oylkzu1","1xdphsqw","11k4df1f"],["1uau5vw1","1bplcxma","1ltp2baz","1oiqqgu1"],["dp8qos1b","svwj11l5","o047kp19","1oylkzu1","uqfq8a1i","1jc9ua11","7bss8tqf","10cwckzo","19levs7s","2t12262c","vf89n11r","udc2xw1o","zfmtbx13"],["1osy0ri1","svlv8v1q","1vk6bicn","1oylkzu1","1eyx1w6j","1wykaym1"],["80aknk14","qfwid0dj","1oqzru7j","1txxb8bh","19levs7s"],["169gi1r1","14xccz41","txj5qq1x","1txxb8bh","1oylkzu1","5ixrn71v","f3p7pi4s"],["co724ne2","l5a0x912"],["56l0aarb","wnljxp88","nb167cqv","o1sn1kqa","1u792r71"],["qv0ux1ed","1hfpweh1","1ros4t4k","1ykt84ky","1oylkzu1","1eyx1w6j","1b60b6rv","3h3ud81w"],["1e4tejqx","1i7thz5q","5mzr3uz0","1rrf67p1","1oylkzu1","1tiimmq5","1bplcxma"],["l5a0x912","1wwaw891"],["1vva39y1","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"],["56pn2516","1v207uy1","1j343s4b","1xt3f6o1","93m2xn1a","sh0rfalv","cltkfycu","1i7thz5q","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","co724ne2","1rg2h411","1cwsy69c","1aiztug1","1xbk75n4","1xdphsqw","14dbol71","10cwckzo","19levs7s","2t12262c","vf89n11r","1vk6bicn","1osy0ri1","1sas0led","1wwaw891","1oylkzu1","11k4df1f","847riwvw","o047kp19","1jc9ua11","svlv8v1q","1wykaym1","f3p7pi4s","1b60b6rv","1ykt84ky","3h3ud81w","1bplcxma","1rrf67p1","xl7eqo13","17gdsaxv","eaefyc17","nh0awd1q","idva941v","1u792r71","1lo1oij5"],["1qxj4h61","k4dreo1v","13xm8e13","1tjo2nr4","ygfi8t1t","1mhrehm1","7th8cysd","155tuavg","txycmy85","1y2cna81","1483uxon","1vmslihh","w1h7ju18","j4jckr1u","16lstmac","hls3ng4u","hhpnzv39","1g916pzw","if3i0y4o"],["48jbxfnk","1bot6lbq","1yr7q7cp","yyqccq19","dp00jm36"],["y0fj731q","ga3ofgsb","10y493yj"],["1727q43f","nacs2p1x"],["6kcusyrf","14r25e0n","12cr59wx"],["12blu9w1","14ux5bv8","pxrmlj1v","1vkgd281","vqh08o1b","1gcclkiz"],["uz78vgxn","1xtyvtg1","c0xsnc1k"],["vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1tzzn1h1","d74ced12","1oea2p2l"],["15o4vwk1","n1vnuc12"],["juutbyph","1727q43f","ikn0a91g","zgulcnnt","qpva2c1e","1depnkv2","nacs2p1x","eo86rt1u"],["6kcusyrf","jccnatwx","1ajwb351","14r25e0n","1iau90w1","1bvc0ygh","qdmqkl1y","19levs7s","1l845cnx","12cr59wx"],["1q0oqwmp","svwj11l5","ifl95s1o","1oylkzu1","uqfq8a1i"],["80aknk14","1wa4amae","nh0awd1q","j83x7t1l","izqiuh10","16nreuw1","1hi1esz1"],["ws4y1o12","1f7eu701","1cfcmep1"],["z7zowl1k","12xrk5wb","njqeap1q","pk7xkokc","mm7th9g2"],["80aknk14","1522u551","mnmwwv1p","q7wnpe1h","1c0wr3rm","1gcclkiz"],["yiu3ci8e","17lfebs1"],["vqh08o1b","1gcclkiz","pxrmlj1v","143nh0o1","1ry9f5p9","c0xsnc1k"],["uz78vgxn","1rrf67p1","1ycaqbpq","1bubd7iw","ycu88zb3","80aknk14","1swsfkhl","rdbp55k9","1fqowp7u"],["1xtyvtg1","c764ncae","20t3071h","1t2p9ht1","12e39fw1","1hjpmnv1","mnmwwv1p"],["c0xsnc1k","814pmi5h"],["1how9s91","m4gb10pk","ygfi8t1t","1v207uy1","xl7eqo13","1i0eysw1","svtlgueo","1k0gu408","rwj6oh3j","31x3lt13","1s0lxayk","9pmi7w13","dp00jm36","1oi1wgu1","12gksa9u","otv5ixw2","7mjb8012","d74ced12","1oea2p2l","1ax6b0z1","n1vnuc12","qpva2c1e","ifl95s1o","1depnkv2","1oylkzu1","uqfq8a1i","mnmwwv1p","q7wnpe1h","hv6yqv1c","1uk83cfr","vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1yyfb8ll","1hvvhrm1","wba8thng"],["l5a0x912","co724ne2"],["1vn1xc91","1xdphsqw","iy4a263d","1pitirr1","1jv9wlp1","78dhp0rz","268c6p1s","uduvv91n","161gcty1","6742e11f","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","7qyjfuqw","y5n6qp1b","co724ne2","safxniuh","jq36x9d9","3o0e4m1y","1jqw05a1","n864b4n8","n1vnuc12","dp00jm36","l2998y1x","1aahpul1","beffve15","4mmhtx1l","1rkl43l1","19cq6nb7","1nzb8d21","hlltzerx","1rg2h411","1cwsy69c","mh83354k","x8phjm11","1ljaug4k","xlotie16","zl5ojy1q","1aiztug1","1xbk75n4","10cwckzo","19levs7s","2t12262c","vf89n11r","1bcohcb1","17yfske1","v8zl4n8c","1fwce5p1","1wzqvnk1","zxoy0j1g","1vk6bicn","1drzedr1","1osy0ri1","1sas0led","rbi6pf1c","1wwaw891","1fu3h501","tnx9fw1e","1i7thz5q","1oylkzu1","hx9zzlsg","847riwvw","19btmia1","11k4df1f","5rmz9gdm","o047kp19","186d11gt","1jc9ua11","f6s7hu17","svlv8v1q","1wykaym1","plaph01h","1ptqiegz","f3p7pi4s","1qf2qza1","1eseny2x","1j5al6ce","1iwzc8n9","yrj8j49q","sybaqgyz","1b60b6rv","1ykt84ky","3h3ud81w","1ros4t4k","5hvw6z18","1rrf67p1","1urd4cp1","1bplcxma","1d6ukwjd","1oqzru7j","1q0oqwmp","1u792r71","5kc376hh","v9zz42s3","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"]]};/*/RH*/
-function h53(s, seed = 7){ let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++){ const ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).slice(0, 8); }
-const COMMON = new Set(["1","2","3","4","5","6","7","8","9","273","293","298","831","227","24","602","101325","1013","12","16","14","355","399","321","10","101","325"]);
-function digitRun(raw){ return raw.replace(/[^0-9]/g, "").replace(/^0+/, "").replace(/0+$/, ""); }
-function dataTokens(plain){
-  const out = new Set();
-  for (const m of plain.matchAll(/(?<![\w.^])(\d+(?:\.\d+)?)(?:\s*[×x]\s*10\^(-?\d+))?/g)){
-    const d = digitRun(m[1]);
-    if (!d || COMMON.has(d)) continue;
-    if (d.length >= 3) out.add(h53(d));
-  }
-  return out;
+/* ----- practice draws ----- */
+/* Each question type draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw. */
+const SEEDS = /*SEEDS*/{"syr":"3pk48,3udwa,3luur,5ygum,7khtg,1pk40,cp8a,10knk,6t9e5,3ubko,4z8ox,176hq,83vou,54pto,24sfd,8yfdc,1xkti,2zwru,7538o,3sztc,6ifsr,2h89z,3yk2b,6uk51,6e3wn,4xocz,4s1sf,7hdfy,6kzv6,2hnmz,2pg09,4qjwh,2zxun,3o84e,58mmz,31fbs,2ojtp,3p3jn,2pz4w,5k68n,7s5dk,5ag03,2itnl,53zxv,6e7e3,2byiw,582yf,8vzfp,97w2l,4j9ex,39c6v,99bv6,26vp3,9cx97,4si9y,9hddc,3c6t0,5bfnp,7mbaa,42prq,8yzov,4n05w,8gxee,is70,274sq,6j6q6,s4tc,3ua6h,3fqgv,2vmht,16toh,978fi,5a627,4kz54,f2f2,9rr5a,97ipd,9nxtw,3l4k3,3dmoy,1k6n1,8522x,9qxwg,2h4hk,9rl60,99py6,9t9xd,wjm,8vxmf,3zil6,1q989,65q66,4nge1,585tx,8kttv,2mv15,2p3mf,5lg79,9umfo,98wbn,2t5bw,2ho2p,1tusz,7dx84,42xeh,65c2k,26xwi,8rp4h,3by78,7dv78,4xlc0,8qcy4,9w07z,9pgu,3dca7,6915c,5z22u,6vgm,7sek8,1imej,814pb,6so3q,bk29,6491d,2201a,4jbn4,87afv,8ex3z,2apo3,15es4,74m6b,5zapj,9rvjl,25c0m,9i191,4dzuc,5f2aw,6hadi,9x44e,4uqcm,3ophz,9jc91,2xav1,59500,5crfk,2431k,32r40,ax5u,4uwzo,7gfck,7nboj,qxr5,2ikxb,4yt9z,3huez,6wljf,5qzqf,3pjrc,39n6m,2x8g4,228sv,52t3d,3oawk,9ekf2,3iuu1,carj,5sm7p,3m0oi,3vhvv,8kvd2,8gnzt,968dp,5nivw,969ks,2togl,aqnv,34wtw,5qez9,35d2l,2m2qm,916c6,6gwrq,d6sn,91xna,3fsjq,4333g,32uxs,4i10f,6lygn,904ze,9t9p9,6ij3d,8jayu,6x2b3,qhw1,8y518,7mccm,2dog2,4b4nn,fz89,2cogs,7zpro,6mstr,m6vt,5jg96,510aq,8c9wu,8p3dw,3yw0g,4wk74,25gn5,799jj,1v29f,u08v,5wflr,3c6x7,5kchv,2z8es,9pzlt,4ab8g,3o4uf,132hd,7ertt,38cxb,70a3x,acmp,1rfyh,5xgrv,7whw0,ur4o,4x4qr,5ii9b,8kkwo,5nkrb,vcgx,10g5x,erhp,49hgz,2sj09,1gfqw,4ipci,5ibt6,klx9,91ybm,8iywh,9pij1,4bay8,5krf1,1b8kz,3xqwv,7i4rm,9hycd,3n6uy,7uwj3,1peff,76o0q,9ep8c,2db7l,2rbmw,67kn8,6ydxz,62re8,8shlk,1lxkw,83u7i,3lmb7,58qnn,8vamt,9u3di,1hi05,3pszj,3fynf,1cbw3,53ng4,45mi2,52sbw,16yxs,52b5,24w8i,15d9s,5nv18,31040,5n3tm,2f7o9,7ep8x,55dbf,2ssmy,4npzz,17pek,36rv2,5pv3w,swkh,4batp,6pgvj,xk26,20te8,8njht,8g9d7,903vr,11cze","dens":"5o7g9,rygb,2e06l,3csjn,v7tc,5faj3,1ykqp,30xh8,8tuj5,2fwq5,3upth,21618,59wsr,exc4,2sqze,l262,7ov4c,5s1i4,47ntc,8h55w,4jcmr,d8mp,8z408,8rl1q,25eem,2t4b8,7v76f,3xfwx,2fcfw,13roc,3ekf6,6x20g,7dhlw,9e8di,1zbkp,10lxg,349k,i7qq,5jj60,1xtxb,8meoi,7osqp,4c3y3,1do3v,6qn7w,9uqcy,5btmp,3j1zk,3egxu,58pg1,824wl,18psn,417hk,8eg0a,1c3rv,5umx7,imyi,4pfc,4o2tu,1a1l8,3k371,3wzcu,4s4fh,4rd0p,1bcuq,5n4m4,5olah,xkij,2j3m2,3sq8q,4qxbc,6z9cb,5oc8u,72m3y,7x080,3e3b6,6pn8s,89bme,2a4e2,3ax9b,9yx27,de9b,255i4,50y2q,64be9,3dyl1,9yvpz,6tmy0,8pvt6,85rll,7e87e,7ij1,7yrn2,64x42,2ct3v,70v2q,4kqco,8bnyr,1ol3l,5tqde,1i0ff,5dpyu,1xpqf,1kmtv,1mdyf,u86s,5cix6,604x6,82tiv,40n8i,5pw63,25jk5,6q6ae,7jr08,79r78,30rh2,537e6,7xzl6,2mww8,25saa,5j9at,8d53f,4ftym,2n392,4poem,9l8vk,6ou0x,13aoq,30d2r,4elpj,1lt9r,9hdhk,9nka5,1we24,5zwuo,4d6iy,7m3f1,6rluy,5pp8i,3ds8x,1rm4k,iq61,3ps03,magv,3f3ed,4jm0p,5ryjv,2sagh,6fz1y,ghgh,s5mr,714dx,8owqz,3x4zi,oqth,2ahtt,5eqt7,15akp,3k5qb,7d3ee,36ru9,hmxr,1o9mt,4eftx,5jbs4,47udm,3oezn,8y2e2,7xrem,9czmj,42812,8g31,14i2d,mqqh,981sp,4l7yd,94pqf,6r1pz,3aemd,45pyf,5wd1e,6h3f9,i44k,2murq,130ie,6zd3h,6rtvf,3qpkr,3f0hu,2tguf,57rcn,1jf4m,2wzqx,9fazn,xwiy,7h4oo,1siao,28jsz,86yp8,5t7ca,85a1u,2y3ej,5tosq,7dyaz,1fltb,1c5yo,5zvkk,wxrg,67elj,3p8nh,13j4t,2602q,1qe3y,5c77y,1ksh5,fmmo,2r3ka,a8zm,2ltj2,5tj6w,5ee7l,8tncs,9ki7j,6iuim,7hsqq,8syhn,953ja,3grat,921cj,2gqhu,1sbh3,7lz9o,5xlri,8taxj,6gz55,812v4,7l5rl,8i2pl,84djp,3gvao,6sics,3w7y5,4i77k,32oyb,2xt04,2utwb,5w025,5knpm,i21o,87wp0,5vy1p,3v1hk,fiqi,5yho2,5qtzi,9ch69,7v50i,313ro,45cth,249vx,7i43w,9jqd9,2bcti,6grn8,2d9ut,3s3io,45ev2,8bqh2,9c39g,4qr5k,4ll5a,76ky2,3r2ty,djn4,8iqpq,52gk3,6kx89,8du0e,5cvug,7cmao,31py9,7514j,4i79x,5w3or,27fuk,8ueqw,6el00,6c5iu,9yqu3,7i256,14e2p,3i9uq,8zdu5,6ut1x,ci4b,mg1q,28p4s,2z1a8,61kly,3pcer","pv":"9e0o5,39wve,7kkl7,285k4,2lnfa,nckh,3yf43,9z8y9,1k0rm,1qmak,9i0vf,1wd19,2tz9x,8ea0a,2n3na,6aj67,3tajx,b3bd,3o3x5,134r4,7gmwr,5p7tg,17393,njao,5qord,eq7f,930uj,l25k,8zhej,2u2sz,9xjd3,1sc8x,1mjml,23q8j,65vkx,1hybt,1m09a,8uldc,1ycol,7n136,nr32,8w3ce,5jyfh,5k341,317bj,70d63,dvby,1rhsy,6n2pw,25r2v,8hibp,2wj5x,7ab9n,15okk,45gvo,7ij0k,3a81x,2vfqr,6dkn,36ksv,83pi9,am5d,4ib7s,5zuz3,3be1m,7i9u0,5utac,d9a2,1vpb,26wt5,2kth7,2fqgj,5cpvr,6pv81,9e314,7wzki,2gk34,88w4b,44v9m,34soz,qhqp,196fc,4ucp1,6nsx3,3ppgv,1hp0k,16bdn,71jwe,5aww,46z3g,dmai,6ns6z,9u74s,2cw52,3kuog,6tr5m,8vgp1,4wnfs,8rpc9,64u57,5cqx7,n26u,93vca,7jms,3ao0j,8hnnp,4wp5c,6u083,82cx8,8q2nm,4fh7y,6f79y,8ed1g,2e4ft,19u4a,5mf1,5byfc,9nub1,7wbzf,65nt5,4dyci,27c4l,9udgj,5lgae,7p65r,6yxi8,90wi7,6tui3,4an1t,1a2qe,2utx8,7291p,5pkjz,6xg5e,624is,1x5up,7nauq,5vvjf,60p3w,5ncsa,78k0,8qj8n,92t80,4q8s9,6eu6s,3m6s8,6t6b,1fwlh,1stb2,7vsmt,41qmc,9lxnz,75erv,6ckqf,7y0po,46ix6,6j4cp,1vnhi,72s93,2n1jz,7bb0,29yeg,26m93,5i6fc,5dxpt,cs1i,86y4b,605xd,2olft,fq40,9c89o,3y3om,43rn3,5kyre,9j4ez,6af0,3eqs6,2x7fc,7rfmy,40kq6,8ua9a,6pb53,qbum,3ap06,6wq3l,664cq,9xe9y,2fnbp,95dy,1o58o,3hzfz,9ci47,1hbra,2kh15,6dftb,rgaw,w5z9,6303a,7mtw8,39jya,486wu,6bnwk,6it2e,5o0qg,4vamd,97di8,4zgi5,9h25v,6fr7t,8txd0,86olp,5stc3,6q2c1,6nagn,1e3si,31nbh,1mtsy,2c4kf,4suuw,5t6hc,6qvzv,76v3b,8poxm,81ehq,9or0u,9w9qf,87v13,2kymt,3nxjs,37zm5,5vsoc,3wnum,6zp34,5xvru,2cmz3,2igj5,4ey8b,3qw3u,1yelk,1vjnr,49kq9,4xol2,8spw,2dksk,6jtad,4sj17,7vgeh,6z40g,8f9y8,5hyiz,3794d,2rj20,44o6j,25uzq,9g7nr,433ls,5hjiu,5b8yc,6ee5m,35bb6,277rg,37096,94vsy,9ehaj,8j2s3,6j2ox,5cfl6,1u1ae,9w6gd,20n09,9b9ir,9glyt,4eppg,8p08o,716xe,7y51l,47kwq,5csya,7g4e0,9bp9h,3fgcf,65cg4,98q0p,8ddie,8vmh0,3rx5j,1n9i8,24yhl,1m1wy,82p87,1hevc,73jap,7w3w5,77gb3,72c15,5apn0,5tbd,2cbtw,2mvmm,95vcq","dal":"4i232,23wdh,8fdja,2pmnk,7j6bw,6jjbp,5a08x,2vjnm,r2lv,8k32a,3ul4y,38wgy,827qc,6vsvc,1814t,8hdfl,50pod,9e9yp,4o15x,9re1i,fotw,3xsyj,2zg3i,77nkb,98jge,4thp3,1xkzl,sxpb,7d8h2,8uuzg,1iyie,9opb5,5bq7v,3vrng,5niyg,53gm9,cit7,1qo2a,8o39g,8709g,61ios,412l1,1emoa,51gwu,2z9pi,89svp,7vpcv,375u9,2onkk,qwdm,z9vf,9k4rs,15kom,2ecrx,75k0t,vuxm,knzc,2lj5n,3twsf,1fx8v,92pg0,462ct,96klf,4ul4q,5cw37,52p5d,1ln6i,4sfp2,484d5,24s03,354ic,4telz,6lnlg,83zps,83p75,6fjr4,150tq,3msa7,473mm,4z6vh,650wz,42x18,hvq5,47062,3htnz,bt4w,41v9s,89amt,7q3tj,3germ,4fdg2,8kraj,5blyw,375ya,3e6v,fknw,2tkq6,1ew51,8f52t,7coow,6ba9c,8q80u,4ika,2evmy,82ww5,6lau7,3j14j,99saa,1qcno,339l4,1pcrg,4shh0,9tshk,89ixi,1u2sg,10dko,hei4,pe48,7befp,vnr9,y9la,7ffk3,3yiyk,7ajhl,7pcus,3blvd,1w1w4,14ut6,8zha6,3l9y8,5aqu7,52vt9,4tijm,2wrac,88a25,46bs1,1n20g,95ln,6iftc,82mvy,4svwz,4iwsl,9a1cg,1vqrk,38tgf,97w5v,8lje0,k8fo,6fyf8,8ktg8,4zmr,5w8p,7t1im,94xd0,4leiy,7607w,7hpqs,5dx1f,4wy1r,4xwek,f0et,6wh84,6t1a9,kde0,8rcl3,3pin,9wein,6s2uy,5sxuy,3uakb,8wtuf,5kuiy,895oa,6u9dv,232p2,287b3,5nqk,2gz78,5bx3l,6pva0,3teip,9ccr0,132az,4ozoz,26mg6,7tdpu,85vlf,17a3a,1nzi,6t9v9,1xtau,7d47,58ak8,5a9ob,57czd,5fn5k,5x9uf,1f1k0,29dny,3s1gx,81vh5,87wlc,2sryr,5yjfj,2thwb,81pb,5hni5,6jfrl,7lcze,81bjg,2yt54,z6cf,6nswk,8unv6,h3qq,43s5m,2tsmx,3yibh,83hke,5y5d1,8bxme,iddc,51uqe,27zib,4lvij,n6b1,94mwp,6m3b2,9ts3a,2x5ku,79sf1,3s2ih,5ld6x,8fkd1,2eujm,2cefs,8lw9q,2esoc,4dtk5,4exxt,7js6,1l1hg,2fb7f,88orx,4kn9j,7t53q,7g3jx,8fgiz,1cr8c,820hl,9czno,22udv,24057,375q8,3091y,3uo2p,1veld,4apw2,9rc22,9n4oe,7yyex,57tb0,31ogo,56no2,67ab,7e48y,2jf0w,11kuo,6iyaz,5par0,8kmuu,3s6md,60j7n,8q7w3,1fzvx,67f44,9u9oj,4uu09,2ewpc,3lmzt,2wcsb,79syg,997mo,3gwqc,9u5ty,1ud35,wdg,49dhg,lysg,9f72m,6tt9d,bcvo,1zboz,6zaf9,3hlhj,6p84g,2j5ts,4ge0t,27qor,7ld3h"}/*/SEEDS*/;
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR0 = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR0; }
 }
-const plainOf = html => html.replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<[^>]+>/g, "").replace(/−/g, "-");
-function seenBefore(q){
-  const tk = dataTokens(plainOf(q.text));
-  tk.add(h53(digitRun(String(+q.answer.toPrecision(3)))));
-  for (const it of RH.items){ let c = 0; for (const h of it) if (tk.has(h) && ++c >= 2) return true; }
-  return false;
-}
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 /* ----- marking window and slip bookkeeping ----- */
 function windowOf(q){
   const A = Math.abs(q.answer);
@@ -1500,9 +1491,8 @@ function windowOf(q){
 const roundSF = (x, n) => +x.toPrecision(n);
 const closeSet = A => [roundSF(A, 2), roundSF(A, 1)];
 const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
-function finish(q){                       // S8, S10, L12: returns null when the draw has to be redrawn
+function finish(q){                       // S8, L12: returns null when the draw has to be redrawn
   if (!isFinite(q.answer) || q.answer <= 0) return null;
-  if (seenBefore(q)) return null;
   const A = q.answer;
   q.win = windowOf(q);
   q.win = Math.max(q.win, Math.abs(roundSF(A, 3) - A) * 1.0001);   // the displayed answer is always accepted
@@ -1547,16 +1537,12 @@ function genSyr(){
 }
 function genDens(){
   let g, c, Tt, P, cond;
-  for (;;){   // the pool itself leaves out conditions that sit at or beside a printed question
-    g = pick(DGAS); c = pick(["stp", "rtp", "other"]);
-    if (c === "stp" && (g.f === "O<sub>2</sub>" || g.f === "C<sub>2</sub>H<sub>6</sub>")) continue;
-    if (c === "other" && g.f === "Cl<sub>2</sub>"){ Tt = presT(ri(15, 40), "C"); if (Tt.th >= 20 && Tt.th <= 30) continue; break; }
-    break;
-  }
+  g = pick(DGAS); c = pick(["stp", "rtp", "other"]);
+  if (c === "other") Tt = presT(ri(15, 40), "C");
   const M = mrOf(g.el);
   if (c === "stp"){ Tt = presT(273, "K"); P = { pa: 1e5, txt: "1.00 × 10<sup>5</sup> Pa", conv: "<i>p</i> = 1.00 × 10<sup>5</sup> Pa (already in Pa)", sub: "1.00 × 10<sup>5</sup>" }; cond = "at s.t.p. (1.00 × 10<sup>5</sup> Pa and 273 K)"; }
   else if (c === "rtp"){ Tt = presT(293, "K"); P = { pa: 101325, txt: "101 325 Pa", conv: "<i>p</i> = 101 325 Pa (already in Pa)", sub: "101 325" }; cond = "at r.t.p. (101 325 Pa and 293 K)"; }
-  else { if (!Tt) Tt = presT(ri(15, 40), "C"); P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
+  else { P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
   const rho = r3(P.pa * M / (R * Tt.K) / 1000);          // g dm-3
   const n = P.pa * 1e-3 / (R * Tt.K), ans = rho / n;
   const cands = [g];
@@ -1719,10 +1705,9 @@ function genDal(sub){
     slips: ask === "p" ? [["wvSub", patm], ["wvAdd", patm + pw]] : [["wvSub", nOf(patm, Tt.K)], ["wvAdd", nOf(patm + pw, Tt.K)], ["k", nOf(pg, th)]],
     given: { patm, pw, Vm3: Vv.m3, TK: Tt.K }, shown: [gv(patm), pw.toFixed(2), gv(Vc)] };
 }
-function genQ(type){
+function rawQ(t){
   let last = null;
   for (let i = 0; i < 400; i++){
-    const t = type === "mix" ? pick(["syr", "dens", "pv", "dal"]) : type;
     const q = t === "syr" ? genSyr() : t === "dens" ? genDens() : t === "pv" ? genPV() : genDal();
     if (!q) continue;
     last = q;
@@ -1730,6 +1715,10 @@ function genQ(type){
     if (f) return f;
   }
   return last;
+}
+function genQ(type){
+  const t = type === "mix" ? pick(["syr", "dens", "pv", "dal"]) : type;
+  return seeded(drawSeed(t), () => rawQ(t));
 }
 const MR = { type: "syr", q: null };
 /* ----- one parser for every answer box: unit (S5), decimal comma (S6), junk ----- */
@@ -2062,7 +2051,7 @@ drawReal();
     e.preventDefault(); go(i, true, "push");
   });
   function fromAddress() {
-    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // no hash: the first open, with no section named
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
     if (i >= 0 && stations && i !== current) go(i, true, "none");
   }
   window.addEventListener("popstate", fromAddress);

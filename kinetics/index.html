@@ -1846,7 +1846,7 @@ redrawAll();
     e.preventDefault(); go(i, true, "push");
   });
   function fromAddress() {
-    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // no hash: the first open, with no section named
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
     if (i >= 0 && stations && i !== current) go(i, true, "none");
   }
   window.addEventListener("popstate", fromAddress);

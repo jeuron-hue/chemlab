@@ -824,7 +824,7 @@ svg .gbar.cmp{fill:var(--s3)}
 const $ = id => document.getElementById(id);
 const MINUS = "−";
 const D2R = Math.PI / 180;
-const OC = window.LAB = {};
+const OC = {};
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1233,15 +1233,18 @@ function parseAnswer(str, allowed){
   return { unit: u, kind: "unit", error: allowed && allowed[0] === "C" ? "Check the unit: n is a number of carbon atoms." : "Check the unit: M{r} is a relative mass, so this answer is a plain number, with no unit." };
 }
 OC.parseAnswer = parseAnswer;
-/* ---------- FNV-1a hashing of fixed keys, used by the question generator ---------- */
-function fnv(k){
-  let h = 0x811c9dc5;
-  for (let i = 0; i < k.length; i++){ h ^= k.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  return h.toString(36);
+/* ---------- practice draws ----------
+   Each question type draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw. */
+const SEEDS = {"gn":"3pk48,3udwa,3luur,5ygum,7khtg,1pk40,cp8a,10knk,6t9e5,3ubko,4z8ox,176hq,83vou,54pto,24sfd,8yfdc,1xkti,2zwru,7538o,my43,3sztc,6ifsr,2h89z,3yk2b,6uk51,6e3wn,4xocz,4s1sf,7hdfy,6kzv6,2hnmz,2pg09,4qjwh,2zxun,3o84e,58mmz,31fbs,2ojtp,3p3jn,2pz4w,5k68n,7s5dk,5ag03,2itnl,53zxv,6e7e3,2byiw,582yf,8vzfp,97w2l,4j9ex,39c6v,99bv6,26vp3,9cx97,4si9y,9hddc,3c6t0,5bfnp,7mbaa,42prq,8yzov,4n05w,8gxee,is70,274sq,6j6q6,s4tc,3ua6h,3fqgv,2vmht,16toh,978fi,5a627,4kz54,f2f2,9rr5a,97ipd,9nxtw,3l4k3,3dmoy,1k6n1,8522x,9qxwg,2h4hk,9rl60,99py6,9t9xd,wjm,8vxmf,3zil6,1q989,65q66,4nge1,585tx,8kttv,2mv15,2p3mf,5lg79,9umfo,98wbn,2t5bw,2dn7y,2ho2p,1tusz,7dx84,42xeh,65c2k,26xwi,8rp4h,3by78,7dv78,4xlc0,8qcy4,9w07z,9pgu,3dca7,6915c,5z22u,6vgm,7sek8,1imej,814pb,6so3q,bk29,6491d,2201a,4jbn4,87afv,8ex3z,2apo3,15es4,74m6b,5zapj,9rvjl,25c0m,9i191,4dzuc,5f2aw,6hadi,9x44e,4uqcm,3ophz,9jc91,2xav1,59500,5crfk,2431k,32r40,ax5u,4uwzo,7gfck,7nboj,qxr5,2ikxb,4yt9z,3huez,6wljf,5qzqf,3pjrc,39n6m,2x8g4,228sv,52t3d,3oawk,9ekf2,vvcx,3iuu1,carj,5sm7p,3m0oi,3vhvv,8kvd2,8gnzt,968dp,5nivw,969ks,2togl,aqnv,34wtw,5qez9,35d2l,2m2qm,916c6,6gwrq,d6sn,91xna,3fsjq,4333g,32uxs,4i10f,6lygn,904ze,9t9p9,6ij3d,8jayu,6x2b3,qhw1,8y518,7mccm,2dog2,4b4nn,fz89,2cogs,7zpro,6mstr,m6vt,5jg96,510aq,8c9wu,8p3dw,3yw0g,4wk74,25gn5,799jj,1v29f,u08v,5wflr,3c6x7,5kchv,2z8es,9pzlt,4ab8g,3o4uf,132hd,7ertt,38cxb,70a3x,acmp,1rfyh,5xgrv,7whw0,ur4o,4x4qr,5ii9b,8kkwo,5nkrb,vcgx,10g5x,erhp,49hgz,2sj09,1gfqw,4ipci,5ibt6,klx9,91ybm,8iywh,9pij1,4bay8,5krf1,1b8kz,3xqwv,7i4rm,9hycd,3n6uy,7uwj3,1peff,76o0q,9ep8c,2db7l,ura1,2rbmw,67kn8,6ydxz,62re8,8shlk,1lxkw,83u7i,3lmb7,58qnn,8vamt,9u3di,1hi05,3pszj,3fynf,1cbw3,53ng4,45mi2,52sbw,16yxs,52b5,24w8i,5nv18,31040,5n3tm,2f7o9,7ep8x,55dbf,2ssmy,4npzz,17pek,36rv2,5pv3w,swkh,4batp,6pgvj,xk26,20te8,8njht"};
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
 }
-const RESH = new Set(["1b0dui2", "1imdqgx", "1mx1kp5", "1wldpkd"]);
-const resHit = k => RESH.has(fnv(k));
-
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 
 
 /* =====================================================
@@ -2196,19 +2199,20 @@ const GN = { q: null, score: 0, counted: 0, tries: 0, shown: false, cq: false, s
 OC.GN = GN;
 // the 4 s.f. digits of n(AgX), compared whatever the halogen or the exponent
 const nagDigits = nAg => sci(nAg, 4).split(" ")[0].replace(".", "");
-function gnMake(){
+function gnRaw(){
   for (let k = 0; k < 200; k++){
     const x = pick(["Cl", "Br", "I"]), n = ri(x === "Cl" ? 3 : 2, 6);
     const mr = 14.0 * n + 1.0 + ARX[x];
     const m1 = +(ri(80, 200) / 100).toFixed(2);
     const m2 = +sf(m1 / mr * MRAG[x], 3);
-    if (resHit(`gn:${x}:${m1.toFixed(2)}:${sf(m2, 3)}`) || resHit(`gm:${x}:${sf(m2, 3)}`) || resHit(`gd:${nagDigits(m2 / MRAG[x])}`)) continue;
     const nAg = m2 / MRAG[x], mrc = m1 / nAg, nc = Math.round((mrc - 1.0 - ARX[x]) / 14.0);
     if (nc !== n || Math.abs((mrc - 1.0 - ARX[x]) / 14.0 - n) > 0.25) continue;
     return { x, n, mr, m1, m2, nAg, mrc };
   }
 }
+const gnMake = () => seeded(drawSeed("gn"), gnRaw);
 OC.gnMake = gnMake;
+
 const ARTL = w => /^[aeiou]/i.test(w) ? "an" : "a";      // indefinite article from the word that follows
 OC.ARTL = ARTL;
 const AGN = { Cl: "AgCl", Br: "AgBr", I: "AgI" }, HALN = { Cl: "chloroalkane", Br: "bromoalkane", I: "iodoalkane" };
@@ -3034,7 +3038,7 @@ OC.ready = true;
     e.preventDefault(); go(i, true, "push");
   });
   function fromAddress() {
-    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // no hash: the first open, with no section named
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
     if (i >= 0 && stations && i !== current) go(i, true, "none");
   }
   window.addEventListener("popstate", fromAddress);

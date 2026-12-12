@@ -3125,10 +3125,17 @@ function explainName(sp, right){
   return t;
 }
 const NM = { sp: null, sty: "disp", right: 0, tried: 0, answered: false };
-// names the drill never offers (hashes of whole names)
-const BAR = new Set(["10g4rcd", "10h57cr", "10uzf2n", "127q793", "12mq0y4", "14esq6u", "14o24k7", "16ablgm", "16j9xdh", "18y1xua", "18yk76w", "193ygxi", "1an9glb", "1bbaqn", "1bp7umd", "1d70951", "1da707b", "1e3vdvn", "1edfwq2", "1ei601b", "1ewbr2s", "1ewip9b", "1fiswsw", "1g98tzw", "1gbg98l", "1i3fam2", "1jakxxb", "1l2w1h", "1lr2bti", "1m7lapq", "1nwfyvd", "1ox0bue", "1pollap", "1q6e0ei", "1r07a27", "1suacfv", "1ud9xqw", "1udioyn", "1xa4pkl", "1yzx5bj", "2nr6xt", "4g2zo3", "8drp5x", "8nex3c", "adl7vr", "aiw61c", "alh5ij", "alxfpa", "bdkbb9", "bprisp", "bpsrha", "d7wnv8", "e1jy6h", "efgekx", "essmp9", "fae0qg", "ffn96l", "fntejf", "hsx0v7", "i9fqm1", "iwz9kp", "jv6elv", "lrvppu", "mrcgsf", "nn1e0o", "nnsapj", "o4xuiv", "o88k8e", "ophg43", "osj751", "p4oh06", "pnkfqt", "prvzly", "q2wqdb", "q6zkf3", "qb53g1", "qr4m1g", "r0j3uv", "rel4mb", "t25efs", "ub4u8", "unvj3l", "vojfx6", "vs9qe6", "vwenj8", "w8d39t", "w99oed", "zysrlv"]);
-const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
-const barred = nm => !!nm && BAR.has(fnv(String(nm).toLowerCase()));
+// practice draws: one seed fixes every random choice of one drawn molecule and its options; the seed list was fixed when the page was built
+const SEEDS = /*SEEDS*/{"name":"3pk48,3udwa,3luur,5ygum,7khtg,1pk40,cp8a,6t9e5,3ubko,4z8ox,176hq,83vou,54pto,24sfd,1xkti,2zwru,7538o,6ifsr,2h89z,6uk51,6e3wn,4s1sf,7hdfy,6kzv6,2hnmz,4qjwh,2zxun,3o84e,58mmz,31fbs,3p3jn,2pz4w,5k68n,7s5dk,5ag03,2itnl,53zxv,2byiw,582yf,8vzfp,4j9ex,39c6v,99bv6,26vp3,9cx97,4si9y,9hddc,3c6t0,7mbaa,42prq,8yzov,4n05w,is70,274sq,6j6q6,s4tc,3ua6h,3fqgv,2vmht,16toh,4kz54,f2f2,97ipd,3l4k3,1k6n1,8522x,9qxwg,2h4hk,9t9xd,8vxmf,3zil6,8kttv,2p3mf,5lg79,9umfo,2t5bw,2dn7y,2ho2p,1tusz,7dx84,42xeh,65c2k,26xwi,8rp4h,3by78,7dv78,4xlc0,8qcy4,9w07z,3dca7,6915c,6vgm,1imej,814pb,6491d,4jbn4,8ex3z,2apo3,15es4,74m6b,5zapj,9rvjl,25c0m,9i191,5f2aw,6hadi,9x44e,4uqcm,3ophz,2xav1,59500,5crfk,2431k,32r40,ax5u,4uwzo,7gfck,7nboj,qxr5,2ikxb,3huez,39n6m,2x8g4,228sv,52t3d,3oawk,9ekf2,vvcx,5sm7p,3m0oi,3vhvv,8gnzt,5nivw,2togl,aqnv,34wtw,5qez9,35d2l,2m2qm,d6sn,91xna,3fsjq,4333g,32uxs,4i10f,6lygn,904ze,8jayu,6x2b3,qhw1,8y518,7mccm,2dog2,fz89,2cogs,7zpro,m6vt,510aq,3yw0g,4wk74,25gn5,799jj,1v29f,u08v,5wflr,3c6x7,5kchv,2z8es,132hd,7ertt,38cxb,70a3x,acmp,1rfyh,5xgrv,7whw0,ur4o,4x4qr,5ii9b,8kkwo,5nkrb,vcgx,49hgz,2sj09,4ipci,5ibt6,klx9,91ybm,9pij1,4bay8,5krf1,1b8kz,3xqwv,7i4rm,9hycd,3n6uy,1peff,76o0q,9ep8c,2db7l,ura1,2rbmw,67kn8,62re8,83u7i,58qnn,8vamt,9u3di,1hi05,3pszj,3fynf,1cbw3,53ng4,45mi2,16yxs,52b5,24w8i,31040,5n3tm,2f7o9,7ep8x,55dbf,2ssmy,4npzz,17pek,36rv2,5pv3w,4batp,6pgvj,xk26,20te8,8njht,8g9d7,903vr,11cze,8kra2,281d4,1186e,7kxsv,7nuua,7uov4,3lbfh,6ydfq,2ir9p,6aklh,71pze,1lwvi,5628y,52u7l,76ibm,10clg,6z3p2,4arsj,24vrq,rlr,30uzg,7n85h,5m50z,9td9v,8716h,1xm5g,6k2vp,5ppz,34yyj,2vozq,qbwq,2bujm,22d4j,7t7s3,4x1v6,8frpw,9bwc8,7eihh,6zd5i,4ihq6,8haec,9nv65,2pimu,5fv1b,5f3ft,12y38,6g6ao,7k1wy,8lrk9,26bnb,4g3mn,79057,862z4,971sq,43hv,2sje5,48jmk,3coh7,1n6di,67l2d,29wef,55igv,1apta,6os7o,90ti6,81usr,76zbz,7g6hu,2tr4s,7xodw,3hyr5,3fweb,q0hn,46z9y,5xjnm,c0qn,63skq,7x1d6,99436,6th2z,8i7m5,1djyp,1amgm,8z1y2,53ckr,8t9wc,1gs3g,4g2kv,9cvei,7rmk5,5lyhz,6ct9e,6wk7t,5ieqk,9z6a3,9tz2c,9bkwt,18cmi,2mqzi,7h8zr,5a21z,643fw,8drh6,6xi4w,60c52,2l8v8,8k6ut,77m36,7kt7z,2jmx3,tgv5,7hur8,9p6ez,262z5,5y8dl,42sus,8ilz1,7zcrh,9viaf,nayz,693bv,6hp60,1spy1,5lflo,2rs9n,6q0vu,2coia,89igl,1zpl4,l4sp,3yz3k,4ygqn,6jru8,44wv8,8c4j7,158kd,40jhn,543dw,63fe5,8wqnu,3qz8w,9502n,44xmk,6g39t,6w53k,1y20p,401sb,9vkke,81cdc,4b2q8,854mw,8p7i3,5u0uk,2qwfr,3rv5o,6gk0v,6dsqg,9ms9j,6sn4g,fyhb,4261z,44dmc,2yot0,3351w,bcl,8g3h4,87tvd,3vdsj,aqzx,60ra6,guo8,1rcnq,9hr68,99ejp,80cjk,12qct,8owge,9et6c,h92h,81ygt,83v35,4fkcb,45x,13enh,4kse8,8moom,108id,77p90,21pmk,4axcb,981v1,2d997,33e35,513xl,1p49v,6m54a,54xvs,3q4lb,3zztr,87ynz,3jpfr,66zlt,hpe6,6snl7,4a2kx,8lnxp,6yg4b,6tryd,6nitx,6mqx6,64n7l,68lez,90pag,5orr1,2vbzm,7ks9a,74zkl,22k1g,8l32q,47om5,6bcl6,3kg4,7kpse,52mrp,2w3f,55jhr,6lfls,87wz5,8y002,2n2m0,3s9s8,3txqk,43atg,6lfus,46lmy,413lq,4p0vx,2s8nz,642n6,5lmdz,57voc,5h5nk,1od4t,stk,2l3ek,9k9zm,2xokg,47kmw,8v4rm,2e7k2,7j4yb,8a4qf,43xcg,7yciz,62kln,63smz,6kzax,8whmr,4bo3x,571n1,30e8l,s3o5,h056,4q360,68rld"}/*/SEEDS*/;
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
+}
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 // a name read back into a structure (the drill's own name grammar), so that two options that name the same molecule can be told apart
 function nameGraph(nm){
   let s = String(nm).trim(), alk = 0;
@@ -3169,33 +3176,39 @@ function nameGraph(nm){
   return { el, bonds };
 }
 // colour refinement: the same molecule gives the same key whichever way it was numbered
+const LABELS = new Map();
+const label = s => { let v = LABELS.get(s); if (v === undefined){ v = LABELS.size; LABELS.set(s, v); } return v; };
 function molKey(g){
   const n = g.el.length, nb = Array.from({ length: n }, () => []);
   g.bonds.forEach(([i, j, o]) => { nb[i].push([j, o]); nb[j].push([i, o]); });
   let col = g.el.map((e, i) => e + nb[i].length);
-  for (let r = 0; r < n; r++) col = col.map((c, i) => fnv(c + "(" + nb[i].map(([j, o]) => o + col[j]).sort().join(",") + ")"));
+  for (let r = 0; r < n; r++) col = col.map((c, i) => label(c + "(" + nb[i].map(([j, o]) => o + col[j]).sort().join(",") + ")"));
   return n + ":" + col.slice().sort().join(",");
 }
 const nameKey = nm => { const g = nameGraph(nm); return g ? molKey(g) : "raw|" + nm; };
 OC.nameKey = nameKey;
 OC.NM = NM;
-function newName(){
+function rawName(){
   let sp, right, ds;
   for (let k = 0; k < 400; k++){
     sp = genSpec();
     if (tiedSpec(sp)) continue;
     right = nameSpec(sp);
-    if (barred(right) || barred(amineAlt(sp))) continue;
-    ds = distractors(sp, right).filter(d => !barred(d[0]));
+    ds = distractors(sp, right);
     if (new Set(ds.map(d => nameKey(d[0]))).size >= 3) break;
   }
-  NM.sp = sp; NM.answered = false; NM.correct = right;
   const typ = d => /halogen here/.test(d[1]) ? "hal" : /side chain/.test(d[1]) ? "alk" : /count the carbons/.test(d[1]) ? "cnt" : d[1].slice(0, 12);
   const pickD = [], seenT = new Set();
   const fresh = d => !pickD.some(p => nameKey(p[0]) === nameKey(d[0]));
   shuffle(ds).forEach(d => { if (pickD.length < 3 && !seenT.has(typ(d)) && fresh(d)){ pickD.push(d); seenT.add(typ(d)); } });
   shuffle(ds).forEach(d => { if (pickD.length < 3 && !pickD.includes(d) && fresh(d)) pickD.push(d); });
-  const opts = shuffle([[right, null], ...pickD]);
+  return { sp, right, opts: shuffle([[right, null], ...pickD]) };
+}
+
+/*hooks*/
+function newName(){
+  const d = seeded(drawSeed("name"), rawName), opts = d.opts;
+  NM.sp = d.sp; NM.answered = false; NM.correct = d.right;
   NM.opts = opts;
   $("nm-opts").innerHTML = opts.map((o, k) => `<button class="opt"><b>${"ABCD"[k]}</b><span>${H(o[0])}</span></button>`).join("");
   $("nm-opts").querySelectorAll(".opt").forEach((b, k) => b.onclick = () => answerName(k));
@@ -3563,7 +3576,7 @@ OC.ready = true;
     e.preventDefault(); go(i, true, "push");
   });
   function fromAddress() {
-    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // no hash: the first open, with no section named
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
     if (i >= 0 && stations && i !== current) go(i, true, "none");
   }
   window.addEventListener("popstate", fromAddress);
