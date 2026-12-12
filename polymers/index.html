@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-strand="org">
 <meta charset="utf-8">
-<!-- labshell:head --><script>try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!-- /labshell:head -->
+<!-- labshell:head --><script>(function(){try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><!-- /labshell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive companion to H2 Chemistry notes by Gary Chan: Topic 11.10 Polymers.">
 <title>Polymers Lab</title>
@@ -428,6 +428,9 @@ svg .bl{font-size:13px; fill:var(--ink)}
   .ls-ico{width:56px; height:44px; padding:1px}
 }
 
+/* header links: tap targets at least 24 px tall */
+.top .wrap > p:first-child a{display:inline-block; min-height:24px; line-height:24px}
+
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
 .secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
@@ -441,7 +444,7 @@ svg .bl{font-size:13px; fill:var(--ink)}
 .ls-map[open] > summary::before{content:"−"}
 .ls-map > summary .ls-count{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:400; color:var(--ink-2)}
 .ls-mapfoot{padding:0 18px 16px; margin-top:-6px}
-.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px}
 .ls-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:0 18px 18px}
 .ls-card{display:grid; align-content:start; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; text-decoration:none; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
 .ls-card:hover{border-color:var(--accent)}
@@ -756,20 +759,12 @@ svg .bl{font-size:13px; fill:var(--ink)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.10 Polymers</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub> and bond energies from the Data Booklet · uses, states, resin codes and breakdown times are literature values · average <i>M</i><sub>r</sub> values in the practice questions are illustrative</span>
-  <span class="ls-updated">Last updated 21/11/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 <script>
 (function(){
 "use strict";
 const LAB = {};
-/* ---------- draw keys for the practice generators ---------- */
-const RESH = new Set(["1l6b12q", "1to2fox", "28rhpo", "ek5gwa"]);
-function fnv(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
-const rh = k => RESH.has(fnv(k));
-// a number as a key part: its value to six significant figures, so 1.2e5 and 120000 are one key
-const dg = v => String(+(+v).toPrecision(6));
-const resHit = q => (q.rk || []).some(rh);
-
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const SUBD = "₀₁₂₃₄₅₆₇₈₉", SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -1285,8 +1280,9 @@ const BLD = { id: "pe", ni: 9, tab: "fwd" };
 LAB.BLD = BLD;
 const NLIST = [10, 20, 36, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
 LAB.NLIST = NLIST;
-// the chain lengths on the slider for one polymer: a position whose M_r matches a stored key is skipped
-const nListOf = p => NLIST.filter(n => { const M = n * p.Mr; return !resHit({ rk: ["pair:" + p.id + ":" + dg(M), "mr:" + dg(M)] }); });
+// the chain lengths on the slider for one polymer, listed when the page is built (a polymer without an entry offers every position)
+const NLISTS = {"n66":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"n66c":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"pe":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"pet":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"pla":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"pp":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"ps":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"ptfe":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000],"pvc":[10,20,36,50,100,200,500,1000,5000,10000,20000,50000],"we3":[10,20,36,50,100,200,500,1000,2000,5000,10000,20000,50000]};
+const nListOf = p => NLISTS[p.id] || NLIST;
 LAB.nListOf = nListOf;
 const grpN = v => { const s = String(Math.round(v)); return s.length >= 5 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : s; };
 const mrBig = v => v < 1e5 ? grpN(v) : sci(v, 3);
@@ -4379,11 +4375,9 @@ const elSum = el => ORDER.filter(e => el[e]).map(e => `${el[e] > 1 ? el[e] : ""}
 LAB.elSum = elSum;
 const r3 = v => +v.toPrecision(3);
 function genN(fromList){
-  let id, Mr, tries = 0;
-  do {
-    if (fromList){ const d = pick(DPLIST); id = d[0]; Mr = d[1]; }
-    else { id = pick(CORE.filter(k => k !== "n66c")); Mr = r3(1e4 + Math.random() * 4.9e5); }
-  } while (resHit({ rk: ["pair:" + id + ":" + dg(Mr), "mr:" + dg(Mr)] }) && ++tries < 500);
+  let id, Mr;
+  if (fromList){ const d = pick(DPLIST); id = d[0]; Mr = d[1]; }
+  else { id = pick(CORE.filter(k => k !== "n66c")); Mr = r3(1e4 + Math.random() * 4.9e5); }
   const p = PB[id], n = Mr / p.Mr;
   const two = p.mon.length === 2;
   const W = [
@@ -4488,9 +4482,20 @@ const AC_CARDS = [
   { t: "–[NH–CH(R)–CO]ₙ–", sub: "a protein", z: "cond", why: "Peptide (amide) links: amino acids condense, losing H₂O." }
 ];
 LAB.AC_CARDS = AC_CARDS;
+// The calculation question draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw (the source of the average M{r} included).
+const SEEDS = {"n":"6xqqt,90k8x,6x150,584ra,4ykt6,3bvy6,7fhwc,57mm5,7i9bd,5g10h,6hory,90cm8,8fz3u,34fcq,18dk5,3wcwz,2w2l4,5bg9d,8vcrd,21nom,6za5r,3zii0,1ekpe,55ogr,9jsph,13302,2n8fb,67th4,6poav,7d491,3mbiq,17rf,3o76b,3fpi1,1odxj,3iugp,7q0vt,v3vc,7jz5p,w2mn,86ax1,14t3b,1coy5,6bxnm,5fg4u,90ae3,1oqym,1updg,7inbm,29wwl,fagp,6mlet,3wbwj,9sfye,28ox4,8hwwn,5xqff,68rrh,7utip,4lf90,5por0,k5ww,79riw,2gfcq,4kz5a,5zevv,8nxk3,1x9ub,449j6,3ai5i,6tgwl,7o6i2,9xpk6,1fjqn,xnsj,8ffkn,3o13a,ij3n,911f6,4sfn9,5ofcw,4sq0g,1760y,1pg1c,3ysdf,26srj,7a2nh,31kh9,19kxn,9a53w,1sunw,2b01e,2799u,9cfnm,1mmt8,6lrge,1cfni,50z03,6pynp,7khoq,9ay62,559ww,9h0sp,71u67,88qrs,5dlaq,vec8,ez0z,911hr,9s3xa,9247k,1gdsb,3odr3,3hn3n,8v3mr,8eapy,367uj,2dwi0,4viy3,4kn88,9xlut,72k4x,2274h,2jtog,4k69,2alff,7kojf,3c0b6,89g07,y18q,3iu8x,60pum,2wnk,7hct4,92qtn,5tz8m,2i042,9d7m5,2py8f,24wcj,1w90y,5t97x,5gipk,1t6zg,4j84z,6ftii,9bqkg,7lwjc,8mwno,3xl39,19kem,1jmr9,5el39,3dn13,7xtq6,il9r,7yc36,4jjxs,yatk,7s4q,9wroz,5pp8r,vp1x,3zf4p,6k839,d6pt,7ni39,5619x,9sj96,7kgts,1ezx6,7dyjn,yrlo,ps80,7s62z,1h3x4,13hl3,3vh7z,17lf9,74d3b,8zn6t,8avgv,9wg7,31rno,17q38,1azak,22evw,56x3i,jyp5,60ccq,3hv69,1pj35,6tjyf,7t12p,31vuh,3ooqo,6gx1u,1vk5p,6tylf,8wzv7,80iz2,9j782,2w09m,36ey3,6ucjh,6udbs,7lgkm,9haj2,3psq8,7m5ng,6kc4a,124y6,6qc34,31gz7,7tlce,6nu3w,37hlz,5pymw,tnvc,8nu66,5dd7d,6svo,8tbv5,3nved,2dznj,lzoz,94xrf,6d5q7,8ddtg,6txja,9n935,256p4,9uuo8,4wyxd,2j1gs,immp,699fg,59cdw,y2k1,5a41b,5ikr6,3pex7,4fz2p,8fyz3,9k48k,6i4j,4d0w3,4ois7,2k1gm,7e7ch,77jg2,3ywud,4pcv1,2j63w,4590d,9veyl,6ux7z,70426,92rxw,8xp8g,9xgog,9y66e,1c7yj,5n0os,3cxeh,1xfr1,pqj2,39kkt,1e7rp,8739o,6xjfw,32g4j,4mdyc,9efbs,5vtuh,2pzle,5f5at,7wcm9,48mu1,8hozi,6zpjj,4bk1i,7f0pg,r46e,6whfz,4wy33,8964l,issc,5mf4m,7c3nv,8exo3,1odoa,75spt,ugvo,8qqvs,27k1k,6h6bf,2albr,4uiup,2yerr,4bcpt,9nutn,9y1gz,g652,18v4g,2gpw6,3z3if,9dpo5,1qmos,7n6og,6vd9o,7nnch,5qzfr,2aigw,6i5c9,106wr,5gp2k,8mr2j,5kiwx,tksa,7zh9j,8mhs1,6d2q3,3z0ts,5h0f,6eyyh,2dl4g,7ek5q,87630,2z4u3,9h2hj,6vyct,43h6m,4rniz,cgjg,423qm,33jwh,85d87,3sc26,7sldk,3c8a0,638h7,94m1n,kffy,1u0s3,5mluz,1lk4p,yyjw,1zbbh,56ik5,7x8br,6wg6k,3mmu6,12299,5nc9k,53w2b,24zzs,4btty,8vnxn,9xns5,632bi,10s96,7ynts,9dxu8,54ju9,5975w,o4f4,9fcx1,2htii,6bwmo,86mgl,9iteq,b5fe,10o3a,7reav,6sra,1l01x,bael,47j7s,2wzkz,8rvq0,6m9l1,83038,7ricj,4e926,59pe2,5drb,4sni4,cgrv,1n6us,7muty,3hhdg,8wtf6,9rgp,6pxp7,2ggp,jdu7,8myyp,65h1e,3q83k,irx8,8l5yp,2cwar,6xz58,9aipx,43dc5,18lqv,2dxlx,2yiyy,7upwq,3n6fi,3ahpc,2lvh9,5uv08,5p52s,5zdd,7rsnw,2pwe4,16rti,5wqfu,5qvu6,5zf04,1ldvp,7expr,2o09r,1kgrc,gwfd,7ibps,5o9m7,6uc0c,5of3q,1uoyi,6j02m,4vkff,82a4o,88fmz,72jmw,2yfhc,5dw1t,62shv,86ju5,76omi,4qudv,1pjqz,5r74a,8nnvy,6mate,2qc2w,8ev66,362ec,3w01b,7v2yw,6xnms,184lo,9dtdj,9s8wv,3hh3t,6d76o,urmw,244nq,6g0v,9rm28,1yb3u,6gzjm,12zd5,118wu,1auom,29dr9,wblh,9se4w,4qxck,1wj0c,rko8,5pd4p,1xopc,4hr4q,1quj9,2xrql,3xzqp,8ah3m,1kjji,3xf9h,uw5v,1omwg,1scs0,1442g,5choq,gbqf,8bhhm,4rzq9,5gyvp,1a9oe,7096r,7hsyp,sypq,6nh97,2eamu,1hk76,vpwc,xzj4,4hf0e,23w7o,8jhco,1w1ck,68ys0,58skm,4ljyz,7kwuu,5zjg2,2urwn,6i142,3sjl5,2y3lh,9vrjd,3ihcp,59ss7,94bte,7g0w9,9aftf,6i2xn,87hay,n69w,3htu0,70fd9,23e6o,2q2sm,dkql,9z4n7,79c2z,5rikv,2hfr6,3mf0o,44rk9,8t69b,2tqb,6lezm,5746b,2d2v8,2k6nt,7gaa1,4m4bk,6if80,5s7h9,7f64h,869zw,6bqot,8i3lr,3pqev,92jz0,1xe3v,5c0nn,5ycby,730pv,2ulsf,7tfuk,9w17r,64wzn,tsg5,25qld,ojqu,9d29c,7ukk4,47um1,11q8v,643vq,2ag4g,5p8b0,25lji,2259t,9rl69,3d3ku,530lt,54ww0,1xeps,6w5m3,6lnsx,76x55,6ljd,5cpoj,4wk62,71l92,9aux6,331lx,13n4f,92u5q,2x5l2,9rxkc,4rd8v,3wfac,997u4,4bo4r,krtd,7by8u,214cr,2pi1u,7tqqf,57pko,8sjtr,4ln0y,58psj,1neow,3l2oy,2vvq3,8c58d,9svdz,4cs8g,7f3id,5hrnt,7yxx4,c6wa,4etye,3btj6,6uh9v,6op65,7ot8v,8d72n,2hcx2,2735x,556xh,7zexf,8z7s9,529wg,7txp2,8eg6q,rprh,1qwuw,104d2,93gy8,4e5hj,3t0ry,5ggi7,6ogiz,6lmct,7gr6q,2m8ks,1qtpj,7uhtn,15wb0,7v2j8,zh9,3fi8d,76uui,1otol,8stm5,7shri,62wy2,xf30,9ueqx,9ozhk,81m5z,7t2h9,5974b,822h9,693z4,3g6c6,8a9wm,85usp,2wlyk,666jn,6e1e4,92aln,5v7w1,67u87,1d2w1,8ptoi,9pl0f,94hc,3oiby,85tap,5ccwn,1u1jv,56ic,15h51,8lsle,5d2s,45onv,4dl98,5kxj7,5mvin,4ksl9,96w17,7tvqj,2n9gv,36iec,2gaa,1goz4,9royo,3h7sv,5auql,5r3pc,9gabe,5b1h8,41gb6,7oe2d,9sp0q,1rjfo,19y6c,5728e,3y87m,70xji"};
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = (SEEDS[k] || "1").split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
+}
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 function newQ(){
   const t = GN.type;
-  GN.q = t === "n" ? genN(Math.random() < 0.5) : t === "ru" ? genRU() : genMono();
+  GN.q = t === "n" ? seeded(drawSeed("n"), () => genN(Math.random() < 0.5)) : t === "ru" ? genRU() : genMono();
   GN.q.graded = false; GN.q.shownFirst = false; GN.q.hints = null;
   showQ();
 }
@@ -4782,6 +4787,7 @@ window.addEventListener("resize", () => { const w = document.documentElement.cli
 RW = document.documentElement.clientWidth;
 bindBuilder(); bindProtein(); bindBiodeg(); bindRecycle(); bindPlanner(); bindGen(); bindCards(); startQuiz(); bindNav();
 try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { redrawAll(); } catch (e) {} }); } catch (e) {}
+
 LAB.ready = true;
 })();
 </script>
@@ -4893,10 +4899,16 @@ LAB.ready = true;
     var y = secs[i].getBoundingClientRect().top + window.scrollY - h - 4;
     window.scrollTo(0, Math.max(0, y));
   }
-  function go(i, scroll) {
+  // how: "push" when the reader moves to another section (so Back returns to the one before), "replace" to rewrite the
+  // address in place, "none" when the address already names the section (Back, Forward or an edited address)
+  function go(i, scroll, how) {
+    var prev = current;
     current = Math.max(0, Math.min(n - 1, i));
     render();
-    try { history.replaceState(null, "", "#" + ids[current]); } catch (e) {}
+    try {
+      if (how === "push" && current !== prev) history.pushState(null, "", "#" + ids[current]);
+      else if (how !== "none") history.replaceState(null, "", "#" + ids[current]);
+    } catch (e) {}
     if (scroll) scrollToSection(current);
   }
 
@@ -4916,11 +4928,14 @@ LAB.ready = true;
     if (!stations) return;
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var i = ids.indexOf(a.getAttribute("href").slice(1)); if (i < 0) return;
-    e.preventDefault(); go(i, true);
+    e.preventDefault(); go(i, true, "push");
   });
-  window.addEventListener("hashchange", function () {
-    var i = ids.indexOf(location.hash.slice(1)); if (i >= 0 && stations) go(i, true);
-  });
+  function fromAddress() {
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
+    if (i >= 0 && stations && i !== current) go(i, true, "none");
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
   // the lab's own scroll-spy marks tabs as the page scrolls; in station mode the open section is the marked one
   new MutationObserver(function () {
     var a = linkFor[ids[current]];

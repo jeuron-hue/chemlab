@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-strand="phys">
 <meta charset="utf-8">
-<!-- labshell:head --><script>try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!-- /labshell:head -->
+<!-- labshell:head --><script>(function(){try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><!-- /labshell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive companion to H2 Chemistry notes by Gary Chan: Topic 3 The Gaseous State.">
 <title>Gaseous State Lab · ChemLab</title>
@@ -260,6 +260,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   .ls-ico{width:56px; height:44px; padding:1px}
 }
 
+/* header links: tap targets at least 24 px tall */
+.top .wrap > p:first-child a{display:inline-block; min-height:24px; line-height:24px}
+
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
 .secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
@@ -273,7 +276,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
 .ls-map[open] > summary::before{content:"−"}
 .ls-map > summary .ls-count{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:400; color:var(--ink-2)}
 .ls-mapfoot{padding:0 18px 16px; margin-top:-6px}
-.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px}
 .ls-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:0 18px 18px}
 .ls-card{display:grid; align-content:start; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; text-decoration:none; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
 .ls-card:hover{border-color:var(--accent)}
@@ -558,7 +561,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 3 The Gaseous State</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 11/12/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 
 <script>
@@ -1467,27 +1470,18 @@ const HINT = {
   none: "Check your working step by step: the units (SI), the temperature in kelvin and how you rearranged the equation. Show working gives every step."
 };
 const PINNED = new Set(["d224", "d224rtp"]);   // a named data slip (S20) is shown although it is under 3 % from the answer, because the window rejects it
-/* ----- exclusion by construction (S10): hashes only ----- */
-/*RH*/const RH = {"items":[["14r25e0n","btebbp1q","q4houce4","1yo4ex9f","610c8ly2","17gdsaxv","1v207uy1","3dx3f36f","1rkl43l1","hlt54m15","62gwsj19","1k6axrym","amc4oi12","1oj4x2o1","1oqzru7j","1q0oqwmp"],["1qxj4h61","c12ekmh6","szzcs012","1v207uy1","4mmhtx1l","pl6lmtk3","1uk83cfr","uz78vgxn","de3nej7a","v4p0ro11","nbyzxcz0","1kup4zlj","vbfv9v1o","e5skh7bs","1bplcxma","1q0oqwmp","8pnh3a1x","n1vnuc12","1j4ltyb1","rt4faw5f","1dvrw431","q57u091c","xeg29gbu","h05a7311","qeq6xmak","1gprekk1","j3p9tmgx","8ojrqxpn"],["4mmhtx1l","610c8ly2"],["1o6ayjfz","l4jcq01w","ga3ofgsb"],["62gwsj19","dnwftg18","ih4v6zq4","66c4ivrl"],["wuycaw1j","yqkwiq5d","hv6yqv1c","1egtpwa1","beffve15","u010l6hi","1qf2pxt5","y21whp1o","1c4gvm1n"],["1v207uy1","qv9rjb5b","16pywoku","17u00chb","1rtbqezz","yqkwiq5d","hv6yqv1c","u010l6hi","1egtpwa1","beffve15","1qf2pxt5","n1vnuc12","169l8ba1","2r3w3j1w","1f9y6ce8","17rxny21","1o6ayjfz","l4jcq01w","ga3ofgsb","4mmhtx1l","610c8ly2","m016v718","1wlhnozt","rt4faw5f","if3i0y4o","eaefyc17","zha2g31n","l24nhc1o"],["1ros4t4k","zam1kz1e"],["1ltp2baz","1bplcxma","1uau5vw1"],["dp8qos1b","7bss8tqf"],["txj5qq1x","169gi1r1"],["qv0ux1ed","1hfpweh1"],["1e4tejqx","1i7thz5q"],["gy09t114","5ti2cvp9"],["1rg2h411","1cwsy69c","lsiqhupr","1xdphsqw","1aiztug1","1xbk75n4"],["1ros4t4k","1bplcxma","zam1kz1e","1d6ukwjd"],["1w8p3m0f","1vv7hz69","16d5lyu8","847riwvw","1oylkzu1","1xdphsqw","11k4df1f"],["1uau5vw1","1bplcxma","1ltp2baz","1oiqqgu1"],["dp8qos1b","svwj11l5","o047kp19","1oylkzu1","uqfq8a1i","1jc9ua11","7bss8tqf","10cwckzo","19levs7s","2t12262c","vf89n11r","udc2xw1o","zfmtbx13"],["1osy0ri1","svlv8v1q","1vk6bicn","1oylkzu1","1eyx1w6j","1wykaym1"],["80aknk14","qfwid0dj","1oqzru7j","1txxb8bh","19levs7s"],["169gi1r1","14xccz41","txj5qq1x","1txxb8bh","1oylkzu1","5ixrn71v","f3p7pi4s"],["co724ne2","l5a0x912"],["56l0aarb","wnljxp88","nb167cqv","o1sn1kqa","1u792r71"],["qv0ux1ed","1hfpweh1","1ros4t4k","1ykt84ky","1oylkzu1","1eyx1w6j","1b60b6rv","3h3ud81w"],["1e4tejqx","1i7thz5q","5mzr3uz0","1rrf67p1","1oylkzu1","1tiimmq5","1bplcxma"],["l5a0x912","1wwaw891"],["1vva39y1","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"],["56pn2516","1v207uy1","1j343s4b","1xt3f6o1","93m2xn1a","sh0rfalv","cltkfycu","1i7thz5q","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","co724ne2","1rg2h411","1cwsy69c","1aiztug1","1xbk75n4","1xdphsqw","14dbol71","10cwckzo","19levs7s","2t12262c","vf89n11r","1vk6bicn","1osy0ri1","1sas0led","1wwaw891","1oylkzu1","11k4df1f","847riwvw","o047kp19","1jc9ua11","svlv8v1q","1wykaym1","f3p7pi4s","1b60b6rv","1ykt84ky","3h3ud81w","1bplcxma","1rrf67p1","xl7eqo13","17gdsaxv","eaefyc17","nh0awd1q","idva941v","1u792r71","1lo1oij5"],["1qxj4h61","k4dreo1v","13xm8e13","1tjo2nr4","ygfi8t1t","1mhrehm1","7th8cysd","155tuavg","txycmy85","1y2cna81","1483uxon","1vmslihh","w1h7ju18","j4jckr1u","16lstmac","hls3ng4u","hhpnzv39","1g916pzw","if3i0y4o"],["48jbxfnk","1bot6lbq","1yr7q7cp","yyqccq19","dp00jm36"],["y0fj731q","ga3ofgsb","10y493yj"],["1727q43f","nacs2p1x"],["6kcusyrf","14r25e0n","12cr59wx"],["12blu9w1","14ux5bv8","pxrmlj1v","1vkgd281","vqh08o1b","1gcclkiz"],["uz78vgxn","1xtyvtg1","c0xsnc1k"],["vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1tzzn1h1","d74ced12","1oea2p2l"],["15o4vwk1","n1vnuc12"],["juutbyph","1727q43f","ikn0a91g","zgulcnnt","qpva2c1e","1depnkv2","nacs2p1x","eo86rt1u"],["6kcusyrf","jccnatwx","1ajwb351","14r25e0n","1iau90w1","1bvc0ygh","qdmqkl1y","19levs7s","1l845cnx","12cr59wx"],["1q0oqwmp","svwj11l5","ifl95s1o","1oylkzu1","uqfq8a1i"],["80aknk14","1wa4amae","nh0awd1q","j83x7t1l","izqiuh10","16nreuw1","1hi1esz1"],["ws4y1o12","1f7eu701","1cfcmep1"],["z7zowl1k","12xrk5wb","njqeap1q","pk7xkokc","mm7th9g2"],["80aknk14","1522u551","mnmwwv1p","q7wnpe1h","1c0wr3rm","1gcclkiz"],["yiu3ci8e","17lfebs1"],["vqh08o1b","1gcclkiz","pxrmlj1v","143nh0o1","1ry9f5p9","c0xsnc1k"],["uz78vgxn","1rrf67p1","1ycaqbpq","1bubd7iw","ycu88zb3","80aknk14","1swsfkhl","rdbp55k9","1fqowp7u"],["1xtyvtg1","c764ncae","20t3071h","1t2p9ht1","12e39fw1","1hjpmnv1","mnmwwv1p"],["c0xsnc1k","814pmi5h"],["1how9s91","m4gb10pk","ygfi8t1t","1v207uy1","xl7eqo13","1i0eysw1","svtlgueo","1k0gu408","rwj6oh3j","31x3lt13","1s0lxayk","9pmi7w13","dp00jm36","1oi1wgu1","12gksa9u","otv5ixw2","7mjb8012","d74ced12","1oea2p2l","1ax6b0z1","n1vnuc12","qpva2c1e","ifl95s1o","1depnkv2","1oylkzu1","uqfq8a1i","mnmwwv1p","q7wnpe1h","hv6yqv1c","1uk83cfr","vtjmql6y","1kup4zlj","3wrw1wsv","1e8uiby6","1yyfb8ll","1hvvhrm1","wba8thng"],["l5a0x912","co724ne2"],["1vn1xc91","1xdphsqw","iy4a263d","1pitirr1","1jv9wlp1","78dhp0rz","268c6p1s","uduvv91n","161gcty1","6742e11f","6kcusyrf","1ajwb351","2ggjjp1p","l5a0x912","7qyjfuqw","y5n6qp1b","co724ne2","safxniuh","jq36x9d9","3o0e4m1y","1jqw05a1","n864b4n8","n1vnuc12","dp00jm36","l2998y1x","1aahpul1","beffve15","4mmhtx1l","1rkl43l1","19cq6nb7","1nzb8d21","hlltzerx","1rg2h411","1cwsy69c","mh83354k","x8phjm11","1ljaug4k","xlotie16","zl5ojy1q","1aiztug1","1xbk75n4","10cwckzo","19levs7s","2t12262c","vf89n11r","1bcohcb1","17yfske1","v8zl4n8c","1fwce5p1","1wzqvnk1","zxoy0j1g","1vk6bicn","1drzedr1","1osy0ri1","1sas0led","rbi6pf1c","1wwaw891","1fu3h501","tnx9fw1e","1i7thz5q","1oylkzu1","hx9zzlsg","847riwvw","19btmia1","11k4df1f","5rmz9gdm","o047kp19","186d11gt","1jc9ua11","f6s7hu17","svlv8v1q","1wykaym1","plaph01h","1ptqiegz","f3p7pi4s","1qf2qza1","1eseny2x","1j5al6ce","1iwzc8n9","yrj8j49q","sybaqgyz","1b60b6rv","1ykt84ky","3h3ud81w","1ros4t4k","5hvw6z18","1rrf67p1","1urd4cp1","1bplcxma","1d6ukwjd","1oqzru7j","1q0oqwmp","1u792r71","5kc376hh","v9zz42s3","16onama1","1gw63h81","3dx3f36f","1vhf8zyg"]]};/*/RH*/
-function h53(s, seed = 7){ let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < s.length; i++){ const ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).slice(0, 8); }
-const COMMON = new Set(["1","2","3","4","5","6","7","8","9","273","293","298","831","227","24","602","101325","1013","12","16","14","355","399","321","10","101","325"]);
-function digitRun(raw){ return raw.replace(/[^0-9]/g, "").replace(/^0+/, "").replace(/0+$/, ""); }
-function dataTokens(plain){
-  const out = new Set();
-  for (const m of plain.matchAll(/(?<![\w.^])(\d+(?:\.\d+)?)(?:\s*[×x]\s*10\^(-?\d+))?/g)){
-    const d = digitRun(m[1]);
-    if (!d || COMMON.has(d)) continue;
-    if (d.length >= 3) out.add(h53(d));
-  }
-  return out;
+/* ----- practice draws ----- */
+/* Each question type draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw. */
+const SEEDS = /*SEEDS*/{"syr":"69xp3,16p8x,83a2c,7v7br,6j9wu,b28y,85wxn,8sequ,70ri6,54yuk,2m5tt,3wldn,eb0k,7pzli,73yix,6bdqk,2v2h6,mly0,3g527,1gel6,4qek5,1f37c,6ydkm,3lrz7,8bybp,9er2c,4w3pg,1y2q3,5x3mm,43ude,9f4ha,49obb,1flzj,6w9j8,30euf,7vi4i,7omfc,3yfrw,5mung,uto,2f2ig,3j1wy,7pr4x,5m1pw,12sdo,8mfkn,4e3dv,5in7j,9p5n6,5jd8y,dlxf,9smx8,6q42w,48svd,99j,8hrz1,1dgtp,41fwn,8o48r,9a80j,7hqhv,6wpta,zj7,3coqw,5o7x6,4qbdw,9yd0p,6ie8m,3kj17,2jugo,3f495,9xkc8,34g6h,837br,21gbs,6icud,1he7r,3a9mv,54unu,2epek,kr06,4d19d,3moxv,742r1,4xkha,39okf,7pde6,54r5z,25o1p,7dmmu,3suex,9ex3n,mi5t,3l6ej,1580h,1dz0,8irwt,764ud,193re,7ww7i,1688w,1v85v,x4le,2bszp,3dat3,1lehy,1a1ez,gang,1pv8v,4njnb,3bi8g,9u9fv,8py3f,6kk45,10ym0,3meoh,olx0,8uo03,2s8xk,5f09u,30zi2,289es,3lmnq,2xxpz,44bn0,6otrt,7oquy,96jjh,4b1ac,79cqu,6bn50,74wou,9mnhd,6okh7,83h65,xkzj,7qsj9,2lbmu,4q126,15tjd,5pxyg,2a3k6,4y68a,47z6m,8o98f,93xan,6cr4e,9x7z1,rdm0,9kck0,5fn0c,17lnv,5oc0m,8p8rp,2lym1,8h52e,6dr00,1c9fk,9qnrp,5eci8,6fnci,44e9d,3u104,2raw9,48rwn,31853,60uxj,4kld4,8xeei,8d4xz,74h13,5dq9j,615tg,5xayy,42v0t,8e78b,97mc6,3trum,48743,7z4rq,4nyr8,947rw,8s2di,4jf3g,9xsaz,6ekf,834zf,5b4x5,43g94,9xzmr,47oq3,7hljj,8rc1k,8lzqp,3ypav,8t0q4,vada,4w5sy,9mpf4,2mriq,4mll2,505tx,5rrzw,4y40t,3exeo,32yh,500e4,fdh2,280oq,4udo9,lp92,3pjl1,qwxw,9h2pi,6vkwe,9j1do,8zbea,3zfjk,94rgn,58w82,7f4cr,6aq8j,29w8d,5oi7q,4scij,443jk,zcci,25f3l,1kajw,1tt7c,f51v,kkkt,46w8z,84dza,1fzsj,41jnz,9hnly,2406l,7w9xl,83pce,6ne5g,4smxc,16b8r,9yqlm,2un4x,71e9v,8zcyh,4hi91,3nw9e,8y3xl,8vauy,9oivv,4u5ao,6v9ro,463oo,h9a5,7c1tn,97012,2j5vx,11mw7,8yfu9,9it0z,3bre7,40gj1,4w2lq,3wjsj,4mzhi,b3yc,1qv4k,70uy7,1ianw,9o8ug,4lvd7,74yeu,4lj6q,7tqii,1q4qg,94ou3,6nm5z,2takx,3qt1f,7ckcg,7xr31,2j7vh,1ost,7ywia,827qi,bbod,6cx2s,6pmjd,8nzx6,7dr4l,5y42e,6juum,7oadk,5vsn9,9k3x2,6e06n,7tr2k,8ewrc","dens":"2i4th,1ic8g,83ztp,4yfqu,1swjz,5hnog,87sf9,9b87u,83tpq,4jqn5,2b4r4,2mu2z,2awsl,206he,2xjy2,1x584,2w0lp,7s86s,849ji,723b1,95v0k,3m0ik,78m9g,5hw2y,37mij,9yxa4,9vg4y,5wfk9,92zga,8mnu7,sd85,5f1uy,85sii,4j5aq,1vvlx,8uq1o,20j64,86f71,6tsm7,2hjn0,26xc6,8xlsd,hiln,2agie,6j5wr,42edf,3vn0k,3j9ub,7fmuw,8ndd0,4vxm,230lw,1xz68,9po7c,3dz01,1g04q,1w7lb,2u7bc,1ul70,p9ks,2363l,27n27,6soii,4rlyv,59wc9,2xd4e,1jx32,8i2j0,1370p,8q6sw,1ci5g,5qqf6,7t877,2e0gk,4ipbn,81b3c,9fdv6,2ccq3,464o6,2lob6,4pd27,8f3e4,5rju9,51qs2,9g2bh,5feb2,8b76h,56ktc,39056,1jvk0,874fh,3kgtu,9ydp7,4m7w5,2dvx5,37p3c,3mxbi,3nu3a,7kcu7,1t02g,2joa2,25s79,4rec1,3boyh,1dmhj,4b7r1,87q4r,3776u,7mvch,ku6p,7hel3,3n0h9,1uil5,4umvd,21u64,lc4l,76ot9,1fn3o,8oowf,2yk9q,6nzov,953ld,9eu4,57bhj,86nze,6x6zf,5faop,xv19,9rt7b,96m0,6ea8t,7lkh9,7ws8z,2krwq,7a3oo,36dop,4dtzc,4qvvi,3hs2t,2um31,4hz8v,ds1u,8enz9,15ai0,vmzc,8pav6,500,9n728,5sunl,29wcs,7nc14,1vkqy,8kmt,7oqd8,aoh7,7onpa,3dpbr,27gl,ua6m,55b6d,42q2p,eibx,2x492,9l7dc,7qt4d,60ydb,5fj1b,4swl5,740kr,5boms,6f8fn,4gjsx,9kf0q,7omcj,5yoam,5ffjz,8jgnh,46ple,3e3om,64qfo,5bqjj,9hs0b,15l9h,98fxh,27egc,38mu8,28bi0,3y6v3,61tfx,1yw6f,2i9sw,udn5,8kwek,3x3gk,97j6b,7ioei,27ue4,hyv6,kbsi,927q0,5h9vn,3n3e0,fuve,30ch7,6za16,7gwks,8m44v,6i98d,6xzqj,8pu2o,837n1,6i6yh,1hnqb,64z8u,3j1hk,66f5s,1pfck,8yxlu,8w80j,6wxlp,6ie6n,5sctg,1p4dj,5g7l1,7zc5z,4w71s,6vcw,9s5p0,59wqb,185om,8a2i9,5dlng,917fi,9u5xf,8xrn0,579qs,4xmqq,8x12r,zjkc,6obuq,lirn,8k07y,3yxkm,28nue,2aq2b,2lef6,481gs,4pmwk,3oev,5zvx8,5nn87,846t,6f8pb,1y516,7nae3,1rrvq,26d8s,959r3,3hvyu,3u46u,7hla8,7716d,149jf,9u5d8,2raxv,9rxsi,754f4,9lc9d,tknf,7nuny,5vs52,2sufz,2eb4g,cl4l,80v2h,3bpau,8yu3u,1z935,7tpxx,4qet9,s8sv,2e4vq,4rzqq,5m1vt,9ul15,3bd5q,9xgwb,4nb34,5pzwj,hjrx,9hhde,2rwzu,8h2s,3vppl,6ixzh,7rthw,5tw2x,11b0q,62v6w,6atp8","pv":"8ckep,6dsql,7u3f1,2mj7p,4phmh,77b79,9fxor,5b8lf,6ck4,4wkyw,9m7yv,19g9d,8rlty,dxnc,1djjn,4ysgj,271p5,7vfuy,6j1k9,1cg9c,2g0f6,2c2u5,3xehs,228j4,2mhhv,31uv3,6wt0t,7s2yt,5dgsf,6fhxb,1kmdk,57v44,5yz0a,6w36m,3zvd8,89uha,6ofuu,3le76,5xk8n,6fonm,1una0,2p882,34slw,5utft,rphq,7j0tp,1vfe,4ejwl,4d4p8,6gtop,5iw1g,9gahh,9w5q9,b8la,5ic92,3ys6d,txbs,6sex8,4nsie,7xgph,398nn,8xs68,3m05i,qmq1,24qsd,7ctv6,1alfl,qh8p,8t65c,pwvf,1ofhq,7mdrq,16613,4s0l1,1tvhq,26lyy,77g2u,19z00,3fy00,6txc2,60ocn,3pge4,4b2t1,2zwp9,jfys,56d2j,2ocj,4qaj3,3ord,49jdw,8ak3j,59w21,9tynq,2741q,8ztva,3w7yg,8g3l3,29gqi,35zx7,8n1e9,4gfdq,4pw7c,6sqn,2fkfc,8n4ph,2z6mr,7v3dz,laxe,64tr,3nz4a,6dpla,99lp,6g549,3rq1f,379ko,9pj30,6aaka,5pypx,8koc0,6rpv2,1ay7d,6whzk,6oiqz,7x581,8nojs,8nd0g,k5vy,4j8xd,5dqjg,70fa1,636d7,9guhv,9bq48,9bptu,8v1sy,41q58,3igtw,2dcx5,7jk1v,14uf9,2i5vl,24cto,9lmx2,106j1,4r9z9,4m2at,6ucql,4gjcc,7n6ih,1tnai,6duaa,5weke,2mis5,820wg,5s3fl,1qqod,42clh,6o7r5,25xrf,8vk4s,9708d,1e0li,63y25,aw7b,84v74,9dp9i,4eeqp,70lif,40vjg,8ixn0,8fyku,7ocuy,7hg2z,4gvul,97c6l,w8qm,97zf1,1h9ko,36y7h,24hyd,6ggq7,4aard,78jhi,777x5,3gltw,3xm39,314ao,281o5,35oi9,7caft,6addf,6miau,2j5y,ob93,5p42q,4uekb,zmrw,5k8bt,pylm,2p1u1,750rn,98sa0,1q8bo,2m78r,ysyc,54pk2,6xu5j,2akww,8cur0,7wtjx,2t6gv,fr93,8ge9l,4s3i6,v9ly,8fmq7,26gn1,54bfm,74w42,9pw33,5m88t,s06m,mltt,480jv,2ids9,78s43,8ol1v,2ffmi,51n85,5akq3,27ffk,81ona,45psf,1gz0p,4134j,3xza4,6ecll,47zax,6878v,6wfvn,5pj7f,2ofuy,hsvv,71eo0,6mmps,7vz2v,2l0lj,7drrg,8xwdp,3dbdt,4fxfl,70n7a,378jq,9xmws,1mksc,2osqr,2huky,2itmy,98xhe,8vii1,6ly14,7daec,3y57q,68fau,662q9,4kimc,6xms3,8phm9,24q73,9yfk7,l10s,3eqkh,z3wb,6rc3v,3x4iz,18dfk,4t158,fgaj,4j0u9,87qnt,jaaw,9nbvo,6s4x9,u7gu,1lmdn,69822,2fhta,pml7,46mwt,4xav9,96z71,2oxma,2guh4,4n0hs,4nngg,2qb34,9l0ea,galy,9sish,8mswf","dal":"7xne,9w4di,2rtg2,9ndys,9o6up,4y7lk,6h6vu,45ctx,3b8df,675zm,45wqs,1p5bo,2s8jd,83qt7,5y8v4,3o986,2pt4l,40pr5,5tq05,2hqj9,45vch,l9yz,71h74,3q8ao,92ztu,9a543,5q09x,19oo6,eiyy,9r0g4,1lp2c,6fx2,2q437,3pgyz,14dkm,5vcds,84ti,1p33u,6dgok,9pk7y,9bw2v,1iy65,5j24j,2hqzh,3tv8a,954og,9dfy3,juhi,4x17e,3e19s,2gtls,1bfn7,1dh8a,6xdxu,5id88,79vsy,5wp4k,95zl9,8vg9o,36pug,8ir4l,8hdxn,3c29t,3bxzx,4cxlq,3nm5w,9gbjp,61vg,7wein,1w6zj,8gfg5,23qas,7s1gi,5o3a7,9ct2z,kxxh,7wu1l,4l4bi,50qhi,w1hv,9qji,slz7,2pefq,1g5l6,9jjdm,5mu9,512na,6muk1,3tpc3,5idrq,9vvd3,23rbj,6nx9g,5fzi3,7t3dq,522xl,6fglz,1yeo1,9xaaq,3mvcb,6nqxe,nz3s,8cw79,77m11,2iqe7,3sq26,2u6sp,708uh,4z7x4,95twf,882dz,1j0hh,48e1y,2syhv,6do34,9s11l,6xp8y,1rhyv,8izjg,2z8b,4v34u,26hay,8a94,16a5j,99yqm,6po1,6y2j4,6rr8e,3uger,31fzx,52enq,9wwj1,mmds,1r1vz,12u9x,2xui5,ev2l,5sci6,2obox,58ct8,3op56,5azv7,52mc2,7tzz7,16461,3mcn1,6vmj9,9hch5,34lys,4ptob,1jqzb,udq1,7l7cx,10fp1,2k0e5,4wv6e,chh2,88by7,1nbnb,6ru21,8we42,6wqt0,1g7jg,8gb0k,4dugh,3e9j,894i2,65usb,54coz,tl8p,8kpu7,94my8,6ugxt,4q11z,37y4b,7tq8l,9n4yg,9s4rs,2kmtn,9my3m,2a5rc,9bbpw,11u17,8xn00,1vbq3,9hs9t,8vij7,6vfm4,7p0vp,grq7,11con,1mrql,10inq,2uqru,5kwzh,4oeb9,9m52f,24ew3,6xx1o,4mhbu,6lhtl,1wijk,9x2od,k0lp,51gdo,1ei9f,5d8rd,86bov,5uc85,4rmzy,ukwr,7hso3,5a65d,16jcj,78dk8,lt94,9onbv,8h22u,5wxh3,jnsf,2v84a,4rh6p,2obti,2h9t6,6rmf2,1p87k,1j88v,7qhjp,3p8c8,8hxvy,3sdjf,3vsik,39yas,3xitw,7232y,7k9hr,5d60p,2ylsl,5s0f3,g5l1,65ghv,2x9ae,5cp3f,15pfd,3lk6z,7wrjr,9yp47,376nk,5pdvm,7q4qk,320f0,5lb9j,7ypeg,4qib0,gezp,9qmge,9xxqz,8d1un,3g023,7v2pe,5345b,3iuea,499zh,1el71,8zzmr,78daf,5puma,61bfk,5xm78,16byb,8coh3,9n7bz,9ry0h,91xvm,83s9u,38v2,8gu5n,7m8g1,8pcj8,9hh1w,21ytz,4dpx0,6sju8,2gifb,8wbz0,20lu,2glp9,5td6z,5uftu,7bdia,9370k,22815,3rtqu,549zb,f37j,3h9c9,4y0p5,7fm60,9rzdy,1y8cr"}/*/SEEDS*/;
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR0 = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR0; }
 }
-const plainOf = html => html.replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<[^>]+>/g, "").replace(/−/g, "-");
-function seenBefore(q){
-  const tk = dataTokens(plainOf(q.text));
-  tk.add(h53(digitRun(String(+q.answer.toPrecision(3)))));
-  for (const it of RH.items){ let c = 0; for (const h of it) if (tk.has(h) && ++c >= 2) return true; }
-  return false;
-}
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 /* ----- marking window and slip bookkeeping ----- */
 function windowOf(q){
   const A = Math.abs(q.answer);
@@ -1497,9 +1491,8 @@ function windowOf(q){
 const roundSF = (x, n) => +x.toPrecision(n);
 const closeSet = A => [roundSF(A, 2), roundSF(A, 1)];
 const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
-function finish(q){                       // S8, S10, L12: returns null when the draw has to be redrawn
+function finish(q){                       // S8, L12: returns null when the draw has to be redrawn
   if (!isFinite(q.answer) || q.answer <= 0) return null;
-  if (seenBefore(q)) return null;
   const A = q.answer;
   q.win = windowOf(q);
   q.win = Math.max(q.win, Math.abs(roundSF(A, 3) - A) * 1.0001);   // the displayed answer is always accepted
@@ -1544,16 +1537,12 @@ function genSyr(){
 }
 function genDens(){
   let g, c, Tt, P, cond;
-  for (;;){   // the pool itself leaves out conditions that sit at or beside a printed question
-    g = pick(DGAS); c = pick(["stp", "rtp", "other"]);
-    if (c === "stp" && (g.f === "O<sub>2</sub>" || g.f === "C<sub>2</sub>H<sub>6</sub>")) continue;
-    if (c === "other" && g.f === "Cl<sub>2</sub>"){ Tt = presT(ri(15, 40), "C"); if (Tt.th >= 20 && Tt.th <= 30) continue; break; }
-    break;
-  }
+  g = pick(DGAS); c = pick(["stp", "rtp", "other"]);
+  if (c === "other") Tt = presT(ri(15, 40), "C");
   const M = mrOf(g.el);
   if (c === "stp"){ Tt = presT(273, "K"); P = { pa: 1e5, txt: "1.00 × 10<sup>5</sup> Pa", conv: "<i>p</i> = 1.00 × 10<sup>5</sup> Pa (already in Pa)", sub: "1.00 × 10<sup>5</sup>" }; cond = "at s.t.p. (1.00 × 10<sup>5</sup> Pa and 273 K)"; }
   else if (c === "rtp"){ Tt = presT(293, "K"); P = { pa: 101325, txt: "101 325 Pa", conv: "<i>p</i> = 101 325 Pa (already in Pa)", sub: "101 325" }; cond = "at r.t.p. (101 325 Pa and 293 K)"; }
-  else { if (!Tt) Tt = presT(ri(15, 40), "C"); P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
+  else { P = presP(pick([98.0, 99.5, 100, 101, 102]), "kPa"); cond = `at ${Tt.txt} and ${P.txt}`; }
   const rho = r3(P.pa * M / (R * Tt.K) / 1000);          // g dm-3
   const n = P.pa * 1e-3 / (R * Tt.K), ans = rho / n;
   const cands = [g];
@@ -1716,10 +1705,9 @@ function genDal(sub){
     slips: ask === "p" ? [["wvSub", patm], ["wvAdd", patm + pw]] : [["wvSub", nOf(patm, Tt.K)], ["wvAdd", nOf(patm + pw, Tt.K)], ["k", nOf(pg, th)]],
     given: { patm, pw, Vm3: Vv.m3, TK: Tt.K }, shown: [gv(patm), pw.toFixed(2), gv(Vc)] };
 }
-function genQ(type){
+function rawQ(t){
   let last = null;
   for (let i = 0; i < 400; i++){
-    const t = type === "mix" ? pick(["syr", "dens", "pv", "dal"]) : type;
     const q = t === "syr" ? genSyr() : t === "dens" ? genDens() : t === "pv" ? genPV() : genDal();
     if (!q) continue;
     last = q;
@@ -1727,6 +1715,10 @@ function genQ(type){
     if (f) return f;
   }
   return last;
+}
+function genQ(type){
+  const t = type === "mix" ? pick(["syr", "dens", "pv", "dal"]) : type;
+  return seeded(drawSeed(t), () => rawQ(t));
 }
 const MR = { type: "syr", q: null };
 /* ----- one parser for every answer box: unit (S5), decimal comma (S6), junk ----- */
@@ -2027,10 +2019,16 @@ drawReal();
     var y = secs[i].getBoundingClientRect().top + window.scrollY - h - 4;
     window.scrollTo(0, Math.max(0, y));
   }
-  function go(i, scroll) {
+  // how: "push" when the reader moves to another section (so Back returns to the one before), "replace" to rewrite the
+  // address in place, "none" when the address already names the section (Back, Forward or an edited address)
+  function go(i, scroll, how) {
+    var prev = current;
     current = Math.max(0, Math.min(n - 1, i));
     render();
-    try { history.replaceState(null, "", "#" + ids[current]); } catch (e) {}
+    try {
+      if (how === "push" && current !== prev) history.pushState(null, "", "#" + ids[current]);
+      else if (how !== "none") history.replaceState(null, "", "#" + ids[current]);
+    } catch (e) {}
     if (scroll) scrollToSection(current);
   }
 
@@ -2050,11 +2048,14 @@ drawReal();
     if (!stations) return;
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var i = ids.indexOf(a.getAttribute("href").slice(1)); if (i < 0) return;
-    e.preventDefault(); go(i, true);
+    e.preventDefault(); go(i, true, "push");
   });
-  window.addEventListener("hashchange", function () {
-    var i = ids.indexOf(location.hash.slice(1)); if (i >= 0 && stations) go(i, true);
-  });
+  function fromAddress() {
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
+    if (i >= 0 && stations && i !== current) go(i, true, "none");
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
   // the lab's own scroll-spy marks tabs as the page scrolls; in station mode the open section is the marked one
   new MutationObserver(function () {
     var a = linkFor[ids[current]];

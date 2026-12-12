@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-strand="phys">
 <meta charset="utf-8">
-<!-- labshell:head --><script>try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!-- /labshell:head -->
+<!-- labshell:head --><script>(function(){try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><!-- /labshell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive companion to H2 Chemistry notes by Gary Chan: Topic 12 Electrochemistry.">
 <title>Electrochemistry Lab</title>
@@ -370,6 +370,9 @@ details.enr > summary{min-height:24px; padding:2px 0; box-sizing:border-box}
   .ls-ico{width:56px; height:44px; padding:1px}
 }
 
+/* header links: tap targets at least 24 px tall */
+.top .wrap > p:first-child a{display:inline-block; min-height:24px; line-height:24px}
+
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
 .secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
@@ -383,7 +386,7 @@ details.enr > summary{min-height:24px; padding:2px 0; box-sizing:border-box}
 .ls-map[open] > summary::before{content:"−"}
 .ls-map > summary .ls-count{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:400; color:var(--ink-2)}
 .ls-mapfoot{padding:0 18px 16px; margin-top:-6px}
-.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px}
 .ls-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:0 18px 18px}
 .ls-card{display:grid; align-content:start; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; text-decoration:none; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
 .ls-card:hover{border-color:var(--accent)}
@@ -744,12 +747,12 @@ details.enr > summary{min-height:24px; padding:2px 0; box-sizing:border-box}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 12 Electrochemistry</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>E</i><sup>⦵</sup> values, F, L, e, molar gas volume and <i>A</i><sub>r</sub> from the Data Booklet · battery voltages and specific energies, anodised layer thickness and copper purity are literature values · generator data are illustrative</span>
-  <span class="ls-updated">Last updated 10/12/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 <script>
 (function(){
 "use strict";
-const LAB = window.LAB = {};
+const LAB = {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const SUBD = "₀₁₂₃₄₅₆₇₈₉", SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -1237,15 +1240,6 @@ const vRound = v => Math.sign(v) * Math.round(Math.round(Math.abs(v) * 1e6) / 1e
 LAB.vS = vS; LAB.vRound = vRound;
 const halfDisp = (k, arrow) => eqS(cpHalf(k).E, arrow || "⇌");
 LAB.halfDisp = halfDisp;
-/* ---------- redraw check ----------
-   A draw whose keys hash into this set is drawn again. */
-const RESH = new Set(["10hofk9", "10tdk65", "10u2xng", "14uh71a", "15s9yeh", "16her9m", "16id03b", "189kk18", "18bpovd", "18ruoz8", "195ohya", "1aab6tr", "1abarlb", "1bjl06u", "1bppw3h", "1cs35oi", "1dj0y9m", "1dlk5a4", "1ek8bvr", "1ekcorj", "1f3aq7j", "1fte9uc", "1gxgce6", "1i30bq0", "1jpn5ub", "1k92143", "1l38b2g", "1m1w5s0", "1mgt5p", "1mq1vxc", "1nbhzuy", "1oj88kc", "1oqx7bw", "1ppzqyb", "1se4pbj", "1t4zxoe", "1u6793j", "1vce3hf", "1xa5ciy", "1xa8ldr", "1xsybl7", "3238w1", "3pwn3a", "4aqtwt", "4fkv27", "4okwzb", "4qg341", "4rnlku", "4w12mm", "6w1fp4", "8qi9ak", "99c22a", "9skzuz", "a1eck", "a1g420", "a4rzf", "ajl5ee", "b3niab", "brnxb5", "d9s6hk", "eytzsm", "f569w9", "gkfhxj", "h8a80w", "h8hm5l", "ifj9t7", "jj9k01", "ky2c3y", "myqx9a", "noe7zg", "q2lsfd", "q6isdh", "qtv06x", "s2j855", "sfyc49", "t0iq8b", "vnw8fb", "wr7wmu", "z5fy0b", "zq2dz0"]);
-function fnv(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
-const rh = k => RESH.has(fnv(k));
-const kn = v => String(+(+v).toPrecision(3));   // a number to 3 s.f. as a key part
-const pairKey = (a, b) => "p:" + (a < b ? a + ":" + b : b + ":" + a);
-const resHit = q => (q.rk || []).some(rh);
-
 
 /* ---------- one animation loop for every moving picture; each runs only while on screen ---------- */
 const ANIMS = [];
@@ -2521,8 +2515,20 @@ function elysAll(){ elDraw(); elWhy(); puDraw(); anDraw(); }
 
 /* =====================================================
    E. PRACTICE GENERATOR (illustrative currents, times and masses; Data Booklet E⦵ and A_r).
-   Every generator returns rk, the keys of the draw; wrapGen asks again for a draw whose key is kept out (see 02-util.js).
+   Every practice question comes from a fixed list of seeds (see the seeded draws below).
    ===================================================== */
+/* ---------- practice draws ----------
+   Each question type draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw. */
+const SEEDS = {"on":"5s6pq,67utu,dp48,3odjw,9rsdm,7fg2e,6d97t,37a0d,4gfjc,8tjo2,14xjn,kz5n,8pxl3,ky78,6t0ye,6ngug,315q2,7drsr,2bo92,4luoh,suk3,78euv,5gguf,1sebo,3rzri,3lqws,4hfpy,24i2i,663df,28lea,6899a,1rul3,4ofya,8ul48,40mon,34jzk,taoi,5guzc,3okr7,59z8f,913v0,pimr,5r9ps,2mwuq,9k14c,369tt,t4la,4msc,4scxp,2vnh,9nx7q,7nfc3,7p5dr,4pozb,42oi8,9mex2,8len0,8jige,5e1a4,4ri71,6hhju,7xskx,9tng1,52hqe,34w77,9u5pu,9agvy,46j33,4c7um,6bcnc,r9ow,2owyc,4alnc,1wftl,7uakj,8bdt2,62mqi,5f0th,9revt,59zf4,1pwg0,6b0z3,515ud,8vzb1,ne8o,9m15b,8xd6d,38ezx,3swyw,113di,17qij,5dmsj,gq95,6vkfx,6ygk4,1w17k,51iiy,7wa3s,3kcj,6q687,9m5g2,4xijz,6fs5d,pi0f,2bkl8,5w26f,9evpr,7s4uu,wfn5,2hau2,8c16c,9n4a,8d9jm,3idl5,5h8mj,30wv,9dyr,7kdas,7lkiu,3zprs,2rgdv,33d6x,8b9c2,ukda,7z3lg,5kipa,6sdub,1daqh,nbgm,3yxl,9wgw4,7knps,domo,86ag1,epk,3p5rj,9be81,7d2py,3yqrn,t35g,ff55,xyc6,8dlub,663lc,19v67,3m47r,3de4x,9rrxt,6lwfb,5hlgu,20sd,28rvo,5iu04,2toj,bx5a,37srs,76maz,y6kr,1s6cf,39243,1ti7h,sejf,9m93t,743s0,6q2p7,6w69s,ifha,7sm1r,7j9ew,9u1cp,4ltgt,226fx,3062c,4seqa,6zych,7ybzx,55xk3,697ay,9ygme,6c543,5sn3i,40bp5,7a6l7,4qtaf,5qzjf,67cnm,3gb02,3vftv,18xno,9q2mv,77616,pftj,16u81,5yqi8,m0qh,3i5rk,7ronj,3plhs,4a6vz,2keyq,1ilsk,k191,9jx7w,7xejl,98ea8,4nhhj,374as,2ncos,2yech,5jiq7,3ihiu,5e4ti,450fi,1jxqu,8pun8,3hh9r,113y6,6g3v4,2fv0l,7hao5,5ka38,5sakz,50hjw,5ovyk,52dr2,26vsf,2ijoe,6812g,28mxb,69zzl,4l9d,3l2s6,7tet3,2pqhr,1xikd,9ab9k,6ajrg,5zgav,4ntja,7xffj,1xdgm,2z90y,25s7o,1gpx4,8ca6z,30uu7,jm1g,7caz3,74vpg,3ajye,48u2h,5o92i,4bfct,94o9p,55hzq,4d5dv,kwgl,6emgi,lglf,8no31,wvru,4ei86,9jci0,4diso,1z3h6,8vgu0,ndt0,4vtat,7zngs,69psp,52mfm,9tvh3,2kps5,6h0yr,64uix,231rv,1r2rt,2l4fj,1yswb,76bzy,21j48,88tqr,2tslq,91w1b,lbi1,43of4,znmi,1yoyo,9mh6p,183ru,8c88w,1x1k,72j2e,6i0i1,63izk,34w54,bz2v,6oopg,4he3e,6tfwx","build":"8lhv,tuh,5ym24,1n623,53zjz,3k7v6,5agq1,4u8de,9dc66,68gp3,cp9z,8sqsn,1ri9n,z888,9mmak,5b3z3,52me,nacd,7paqh,6qvq4,5qu5h,3zs9q,5hl9p,jmki,3gxnu,9olfr,2cfm0,5zyrq,6x53t,1unp9,1bp5i,883gw,z97z,77ik3,6lgxy,747r2,36ysz,46ruf,5q7zb,6jft9,9lo4w,8c70b,3fzsi,1j815,73vgj,5x94o,2q1mw,24ugg,zuqo,79bu8,9ckbx,9cxej,89tjg,4gytz,9i25q,6d62r,5xpj5,6y1mr,68ua8,35mdh,5416t,4c9al,x7tz,1d1l0,4rx1l,8rnrw,4xnfj,8sfqw,64l1t,4b44o,2im2k,6eov9,31bv0,84cxv,3qisu,mdo4,8wxn0,6nkak,4teze,1qku0,9tbu,4clx5,1u5o1,tfyk,97tif,1lx2u,5idy8,9uwpv,5c2h7,1zjku,85jqr,7o1ed,4hlkt,94u4c,6fvww,8o9lv,805s6,1kgwd,3hdul,7ojkv,70mzq,81mp8,7ppsm,47rty,377xl,98v1f,2jg6v,6mhnl,2b67a,95gem,4skih,75co4,mvm9,4upco,1m1ug,2wue0,1e3yu,24aj1,3ezpi,9ptcb,84m2j,8zyx9,4ctmd,1rckb,5plw9,2bw25,90q2r,9jv42,8ux5f,9hdej,2ea3q,38uq0,2v82p,550c7,759sl,9htyy,xq48,zgpg,7diev,6hex4,24tcl,75y52,2x0os,7mq1n,7y5sx,3xbw2,95qa8,1xevx,62boi,5k7qp,5o14k,14atk,xxdp,7bj6v,3w1cy,43x6i,6wri5,18yrk,7pt4d,ztvs,3gt80,3yi8k,3zwly,4tguy,3j3jy,9is6c,5y0v1,7lpfw,6d2ps,c09s,8ke68,64h2g,1ljis,zhno,4lmyt,4g3i3,2zgu5,75o4b,2o5g3,9trvg,73ydw,9mviz,1rmls,8k6cm,4n60r,6bee,8xks8,8xkxk,6ro4m,5kbqg,14uy6,1clv0,3jdyv,7wpq8,59rf6,6d3at,ruo,5o5ii,3opt3,1u3l1,30ykt,13mmg,1bffj,3gmqa,8mz06,26kih,8gzrn,3s29e,15o1o,8qtfo,87jxt,574gf,2wd1s,3csyj,4i4cd,671pf,9ml6d,8pe1a,1xwfs,3z5tl,48pkn,3rb8u,44ik1,3cawb,4dm0o,6k5ux,1jb44,2m5jt,3d7au,8jkgg,50f6t,6k9d7,ar9o,631uf,9jz9s,54g7s,3dj54,3a8am,u4tn,7xkql,5itau,4q8sj,58579,c970,3s8y2,7u29a,8eii,6r0yv,3n3vv,32z6d,5bmlo,4gdqq,5cwod,7lpd8,4pohl,9e617,2l3uc,2x79h,39x72,7226p,3cjlr,6h9wp,136fq,4p3ex,ez25,9o6pd,9r1ca,603a9,996k,8e2m5,17plj,60w40,8k3gx,1xp1l,5a4bp,762jj,78lgt,3jagk,2irt5,86wwu,8iigp,481ir,1lef1,1hjpa,217ah,x83e,3v94,1xi1f,9e613,2hksg,4mipi,92gvw,2c763,6avhp,6ecun,12n07,94j9r,7k0lq,bpmu,4eivm","ecell":"oxsb,1t02g,4e8ks,3wiq4,1mite,9b9dg,9f4yl,2jq2q,800pp,74i4n,6dmkh,9n917,6cfrs,3yvmj,9cxpu,8v406,93osa,6go3d,4b2xc,36czk,35r7h,9cswg,7n4wn,9asq1,1sqwb,4nnqg,4z8jz,4a2r7,5h9dc,bmh0,18kge,44m0k,71n6r,8z82w,23eub,6nvrc,2vfps,2dcn2,692z0,1farc,5nwfe,63syp,6rai8,63zx8,5wqql,5konu,1092g,3viex,8uhoe,5ic9z,94ksh,232cm,45yjh,6ilno,3ldv9,apmb,6v1z1,4m22w,51mcn,4j701,2u6km,6ldt1,4azpk,7o2x8,3iyqi,9nbz1,9pknn,2sf5h,1th3g,6fig5,1c6uv,4jzol,9gmz6,1sxdq,9uo7j,1g8v1,2ls4p,6lcf2,3oc18,1uykx,5zyas,4lvyh,es2h,89ndq,96z7o,4v523,8osfg,4946y,20ebd,7hau0,19b4r,7fkgf,zfyo,3u8bl,5x65d,59d4f,2g0jr,2l476,7lsj5,30daf,8qimk,4ywtr,85rsj,11im6,87kob,9vns0,83sbc,99lg3,54k8d,k9cr,3ot7q,pecd,78uzf,787c5,1hdz1,65sc0,4psph,6t7pu,yt27,95jf3,805kp,4u75e,6gme3,3z4kf,3vd6v,2p0od,8m6a,1sbhu,79w6h,671lz,597tl,7tjip,5wrqm,4yzed,7zl1t,8f0d6,6kh1g,9s4wc,35lbr,8rgpo,9bbj7,577v,5pras,5gnrj,6rucd,8nr8y,2blzz,782ah,9kh9o,ljfb,9l0cf,1kdud,44yhh,4hpxi,7g745,4yx0e,7k1zk,5hw5,90g1x,3sd24,4r9g6,7zjpv,7ihwn,1ctzn,7wifv,5tch1,8lzqa,phme,4egxr,6fo7f,o8k3,1cd07,csli,3s0pg,8vuh2,4gfld,2ng3t,3chxj,98l8k,3d3n2,9iwvr,4jpau,uccz,3oh00,3hy7l,4cf8d,7e1sf,4rq0o,3hg74,1ii0v,3zbaz,97mzf,1stou,6738i,6xl2z,41zbz,6a73i,3z6i3,4h7v8,3jlf,9f4ii,72pyb,3v4u6,6o33m,68aae,5k70w,6heax,3g18,3mdko,7dwlo,3bok1,3ox39,nomf,sazi,7lx5e,baae,927m2,7vm2k,5bhti,74830,6udq1,3v5p3,8s8xx,3ypus,7u8l5,6i58t,4mhh5,20imt,6mxqw,gy8o,2h1oo,gp4,3gtyi,2jwi7,2hyyw,38p4r,432wh,19ma3,1gevx,m63c,9rqae,ghvz,9l3ky,3hk9q,3zybe,5t2yl,730ct,8anf1,8wz5y,7lehv,21puq,26wud,1qk3s,1c7yh,5rnwr,yfbz,42pss,4qykk,8avqn,3opsr,6q3p0,l4o8,9byyp,1pos0,ynzb,9jpj9,1cxp3,6isa,2b4l5,18i3t,9hziy,7ubi,2xr3r,70ire,3mfo8,7forb,2sjw4,h7er,3ke69,6owt3,6jvc2,8tgej,1z4co,17dw5,14jtp,6x58z,jdvy,9xr0t,avo,8ru4g,79nwl,5u4o5,7wx0v,2rvx7,9ukih,5j474,10rqa,53f3l,1x71a,5y32d,9h2mx,73bjl,8hghh,3s3bp,2nsux,995wi,12o0a,5ctbb,6s6ox,9fb95,9a4uo,2nahb,75pbn,9nvq6,coz2,53moo,7xy5r,6eapj,70o99,1c1lt,74bia,6wpvq,7w42g,7m4mz,18qke,1qbzm,804ag,4up7d,692bq,5byx0,8t7nl,7xtp4,lk27,2z6km,6crc6,7zuka,3kia7,288it,9l9j9,87rs0,8mgm0,2jrbr,3wi6b,8d8so,74pha,2ad68,7bbi4,4864i,1myj1,9m2cp,j6ob,5ouv8,6sw59,2w91h,1fnni,9160y,2piis,4o71g,20vfa,9qhgf,282ab,ljs2,9scg2,p2hx,4igqc,2yibu,3oqpo,2uw57,636ud,71aqw,8rttl,2qpe1,4peuc,30m9y,7u3b7,82363,2wcxt,90eiq,23sbw,a657,8piuq,5e2tn,5qpby,5medu,dtkf,77aji,34ccl,7t3fo,6pz19,4knf2,8aj98,9rj1h,6l4o1,5f56c,3ordb,1etei,6btxv,46ysd,4au2s,3v77o,8lv6s,7n1l8,6a8gc,9xhya,8fze1,8u5eo,6r6vx,7ifv2,3sxj7,8lnsd,2y5ip,7q7j,dmt7,2vr66,1ye34,5f440,17o5y,6ny2k,ggh,22x8f,53z9a,fm4j,19n7l,5lnvs,veym,7atsq,3dm7l,7kj5,456jr,8du6x,588jd,20txc,3ol5j,skwx,118we,3al7k,6ecq3,2vy8k,6krc2,88trr,92cr3,43ori,9vrxf,3xaec,8gvi9,42726,3xim0,6md3g,4nloa,3xge5,770j8,ok1y,4zsu4,asgq,f0cw,6y4kh,8hip9,70k54,1x0fw,5hzyn,7hjom,2gh3h,3xhl4,8bzve,6eo1y,1dl7i,9ugz6,8cuxt,9aard,1dequ,5vl6s,6lqjh,1x8gf,3863u,4y8rr,6cwkj,54zg4,632o2,1mhvi,9x56y,6m2tg,4t7pa,6zc7c,7ybot,68vk5,9e1kh,6j76o,6qquj,1bohi,1iw2g,8xt5w,4siqm,4t1zp,87gfj,9cc8g,5hy9c,8bdvq,2oslt,2arcq,8iqif,4rjnv,77pny,7utmd,8f063,68zbu,2jtim,2oke7,66yep,8bwhx,9uq5g,1c16u,15pz0,2x7v5,316vi,6otvq,6uhfx,5skwc,7ikab,295ww,10a3y,4zk0m,92o6n,7l7ie,5kkjz,7msfz,3u8ck,34jec,2p8kb,857a1,9c17k,1fyg3,5kjuw,35jg6,4vp31,8ki3n,470l8,2ch2w,n8l8,1zd43,60izp,1hpfn,5kqm3,4xa7q,85727,5g28h,7ckwz,7acch,8gjnt,7akqi,33pix,6dzf0,85ddr,1m90s,1729x,3knkm,4t16m,27xw7,4s1dh,7a7oo,2ki0f,79ov3,8ee91,85c73,6jzb0,32u60,6cwdi,651zn,8p416,1kyy2,4sz64,2jejk,7czzj,958hl,8rog9,3q9kw,585kh,725q1,rzx7,1s7bp,64h1j,1t9un,9u1rh,69oi,3n8r8,184pq,1ltdm,fe24,3drm5,1jp7m,6k156,1ljb9,6f7r0,3zpt4,2tvuz,9arkh,7sfuf,40dtf,7iqx7,8aaea,3sj6p","react":"1lotb,3i3rs,1m8cs,12cki,gdz2,7uxmm,xoas,7xhlf,5l3qj,3h88e,9b1v0,5nzpt,70qzi,7tlx2,1fe88,6eg83,9fegy,2q2gm,31jqz,1ba1e,8qzgz,9xp71,motj,9gcvu,8ue9b,9696e,7ky9u,48fx0,7dyyg,2ynao,4aoy8,16jto,2oyi8,791nl,8yvco,5zd8q,92ses,9vdr,7u2pd,4j89p,2kjqz,14di7,6sw9,2p6sv,625xh,3r0or,1hipk,5maln,26cc2,8ckav,1s9ea,75erq,7kyme,6uwbk,7vcpi,b809,6r1qy,9ed8k,1h8du,4nm47,7pmec,1u0nn,h73r,46l9w,7jtao,8151v,7vi0,6hf5,5dfqx,435si,9vgb1,1eux1,1i6j5,286i4,6tvri,11g1a,gzog,9vmiq,9eb4x,51xzl,51p3c,12ao,5onuk,1krs5,20fo6,9idxk,7r7k1,4b11u,3lyx1,25pwr,9cuur,uj63,68lit,9iz5x,14l5o,6nhc0,5jhtg,5y1zg,325as,462lm,9a6kl,8kiqu,9chc7,4i3qn,7fw8g,7zk4s,emo7,7rayv,3a87d,3av72,4tppc,805iz,7j0tp,7dq9q,4eg9s,2a2vm,1nsf6,4uv6,5vey,3x25a,206vd,20mwu,2edns,8k3ra,5tt1b,1tg6g,1w7j7,27sru,42iob,7qd8k,ncru,3y8ju,9k5k,6ogg7,6wwy7,1c9cr,1n40n,78upc,4umze,4vu9l,395i2,v3jc,2gvay,4q16l,s63n,7boy0,1bkv5,4nea2,57t2r,4vqer,40ghk,6d8dk,2o1hy,3uyot,50lnw,40wvr,37rvd,22tk9,2aasy,2hyt5,1nuv6,9qq0p,6l3k9,8dois,tz8z,6k7ch,6ney3,16pqo,1jx16,8qk5x,6nko1,aiq9,yf0u,47uzh,5xnnt,9mfch,7iy32,174gh,9fkc9,1cl23,5em4g,71hbx,6vuq5,6m7kn,2vowo,tk3l,15m2b,9rtvv,8xqp5,9j358,12nc1,2r88,vsp6,7khmi,9oh3f,51rkf,3sfgz,8ovbu,6ov53,279sf,4pn7d,60203,2w6oi,8uge3,2w9jb,6ol9u,spto,2c0pg,ds76,9fpyk,6vbba,5yfyu,2ark5,7xo0s,7v714,njrq,9h3gm,3xrjc,623gm,6qwr5,12f6t,5jyu2,76asf,9k5zf,7ql5m,3dovs,1ngfo,3ffr4,8lyjs,28wuw,9ih0c,38i0z,1lkrj,559zw,6q2tr,8p8mn,325eq,7k2ax,2i2sh,7y3po,4rto2,6mcw3,3l1cy,19o6p,9owgw,7cvt9,48x58,q7g2,8tbps,30joi,1gprn,1otz8,3volj,9nuca,4rhaq,9xs7j,8trx5,k1v2,45nn8,9ld0l,54iwn,2gp67,3x17o,8awnu,9cofv,4sj1s,1k8dg,60s9,8xoae,20q5v,3ipwq,94shg,4fp1,3j3o6,71kac,6tcy7,2q6q2,5ilbk,4c2sw,9gmu4,40uhm,552s0,1akeq,1d3bb,4i0au,9j22f,8xi98,79tqo,3k08f,5gonr,mngq,37fri,1erp8,1ztmw,4mv4w,1xvsx,8ltgq,1tll5,6z0d9,76270","dg":"7grvk,50w73,66vfa,4svx9,95ew5,yegb,2w2s2,4hhwt,1k0wo,78vvj,94l6j,4hgzq,9c2og,5mtrc,6b179,697j5,87h2s,6pg1i,2kw3q,frll,91xjc,73p86,61x5p,97iao,3c4qi,24i1b,1wx1i,sy9,114go,4a0f7,15i6n,9dm00,87kbf,27kcr,8oivc,1flpa,5phwj,3hwxs,11pxz,79wxi,89mt1,pvk,1kjo1,2e3c1,43dzc,5fj7i,8hy4j,8piv4,718n8,3722v,97nt8,42q1t,1fw,61epg,8psk3,3g2ve,19m1v,6yx8s,6e2ng,55qm9,50n6h,2rirm,31v4g,2hkc7,o5fp,47fin,9bi86,7gyco,7hpwh,8qc8p,5jncv,4iu93,2oz4u,5mdfo,96k3h,7fuig,538m4,7y4y6,7yhfy,38abz,2lk8v,z8qo,3yau,90n8q,5g1nn,56r64,6rxws,34fbb,8a7kj,6ac6g,3z94y,7wqz5,1k5nd,992xm,2fw7c,59ct4,1rryh,5sjby,6tnmt,7ulqr,8c93v,2f5zf,b5xv,8y255,61x9p,21k9a,5php5,72dzj,8hrmg,5uncd,1j6o0,quw5,4xcym,9mmpn,74zkv,4rylb,35vb6,4pg6i,8vpje,20ba,6n91r,7x3py,2f97k,7jrg4,701rj,2jadg,29is2,230pr,7udnk,9c22p,2yhbd,3gmw9,89v57,mxtm,6y8nx,ffho,w8sj,387uh,8pocv,6bc8t,9u548,25bfu,10jp5,5y2rj,9xs87,4oq7a,3cd2f,7ll74,85pxm,5vmle,9ynmr,4ebzh,3vhms,8fzei,9eu4k,ytrl,9x3qt,8cfzw,60be8,9sgh6,y7kw,4pqid,4fezt,4j1v,6sdd9,2dfeu,9p9f6,25bwz,9h6li,8h32t,3aydi,609h2,42pij,hlaa,5jy67,24r9i,7iqsr,9o4ru,3qxhb,4uqx3,8lbd1,2zy8r,3rkl2,931h3,95tp9,6dp93,965rc,7548m,44t1m,3hyt8,2yaj5,50c88,3oxw4,51c65,505xe,2vazj,4mb7y,1py0c,8lt6w,7u90f,94ykj,6oyqg,4feik,91sxm,9wp5d,5mnma,2ihe2,3ljsu,33rap,1g0ny,3fdwa,9blck,sv6c,2i83w,3ssb3,5jmpp,4svhh,70ysn,5gpwd,6fzgr,2tdmv,5bqw4,2hxcf,1m09h,2e5sz,54xx1,12v5b,9tm12,1n8pe,43dul,14ton,5orvm,14h5h,2vn1h,348pw,443fq,8m4jt,64r4u,8dss1,794qs,323xl,8u9y1,2vfbu,7fuk6,91zal,6z0ym,31jzc,3ye37,91x7q,3nfza,8cabf,3zkmo,61s9s,94czx,3iz1z,222dn,8a2cp,12fo5,3f0k4,6qfv4,254y6,78z3f,406f6,5x5g1,1we18,krio,ym15,lgf7,9lnle,1ob2d,4joax,gdv8,8uytx,3mv7v,jrcj,6xsp8,8qw3t,6dzh2,9dgap,2ukyz,3e2ri,35nvc,1flmi,8k54o,2xdjk,2bobm,49j8e,2h3za,2j90f,9d0gy,5qntc,5awsg,9fwtx,6tuif,9hixh,7ije8,746b,4qvg3,4f5ty,869g5","comb":"1j0mc,21qgj,1vsqu,4gtpn,50qsk,796zf,723kf,29zx2,fkmb,1d1to,3xg8k,9ch43,9em3g,6juei,8i3lm,8pufz,1mjyi,8n4uv,7j4po,13fi6,3oqvr,8arvs,81byc,nzm0,4igml,3oidp,2sk7w,5o33s,1jusw,3lpm9,6wdm9,1139p,3h4fu,86itf,9e9i2,7m9p5,750o,5nx42,2smj1,11i6k,4l5gs,4gus2,78hsi,41guk,2ynv3,1dhh5,3khhz,9utp1,5pq7d,4rq5q,9ibvb,54wd9,1awcs,296vv,1jk67,448dk,76xg,4yae6,3h38n,5bsav,6oupk,aq02,2wir9,8h8ks,5zmkk,73h1b,1zjfn,77mg2,7e1fj,1stmb,zcys,8pemb,3lij7,2hlyu,o6vi,9gwpt,obsi,1nzgo,3wel6,2j9eh,8uby,1fbwv,5089k,z9iu,tx11,8vq45,8ndi6,8jggo,8p8i2,7gp7a,3hx9x,1caxx,34ojp,oe5d,2i28v,3i7lv,7e2nj,6rcn,e9z8,3hzg9,8l7o3,2gjxz,8y4uq,7x3ft,62tgd,54f7a,5u1jx,236q9,4ymuc,rfye,l5hu,1qx62,1r33s,2ibrq,21s3b,61uh6,8pfrb,1607a,5p08r,2yd8l,6otxb,1w6ht,5cnnc,bu82,jq7x,5aqau,8zmxe,31sol,6mtb5,8aydi,2n41e,2680s,1m1yo,32p4a,8fwsj,4br3t,dlj5,63qg6,53bvk,42lbo,5vzpu,5t7kv,2s159,8tfy4,7yg7g,1qsp3,e448,6kxef,8yzyo,21he9,4ulgs,7nq1i,4fnb3,551i4,oh5p,7lzyc,26kkh,9r52l,49dr9,46yti,33xwa,2s0yd,8lr10,404ea,844my,cag9,801r3,78qus,639j2,37d8c,4c2yu,8n38t,7z4xt,2vt38,2ei67,1tgst,6n56i,94tdn,2iuuq,68ba9,5num3,8ztfl,3jxt5,4k94n,79rru,4xh3j,6vuox,6uv70,6jv01,6wpny,7ju6n,5023b,9spl6,7gqov,9u8sc,6odp,8mm32,7pig3,1o1vp,2zrr5,8n8ow,1i6hr,3ajy6,17mjs,3gss9,15fxy,2qi0g,9qwl8,2124f,81lbu,812nt,7t7k6,8ndon,1dz0f,29lmx,2fkdc,8ythc,8cgj9,8cuw5,2grdl,7tg13,6gony,u43f,66ekf,620dz,9j4vf,9o19d,1ee3y,5okve,9krci,69che,6mtpf,7d2gf,54paa,6m99w,5wur0,62n4f,71ptx,4f5or,10ftr,3eaw9,89dsv,227is,1el23,67mdb,9xsn5,9c5id,48jzf,2u46h,2rxtg,4mkyh,354rk,6iavo,czle,aj3f,5hsuh,4j6k,x6a0,9dkth,6xtwu,8i2ym,8kcav,2g3n4,f5zq,12dx1,95eg,3i6vr,42ro8,2yb8g,iq4i,2e26i,3y88q,5ufwq,1edfk,5wy4j,41jhs,71kar,2uegr,5vn9k,1lp8q,58k4q,9nt52,7eqgy,7h5t6,wcu,3bgv5,5v5c8,152e4,5nsbd,82051,puxy,4r44i,1yckr,2qeoc,99wp3,4lwpr,4h6uy,6nml5,73wr,8efs5","prod":"5v9mj,37bqd,6tvsi,8gxv3,4r0e3,1jb9o,2chi4,697e9,1mjbt,dpwe,1tc6z,92ryn,4p14e,9516b,12ys7,66rx9,236ka,4ez8k,6axtx,6irf,1c53x,8o4sr,3bwxz,7v0uh,4qerl,9wkrj,6ul29,298cp,6z66w,5oly7,54ek0,7q9k5,57d3r,w3qb,5fggf,4fmw,4n0ro,9k17y,99y8d,2fihd,75z8i,6ppq4,2fagl,52itf,mh2o,4b5qy,1f4h8,5cfe8,5rhyp,23jpp,axn8,62b2h,3q560,2xh0c,3znix,4km8j,3ho04,26n5u,7zkpl,5ghdf,15q1e,3ljm4,95l5p,ohbp,5w5mk,4ww82,75va3,18bxu,4gmp1,8adkz,6mifd,9uq9o,3xcqc,3nlcb,ityr,9bwd5,2vf2x,7utuu,91zw9,4lphx,4lanv,24v7s,7tpr7,30irc,2cofk,4klm5,4wfpt,2yuie,2np9f,5c5w1,4xsbd,4qve6,9k4si,2a5wv,9wycg,12equ,9uer7,8yrub,8byk6,8tjcq,87ddf,5qntw,6kljj,rf9c,44gb8,4rye1,6pb4t,3w8tg,6ag0x,3gdgk,867u8,80uja,d4tc,8wqbm,4zfed,6gqex,463xm,1igus,6tove,5pqwp,9hhbn,1gxt4,26bnv,3zemh,4avm,76c91,7bc3y,3ds0x,23qdy,8761h,48e,7ds1q,91lr8,5zxvl,7d4o1,jvss,8anjy,2lh8t,5dmlw,8d077,78j3i,703tl,4483i,89y1t,1q1h8,19edk,8fwsu,4xlu6,3g5hj,19uqg,15d59,gbfx,13zi6,5e2k0,138ap,3fu0r,4lpyx,8cb40,53qnr,174fy,85s7u,9168j,42vvm,8hh7l,110k4,8wwf1,5jnl2,9x0c,5xg6f,4ozuu,9j4uf,5956u,34g8z,htfn,7s2hn,3vpm2,9wv05,mtdr,68afg,1axph,3xi7c,9bsma,3gdrq,4xmrv,1gsxc,6nl04,7i91s,4ywnb,2w0f,5w510,j7m9,1rx7i,1iyxj,31ltp,xml4,9lk1f,1mel2,7ks42,9ua25,52myj,4naik,9y8gp,9asf,39c48,g91,l5s2,9jp5j,91sp8,2p496,9f6mp,26lss,1kzwh,6xcn2,7qh9s,9c1hs,207d9,48dou,6klos,4hsop,2buun,71t7g,2ktby,7mnc8,jtwr,5ciki,5rah4,3s1j9,8sb9v,62foq,9gikp,7oyk,897vv,720jt,6y96f,1jrc9,48l55,2ujdj,63gzm,3v2ca,5d5a,1vg5p,2mnxx,67f75,78n9c,85hkk,9ts8v,12yvf,45ykh,1l763,5gx99,13zox,9z1yf,5qahi,61geg,94p9f,6h2z9,3wygz,9ohle,7fy0e,6noxx,wi1u,3iwdo,1yvzs,9n2p4,4jzcj,8xlxa,46ia1,1h1g6,116nd,83c7n,1gyj6,5xa9n,3o79s,9tvqr,cm5w,3wx8o,2a89u,6h4x0,3vqlc,zrh,4i97l,1ykv,6040c,ybkp,4cjid,98vsm,7cprk,5wklc,6apxe,2rgaa,20j2v,2fyar,3sqjf,25u1f,5vpkl,5njov,vg7o,1cq71,9px0h,93rxu","mass":"4s6iv,2d5gw,4szy9,766yy,6q7n6,1vupp,63r69,2z07h,81cm0,9d1pn,9mi7j,4t87u,9rluj,8qpmg,977u7,2wiue,4xns5,b9u8,516b0,3osk,655f5,10p0r,2whti,38m0f,1nt19,o5h,88ba6,14mgd,1a5js,4yyz3,82rfn,35k9m,a66a,7arnk,6dw4a,70r0q,nhky,2d9sq,av6a,2fyta,3suw2,48pb7,55int,7n1v9,1t1ar,1n82j,9s7qx,604x5,1o3qv,4xnxw,93lw3,3rt9x,s21z,783br,8w4iv,9110p,6l6mn,5hr2r,na9h,3cn7h,95bzs,jelq,2pylk,3n6hh,o9as,pit0,2bi2l,3kkfh,775wg,5v156,49ft4,52mu,5n1gl,6o2m9,2nx1z,2yfrq,qr2x,8z3ex,5umvz,9qibp,6vjq6,7v48e,3m7x0,d84f,6ge3u,2av95,d1j1,4xm4f,9vgkk,8jaik,38kpr,6ry61,7oxxs,2eujq,6bp25,551pa,6fmju,7xywl,754jm,7aw02,3e69v,57o4g,6dfoj,2mxix,5734,5t8pf,3igh5,2b79x,28wr7,6tij,91rnc,11aab,3e18q,9590q,6k29s,6witx,72t4k,78gah,5jlo3,5j7r0,5hsa6,93wiy,22cg5,z6xv,u94v,2sq9r,8svlh,18yz0,6ruhc,97vgv,16xjw,902q7,7oa8f,cm0r,1gxjr,79imt,6k6jm,bnf4,39vzu,196sw,1443y,76t8k,7ri58,7p8zp,7dvlp,52dvv,4ch0j,9nhol,7p23t,9cc3b,33hx7,4va7a,88f4s,qd0o,8kgk5,49qvu,7bw92,3wuv6,4qs0o,83jiv,6e8fq,bmdt,9nne4,5lykv,50e5p,41sv,29vev,itqr,2iimj,e8qa,6bmyt,5mtyv,1t9o,1fju1,5acmt,1n0q1,38lrm,36ase,1ahgu,28qru,2qtuz,6uuxs,9xul6,5g1o0,1rlwx,96bmt,2900t,7wsxu,6p6sr,6s1lk,1ciev,7cgau,7w7o8,76zkl,6vf4k,22153,21h09,1k639,3ilq6,6aqij,39wqt,kvt8,6osdj,299y6,28a8u,4gdww,68361,21hic,jky5,3sut1,9a91i,42jqq,6llsb,6d4z9,9wrwe,4lpal,1jxtm,yv28,27mp9,8bx0m,4gld3,qr7b,2ehj5,4drgq,83b13,6deyn,wow3,8c8qi,53isd,25fnl,9yesh,9uyo9,7az9y,92dil,uoih,9dm1l,4so5b,249q6,27jxe,8y565,5c5y6,1s3ll,3w8kg,58qc5,5f1yz,5u535,13bpj,5mk4p,9x0ta,6wr5t,4w0id,7rr26,2x53p,2kvzb,as3v,3na0l,3ax2q,5rhnf,941x0,2wbjn,7fvmt,6n3rv,1mxd7,85g1j,uo3,84hr5,df0t,7wowi,93wf6,57w8k,7200g,8pqj0,6by41,8bumi,v3jn,8fsek,5gsiw,1tcgq,3aglp,13xdy,902ts,4sd87,4rclj,50yfl,5q70l,d7m0,mals,3zltv,27eqk,2tfiz,9c8b0,4pv1d,7trrx,8wunt,8x1pr,5qto1,8kcz8,2g7r0,3h0g8,6gn33","time":"8uy84,4osba,7rv69,9qwdr,7rog1,p9af,1zw5b,402oz,3jkxk,le7h,2xwz8,11eh6,7af9v,33irt,6agvh,1xe2x,3plad,52zdb,8e1l8,3gznl,2z51t,6chg6,5o4ho,2q4nh,7r8re,9aa66,5oit4,6b8vr,3u7zk,26v6f,346q0,92o7m,2ndtx,9wv1t,1hlgh,1hhdz,4cyvi,35fhi,84k2l,3dtoj,8u410,1osfg,98n2o,8dlaa,4g9ry,7fadp,650w2,396if,6cwm,6hmt4,891qk,4l3qf,7a0b2,njmu,34ipf,3d8h6,1h1zo,3sy4j,8sgte,27z5g,28kfi,6d9ko,34e5c,1h4h4,5iqgv,81620,cqea,4p940,3wwin,3uv8o,6x6o8,6d3dz,2bi41,6p3yi,1ps54,8gp7n,8q2s8,3i58e,7elmw,84fh4,6tj93,2h3ky,2kyk5,b67p,8nf8i,56jne,1soa8,9mpx8,76i53,4x99p,80lba,27jth,5u73o,58tqf,5vwq3,2ekoj,4qeiv,9ba4v,4hl8z,3m7g7,4j3xf,9zjvo,9yjy3,4wj9f,7giit,625bo,1o9xc,cqnk,2o2pu,7c8d0,76jlq,4hvx4,3wq0e,7rznt,9p4mh,8vm7g,3wtpm,41cf1,8yhwq,7dp43,5tbhz,5lfji,o3k,4s49z,9d21i,61hb6,5b6jf,97zd3,46r8m,6s0j4,u4s2,5u7m6,27m4p,fowm,3cr8x,t75q,21c2m,12bhy,8itvt,5uyl7,3hrh8,6vyci,4dw4c,1cuz0,7dmiy,2dwb0,3bwvo,5dpqy,6mkq4,42dcv,6zmx2,32gv9,94cd2,9fw2u,1nx47,6e29u,4krtt,5xofm,7imkm,9j8ey,3x7vd,6qofz,gm5a,4287s,73o5s,ls8t,7oq4h,1qzmw,6slny,411ji,9cqq1,6ymii,64joh,ep9o,2zrsj,3fesz,75g7t,17des,1bx4x,6y5by,349d4,9emxx,55etx,7k29k,15dp4,2cy8x,e8bv,7hnec,2ce0q,4hzj4,62uvc,7chw9,9tjft,9gggn,fpjj,1yizm,9nvtk,5fwm9,4al7y,2myod,48qv9,958z5,64zfz,6z1fv,8ndh1,5704k,n1qn,3fmq5,4ibb7,38vsd,9ydwl,4iy92,7lbi7,8bjk7,6zv5c,8lzqa,5rn2v,9q1q,6ebmn,5ux7x,7z7fc,1dnpb,93hxy,7lwsj,7tggo,9hahm,lang,9cklv,8i5xn,3e0dd,3a3lb,w7du,g930,1n2ut,eivr,3i6uz,78c1n,31i0n,3iftj,7nump,2xrbu,3vev8,2kf5b,2wzsp,2qn66,3lsv6,86uel,8u55e,7gkne,9blnu,5ilxb,6wp2n,9fhs7,5ue1i,5szfu,2zt46,7n76v,5h9vh,8qe9x,29jcb,64lzc,3pcjw,3xigz,6ky3v,737hy,8f65l,619og,83gzu,5zhat,5emdh,8tunp,1qmt1,8i1ug,16jb,4hxrc,42zqu,72tx9,7jbg4,97g0h,9dubw,85b1x,6zzco,8hub8,1b7xj,9z7fh,5n73b,3ehwj,63cdi,f7eh,1aylr,7vgu2,4fekq,7n2qz,3759b,4nrry,5mjqm,1c7cg,24i1s,7xwtm,8r7cm","chg":"47jyo,8k1d1,7pq55,3f0kz,5gilc,7d87s,6mkkq,2gki,anhl,5hh4h,3feqa,2bcqc,3gqk9,9dgl4,1x0vp,pqua,3b2wq,6egku,890al,5pd47,533wk,92p47,7uahp,85jw6,5g26t,3jza3,1n03,36jiq,11uh4,8ygtt,4fsjd,2a0ux,2srs2,7e3y3,74srm,7bj13,2zhn5,81ah6,380oj,8h9tm,2y7cq,56ly5,6q64g,1559a,369wz,7ch8k,154c1,5j0ud,6xal,85g42,76j60,112yk,65drh,4z10t,8smk2,4vp2j,7po4a,7435f,9uhg,2sk7k,8gd5z,63w4d,8r01g,1x2lr,1njk6,7afsl,13t7d,4jfvm,1hlsl,4sxm1,2qr39,5086v,87l76,5nj10,7peua,5og29,20lcg,9v7y,1fo75,35ay7,5qa3x,7dlzr,ed8r,4jcyd,4k6tg,9bcj4,6mw6i,9ip9w,24h40,5flhn,8mtz0,3nc97,wm1e,2tl99,7znl3,1naty,4a8pu,4md87,7duat,2sqj,7qcmg,mgtd,8atlz,o3hp,5g5u6,5k336,21yn1,77qoj,2ixwi,8qchx,4znx2,3l90d,74wle,64m0u,5jztz,6vnnn,t6cg,kwv5,20bgp,1rpkt,3zz36,1s597,4c6md,1yeht,5y43e,3j1b4,12r3f,4nxfb,5b06j,lm2t,7tqpr,6mtv4,8o2ft,4wl47,9l828,2fjvn,67oy,2sm24,4o7ef,68ea5,3eqig,1xq6i,6ij9z,2lyih,ojdf,4slga,1szu,i0fk,39wfc,4cdup,554e8,5qfvf,1kswg,4llfn,3rdti,1a8x1,38ngo,8gwo3,4f41e,hjhd,7s0cg,4qfee,6k761,64t2x,5v6kl,12yk6,3vwmy,298x9,5mg0h,kux8,9rl7z,63y1u,7c052,1l7fc,sa7a,5nn82,ysvt,64jza,696dx,47e8l,91v9z,3dspl,5ch6,82nnr,4cym6,572vj,58y96,45lnc,4bv4t,1edrt,9kzxx,7l621,67hhr,5bb7l,9r5yu,8vq1a,3jhzm,51eec,1rosw,2y7l5,7jk2k,7tiq,2auc5,9qfvr,9z50q,6vfqu,2ihjq,52ku0,7rxsz,pi76,4aop3,3vofy,80am4,4o3eu,4q8ib,9pf4d,8delg,8p97g,2ymv4,2ehs1,401e6,5cqbt,35gn0,889bt,1r4ln,9jtc3,13stv,8a4s6,8kd20,2u0ae,12duj,53a3t,5hhi3,ob95,5b6vs,1gbba,1jm7u,920oi,9hlx3,4fhce,3qxsm,2x9gr,1n0gn,7qzd0,6d54l,29pt0,1v425,495ax,97v2,1znyq,2m6r9,5p0we,6m45d,2y0kr,6yg9a,p2o7,7m931,7ikq,5qu0q,6epgz,8pd4l,5v4yu,70qlg,8xy8c,7jf6a,87vyy,7wer6,9iffu,63yc3,9hy5x,7deae,4r6rj,6qxpd,1sggr,lqll,2rpdn,7fmy3,9obnq,3eccd,8nsbe,1eetr,44wws,dp5o,4xs56,57583,2qor2,2k40g,8e8ec,87ah7,9oxxo,4jn7q,6h0i,149jy,3jdz5,yqm2,9dq0,25dii,1y8te,1303v,9bgij"};
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
+}
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 const rnd = (a, b) => a + Math.random() * (b - a);
 const r3 = v => +sf(v, 3);
 const lastUnit = (v, n) => Math.pow(10, Math.floor(Math.log10(Math.abs(v))) - n + 1);
@@ -2546,7 +2552,7 @@ function genON(){
   const work = [ASIDE(`To find the oxidation number of ${el}, use the rules for the other elements, then make the total equal the ${r.q ? "charge on the ion" : "zero"}`)]
     .concat(r.els.filter(x => !x.calc).map(x => `${x.el}: ${x.rule}.`)).concat([`${e.rule.replace(/^the oxidation numbers/, "The oxidation numbers")}.`, `Oxidation number of ${el} in ${f}: <b>${onS(e.on)}</b>`]);
   return { type: "on", text: `What is the oxidation number of ${el} in ${f}?`, label: "Oxidation number", ans: { v: e.on, str: onS(e.on), tol: 0.01 }, p: { f, el }, work, fmt: "a signed number, e.g. +6 or −2; an average can be a decimal, e.g. +2.5",
-    uAllow: [], charge: true, rk: ["on:" + f + ":" + el],
+    uAllow: [], charge: true,
     alts: [{ v: -e.on, msg: onSignMsg(f, el, e.on) }] };
 }
 // (2) build an equation: pairs from the notes and the booklet
@@ -2562,13 +2568,13 @@ function genBuild(){
     `Add and cancel e⁻ (and any H⁺ or H₂O on both sides)${c.g > 1 ? `, then divide by ${c.g}` : ""}: ${EQ(eqS(c.E))}`,
     `${co(fr)} mol of ${fr} react with ${co(fo)} mol of ${fo}, so with 1 mol of ${fo}: <b>${sf(ratio, 3).replace(/\.?0+$/, "")} mol</b>`];
   return { type: "build", text: `Use the two half-equations to construct the balanced equation. How many moles of ${fr} react with 1 mol of ${fo}?`, given: [eqS(ho.E), eqS(hr.E)], fex: O.fex,
-    label: `mol of ${fr}`, ans: { v: ratio, str: sf(ratio, 3).replace(/\.?0+$/, ""), tol: 0.01 }, p: { o, r }, work, fmt: "a number, e.g. 5 or 2.5", uAllow: ["mol", "none"], rk: ["bd:" + o + ":" + r],
+    label: `mol of ${fr}`, ans: { v: ratio, str: sf(ratio, 3).replace(/\.?0+$/, ""), tol: 0.01 }, p: { o, r }, work, fmt: "a number, e.g. 5 or 2.5", uAllow: ["mol", "none"],
     alts: [{ v: 1 / ratio, msg: "That is the ratio the other way up." }, { v: hr.ne === 0 ? 0 : ho.ne / hr.ne, msg: "Use the electrons: multiply each half-equation so that both have the same number of electrons." }] };
 }
 // (3) E⦵cell and polarity
 const elecName = k => CBM[k].elec === "Pt" ? `Pt in the ${CP[k].nm} half-cell` : `${CBM[k].elec} electrode`;
 function genEcell(){
-  let a, b; do { a = pick(CB_KEYS); b = pick(CB_KEYS); } while (a === b || resHit({ rk: [pairKey(a, b)] }) || Math.abs(CP[a].E - CP[b].E) < 0.05);
+  let a, b; do { a = pick(CB_KEYS); b = pick(CB_KEYS); } while (a === b || Math.abs(CP[a].E - CP[b].E) < 0.05);
   const R = cellCalc(a, b);
   const work = [ASIDE("To find E⦵{cell}, take the more positive E⦵ as the reduction, at the positive electrode"),
     `${EQ(halfDisp(a))} E⦵ = ${vS(CP[a].E)} V`, `${EQ(halfDisp(b))} E⦵ = ${vS(CP[b].E)} V`,
@@ -2576,7 +2582,7 @@ function genEcell(){
     `The negative electrode (anode) is the one with the more negative E⦵: <b>${elecName(R.neg)}</b>. Electrons flow from it through the wire to the ${elecName(R.pos)}.`,
     `Overall: ${EQ(eqS(R.c.E, "→", true))}`];
   return { type: "ecell", text: `A cell is made from the ${CP[a].nm} and ${CP[b].nm} half-cells under standard conditions. Calculate E⦵{cell} and say which electrode is negative.`,
-    label: "E⦵{cell} / V", ans: ansE(R.Ec), sel: { lab: "Negative electrode", opts: [elecName(a), elecName(b)], ans: elecName(R.neg) }, p: { a, b }, work, fmt: "2 decimal places with a sign, e.g. +0.46", uAllow: ["V"], rk: [pairKey(a, b)],
+    label: "E⦵{cell} / V", ans: ansE(R.Ec), sel: { lab: "Negative electrode", opts: [elecName(a), elecName(b)], ans: elecName(R.neg) }, p: { a, b }, work, fmt: "2 decimal places with a sign, e.g. +0.46", uAllow: ["V"],
     signMsg: "Check the sign: E⦵{cell} for a working cell is positive: E⦵(reduction) − E⦵(oxidation), with the more positive couple as the reduction.",
     alts: [{ v: CP[a].E + CP[b].E, msg: "Subtract, do not add: E⦵{cell} = E⦵(reduction) − E⦵(oxidation)." }] };
 }
@@ -2589,15 +2595,15 @@ function genReact(){
   const [red, ox, t] = pick(GN_REACT), r = wrCalc(red, ox), yes = r.Ec > 0, st = /Cl₂\(aq\)/.test(t) ? { "Cl₂": "aq" } : true;
   return { type: "react", text: `Will ${t} react under standard conditions? Calculate E⦵{cell} for the reaction that would have to happen.`, label: "E⦵{cell} / V", ans: ansE(r.Ec),
     sel: { lab: "Verdict", opts: ["reacts", "no reaction"], ans: yes ? "reacts" : "no reaction" }, p: { red, ox }, work: [ASIDE("To decide, write the reaction that would have to happen and find E⦵{cell} = E⦵ of the species reduced − E⦵ of the species oxidised")].concat(wrWork(red, ox, st)), fmt: "2 decimal places with a sign",
-    uAllow: ["V"], rk: [pairKey(red, ox)], signMsg: "Check the sign: take the couple that would be reduced (the oxidising agent's couple) first: E⦵{cell} = E⦵(reduction) − E⦵(oxidation).", alts: [] };
+    uAllow: ["V"], signMsg: "Check the sign: take the couple that would be reduced (the oxidising agent's couple) first: E⦵{cell} = E⦵(reduction) − E⦵(oxidation).", alts: [] };
 }
 // (5) ΔG⦵ from E⦵cell
 function genDG(){
   let red, ox, r;
-  do { [red, ox] = pick(GN_REACT); r = wrCalc(red, ox); } while (r.Ec <= 0 || resHit({ rk: [pairKey(red, ox)] }));
+  do { [red, ox] = pick(GN_REACT); r = wrCalc(red, ox); } while (r.Ec <= 0);
   const work = [ASIDE("To find ΔG⦵, you need n, the number of moles of electrons transferred in the equation as written"),
     `${EQ(eqS(r.c.E, "→", true))}: n = ${r.n}`, `ΔG⦵ = −nFE⦵{cell} = −${r.n} × 96 500 × (${vS(r.Ec)}) = ${grp(minus(String(Math.round(-r.n * 96500 * r.Ec))))} J mol⁻¹ = <b>${sfS(r.dG, 3)} kJ mol⁻¹</b>`];
-  return { type: "dg", text: `For the reaction below, E⦵{cell} = ${vS(r.Ec)} V. Calculate ΔG⦵ in kJ mol⁻¹.`, given: [eqS(r.c.E, "→", true)], label: "ΔG⦵ / kJ mol⁻¹", ans: ansN(r.dG, 3), p: { red, ox }, work, fmt: "3 significant figures, with a sign", uAllow: ["kJmol"], rk: [pairKey(red, ox)],
+  return { type: "dg", text: `For the reaction below, E⦵{cell} = ${vS(r.Ec)} V. Calculate ΔG⦵ in kJ mol⁻¹.`, given: [eqS(r.c.E, "→", true)], label: "ΔG⦵ / kJ mol⁻¹", ans: ansN(r.dG, 3), p: { red, ox }, work, fmt: "3 significant figures, with a sign", uAllow: ["kJmol"],
     alts: [{ v: -r.dG, msg: "ΔG⦵ = −nFE⦵{cell}: a positive E⦵{cell} gives a negative ΔG⦵." }, { v: r.dG * 1000, msg: "Divide by 1000 to give kJ mol⁻¹." }, { v: r.dG / r.n, msg: `Multiply by n = ${r.n}, the moles of electrons in the equation as written.` }] };
 }
 // (6) combined E⦵
@@ -2610,7 +2616,7 @@ function genComb(){
   const work = [ASIDE("To combine half-equations, add the ΔG⦵ values, that is nE⦵, never the E⦵ values"),
     `ΔG⦵₁ = −${n1}F(${vS(E1)}) = ${fF(-n1 * E1)}; ΔG⦵₂ = −${n2}F(${vS(E2)}) = ${fF(-n2 * E2)}`, `ΔG⦵ = ${fF(G)} for ${EQ(eqS(h.E, "⇌"))} (n = ${h.ne})`, `E⦵ = −ΔG⦵ / (nF) = −(${fF(G)}) / (${h.ne}F) = ${minus(sf(E, 3))} → <b>${vS(vRound(E))} V</b>`];
   return { type: "comb", text: `Use the two Data Booklet half-equations to calculate E⦵ for ${eqS(h.E, "⇌")}.`, given: [`${halfDisp(g.s[0])}   E⦵ = ${vS(E1)} V`, `${halfDisp(g.s[1])}   E⦵ = ${vS(E2)} V`],
-    label: "E⦵ / V", ans: ansE(E), p: { i: GN_COMB.indexOf(g) }, work, fmt: "2 decimal places with a sign", uAllow: ["V"], rk: [], signMsg: "Check the sign: keep the sign of each E⦵ as given, add nE⦵ (that is, ΔG⦵ = −nFE⦵) for the two steps and divide by the total n. A positive E⦵ means the reduction is favoured against the hydrogen electrode.", alts: n1 !== n2 ? [{ v: (E1 + E2) / 2, msg: "Averaging the E⦵ values is wrong: the steps transfer different numbers of electrons. Add nE⦵ (that is, ΔG⦵) instead." }, { v: E1 + E2, msg: "E⦵ values cannot be added: add ΔG⦵ = −nFE⦵ instead." }] : [{ v: E1 + E2, msg: "E⦵ values cannot be added: add ΔG⦵ = −nFE⦵ instead." }] };
+    label: "E⦵ / V", ans: ansE(E), p: { i: GN_COMB.indexOf(g) }, work, fmt: "2 decimal places with a sign", uAllow: ["V"], signMsg: "Check the sign: keep the sign of each E⦵ as given, add nE⦵ (that is, ΔG⦵ = −nFE⦵) for the two steps and divide by the total n. A positive E⦵ means the reduction is favoured against the hydrogen electrode.", alts: n1 !== n2 ? [{ v: (E1 + E2) / 2, msg: "Averaging the E⦵ values is wrong: the steps transfer different numbers of electrons. Add nE⦵ (that is, ΔG⦵) instead." }, { v: E1 + E2, msg: "E⦵ values cannot be added: add ΔG⦵ = −nFE⦵ instead." }] : [{ v: E1 + E2, msg: "E⦵ values cannot be added: add ΔG⦵ = −nFE⦵ instead." }] };
 }
 // (7) electrolysis products: the notes set
 function genProd(){
@@ -2618,23 +2624,23 @@ function genProd(){
   const work = [ASIDE("To predict the products, decide what can be reduced at the cathode and oxidised at the anode, and compare E⦵ values with water's")].concat(elWhyText(S), [`Cathode: ${EQ(eqS(elHalf(S.cat).E))}`, `Anode: ${EQ(eqS(elHalf(S.an).E))}`, `Left: ${S.left}`]);
   const dil = S.id === "nacld";
   return { type: "prod", fex: S.fex, text: dil ? `${S.nm} is electrolysed with ${S.el} electrodes. Name the product at the cathode and the main product at the anode.` : `${S.nm} is electrolysed with ${S.el} electrodes. Name the product at each electrode.`, noNum: true, sel: { lab: "Cathode (−)", opts: o.cat.slice().sort(), ans: S.cP },
-    sel2: { lab: dil ? "Anode (+), main product" : "Anode (+)", opts: o.an.slice().sort(), ans: S.aP, hint: dil ? { "Cl₂": "Some Cl₂ does form, but it is not the main product: in dilute NaCl the main product at the anode is O₂." } : null }, p: { id: S.id }, work, fmt: "choose both", rk: [] };
+    sel2: { lab: dil ? "Anode (+), main product" : "Anode (+)", opts: o.an.slice().sort(), ans: S.aP, hint: dil ? { "Cl₂": "Some Cl₂ does form, but it is not the main product: in dilute NaCl the main product at the anode is O₂." } : null }, p: { id: S.id }, work, fmt: "choose both" };
 }
 // (8)–(10) quantitative electrolysis (12(n)); illustrative data
 const MET = [{ m: "Cu", ion: "Cu²⁺", salt: "CuSO₄(aq)", z: 2 }, { m: "Ag", ion: "Ag⁺", salt: "AgNO₃(aq)", z: 1 }, { m: "Ni", ion: "Ni²⁺", salt: "NiSO₄(aq)", z: 2 }, { m: "Pb", ion: "Pb²⁺", salt: "Pb(NO₃)₂(aq)", z: 2 }];
 const GASQ = [{ g: "H₂", z: 2, src: "dilute H₂SO₄(aq) with platinum electrodes", where: "cathode", eq: ["cp", "she"] }, { g: "O₂", z: 4, src: "dilute H₂SO₄(aq) with platinum electrodes", where: "anode", eq: ["rev", "o2"] }, { g: "Cl₂", z: 2, src: "concentrated NaCl(aq) with inert electrodes", where: "anode", eq: ["rev", "cl2"] }, { g: "O₂", z: 4, src: "CuSO₄(aq) with inert electrodes", where: "anode", eq: ["rev", "o2"] }];
 const KEEP = ASIDE("keep unrounded values; the last figure may differ if you round on the way");
 function genMass(){
-  let I, t, M; do { I = r3(rnd(0.100, 2.50)); t = r3(rnd(5.0, 90.0)); M = pick(MET); } while (resHit({ rk: ["it:" + kn(I) + ":" + kn(t)] }));
+  const I = r3(rnd(0.100, 2.50)), t = r3(rnd(5.0, 90.0)), M = pick(MET);
   const gas = Math.random() < 0.35, Q = I * t * 60, ne = Q / F_C;
   if (gas){
     const G = pick(GASQ), n = ne / G.z, V = n * VM * 1000;
-    return { type: "mass", text: `A current of ${sf(I, 3)} A is passed through ${G.src} for ${sf(t, 3)} min. Calculate the volume of ${G.g} given off at the ${G.where}, measured at r.t.p.`, label: `volume of ${G.g} / cm³`, ans: ansN(V, 3), p: { I, t, z: G.z, gas: true }, uAllow: ["cm3"], rk: ["it:" + kn(I) + ":" + kn(t)],
+    return { type: "mass", text: `A current of ${sf(I, 3)} A is passed through ${G.src} for ${sf(t, 3)} min. Calculate the volume of ${G.g} given off at the ${G.where}, measured at r.t.p.`, label: `volume of ${G.g} / cm³`, ans: ansN(V, 3), p: { I, t, z: G.z, gas: true }, uAllow: ["cm3"],
       work: [ASIDE(`To find the volume, first find the charge passed, then the moles of electrons`), `Q{} = It{} = ${sf(I, 3)} × (${sf(t, 3)} × 60) = ${sf(Q, 3)} C`, `n(e⁻) = (${sf(Q, 3)}) / (9.65 × 10⁴) = ${sci(ne, 3)} mol`, `${EQ(eqS(elHalf(G.eq).E))}: n(${G.g}) = (${sci(ne, 3)}) / ${G.z} = ${sci(n, 3)} mol`, `V = ${sci(n, 3)} × 24 000 = <b>${sfS(V, 3)} cm³</b>`, KEEP],
       fmt: "3 significant figures", alts: [{ v: ne * VM * 1000, msg: `Divide by ${G.z}: ${G.z} mol of electrons give 1 mol of ${G.g}.` }, { v: n, msg: `That is n(${G.g}), the amount in mol: multiply by 24 000 to give the volume in cm³.` }, { v: V / 1000, msg: "That is in dm³: multiply by 1000 to give cm³." }, { v: V / 60, msg: "Convert minutes to seconds: t = min × 60." }] };
   }
   const n = ne / M.z, m = n * AR[M.m];
-  return { type: "mass", text: `A current of ${sf(I, 3)} A is passed through ${M.salt} for ${sf(t, 3)} min. Calculate the mass of ${M.m} deposited at the cathode.`, label: `mass of ${M.m} / g`, ans: ansN(m, 3), p: { I, t, m: M.m, z: M.z }, uAllow: ["g"], rk: ["it:" + kn(I) + ":" + kn(t)],
+  return { type: "mass", text: `A current of ${sf(I, 3)} A is passed through ${M.salt} for ${sf(t, 3)} min. Calculate the mass of ${M.m} deposited at the cathode.`, label: `mass of ${M.m} / g`, ans: ansN(m, 3), p: { I, t, m: M.m, z: M.z }, uAllow: ["g"],
     work: [ASIDE("To find the mass, first find the charge passed, then the moles of electrons"), `Q{} = It{} = ${sf(I, 3)} × (${sf(t, 3)} × 60) = ${sf(Q, 3)} C`, `n(e⁻) = (${sf(Q, 3)}) / (9.65 × 10⁴) = ${sci(ne, 3)} mol`, `${EQ(`${M.ion} + ${M.z > 1 ? M.z : ""}e⁻ → ${M.m}`)}: n(${M.m}) = (${sci(ne, 3)}) / ${M.z} = ${sci(n, 3)} mol`, `mass = ${sci(n, 3)} × ${AR[M.m]} = <b>${sfS(m, 3)} g</b>`, KEEP],
     fmt: "3 significant figures", alts: (M.z > 1 ? [{ v: ne * AR[M.m], msg: `Divide by ${M.z}: ${M.z} mol of electrons deposit 1 mol of ${M.m}.` }] : []).concat(metalSlip(M.m, n, m)) };
 }
@@ -2646,17 +2652,16 @@ function metalSlip(sym, n, m){
   return [{ v: n, msg: msgN }, { v: m / 60, msg: msgT }];
 }
 function genTime(){
-  let I, mass, M; do { M = pick(MET); I = r3(rnd(0.100, 2.00)); mass = r3(rnd(0.100, 3.00)); } while (resHit({ rk: ["tm:" + M.m + ":" + kn(I) + ":" + kn(mass)] }));
+  const M = pick(MET), I = r3(rnd(0.100, 2.00)), mass = r3(rnd(0.100, 3.00));
   const n = mass / AR[M.m], ne = n * M.z, Q = ne * F_C, t = Q / I / 60;
-  return { type: "time", text: `How long, in minutes, does a current of ${sf(I, 3)} A take to deposit ${sf(mass, 3)} g of ${M.m} from ${M.salt}?`, label: "time / min", ans: ansN(t, 3), p: { I, mass, m: M.m, z: M.z }, uAllow: ["min"], rk: ["tm:" + M.m + ":" + kn(I) + ":" + kn(mass)],
+  return { type: "time", text: `How long, in minutes, does a current of ${sf(I, 3)} A take to deposit ${sf(mass, 3)} g of ${M.m} from ${M.salt}?`, label: "time / min", ans: ansN(t, 3), p: { I, mass, m: M.m, z: M.z }, uAllow: ["min"],
     work: [ASIDE("To find the time, work backwards: moles of metal, moles of electrons, charge, then t = Q / I"), `n(${M.m}) = ${sf(mass, 3)} / ${AR[M.m]} = ${sci(n, 3)} mol`, `${EQ(`${M.ion} + ${M.z > 1 ? M.z : ""}e⁻ → ${M.m}`)}: n(e⁻) = ${M.z} × ${sci(n, 3)} = ${sci(ne, 3)} mol`, `Q{} = n(e⁻) × F = ${sci(ne, 3)} × 9.65 × 10⁴ = ${sf(Q, 3)} C`, `t{} = Q{} / I = (${sf(Q, 3)}) / ${sf(I, 3)} = ${sf(Q / I, 3)} s = <b>${sfS(t, 3)} min</b>`, KEEP],
     fmt: "3 significant figures", alts: [{ v: t * 60, msg: "That is in seconds: divide by 60 for minutes." }].concat(M.z > 1 ? [{ v: t / M.z, msg: `Multiply by ${M.z}: each ${M.ion} needs ${M.z} electrons.` }] : []) };
 }
 const MCH = [{ m: "Cu", z: 2 }, { m: "Ag", z: 1 }, { m: "Ni", z: 2 }, { m: "Pb", z: 2 }];
 function genChg(){
-  let M, I, t, Q, ne, mass, n, z;
-  do { M = pick(MCH); I = r3(rnd(0.150, 1.50)); t = r3(rnd(10.0, 60.0)); Q = I * t * 60; ne = Q / F_C; mass = r3(ne / M.z * AR[M.m]); n = mass / AR[M.m]; z = ne / n; } while (resHit({ rk: ["it:" + kn(I) + ":" + kn(t), "cm:" + M.m + ":" + kn(mass)] }));
-  return { type: "chg", text: `A current of ${sf(I, 3)} A passed for ${sf(t, 3)} min through a solution of a salt of ${M.m} deposits ${sf(mass, 3)} g of ${M.m} (A{r} = ${AR[M.m]}). Deduce the charge on the ${M.m} ion.`, label: "charge on the ion", ans: { v: M.z, str: `+${M.z}`, tol: 0.01 }, p: { I, t, mass, m: M.m, z: M.z }, uAllow: [], charge: true, rk: ["it:" + kn(I) + ":" + kn(t), "cm:" + M.m + ":" + kn(mass)],
+  const M = pick(MCH), I = r3(rnd(0.150, 1.50)), t = r3(rnd(10.0, 60.0)), Q = I * t * 60, ne = Q / F_C, mass = r3(ne / M.z * AR[M.m]), n = mass / AR[M.m], z = ne / n;
+  return { type: "chg", text: `A current of ${sf(I, 3)} A passed for ${sf(t, 3)} min through a solution of a salt of ${M.m} deposits ${sf(mass, 3)} g of ${M.m} (A{r} = ${AR[M.m]}). Deduce the charge on the ${M.m} ion.`, label: "charge on the ion", ans: { v: M.z, str: `+${M.z}`, tol: 0.01 }, p: { I, t, mass, m: M.m, z: M.z }, uAllow: [], charge: true,
     work: [ASIDE("To find the charge, compare the moles of electrons with the moles of metal"), `Q{} = It{} = ${sf(I, 3)} × (${sf(t, 3)} × 60) = ${sf(Q, 3)} C`, `n(e⁻) = (${sf(Q, 3)}) / (9.65 × 10⁴) = ${sci(ne, 3)} mol`, `n(${M.m}) = ${sf(mass, 3)} / ${AR[M.m]} = ${sci(n, 3)} mol`, `n(e⁻) / n(${M.m}) = (${sci(ne, 3)}) / (${sci(n, 3)}) = ${sf(z, 3)} ≈ ${M.z}, so the ion is <b>${M.m}${["", "⁺", "²⁺", "³⁺"][M.z]}</b>`, KEEP],
     fmt: "a whole number, e.g. 2 for M²⁺ (+2 and 2+ are fine)", alts: [{ v: 1 / M.z, msg: "That is n(metal) / n(e⁻): turn it the other way up." }] };
 }
@@ -2686,10 +2691,12 @@ function cleanAlts(q){
   return q;
 }
 LAB.cleanAlts = cleanAlts;
-// every generator returns cleaned hints, and is asked again for a draw that is kept out (see the hash set)
-const wrapGen = f => () => { let q, n = 0; do { q = cleanAlts(f()); n++; } while (n < 200 && resHit(q)); return q; };
-const GENS = { on: wrapGen(genON), build: wrapGen(genBuild), ecell: wrapGen(genEcell), react: wrapGen(genReact), dg: wrapGen(genDG), comb: wrapGen(genComb), prod: wrapGen(genProd), mass: wrapGen(genMass), time: wrapGen(genTime), chg: wrapGen(genChg) };
+// every generator returns cleaned hints; every draw comes from the seed list of its type
+const RAW = { on: genON, build: genBuild, ecell: genEcell, react: genReact, dg: genDG, comb: genComb, prod: genProd, mass: genMass, time: genTime, chg: genChg };
+const GENS = {};
+for (const k of Object.keys(RAW)){ const raw = RAW[k]; GENS[k] = () => seeded(drawSeed(k), () => cleanAlts(raw())); }
 LAB.GENS = GENS;
+
 const GN = { type: "on", q: null, right: 0, tried: 0, graded: false, firstOk: null };
 LAB.GN = GN;
 function genQ(t){ const tt = t === "mix" ? pick(Object.keys(GENS)) : t; return GENS[tt](); }
@@ -3063,10 +3070,16 @@ LAB.ready = true;
     var y = secs[i].getBoundingClientRect().top + window.scrollY - h - 4;
     window.scrollTo(0, Math.max(0, y));
   }
-  function go(i, scroll) {
+  // how: "push" when the reader moves to another section (so Back returns to the one before), "replace" to rewrite the
+  // address in place, "none" when the address already names the section (Back, Forward or an edited address)
+  function go(i, scroll, how) {
+    var prev = current;
     current = Math.max(0, Math.min(n - 1, i));
     render();
-    try { history.replaceState(null, "", "#" + ids[current]); } catch (e) {}
+    try {
+      if (how === "push" && current !== prev) history.pushState(null, "", "#" + ids[current]);
+      else if (how !== "none") history.replaceState(null, "", "#" + ids[current]);
+    } catch (e) {}
     if (scroll) scrollToSection(current);
   }
 
@@ -3086,11 +3099,14 @@ LAB.ready = true;
     if (!stations) return;
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var i = ids.indexOf(a.getAttribute("href").slice(1)); if (i < 0) return;
-    e.preventDefault(); go(i, true);
+    e.preventDefault(); go(i, true, "push");
   });
-  window.addEventListener("hashchange", function () {
-    var i = ids.indexOf(location.hash.slice(1)); if (i >= 0 && stations) go(i, true);
-  });
+  function fromAddress() {
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
+    if (i >= 0 && stations && i !== current) go(i, true, "none");
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
   // the lab's own scroll-spy marks tabs as the page scrolls; in station mode the open section is the marked one
   new MutationObserver(function () {
     var a = linkFor[ids[current]];

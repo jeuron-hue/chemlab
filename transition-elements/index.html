@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-strand="inorg">
 <meta charset="utf-8">
-<!-- labshell:head --><script>try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!-- /labshell:head -->
+<!-- labshell:head --><script>(function(){try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><!-- /labshell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive companion to H2 Chemistry notes by Gary Chan: Topic 13 Transition Elements.">
 <title>Transition Elements Lab</title>
@@ -402,6 +402,9 @@ svg .egh{fill:var(--ink-2); opacity:.55}
   .ls-ico{width:56px; height:44px; padding:1px}
 }
 
+/* header links: tap targets at least 24 px tall */
+.top .wrap > p:first-child a{display:inline-block; min-height:24px; line-height:24px}
+
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
 .secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
@@ -415,7 +418,7 @@ svg .egh{fill:var(--ink-2); opacity:.55}
 .ls-map[open] > summary::before{content:"−"}
 .ls-map > summary .ls-count{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:400; color:var(--ink-2)}
 .ls-mapfoot{padding:0 18px 16px; margin-top:-6px}
-.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px}
 .ls-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:0 18px 18px}
 .ls-card{display:grid; align-content:start; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; text-decoration:none; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
 .ls-card:hover{border-color:var(--accent)}
@@ -762,12 +765,12 @@ svg .egh{fill:var(--ink-2); opacity:.55}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 13 Transition Elements</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · radii, ionisation energies, <i>E</i><sup>⦵</sup>, h, c and L from the Data Booklet · melting points, densities, absorption wavelengths and the CO binding ratio are literature values · generator wavelengths and energies are illustrative</span>
-  <span class="ls-updated">Last updated 10/12/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 <script>
 (function(){
 "use strict";
-const LAB = window.LAB = {};
+const LAB = {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const SUBD = "₀₁₂₃₄₅₆₇₈₉", SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -1069,12 +1072,6 @@ const vS = v => (v > 0.0049 ? "+" : v < -0.0049 ? "−" : "") + Math.abs(v).toFi
 LAB.vS = vS;
 const ecell = (o, r) => Math.round((CPL[o].E - CPL[r].E) * 100) / 100;
 LAB.ecell = ecell;
-
-/* ---------- data kept out of the redox chooser and the generated questions ----------
-   The page holds only opaque hashes (made when the page is built) of the keys of the excluded items; an item whose key hashes into the set is not offered. */
-const RESH = new Set(["140uhwc", "144fm1y", "14ef7qx", "14ktpaa", "14utaz9", "14yb9mw", "15sd87s", "162ctwr", "16ccflq", "16mc1ap", "16wbmzo", "176b8on", "17gaudm", "17qag2l", "19vdx3", "1a8wvv4", "1c8k8u9", "1e56rhv", "1ldybgb", "1o6b7qn", "1qhyurm", "1qryggl", "1ro0psf", "1spdp7r", "1syejwk", "1szdawq", "1t9cwlp", "1tjahjy", "1tndpjl", "1wpms4q", "2q3be7", "2xyspw", "2zqh61", "44ys4d", "4nki42", "4vhv2x", "58j6s5", "5c50ou", "5m4mdt", "6w697x", "7qotxd", "9gldiy", "fxewz8", "fy87ox", "mup4hk", "n4oq6j", "qnqi3k", "r0ribl", "r1tgz3", "rbt2o2", "rlsod1", "rvsa20", "s5rvqz", "sverav", "udy5so", "unxrhn", "uxxd6m", "v7wyvl", "vhwkkk", "vrw69j", "w8siob", "z51xg0", "zf1j4z", "zkdfyu"]);
-function fnv(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
-const resKeyHit = k => RESH.has(fnv(k));
 
 /* ---------- one animation loop for every moving picture; each runs only while on screen ---------- */
 const ANIMS = [];
@@ -1916,8 +1913,9 @@ LAB.LADDER = LADDER;
 const RD_OX = [["mno4", "MnO₄⁻ (acidified)"], ["cr2o7", "Cr₂O₇²⁻ (acidified)"], ["fe3", "Fe³⁺"], ["cr32", "Cr³⁺ (to Cr²⁺)"], ["cr2", "Cr²⁺ (to Cr)"], ["o2", "O₂, in acid"], ["o2oh", "O₂, in alkali"], ["s2o8", "S₂O₈²⁻"], ["mn3", "Mn³⁺ (Further example)"], ["fecn", "[Fe(CN)₆]³⁻ (Further example)"]];
 const RD_RED = [["zn", "Zn"], ["fe3", "Fe²⁺"], ["i2", "I⁻"], ["br2", "Br⁻"], ["cl2", "Cl⁻"], ["cr32", "Cr²⁺ (to Cr³⁺)"], ["feoh", "Fe(OH)₂, in alkali"], ["o2", "H₂O (to O₂)"]];
 LAB.RD_OX = RD_OX; LAB.RD_RED = RD_RED;
-// a pair the chooser does not offer is recognised by its hash only (see RESH in the data module)
-const rdOffered = key => !resKeyHit("rd:" + key);
+// the pairs the chooser offers, as an explicit list (made when the page is built); any other pair is "not offered here"
+const RD_OFFER = new Set(["mno4|fe3", "mno4|i2", "mno4|cl2", "mno4|cr32", "mno4|feoh", "mno4|o2", "cr2o7|zn", "cr2o7|fe3", "cr2o7|cl2", "cr2o7|cr32", "cr2o7|feoh", "cr2o7|o2", "fe3|zn", "fe3|fe3", "fe3|i2", "fe3|br2", "fe3|cl2", "fe3|cr32", "fe3|feoh", "fe3|o2", "cr32|zn", "cr32|fe3", "cr32|br2", "cr32|cl2", "cr32|cr32", "cr32|feoh", "cr32|o2", "cr2|zn", "cr2|fe3", "cr2|i2", "cr2|br2", "cr2|cl2", "cr2|cr32", "cr2|feoh", "cr2|o2", "o2|zn", "o2|fe3", "o2|i2", "o2|br2", "o2|cl2", "o2|cr32", "o2|feoh", "o2|o2", "o2oh|zn", "o2oh|fe3", "o2oh|i2", "o2oh|br2", "o2oh|cl2", "o2oh|cr32", "o2oh|feoh", "o2oh|o2", "s2o8|zn", "s2o8|fe3", "s2o8|i2", "s2o8|br2", "s2o8|cl2", "s2o8|feoh", "s2o8|o2", "mn3|zn", "mn3|fe3", "mn3|i2", "mn3|br2", "mn3|cl2", "mn3|cr32", "mn3|feoh", "mn3|o2", "fecn|zn", "fecn|fe3", "fecn|i2", "fecn|br2", "fecn|cl2", "fecn|cr32", "fecn|feoh", "fecn|o2"]);
+const rdOffered = key => RD_OFFER.has(key);
 // balanced equations: the notes' examples only
 // state symbols are added by stq() when the switch is on (stored without them)
 const STM = { "Zn": "s", "Cr": "s", "Cu": "s", "Fe(OH)₃": "s", "Fe(OH)₂": "s", "MnO₂": "s", "H₂O": "l", "O₂": "g", "Cl₂": "g", "H₂": "g", "I₂": "aq", "Br₂": "aq" };
@@ -2491,21 +2489,18 @@ function bindFX(){ $("fx-cards").innerHTML = FX.map(c => `<article class="panel 
 const lastUnit = (v, n) => Math.pow(10, Math.floor(Math.log10(Math.abs(v))) - n + 1);
 const ansN = (v, n) => ({ v, n, str: sci(v, n), tol: Math.max(lastUnit(v, n), 0.005 * Math.abs(v)) });
 const sgnS = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
-/* ---------- which draws are kept out ----------
-   The keys below are looked up as hashes only (see RESH in the data module). A draw whose key is in the set is drawn again. */
-const kn = x => String(+(+x).toPrecision(12));
-function resKeys(q){
-  const p = q.p, t = q.type;
-  if (t === "conf") return [`cf:${p.el}:${p.q}`];
-  if (t === "on" || t === "chg") return [`sp:${p.f}`];
-  if (t === "ecell") return [`rd:${p.o}|${p.r}`, `gx:${p.o}|${p.r}`];
-  // photon: the wavelength asked or answered (nm, as an integer) and the energy asked or answered (kJ mol⁻¹, as an integer)
-  const l = p.kind === "lam" ? lamOfKJ(p.e) : p.l, e = p.kind === "lam" ? p.e : photonKJ(p.l);
-  return [`phl:${Math.round(l)}`, `phe:${Math.round(e)}`];
+/* ---------- practice draws ----------
+   Each question type draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw. */
+const SEEDS = {"conf":"6zuop,1fr2f,5afy7,5ip40,638bp,5jh9l,7igme,70qd7,3p5o,6ihzr,4agrd,6xwu0,37qah,66m9c,8k7tj,1lxw2,8vtli,4zr2q,5x922,9h8qc,8nszg,245aj,8rlob,6vwvt,2u79q,4yrn7,8fsv0,9vqeu,2ccy6,71m1x,8n7fy,6cg6o,84i9b,2aq1j,8bqov,6q5yn,2oq48,2lpwo,79ie7,44q6j,71rr7,6fy65,4rxnw,9yogz,25g4l,2fa0o,3i779,2x8d4,fx4j,4pjwm,3avn8,7biho,4dgxn,1du5i,2y4vo,3qs7w,5ocvl,56y7s,3s06y,8zxg1,4u7ft,7z68w,895nx,qs9z,866t4,8ynig,2781u,72cup,7k9xw,5517j,16i2n,tvje,7475o,1utjy,70bqf,a5bc,569y1,3nmd9,6fhy7,8rm1z,4ah2h,4ov2t,2inso,6xsgz,6yncl,4wmut,3o2to,4dcq9,19vmc,7gh6u,47dhj,2y4rb,88npa,8x34w,12nve,258u5,2lfe5,s9r4,6pnjp,4mq4d,49tt2,9e64d,9db6j,5krga,1glw7,7tmr9,2j63u,qufm,9pxn5,8gmz6,826jf,1deu4,536pq,3be2s,7n0eq,57kh7,ph44,6zh12,91yk2,475xd,5vepq,65cmc,79lio,8o2ja,6e23z,6802v,3nc40,3ee06,3od9z,86cq8,av8m,2qgay,4u158,26763,9h0w8,846wv,vqnl,37g13,72ara,3soc2,782tk,9o22y,53oxl,5vxb2,2axpi,uci,4zuw,6vicw,5wsge,4ukwy,34tnb,8ny9p,3izfz,9hyco,4xvc7,56ktj,6bh37,2b5ro,3f4nh,7hi7p,8uesd,3r7iq,6ysvu,46b4,2sslz,2ln0v,4a9kh,3drrd,599pa,5nkmw,8esz6,2jia4,1clr,5lgld,1a46u,77wcj,5rgc2,4zhf7,9au3c,8d263,2z594,4ijk8,4tx5,7nqv0,9fie5,31x43,7rbcs,7i4kv,339bg,8dr8x,2yshc,2m4c9,9ghel,1yjyl,5tz9m,1i2xp,2bbtq,7a649,9nf5p,1q0tu,7w8ty,4l27b,7lixj,943us,42oax,2us7r,8foip,7si6y,48t91,8v2jw,3spic,1u3tl,2a309,826li,k11a,3ij6k,4852w,1uods,1qd2c,68bjp,8h4wk,3dagp,73snw,81os5,dffe,cfna,2h3mc,x6rw,899c0,56rn1,3wvdf,4gehj,3elng,5ou8u,3wrc6,20nca,76jxl,8g5u5,9b2io,378jm,95q16,1vgrw,220gl,p2g0,893n2,3bvl8,9eao3,75x0a,8w0ww,21j1v,10wzj,5jhkm,9fblt,4xbxw,2tdp9,6jyvg,6vgn0,w931,54tm7,3xx2w,99vpq,70651,2ynrb,1ar2n,9tzv1,7or2m,11kfz,1j45e,7z1id,4da11,9fqwy,3ni9y,3f0cm,14viw,yzw,83shu,2xqpo,5yufa,8x8rd,vaa8,3r9t4,5ruer,3u9cc,8l3un,1orj5,3un5r,5rdz4,u5oh,pgjd,53oc3,4q7px,82n26,4wxmi,6olez,43909,997y7,324dq,69ts5,75lpr,3p233","on":"8nime,7p4rk,53p4t,568dz,3qpyy,38bp0,9grtk,qdlx,8vqf1,41nrx,8f865,689kh,7u8gp,40kgl,7ysgz,3oc54,8ta1i,hhfz,3tilh,309b0,5f8bo,9zf7y,6ek9f,6ur9y,gxx3,8lspk,8vujf,9qqol,8aght,7wn0s,2ohln,5t9lb,2bnyl,6tecm,4sx54,552gi,8d03n,6ybn2,1kglr,2qop9,522uk,8rjoz,4p375,86sck,7cnsg,8ikfj,2wz49,bnrx,8a4h7,1rxz6,84ccv,7y0lt,19lwb,4ebw2,37yq2,5rfas,6nobx,9pnr,2ru0l,6jzrv,2yccw,3lpdg,9hhds,1jmb8,4uftv,bh9r,26yil,4g2ag,10cfa,5zp80,1aag8,3ibej,6i5vd,7n3r6,8lrks,5szed,8lolz,5oz92,9pm33,67jl5,8tzd2,6ra4j,3te6b,9f67d,6c89t,9ug29,56x1v,6hyz6,3xoav,4n8ld,6kpvl,8v3sj,3odbh,7jt9k,8z6gr,386wu,7h6ft,e8cc,7q5tr,6xktb,7rtsq,4lbfb,7ridm,4efs5,3paoi,jz4w,2orzo,1b8xa,fome,7vavu,9auui,3s8vs,62vfy,76e4d,5yng5,186vs,6b4ds,81k00,3qxf9,7o3w1,7glyl,9ld4f,sbxc,d16q,32d6r,2d0yv,8376f,3br1y,4hh7a,2r1o0,3ffw3,894g6,3b1hw,12xa7,6bbax,4444l,kd21,6zqjp,59w9b,4b2bk,6ayyw,8ynqy,5n5kn,5087n,8h8x3,4cdg7,808ya,1ga3c,7hu2h,4nlkd,622gx,4vplr,1yu0p,2pf8e,3ulsz,93s5h,91ug6,5un7i,96ld9,7bfps,4kp54,76mem,8m8dk,7j0nh,8j098,7wtbl,4n9j3,gnzl,5b0hk,rtbw,68vw0,1q4f7,25668,5id71,4mslk,4kvo5,9of93,2xah6,293nv,647li,1chpf,736hl,1w1l3,7a4m3,5lox2,3yjd3,2r8v6,9brmo,4573b,539y,519p9,67vnh,6lq05,43zc1,9jp5h,4zc5l,3ixrh,3mmbp,51z3v,2lwng,7p1wo,68731,9pd1m,8bf94,231rq,1tfa9,4nras,gnnl,73dak,48tbp,4tpqj,8wn0j,9guwg,33qcs,mf67,8a0bd,9f0eg,2erwd,6ukgr,9l6cm,535x6,5vlvu,6kcmb,5i3jq,7ii92,274of,3tb86,4qteb,4am4o,3olfr,3wlav,5m324,5xqnm,287a8,gzyf,6jxxv,9rl1t,8101o,5ls4g,97jcd,60fe8,10t62,ki3g,n6sl,32xvd,2wxgs,8twju,30d8p,7d6ny,3oppl,4es6y,133vq,2u67q,173m8,64yjs,4krol,5y0bo,8kdk5,8hw8b,94dd4,8c1z5,2vqo3,6q084,7muye,9qrv5,5z7kk,8up13,5wv6h,81u22,4aht4,43ot4,7mgzx,1pezu,40c76,6xxo6,5lsyc,9wvoz,2mxo5,4klje,20m9j,14h1z,9y63n,1k08r,5egch,6tnjd,5w98b,980iy,me1v,345ry,7adt,1suez,69vfb,1hrgt,5qal1,17aaz,61mra,n02m,7t4i8,3d5g9,8pu2p","chg":"6c4sh,8l1yz,6qiol,1wn0s,6v0c0,7td8,7zvve,7zkx9,mtf8,2rkhr,5oe6q,1xkfh,6jtbk,i2nc,icmi,69g38,7xvpk,81ouz,5vwa1,6qjc9,qwuv,33xix,1a5v4,8yi1z,8axfr,96c18,5q5sd,35dxl,6chyv,1kxa6,7o780,xyaa,6dn66,9nvt3,9qt3d,1ylvi,n9ja,6u74k,6b901,79dig,3a9ot,39krk,9pk7v,82led,vxov,1tjs9,pv37,1fdmy,27tig,j49l,86o46,8cjwp,6ev7g,6z5qg,83q62,1mv4y,44zh4,2o8ed,1bz6w,97v4v,1wue5,82qla,6sj8r,8qzo8,2ieu5,5a3y2,q4gw,3fmwo,38z1n,7dqbm,8zg64,70pgl,9p8ra,1enk0,72r6s,21h8n,4us58,6fprq,34357,8i1u9,45ec9,5jhnu,7pp03,90qv8,zhst,85ysj,5n1mw,4opvn,9mxrh,7nb4x,25up6,3y9ae,h79t,5gvn6,96ylh,9wwsg,14z2r,9qs5o,5rty7,6eih6,9tscb,573mn,hyfb,59d8y,4gwj2,wh9b,8nz26,22v2t,4644q,5qso7,37le5,26lwa,50mu9,3ooya,69vr4,39ezs,9ey8q,8o8bv,6e62b,8kvej,4lwxj,8hfxq,3hw6u,6o68n,6280d,2eksv,8vw6e,7kur,2wg1h,6ryp9,8xg4j,8zvp5,2lboj,3f55g,6oeho,4ylw2,8hpns,6arkt,3dyli,2b4d8,2ye0h,6wllh,9deg3,1gmrs,67wdz,7ff0x,9722h,54uey,hu78,5ovc9,49osa,5iawn,6wh8o,8hro3,86o62,2y8vi,9civ9,53og,628sb,26m7b,5fq0h,852k2,ivdb,5rob4,3e4lc,5wp7b,8rpy1,46fea,2wzwm,4mweb,8np6,miu,puru,168cf,6nwp4,1bmcr,809jj,b5z1,79580,1g7f,5mz2s,4pkkx,4m797,9nocz,4xjv0,9exhz,kgau,19xdz,3srvc,37zx4,9tws9,2bva,qibu,2x1f2,6v2co,1k4e,3k52l,2udvk,8mvqt,7i9as,52o0x,4sisv,31q57,5x3as,8qyr6,1dpj6,82oh2,3sfnv,2a098,w4xv,3n31s,69htt,5apq9,7ryas,6t0l9,1b5zr,4xyul,65ltk,2wrfb,9tui2,8rouk,94en,poph,2yw6u,6diaz,wa2j,40ew1,6zprh,jsyc,86a6w,6rxlk,99yiu,3nrhe,2hu8n,7m6bq,4lxtm,49c2j,9599e,3ajiv,6tzap,3u5dg,eg56,4m76a,7uzpq,5u87e,4ogh7,7e8l8,5t2hu,2pmc9,8fbsc,3jzo0,4d3r3,3k7a4,7po0q,8r63s,81ng5,4pez0,4rgb7,nfrr,6bpdf,77f2g,1m3s1,7y9mw,7k40a,4hk0u,94u4,ngiu,63l6g,8hi9e,13dvi,2t33g,6f5ih,1cw6k,7lpor,6pn3n,6ucy3,7jkzx,9lhoo,6z2bc,1xvz0,9a4nr,3qwtn,3666w,29gbt,423fq,5kec2,36fv4,2hoq3,5eola,8yifh,14t8d,9dhpx,6drif,xwor,8uqi1,1md5f,303xj,23hox,7ou5e,3ayzv","photon":"4g2p1,705so,6zfoh,3lx7h,46mzm,96v7r,1l55z,555bj,3wwyo,27lmf,7ritw,84xss,586nu,6hyjm,fuqn,2qsu5,7j7q3,1163r,8n72g,6la0s,39jv,9b6o6,6o48u,9cqsr,7bpim,4hn4o,69t66,6ufev,7z0tx,9ed74,2x4lg,35vvc,87p49,amcu,761a0,5kb42,66ikg,5p11x,9xaui,5tmgb,516f1,659bk,2tx0q,lew0,18iod,9rkuh,1go08,9ncpd,9qr6w,rrmj,3s3fa,8kbi7,7sbdd,7i72z,6ud2t,6gf7a,996o3,3am4h,2oe2c,1oeui,7gcgz,6zoxy,41ajk,6xz24,5jtbj,9m6l2,5nc86,6918t,51wno,bq8x,3lpm4,3vbdk,6b4bj,49niu,6dnyc,6v06l,jawg,9i1qy,4yfe2,6e8xz,4ksh8,4kj4m,3ol08,4xv0g,t70k,8215c,1zwop,635gv,8pue,8siof,28f90,3a6if,1lh7f,6uxw4,3j5f7,9bx5a,66hx1,4a1pn,10lo8,4xjoz,5lxxc,24wuu,8fecz,3se48,7i3mb,8jj2w,2s1qa,3dfm8,8mf49,4wjvp,1gynh,qlzr,30m3u,6q5a1,3mjfe,7pxn3,8sw1x,8hlc9,2u2hu,7gfeu,7p7zz,3mlip,6n5je,9hbik,9v9dt,7kysv,4c9wp,10ven,2n4ie,8a5ro,7388f,qcl2,9ha39,e42d,6yhlm,2pu6b,7iwi8,7fu1a,e0gx,1bjat,2fl9c,265zy,4a1s1,9ktq9,si88,5ngu2,3qiwm,9gyko,1aoi,2e676,1u6ie,5m1bh,26jy0,70ks5,vh1g,9cune,77qhk,7i1od,3nwia,3rv90,72z26,57g21,u8mc,1zgx1,29340,3ego2,798q2,14cyl,un5o,24mv0,1rwej,102vo,230s1,2w4oi,8nvbf,6mar0,5c3yd,6tzxq,xi5w,8yu81,9gqy8,5bj8n,4en0k,7h0gt,3kk32,38xjw,6b47q,1eq3v,1mvj2,8tx36,93toj,4e59j,5czw,9esf2,70h70,969li,9runf,8dx1,2pnx2,4a6xm,31xnf,3soyn,68afg,95b8p,1mhfv,20wsn,265bu,osa7,3umev,9c4se,1zk71,2vo7h,1861d,6rd6d,5ijhb,ym7k,1mkzn,2z54i,1fpus,ckt1,8xd07,8opmi,5z1pv,87pbh,9t7vc,6qdia,87ixi,23uxd,3mnsh,6gu1n,43ps5,3estn,2rmme,3365w,3r2ad,65ghb,2frpb,5dhpz,5okwi,1pxss,ct4g,1acee,9y6bf,7xpj9,71k13,19z5v,7a2dh,9wfvp,3y883,16ycq,8pfsd,y9eg,5j88l,5mu34,8f2vv,7sdzy,gj2y,2ff6l,8rny,8xgxq,rna6,8c8h8,6dlxa,6d2r4,1p5i4,8zh37,2g,3dmq5,2ing8,7ykzv,8zsji,5xvay,8tsd8,99vjb,7ss2l,9ifjr,o5au,6f0zi,4iprg,1w68f,94tr3,8euvj,27ckr,2cvc0,11076,8zd6y,7uny,l5jb,5nq10,76his,1cfek,85dxh,1wuys,2l6xa,2ej0r,3jljb,77jgo,2xi5n,715os,54gq6,8opxm,aww4,4482t,4n2na,4bpya,93rzp,5mzhq,2nj3d,6jz5n,2ptdj,6kiyt,45jvy,2seqh,4hdv8,6dn7d,5fzb5,2rxi5,9w8fx,a60s,6hsht,2496n,6qc88,4e76k,4lx4l,4hm50,9k3m,1qvba,50k8w,mio6,9nwwr,59i61,6ge4t,5jjxx,91xrk,1byeb,ygtp,m75p,836i4,7980a,3j7ld,6phpj,3y5u8,2f97p,7ro8l,2k58s,6v1py,77svo,487zr,2qkze,8pn9g,wicr,8rjb0,26ff4,7hc35,3xjem,33axf,8ydc3,36e7c,8lg93,1p6ob,6yi81,7puwl,5xody,7ccfx,453fz,38v86,6ygap,8ro3,3ssxb,3rwfc,642wh,3318x,6gr56,5784r,2et12,8pzgj,7me5m,rbgw,5p7l6,6owsf,3zjci,1z5ic,6karh,6mp8u,9v3sg,9vxdp,3iawa,702i4,85zy4,1wfyw,4wz0u,9u36c,587ba,6i4iv,45pk7,9o4fn,mdoq,5f10s,7gm83,3pnhx,4npz5,288a2,6n6vh,708di,4es6j,2qvf1,7xga3,6z33i,9denk,1cy7k,1hdo0,8f4ys,810o,3oeoa,8oyra,7cjo6,3ia93,1k14l,7e5kn,6fljx,4uldv,99glc,9bj5,1ci1a,9dtfj,2nt55,76m1f,27mvv,7oay2,1dcz7,33cgc,8g0hr,9jbt,4w0p5,8r74i,98x0u,7hao9,9r8u,9kcz7,7tbq,1bplv,43sf8,62sy,8t9sj,2gf27,3fef0,5z9p4,3uze1,2ve3g,5wjvj,8w33q,1v80s,1ag8c,18bud,7qm1v,3ca1e,3dmsh,eeui,2jpxm,3wgub,32nx6,6vnsn,5r5r7,6osh7,7r4w,6ksnq,5bmd2,3ew5w,uyu1,9lgbu,86ymq,5hz1q,4c6az,6k7r4,792x3,6pj8l,2vsyo,418mt,bkiw,bvh8,jrza,2ef56,8kini,3tqua,14hxj,948gf,93xe4,618uh,89gyo,8af9z,6qg84,3mzkd,2xt99,7cx42,8lli0,2t6gx,1dv60,5yxum,8u1ej,5vhs8,98iyw,5y4at,9mrsv,84kp5,n11w,2pa2n,874bb,65abw,8gzui,89137,24j9i,8nguf,9c988,91ivk,4j2bz,190id,46yfs,37v46,z2k0,68a6q,60m5v,3hm0w,8npcj,58mba,4rias,6fc00,3cqw1,5727r,5w6yn,6jo6x,7x8mv,17d76,us3u,91rbc,54380,64lkt,5d9dy,92l1d,21hwe,3oy0y,817f1,2tp78,3i55g,22t11,8pe6s,9fj5o,1zea,8wd5,13wq4,1yygg,8cwwp,lt5y,988kz,9dt6n,7xjnu,4i5rt,8ad44,55w6o,75uw4,32cwg,9wm5w,3duf9,6k9q4,840mm,9u0fc,82k7n,mwo1,37avd,692wr,7z7aw,7n4cm,4v5ki,2taew,5v6cu,1tnp4,4zorg,8mdbb,986ao,57plg,3nyxn,7d30s,1jgv4,5jwzh,9vjgi,8l9g4,3oo11,3ou6h,8ckcx,63rjv,6hmez,934nw,72ge5,5q9te,76pd3,92oza,5u8bt,2pl22,76kso,52tid,9iga7","ecell":"73e91,4o96s,7pwm4,3efjh,3myom,8c7r8,6w4su,832q1,16jku,9rpbk,wqyu,627fh,66am5,6qq09,2yfzz,7kuh0,91ofp,5whf7,3t7jy,8nuab,13jfv,9av93,1ejbr,1mca3,1ykqb,2lzex,7m38z,6d0r,7use7,3kbnb,oz8t,3e481,6nlq0,33hy7,9ui2j,er1x,50lti,108i5,2jgrf,3fnhl,8sodl,2rg57,5l44t,7b1c1,5nc87,3otuh,69u2t,2adkv,32m11,4ciwl,ct89,3z8yr,5ovka,84f8e,5lyd4,3niim,6i67v,15zrg,j92p,4842k,5l38g,94lzb,75znh,3wmvw,4n75s,4jl09,9ehjo,81ndd,7nnka,86pwe,8891h,426jm,5d71v,5n2i3,7wsek,1ibla,89zta,362kh,3q9to,9f1f3,3wu70,9jjin,7w65x,9xidt,4xpmw,4cilo,6ls1g,44av4,386y9,2lh8o,5rodn,2nj33,2i7f3,7xpox,7g5kn,3kagr,8c7a5,1i4o,79f8b,qtpe,74ix0,k1f,65q6v,1b4d0,47aez,31ks1,4dlx6,1ov98,3jrjv,8mxor,1sh0y,3ldy2,59g0o,88b8d,pr5l,3j9tw,3vnu8,9ib23,7z66e,5vp95,4ycff,96us3,3uf7n,9cr0s,44c6d,3o1xl,9sf5g,2wf8b,248l0,481s3,8iae9,88uhn,3gr8a,7lpxp,fvlh,6b8ez,5siew,7j9zk,6wq55,7zkyl,2lp2z,7hpqj,81jol,3xxh,zhql,7b8x8,8lfzn,49kv5,6dp2o,4ivyt,5q9kl,1swjw,23iig,6n1lg,85hcb,7490f,khku,6rw19,89roe,2hhf4,9wrnh,5hjy7,5n1w3,7arsp,9ddtu,68zef,h3kl,2bl8z,t68s,3rd6h,3h2h5,6nftj,84kkx,4rlry,7cfl3,63j72,6ih1q,8rfb6,9r8g,i5aj,45iia,1259f,21m59,63tua,1e51x,9dw8j,1kn24,31ezh,3g21b,3435,3djhh,85fo7,6qdzd,7tv1i,1erqg,1ibpz,6l11v,gcwy,15zd9,5azs2,4cfy8,9qm2g,6a4qp,3zrco,2r9um,20zbs,66bh3,8wx3c,4i0tx,8n8ti,7plkv,9m7xe,22qwk,4i6jc,36bys,kilb,8jnmu,2i7yl,40kg9,834x9,6ps0h,81k4j,w920,93o9m,4l1o5,69cnc,1261q,t2w9,1qrw0,6rimy,9n7x5,5d5f4,3nzad,5jjso,2101d,1tpka,q7w7,6xuzh,59dpf,57jws,2s101,zvv9,9bhpq,8klp,cj0l,4qloi,1vma0,26i0c,2qqeo,3d992,k56x,4e5ku,6ehjp,8w3xc,91ath,16igs,6qf3f,1mvj3,4u7fr,4q37h,457ww,2h0g6,5d620,7igrk,8d6sn,l6x0,2paby,1nzqm,4ag54,52xpx,14iz3,9hw54,7ibvu,3sxuc,7k5hk,68d9,7rjhu,10mf3,2p545,8cxut,7dj7m,6n29f,5hzba,11sra,1sf03,79y33,1knuv,5iw8q,5rq4x,34x21,2ddqm,6xr22,4fro2,7ugac,9tn1k,7gfve,83z63,4qi1z,1k07q,6rett"};
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
 }
-const resKey = q => resKeys(q).join(" ");
-const resHit = q => resKeys(q).some(resKeyHit);
-
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 // (1) configurations: the atoms and the ions that the notes use
 const GN_CONF = [["Sc", 0], ["Ti", 0], ["V", 0], ["Cr", 0], ["Mn", 0], ["Fe", 0], ["Ni", 0], ["Cu", 0], ["Zn", 0],
   ["Sc", 3], ["Ti", 3], ["Cr", 3], ["Mn", 2], ["Fe", 2], ["Fe", 3], ["Cu", 1], ["Cu", 2], ["Zn", 2]];
@@ -2612,7 +2607,7 @@ function genPhoton(){
 // (5) E⦵cell and feasibility: pairs from the chooser (the notes' couples and presets)
 const GN_EC = [["cr2o7", "zn"], ["cr32", "zn"], ["cr2", "zn"], ["o2", "cr32"], ["o2oh", "feoh"], ["o2", "fe3"], ["mno4", "cl2"], ["cr2o7", "cl2"], ["mno4", "fe3"], ["cr2o7", "fe3"],
   ["fe3", "i2"], ["fe3", "br2"], ["mn3", "o2"], ["fecn", "i2"], ["s2o8", "fe3"], ["s2o8", "i2"], ["fe3", "zn"], ["cr2o7", "i2"], ["mno4", "i2"], ["o2", "i2"], ["fe3", "cl2"], ["mn3", "fe3"], ["s2o8", "br2"]]
-  .filter(([o, r]) => { const R = rdCalc(o, r); return !R.blocked && !R.same && !R.mismatch && !R.marg && !resKeyHit(`gx:${o}|${r}`); });   // a marginal E⦵cell has no clear verdict to ask for
+  .filter(([o, r]) => { const R = rdCalc(o, r); return !R.blocked && !R.same && !R.mismatch && !R.marg; });   // a marginal E⦵cell has no clear verdict to ask for
 LAB.GN_EC = GN_EC;
 const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
 function genEcell(){
@@ -2663,11 +2658,14 @@ function hintsDistinct(q){
   return al.every((x, i) => farFrom(q, x.v, a) && al.slice(0, i).every(y => apart(q, x.v, y.v)));
 }
 LAB.hintsDistinct = hintsDistinct; LAB.cleanAlts = cleanAlts;
+const RAW = {};
 for (const k of Object.keys(GENS)){
   const raw = GENS[k];
-  GENS[k] = () => { let q, n = 0; do { q = cleanAlts(raw()); n++; } while (n < 200 && resHit(q)); return q; };
+  RAW[k] = raw;
+  GENS[k] = () => seeded(drawSeed(k), () => cleanAlts(raw()));
 }
 LAB.GENS = GENS;
+
 const GN = { type: "conf", q: null, right: 0, tried: 0, graded: false, firstOk: null };
 LAB.GN = GN;
 function genQ(t){ const tt = t === "mix" ? pick(Object.keys(GENS)) : t; return GENS[tt](); }
@@ -3049,10 +3047,16 @@ LAB.ready = true;
     var y = secs[i].getBoundingClientRect().top + window.scrollY - h - 4;
     window.scrollTo(0, Math.max(0, y));
   }
-  function go(i, scroll) {
+  // how: "push" when the reader moves to another section (so Back returns to the one before), "replace" to rewrite the
+  // address in place, "none" when the address already names the section (Back, Forward or an edited address)
+  function go(i, scroll, how) {
+    var prev = current;
     current = Math.max(0, Math.min(n - 1, i));
     render();
-    try { history.replaceState(null, "", "#" + ids[current]); } catch (e) {}
+    try {
+      if (how === "push" && current !== prev) history.pushState(null, "", "#" + ids[current]);
+      else if (how !== "none") history.replaceState(null, "", "#" + ids[current]);
+    } catch (e) {}
     if (scroll) scrollToSection(current);
   }
 
@@ -3072,11 +3076,14 @@ LAB.ready = true;
     if (!stations) return;
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var i = ids.indexOf(a.getAttribute("href").slice(1)); if (i < 0) return;
-    e.preventDefault(); go(i, true);
+    e.preventDefault(); go(i, true, "push");
   });
-  window.addEventListener("hashchange", function () {
-    var i = ids.indexOf(location.hash.slice(1)); if (i >= 0 && stations) go(i, true);
-  });
+  function fromAddress() {
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
+    if (i >= 0 && stations && i !== current) go(i, true, "none");
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
   // the lab's own scroll-spy marks tabs as the page scrolls; in station mode the open section is the marked one
   new MutationObserver(function () {
     var a = linkFor[ids[current]];

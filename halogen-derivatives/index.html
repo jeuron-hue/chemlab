@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-strand="org">
 <meta charset="utf-8">
-<!-- labshell:head --><script>try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!-- /labshell:head -->
+<!-- labshell:head --><script>(function(){try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><!-- /labshell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive companion to H2 Chemistry notes by Gary Chan: Topic 11.5 Halogen Derivatives.">
 <title>Halogen Derivatives Lab</title>
@@ -473,6 +473,9 @@ svg .gbar.cmp{fill:var(--s3)}
   .ls-ico{width:56px; height:44px; padding:1px}
 }
 
+/* header links: tap targets at least 24 px tall */
+.top .wrap > p:first-child a{display:inline-block; min-height:24px; line-height:24px}
+
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
 .secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
@@ -486,7 +489,7 @@ svg .gbar.cmp{fill:var(--s3)}
 .ls-map[open] > summary::before{content:"−"}
 .ls-map > summary .ls-count{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:400; color:var(--ink-2)}
 .ls-mapfoot{padding:0 18px 16px; margin-top:-6px}
-.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px}
 .ls-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:0 18px 18px}
 .ls-card{display:grid; align-content:start; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; text-decoration:none; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
 .ls-card:hover{border-color:var(--accent)}
@@ -813,7 +816,7 @@ svg .gbar.cmp{fill:var(--s3)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.5 Halogen Derivatives</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models and answers computed live in the page</span>
-  <span class="ls-updated">Last updated 15/11/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -821,7 +824,7 @@ svg .gbar.cmp{fill:var(--s3)}
 const $ = id => document.getElementById(id);
 const MINUS = "−";
 const D2R = Math.PI / 180;
-const OC = window.LAB = {};
+const OC = {};
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1230,15 +1233,18 @@ function parseAnswer(str, allowed){
   return { unit: u, kind: "unit", error: allowed && allowed[0] === "C" ? "Check the unit: n is a number of carbon atoms." : "Check the unit: M{r} is a relative mass, so this answer is a plain number, with no unit." };
 }
 OC.parseAnswer = parseAnswer;
-/* ---------- FNV-1a hashing of fixed keys, used by the question generator ---------- */
-function fnv(k){
-  let h = 0x811c9dc5;
-  for (let i = 0; i < k.length; i++){ h ^= k.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  return h.toString(36);
+/* ---------- practice draws ----------
+   Each question type draws from a fixed list of seeds, chosen when the page is built: a seed fixes every random choice in one draw. */
+const SEEDS = {"gn":"3gp12,1lb79,vtio,607jd,29nvc,1an0i,3dznu,653g5,3hy0e,4ay2u,634v4,5w9et,7itxt,gj8z,s27t,6w3lh,70cv3,3a65q,62esn,75qqb,7rgll,4uvjz,9g86k,273fi,8r7cp,6083f,6gso0,1d6y3,172oz,9tlfp,9l110,7zaz1,1g9zj,9q3j6,1jucj,51vng,6n3dz,7pzip,4as1h,g4tt,6raa4,70yad,1oo5f,3j0h1,92tk2,6nygv,9ug98,86ru4,2p9lm,3xit7,2ilpu,6961z,68s7l,7cxh7,4dq0q,7e9u5,7xrwd,501qx,82ix9,9srx6,4jrcw,1dywh,2zkiz,750jj,9ypmg,5ifjh,8dfoi,35qpn,61ujw,58xhf,5r97y,5k4lb,670uf,3buzr,5k58j,5m59c,9b8t7,7rqol,9e0mo,9tpjg,bdd,plf9,13q5o,7merf,2y6ry,4yakg,20so7,5ed32,19yte,96fr7,2cbux,24xud,5sene,2fjmt,58xrm,1rcn7,8bu69,5r3u2,4z37r,9h20u,7ewle,1lr3l,9muaq,15s3b,4ptzx,6bdj6,11rjv,41pau,4k5ma,4ur4x,7jxwr,81sta,44s6e,7a6i2,82gm8,485sq,9fcdo,5ve58,1m5qg,6v54i,4rsko,9o2wc,204i1,8xwgs,71rep,7tybq,2qqwp,69n4y,42fly,9cixd,711rz,5v8m7,z5tl,7nxr7,4pmmx,64s4s,4pw77,2iwks,5zjkd,6bkye,53c4n,3zd5b,4f3rg,13smd,3spkh,5yo8d,4gnjg,4w3ud,3w8g4,776rv,30nni,2fa7g,2ta61,9owz9,3y3gk,735ys,3vjfv,2b1to,54dgm,bh49,7h5qz,6vqwt,38njf,3qzm3,2e3i3,3y2o9,5i32g,5bz2p,3rvz,4275f,5o8se,5tt9,z11r,3suto,2qu3q,7t1og,2lsj0,7xdav,8evan,8h22k,191m1,2y18c,2uy9x,7cl1k,21b93,1i32s,37gk5,9p7jd,u4r3,4uab4,8dxwt,xj3c,tcat,8nt50,4mdjt,2yd4l,78rao,9f3s0,8jtjz,4f67u,817x6,1uah3,6csf8,9qj5o,43v3f,2pc2l,844kd,6ufk0,9ofgq,35mwp,6qtf4,1vf,qklu,9t5vo,7bloa,72yqv,2248k,1osvx,50dk8,8esnx,7dwcj,1v4b5,2knzf,5l6p2,7l4xg,4n2mm,1ocyt,3d4dj,ree8,4m86,4afzw,2zeck,3l1pf,1qc0u,7wut9,60pcm,454h3,3nndr,9t2no,4v5m3,qsz7,79o81,2e8k4,73hor,9nzua,86pmc,657me,3nph3,17rmp,s3po,2onp9,7iah9,1a5pw,6m1yp,9icpx,489tu,26w3m,38yb9,7yn1p,6oz3h,6xzee,67z45,5zdbj,475yw,1z8ms,tfro,ry6u,9xyez,8omhb,2smig,7ocky,9sn1o,8hp8w,6ar8e,18jr5,2zkz8,s9rw,9c73,1uzy4,1bv0p,2lcg3,8rncm,4l23b,9amb4,950hd,12ng5,19zeu,5ogqd,585k4,4hk24,6thea,202fl,48kt4,7mwu5,7wqay,9y2ve,5xrp2,10md9,lri1,99run"};
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
 }
-const RESH = new Set(["1b0dui2", "1imdqgx", "1mx1kp5", "1wldpkd"]);
-const resHit = k => RESH.has(fnv(k));
-
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 
 
 /* =====================================================
@@ -2193,19 +2199,20 @@ const GN = { q: null, score: 0, counted: 0, tries: 0, shown: false, cq: false, s
 OC.GN = GN;
 // the 4 s.f. digits of n(AgX), compared whatever the halogen or the exponent
 const nagDigits = nAg => sci(nAg, 4).split(" ")[0].replace(".", "");
-function gnMake(){
+function gnRaw(){
   for (let k = 0; k < 200; k++){
     const x = pick(["Cl", "Br", "I"]), n = ri(x === "Cl" ? 3 : 2, 6);
     const mr = 14.0 * n + 1.0 + ARX[x];
     const m1 = +(ri(80, 200) / 100).toFixed(2);
     const m2 = +sf(m1 / mr * MRAG[x], 3);
-    if (resHit(`gn:${x}:${m1.toFixed(2)}:${sf(m2, 3)}`) || resHit(`gm:${x}:${sf(m2, 3)}`) || resHit(`gd:${nagDigits(m2 / MRAG[x])}`)) continue;
     const nAg = m2 / MRAG[x], mrc = m1 / nAg, nc = Math.round((mrc - 1.0 - ARX[x]) / 14.0);
     if (nc !== n || Math.abs((mrc - 1.0 - ARX[x]) / 14.0 - n) > 0.25) continue;
     return { x, n, mr, m1, m2, nAg, mrc };
   }
 }
+const gnMake = () => seeded(drawSeed("gn"), gnRaw);
 OC.gnMake = gnMake;
+
 const ARTL = w => /^[aeiou]/i.test(w) ? "an" : "a";      // indefinite article from the word that follows
 OC.ARTL = ARTL;
 const AGN = { Cl: "AgCl", Br: "AgBr", I: "AgI" }, HALN = { Cl: "chloroalkane", Br: "bromoalkane", I: "iodoalkane" };
@@ -2999,10 +3006,16 @@ OC.ready = true;
     var y = secs[i].getBoundingClientRect().top + window.scrollY - h - 4;
     window.scrollTo(0, Math.max(0, y));
   }
-  function go(i, scroll) {
+  // how: "push" when the reader moves to another section (so Back returns to the one before), "replace" to rewrite the
+  // address in place, "none" when the address already names the section (Back, Forward or an edited address)
+  function go(i, scroll, how) {
+    var prev = current;
     current = Math.max(0, Math.min(n - 1, i));
     render();
-    try { history.replaceState(null, "", "#" + ids[current]); } catch (e) {}
+    try {
+      if (how === "push" && current !== prev) history.pushState(null, "", "#" + ids[current]);
+      else if (how !== "none") history.replaceState(null, "", "#" + ids[current]);
+    } catch (e) {}
     if (scroll) scrollToSection(current);
   }
 
@@ -3022,11 +3035,14 @@ OC.ready = true;
     if (!stations) return;
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var i = ids.indexOf(a.getAttribute("href").slice(1)); if (i < 0) return;
-    e.preventDefault(); go(i, true);
+    e.preventDefault(); go(i, true, "push");
   });
-  window.addEventListener("hashchange", function () {
-    var i = ids.indexOf(location.hash.slice(1)); if (i >= 0 && stations) go(i, true);
-  });
+  function fromAddress() {
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
+    if (i >= 0 && stations && i !== current) go(i, true, "none");
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
   // the lab's own scroll-spy marks tabs as the page scrolls; in station mode the open section is the marked one
   new MutationObserver(function () {
     var a = linkFor[ids[current]];

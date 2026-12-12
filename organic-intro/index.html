@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-strand="org">
 <meta charset="utf-8">
-<!-- labshell:head --><script>try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><!-- /labshell:head -->
+<!-- labshell:head --><script>(function(){try{var t=localStorage.getItem("chemlab-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><!-- /labshell:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive companion to H2 Chemistry notes by Gary Chan: Topic 11.1–11.3 Introduction to Organic Chemistry.">
 <title>Introduction to Organic Chemistry Lab</title>
@@ -392,6 +392,9 @@ input[type=range]{height:24px}
   .ls-ico{width:56px; height:44px; padding:1px}
 }
 
+/* header links: tap targets at least 24 px tall */
+.top .wrap > p:first-child a{display:inline-block; min-height:24px; line-height:24px}
+
 /* numbered tabs and Show all */
 .secnav a .ls-n{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:500; color:var(--ls-s); margin-right:6px}
 .secnav .ls-all{flex:none; margin-left:auto; align-self:center; min-height:24px; font-size:.8rem; font-weight:500; color:var(--ink-2); background:transparent; border:1px solid var(--line); border-radius:4px; padding:3px 9px; cursor:pointer; white-space:nowrap}
@@ -405,7 +408,7 @@ input[type=range]{height:24px}
 .ls-map[open] > summary::before{content:"−"}
 .ls-map > summary .ls-count{font-family:var(--mono); font-variant-ligatures:none; font-size:12px; font-weight:400; color:var(--ink-2)}
 .ls-mapfoot{padding:0 18px 16px; margin-top:-6px}
-.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ls-mapfoot .ls-all2{font:inherit; font-size:.85rem; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px}
 .ls-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:0 18px 18px}
 .ls-card{display:grid; align-content:start; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; text-decoration:none; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
 .ls-card:hover{border-color:var(--accent)}
@@ -720,7 +723,7 @@ input[type=range]{height:24px}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.1–11.3 Introduction to Organic Chemistry</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models and answers computed live in the page</span>
-  <span class="ls-updated">Last updated 21/11/26</span></div>
+  <span class="ls-updated">Last updated 12/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -3122,10 +3125,17 @@ function explainName(sp, right){
   return t;
 }
 const NM = { sp: null, sty: "disp", right: 0, tried: 0, answered: false };
-// names the drill never offers (hashes of whole names)
-const BAR = new Set(["10g4rcd", "10h57cr", "10uzf2n", "127q793", "12mq0y4", "14esq6u", "14o24k7", "16ablgm", "16j9xdh", "18y1xua", "18yk76w", "193ygxi", "1an9glb", "1bbaqn", "1bp7umd", "1d70951", "1da707b", "1e3vdvn", "1edfwq2", "1ei601b", "1ewbr2s", "1ewip9b", "1fiswsw", "1g98tzw", "1gbg98l", "1i3fam2", "1jakxxb", "1l2w1h", "1lr2bti", "1m7lapq", "1nwfyvd", "1ox0bue", "1pollap", "1q6e0ei", "1r07a27", "1suacfv", "1ud9xqw", "1udioyn", "1xa4pkl", "1yzx5bj", "2nr6xt", "4g2zo3", "8drp5x", "8nex3c", "adl7vr", "aiw61c", "alh5ij", "alxfpa", "bdkbb9", "bprisp", "bpsrha", "d7wnv8", "e1jy6h", "efgekx", "essmp9", "fae0qg", "ffn96l", "fntejf", "hsx0v7", "i9fqm1", "iwz9kp", "jv6elv", "lrvppu", "mrcgsf", "nn1e0o", "nnsapj", "o4xuiv", "o88k8e", "ophg43", "osj751", "p4oh06", "pnkfqt", "prvzly", "q2wqdb", "q6zkf3", "qb53g1", "qr4m1g", "r0j3uv", "rel4mb", "t25efs", "ub4u8", "unvj3l", "vojfx6", "vs9qe6", "vwenj8", "w8d39t", "w99oed", "zysrlv"]);
-const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
-const barred = nm => !!nm && BAR.has(fnv(String(nm).toLowerCase()));
+// practice draws: one seed fixes every random choice of one drawn molecule and its options; the seed list was fixed when the page was built
+const SEEDS = /*SEEDS*/{"name":"9wsk4,8xyai,80bt1,7qryo,6kuav,7nol4,ayvt,4p9zt,9ilzd,5bkxg,1yhko,4dnw9,1ywcn,7tycv,24ogs,7ex6v,1j2yd,1z96q,4qwzr,8ceyt,60t5u,6t4l,9ii7e,7w3mc,2nxy3,56j4z,4zgp2,42vsc,53f6z,7chhf,oonc,298n1,70lr2,s6jg,6zokw,6386t,kqwa,65n7y,2w5wz,781j3,1axm7,2fe90,7605y,1613o,134xw,3nju1,5suug,5atmi,46do7,321jz,4gerq,1l71y,2d17r,5nvk3,73r2j,628q,3767k,2ajfi,5mzcc,iuwh,98crw,4ddbw,8voqp,4dum3,k4gm,7ily4,9r6yf,8tmt4,8rm9t,4cs6z,86z8v,8dcl7,580t6,7hedh,49tif,4nr1i,38jfs,2ircq,901gh,25ibs,5wz6h,1ms3n,8i415,8esmf,7mjwi,2h44w,8p9ni,41xs8,329bw,7tzwh,3qval,8es9p,7tchu,4yu6i,e6lf,3yisv,3ze3v,4anzi,2d6x7,41ex6,83fs1,2n8ff,1wep8,822i1,1tl4d,5oo81,9e7im,39z48,1ks18,94gff,3j681,tfj0,1iiqw,xlz0,fek3,69r6b,1ve5b,9ak1g,mdv8,avy8,7asy1,9fvme,99hg6,9oi2a,5yjjk,85h1f,2qgml,7deu4,3sfiu,84flk,vozv,2bh90,6il75,gkb4,5qv4e,10rvo,1d4sr,1403f,5fczp,3zd0r,54zxv,7nz5z,1b86r,3rc1k,9x2bi,2sm4l,84ddq,6ipch,8cnax,3sf57,8hdwt,9b984,9u0yp,9xjcy,6pgie,2clvy,7f12m,8no3r,8c9l0,2y03q,6s5rp,5ul2q,4qykk,7hrmd,5y35j,6ip7p,5ur6l,5cnm7,6rz1e,90ohm,2tbyg,2nx65,3weyg,3oduv,enn0,klw9,3cz8m,1vxe2,1vegm,2pjc2,84g26,7u5ol,4tpod,3gn21,4d088,6bzd7,9tkpr,2ej74,2dluf,1bv0k,41rul,883ai,5wf6l,7npcf,34fnh,1cubv,5xg3h,2mg0s,35gg6,4t6l0,54uq9,7pm4l,4108a,4s8ax,9sqq1,2yy7b,4he,9haog,9g6mc,99v0q,vhcf,5kefn,9151q,5hsbd,2x68a,3vbq6,17tx5,60bra,1ldj3,fr2i,5nqqj,6wksg,72frg,729t,8mcf3,9z4td,5wayi,52olm,3ltx1,11mvy,4fdpk,3l4xd,9pl3d,2f6pb,3yf4k,1qiur,4mm82,6a5oa,70pa,4nts5,7d6dr,2ow7u,j9rf,9kcvv,9j5xk,9yixp,b2te,139fx,518ly,67w3o,6gu16,9a06d,91k8n,36uhz,82ui,10z0g,4bpml,5izt2,3qrno,35qav,cmgc,94gmu,8paer,75qqn,i5va,4i0ez,4semw,hj0e,8ttsq,2qif4,6kpx3,96uaw,6zjlj,1tcmj,3vudf,7o689,7zb5d,yesd,7chy0,1wf7k,160ms,9z0qg,99fda,9yse2,dbl1,5bg1,6nwbi,a1w1,1bs9,2bw9r,1s8g1,2zen5,16f02,1hbpx,9ud1m,1otnj,1nscd,5uewf,8pdgh,sk97,8p10k,1buhb,9lo45,1gv37,4no2q,6znh9,7zbub,93oju,2qe0b,98r8c,1dc7h,7drjf,7t6dt,69h00,6mvvj,5ab0u,4q80k,9l5zq,5laab,50yb0,2fw4s,97rhg,8a63,32lf8,41lzl,68m2e,5dk7k,cl55,3jima,8efhh,4bn9i,4drje,8qk7g,5s1vt,9rf51,3pphc,61nyl,p9ck,1c6ce,7k7fr,63nxh,v5uy,5msow,4nifo,4k1xw,6kzrn,3arct,6jc8l,6gkd8,57xfi,41gmq,3on8n,7jgo0,6eqd3,18ni,3ce5d,2bkf3,7ipj9,76eg0,1wvur,7odjn,209c1,rfeh,5q72c,7jc4q,1mqk0,4umq5,5u2gn,u816,403bk,4qcb5,72tbf,24b1j,99hfw,57nkv,6pdm8,rdjj,7aq0b,5134j,9pjug,6sn6u,1s4yd,8welv,8gq86,16ptb,5oa02,1spf8,37q3e,22cjg,4h6gr,12j27,2odj,8kwg2,7ojo8,27jvh,43ejn,2kbzh,9zhie,44owe,11sey,8hrnn,95fd6,9pyol,58kpo,1c3ce,2dip8,8uoek,5vujc,fe1s,9d9h6,8fulq,39cmy,aqfl,96ce3,kqy2,t5bf,1y0br,5w5nx,8hi7u,9vv0i,bqn6,4585c,3t485,6w1k7,onup,xt4s,7qucd,74qxt,26z2b,2gf6q,68a05,99uq3,1uj0d,8s388,6itmz,4stmf,yli6,88v13,2euyf,33bgu,2853a,31pgc,6y1uo,7we8t,2zjyz,2f8z2,1u3s,7ffvs,676l4,1m3n5,87rl1,4b85g,z6fb,65wyw,6qof5,7l9i2,9ryky,6swjp,9nx5g,npxo,3tggg,9q06n,cimg,19ass,1s586,89rf8,97093,9nmsp,794pz,6okjw,6z9mf,4rx0b,9jtk7,m0x4,4b2m8,43087,4prr0,3m6kc,1ekk5,28h7b,4z276,57dhh,3a4xe,7i7c9,nr71,4glau,4leco,44xbk,9x2nr,40au8,2vhyn,180uw,vg7d,2hnkx,y22k,ql94,5492u,402e6,9y9qi,72dlc"}/*/SEEDS*/;
+const SEEDL = {};
+const seedList = k => SEEDL[k] || (SEEDL[k] = SEEDS[k].split(",").map(x => parseInt(x, 36)));
+function seeded(seed, f){
+  let a = seed >>> 0; const MR = Math.random;
+  Math.random = function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return f(); } finally { Math.random = MR; }
+}
+const lastSeed = {};
+function drawSeed(k){ const L = seedList(k); let s; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === lastSeed[k]); lastSeed[k] = s; return s; }
 // a name read back into a structure (the drill's own name grammar), so that two options that name the same molecule can be told apart
 function nameGraph(nm){
   let s = String(nm).trim(), alk = 0;
@@ -3166,33 +3176,39 @@ function nameGraph(nm){
   return { el, bonds };
 }
 // colour refinement: the same molecule gives the same key whichever way it was numbered
+const LABELS = new Map();
+const label = s => { let v = LABELS.get(s); if (v === undefined){ v = LABELS.size; LABELS.set(s, v); } return v; };
 function molKey(g){
   const n = g.el.length, nb = Array.from({ length: n }, () => []);
   g.bonds.forEach(([i, j, o]) => { nb[i].push([j, o]); nb[j].push([i, o]); });
   let col = g.el.map((e, i) => e + nb[i].length);
-  for (let r = 0; r < n; r++) col = col.map((c, i) => fnv(c + "(" + nb[i].map(([j, o]) => o + col[j]).sort().join(",") + ")"));
+  for (let r = 0; r < n; r++) col = col.map((c, i) => label(c + "(" + nb[i].map(([j, o]) => o + col[j]).sort().join(",") + ")"));
   return n + ":" + col.slice().sort().join(",");
 }
 const nameKey = nm => { const g = nameGraph(nm); return g ? molKey(g) : "raw|" + nm; };
 OC.nameKey = nameKey;
 OC.NM = NM;
-function newName(){
+function rawName(){
   let sp, right, ds;
   for (let k = 0; k < 400; k++){
     sp = genSpec();
     if (tiedSpec(sp)) continue;
     right = nameSpec(sp);
-    if (barred(right) || barred(amineAlt(sp))) continue;
-    ds = distractors(sp, right).filter(d => !barred(d[0]));
+    ds = distractors(sp, right);
     if (new Set(ds.map(d => nameKey(d[0]))).size >= 3) break;
   }
-  NM.sp = sp; NM.answered = false; NM.correct = right;
   const typ = d => /halogen here/.test(d[1]) ? "hal" : /side chain/.test(d[1]) ? "alk" : /count the carbons/.test(d[1]) ? "cnt" : d[1].slice(0, 12);
   const pickD = [], seenT = new Set();
   const fresh = d => !pickD.some(p => nameKey(p[0]) === nameKey(d[0]));
   shuffle(ds).forEach(d => { if (pickD.length < 3 && !seenT.has(typ(d)) && fresh(d)){ pickD.push(d); seenT.add(typ(d)); } });
   shuffle(ds).forEach(d => { if (pickD.length < 3 && !pickD.includes(d) && fresh(d)) pickD.push(d); });
-  const opts = shuffle([[right, null], ...pickD]);
+  return { sp, right, opts: shuffle([[right, null], ...pickD]) };
+}
+
+/*hooks*/
+function newName(){
+  const d = seeded(drawSeed("name"), rawName), opts = d.opts;
+  NM.sp = d.sp; NM.answered = false; NM.correct = d.right;
   NM.opts = opts;
   $("nm-opts").innerHTML = opts.map((o, k) => `<button class="opt"><b>${"ABCD"[k]}</b><span>${H(o[0])}</span></button>`).join("");
   $("nm-opts").querySelectorAll(".opt").forEach((b, k) => b.onclick = () => answerName(k));
@@ -3528,10 +3544,16 @@ OC.ready = true;
     var y = secs[i].getBoundingClientRect().top + window.scrollY - h - 4;
     window.scrollTo(0, Math.max(0, y));
   }
-  function go(i, scroll) {
+  // how: "push" when the reader moves to another section (so Back returns to the one before), "replace" to rewrite the
+  // address in place, "none" when the address already names the section (Back, Forward or an edited address)
+  function go(i, scroll, how) {
+    var prev = current;
     current = Math.max(0, Math.min(n - 1, i));
     render();
-    try { history.replaceState(null, "", "#" + ids[current]); } catch (e) {}
+    try {
+      if (how === "push" && current !== prev) history.pushState(null, "", "#" + ids[current]);
+      else if (how !== "none") history.replaceState(null, "", "#" + ids[current]);
+    } catch (e) {}
     if (scroll) scrollToSection(current);
   }
 
@@ -3551,11 +3573,14 @@ OC.ready = true;
     if (!stations) return;
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var i = ids.indexOf(a.getAttribute("href").slice(1)); if (i < 0) return;
-    e.preventDefault(); go(i, true);
+    e.preventDefault(); go(i, true, "push");
   });
-  window.addEventListener("hashchange", function () {
-    var i = ids.indexOf(location.hash.slice(1)); if (i >= 0 && stations) go(i, true);
-  });
+  function fromAddress() {
+    var h = location.hash.slice(1), i = h ? ids.indexOf(h) : 0;   // an empty fragment: the first open, with no section named
+    if (i >= 0 && stations && i !== current) go(i, true, "none");
+  }
+  window.addEventListener("popstate", fromAddress);
+  window.addEventListener("hashchange", fromAddress);
   // the lab's own scroll-spy marks tabs as the page scrolls; in station mode the open section is the marked one
   new MutationObserver(function () {
     var a = linkFor[ids[current]];
