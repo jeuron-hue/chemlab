@@ -549,7 +549,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
         <div>NO(g) + ½O<sub>2</sub>(g) → NO<sub>2</sub>(g)</div>
         <div class="overall">overall: SO<sub>2</sub>(g) + ½O<sub>2</sub>(g) → SO<sub>3</sub>(g)</div>
       </div>
-      <p>NO<sub>2</sub> is used in step 1 and regenerated in step 2, so it does not appear in the overall equation.</p>
+      <p>NO<sub>2</sub> is used in step 1 and regenerated in step 2, so it cancels when the steps are added and is not in the overall equation.</p>
     </article>
     <article class="panel card">
       <h3>Fe<sup>2+</sup> in the S<sub>2</sub>O<sub>8</sub><sup>2−</sup> / I<sup>−</sup> reaction</h3>
@@ -580,7 +580,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 8 Reaction Kinetics</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 
 <script>
@@ -734,7 +734,7 @@ function arrowDefs(svg, id, color){
 }
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function widthOf(el){ return Math.max(280, Math.floor(el.clientWidth)); }
-function onResize(el, fn){ let w = 0; new ResizeObserver(() => { const nw = el.clientWidth; if (Math.abs(nw - w) > 1){ w = nw; fn(); } }).observe(el); }
+function onResize(el, fn){ let w = 0; const chk = () => { const nw = el.clientWidth; if (Math.abs(nw - w) > 1){ w = nw; fn(); } }; new ResizeObserver(chk).observe(el); window.addEventListener("resize", chk); }
 
 /* =====================================================
    1. BOLTZMANN
@@ -777,7 +777,7 @@ function drawBoltz(){
   const ymax = 0.25;
   const Tcur = B.T, showRef = B.cmp;
   const F = frame(svg, { W, H, m: { l: 44, r: 12, t: 30, b: 34 }, x0: 0, x1: xmax, y0: 0, y1: ymax, nx: W < 520 ? 4 : 6, ny: 5,
-    xlab: "Energy, *E* / kJ mol^{−1}", ylab: "Fraction of molecules per kJ mol^{−1}" });
+    xlab: "energy, E / kJ mol^{−1}", ylab: "fraction of molecules per kJ mol^{−1}" });
   const { X, Y, plot, top } = F;
   const s1 = cssVar("--s1"), s2 = cssVar("--s2"), ref = cssVar("--ref"), ink = cssVar("--ink");
   // shading on current curve
@@ -849,7 +849,7 @@ function drawTail(){
   const exp = Math.floor(Math.log10(yt.step));
   const F = frame(svg, { W, H, m: { l: 44, r: 12, t: 28, b: 34 }, x0, x1, y0: 0, y1: ymax, yTicks: yt, nx: W < 520 ? 4 : 6,
     yFmt: v => v === 0 ? "0" : (v / Math.pow(10, exp)).toFixed(0),
-    xlab: "Energy, *E* / kJ mol^{−1}", ylab: `per kJ mol^{−1}, × 10^{${exp < 0 ? MINUS : ""}${Math.abs(exp)}}` });
+    xlab: "energy, E / kJ mol^{−1}", ylab: `per kJ mol^{−1}, × 10^{${exp < 0 ? MINUS : ""}${Math.abs(exp)}}` });
   const { X, Y, plot } = F;
   const s1 = cssVar("--s1"), s2 = cssVar("--s2"), ref = cssVar("--ref");
   if (B.cat) shade(plot, B.T, B.EaCat, x1, X, Y, cssVar("--s2-wash"));
@@ -947,7 +947,7 @@ function drawOrders(){
   const ts = $("o-t"); ts.max = tmax; ts.step = tmax / 200; if (O.t > tmax) O.t = tmax; ts.value = O.t;
   const ymax = Math.ceil(A0 * 1.1 / 0.25) * 0.25;
   const F = frame(svg, { W, H, m: { l: 44, r: O.cmp ? 64 : 14, t: 30, b: 34 }, x0: 0, x1: tmax, y0: 0, y1: ymax, nx: W < 520 ? 4 : 6, ny: 5,
-    xlab: "time, *t* / s", ylab: "[A] / mol dm^{−3}" });
+    xlab: "time, t / s", ylab: "[A] / mol dm^{−3}" });
   const { X, Y, plot, top } = F;
   const series = O.cmp ? [0, 1, 2] : [n];
   const colors = { 0: s2, 1: s1, 2: s3 };
@@ -1420,8 +1420,8 @@ function drawProfile(){
   // axes with arrows
   S("line", { x1: m.l, y1: m.t + ph, x2: m.l, y2: m.t - 4, stroke: axis, "stroke-width": 1.5, "marker-end": "url(#arAx)" }, svg);
   S("line", { x1: m.l, y1: m.t + ph, x2: m.l + pw + 12, y2: m.t + ph, stroke: axis, "stroke-width": 1.5, "marker-end": "url(#arAx)" }, svg);
-  const ty = T(svg, 0, 0, "Energy", { class: "axlab", "font-size": 12, "text-anchor": "middle", transform: `translate(${m.l - 12},${m.t + ph / 2}) rotate(-90)` });
-  T(svg, m.l + pw / 2, H - 8, "Progress of reaction", { class: "axlab", "font-size": 12, "text-anchor": "middle" });
+  const ty = T(svg, 0, 0, "energy", { class: "axlab", "font-size": 12, "text-anchor": "middle", transform: `translate(${m.l - 12},${m.t + ph / 2}) rotate(-90)` });
+  T(svg, m.l + pw / 2, H - 8, "progress of reaction", { class: "axlab", "font-size": 12, "text-anchor": "middle" });
   if (errs.length){ $("p-read").innerHTML = ""; $("p-legend").innerHTML = ""; return; }
   const xR = 0.16, xPk = 0.5, xP = 0.84;
   // reactant level guide across to the ΔH arrow

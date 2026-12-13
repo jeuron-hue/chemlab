@@ -461,7 +461,7 @@ details.enr > summary{min-height:24px; padding:2px 0; box-sizing:border-box}
       <div class="chipgrp"><span>Oxidising agent (is reduced)</span><div class="chips" id="rx-ox" role="group" aria-label="Oxidising agent"></div></div>
       <div class="chipgrp"><span>Reducing agent (is oxidised)</span><div class="chips" id="rx-red" role="group" aria-label="Reducing agent"></div></div>
       <label class="switch"><input type="checkbox" id="rx-alk"><span>Half-equations in alkali <span class="fex">Further example</span></span></label>
-      <label class="switch"><input type="checkbox" id="rx-st"><span>Show state symbols</span></label>
+      <label class="switch"><input type="checkbox" id="rx-st"><span>State symbols in the working steps</span></label>
       <label class="switch"><input type="checkbox" id="rx-pred"><span>Predict mode: you balance it</span></label>
     </div>
     <div class="stack">
@@ -747,7 +747,7 @@ details.enr > summary{min-height:24px; padding:2px 0; box-sizing:border-box}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 12 Electrochemistry</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>E</i><sup>⦵</sup> values, F, L, e, molar gas volume and <i>A</i><sub>r</sub> from the Data Booklet · battery voltages and specific energies, anodised layer thickness and copper purity are literature values · generator data are illustrative</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1075,12 +1075,12 @@ LAB.onOf = onOf;
 
 /* ---------- equations ---------- */
 // a side is a list of [coefficient, formula]
-const STATE = { "H₂O": "l", "H₂O₂": "aq", "O₂": "g", "H₂": "g", "Cl₂": "g", "Br₂": "aq", "I₂": "aq", "CO₂": "g", "NO₂": "g", "CuI": "s", "CH₃CH₂OH": "aq", "CH₃CHO": "aq",
+const STATE = { "H₂O": "l", "H₂O₂": "aq", "O₂": "g", "H₂": "g", "Cl₂": "g", "Br₂": "aq", "I₂": "aq", "CO₂": "g", "NO₂": "g", "CuI": "s", "F₂": "g", "CH₃CH₂OH": "aq", "CH₃CHO": "aq",
   "Zn": "s", "Cu": "s", "Ag": "s", "Mg": "s", "Fe": "s", "Pb": "s", "Sn": "s", "Ni": "s", "Cr": "s", "Mn": "s", "Al": "s", "Na": "s", "K": "s", "Li": "s", "MnO₂": "s", "NH₃": "aq", "AgCl": "s", "NaCl": "aq", "NaClO": "aq", "NaClO₃": "aq", "NaOH": "aq", "Al₂O₃": "s" };
 const stOf = f => STATE[f] || (/[⁺⁻]$/.test(f) ? "aq" : "aq");
 const term = (c, f, st) => (c === 1 ? "" : String(c)) + f + (st && f !== "e⁻" ? `(${st === true ? stOf(f) : st[f] || stOf(f)})` : "");
 const sideS = (side, st) => side.map(([c, f]) => term(c, f, st)).join(" + ");
-const eqS = (E, arrow, st) => `${sideS(E.L, st)} ${arrow || "→"} ${sideS(E.R, st)}`;
+const eqS = (E, arrow, st = true) => `${sideS(E.L, st)} ${arrow || "→"} ${sideS(E.R, st)}`;
 LAB.eqS = eqS;
 function tally(side){ const t = {}; let q = 0; side.forEach(([c, f]) => { const P = parseF(f); for (const k in P.c) t[k] = (t[k] || 0) + c * P.c[k]; q += c * P.q; }); return { t, q }; }
 function balanced(E){
@@ -1323,7 +1323,7 @@ function halfBox(h, spec, isOx, stepIdx){
     return head + `<p class="skel">${ASIDE("Skeleton")} ${EQ(hLab(spec))}</p><p class="hint" style="margin:0">Predict mode: balance it on paper, then fill in the boxes below.</p>`;
   }
   const n = Math.min(stepIdx, h.steps.length);
-  const items = (h.steps.slice(0, n).map(s => `<li>${ASIDE(`Step ${s.k}: ${s.t}`)}<br>${EQ(eqS(s.E, "→", ST()))}</li>`));
+  const items = (h.steps.slice(0, n).map(s => `<li>${ASIDE(`Step ${s.k}: ${s.t}`)}<br>${EQ(eqS(s.E, "→", s === h.steps[h.steps.length - 1] || ST()))}</li>`));
   const done = n >= h.steps.length;
   const k = isOx ? "o" : "r";
   return head + `<p class="skel">${ASIDE("Skeleton")} ${EQ(hLab(spec))}</p><ol class="working hsteps" id="rx-${k}steps"${n ? "" : " hidden"}>${items.join("")}</ol>` +
@@ -1339,7 +1339,7 @@ function combHTML(R){
   const lines = [
     `<li>${ASIDE(`Multiply so that both half-equations have the same number of electrons: ${hoA.ne} and ${hrA.ne} → ${c.n * (c.g || 1)}`)}<br>×${c.a}: ${EQ(eqS(mult(hoA.E, c.a), "→", ST()))}<br>×${c.b}: ${EQ(eqS(mult(hrA.E, c.b), "→", ST()))}</li>`,
     `<li>${ASIDE("Add the two")}<br>${EQ(eqS(c.before, "→", ST()))}</li>`,
-    `<li>${ASIDE(`Cancel the electrons, and any H⁺ or H₂O that appears on both sides${c.g > 1 ? `; divide through by ${c.g}` : ""}`)}<br><b>${EQ(eqS(c.E, "→", ST()))}</b></li>`,
+    `<li>${ASIDE(`Cancel the electrons, and any H⁺ or H₂O that appears on both sides${c.g > 1 ? `; divide through by ${c.g}` : ""}`)}<br><b>${EQ(eqS(c.E, "→", true))}</b></li>`,
     `<li>${ASIDE("Check")} Atoms: ${H(atoms)} ${balanced(c.E) ? '<span class="ok-w">✓</span>' : '<span class="no-w">✗</span>'}. Charge: ${onS(tl.q)} on the left, ${onS(tr.q)} on the right ${tl.q === tr.q ? '<span class="ok-w">✓</span>' : '<span class="no-w">✗</span>'}.</li>`
   ];
   let ecell = "";
@@ -1466,7 +1466,7 @@ const RS = [
   { eq: "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)", redox: true },
   { eq: "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)", redox: false, note: "A precipitation reaction." },
   { eq: "2CrO₄²⁻(aq) + 2H⁺(aq) ⇌ Cr₂O₇²⁻(aq) + H₂O(l)", redox: false, note: "The colour changes from yellow to orange, but it is not redox: H⁺ is simply taken up (an acid-base reaction)." },
-  { eq: "Cl₂(g) + 2NaOH(aq) → NaCl(aq) + NaClO(aq) + H₂O(l)", cond: "cold, dilute NaOH", redox: true, fex: true, note: "The same element is both oxidised and reduced: disproportionation." },
+  { eq: "Cl₂(g) + 2NaOH(aq) → NaCl(aq) + NaClO(aq) + H₂O(l)", cond: "cold, dilute NaOH", redox: true, fex: true, note: "Disproportionation: the same element is both oxidised and reduced." },
   { eq: "3Cl₂(g) + 6NaOH(aq) → 5NaCl(aq) + NaClO₃(aq) + 3H₂O(l)", cond: "hot NaOH", redox: true, fex: true, note: "Disproportionation again, this time to chlorate(V)." },
   { eq: "2Cu⁺(aq) → Cu(s) + Cu²⁺(aq)", redox: true, fex: true, note: "Disproportionation: copper(I) is both oxidised and reduced." }
 ];
@@ -1521,7 +1521,7 @@ LAB.onRender = onRender;
    B. CELL BUILDER (9476 12(b)–(f), 12(i))
    ===================================================== */
 const CBM = {
-  she:   { elec: "Pt", black: true, gas: "H₂", sol: ["1 mol dm⁻³ H⁺(aq)"], col: PHYS.water, desc: "H₂ at 1 bar bubbled over platinum coated with platinum black, dipping into 1 mol dm⁻³ H⁺(aq) (e.g. 1 mol dm⁻³ HCl), 298 K" },
+  she:   { elec: "Pt", black: true, gas: "H₂", sol: ["1 mol dm⁻³ H⁺(aq)"], col: PHYS.water, desc: "H₂(g) at 1 bar bubbled over platinum coated with platinum black, in 1 mol dm⁻³ H⁺(aq) (such as 1 mol dm⁻³ HCl), at 298 K" },
   zn:    { elec: "Zn", sol: ["1 mol dm⁻³ Zn²⁺(aq)"], col: PHYS.water, desc: "zinc rod in 1 mol dm⁻³ Zn²⁺(aq)" },
   cu:    { elec: "Cu", sol: ["1 mol dm⁻³ Cu²⁺(aq)"], col: PHYS.cu2, desc: "copper rod in 1 mol dm⁻³ Cu²⁺(aq)" },
   ag:    { elec: "Ag", sol: ["1 mol dm⁻³ Ag⁺(aq)"], col: PHYS.water, desc: "silver rod in 1 mol dm⁻³ Ag⁺(aq)" },
@@ -1529,7 +1529,7 @@ const CBM = {
   fe2:   { elec: "Fe", sol: ["1 mol dm⁻³ Fe²⁺(aq)"], col: PHYS.fe2, desc: "iron rod in 1 mol dm⁻³ Fe²⁺(aq)" },
   pb:    { elec: "Pb", sol: ["1 mol dm⁻³ Pb²⁺(aq)"], col: PHYS.water, desc: "lead rod in 1 mol dm⁻³ Pb²⁺(aq)" },
   sn:    { elec: "Sn", sol: ["1 mol dm⁻³ Sn²⁺(aq)"], col: PHYS.water, desc: "tin rod in 1 mol dm⁻³ Sn²⁺(aq)" },
-  ni:    { elec: "Ni", sol: ["1 mol dm⁻³ Ni²⁺(aq)"], col: PHYS.ni2, desc: "nickel rod in 1 mol dm⁻³ Ni²⁺(aq)" },
+  ni:    { elec: "Ni", sol: ["1 mol dm⁻³ Ni²⁺(aq)"], col: PHYS.ni2, desc: "nickel rod dipping into 1 mol dm⁻³ Ni²⁺(aq)" },
   cl2:   { elec: "Pt", gas: "Cl₂", sol: ["1 mol dm⁻³ Cl⁻(aq)"], col: PHYS.cl2aq, desc: "Cl₂ at 1 bar bubbled over platinum in 1 mol dm⁻³ Cl⁻(aq)" },
   br2:   { elec: "Pt", sol: ["Br₂(aq) and", "1 mol dm⁻³ Br⁻(aq)"], col: PHYS.br2, desc: "platinum electrode in Br₂(aq) with 1 mol dm⁻³ Br⁻(aq)" },
   i2:    { elec: "Pt", sol: ["I₂(aq) and", "1 mol dm⁻³ I⁻(aq)"], col: PHYS.i2, tx: "#14181c", desc: "platinum electrode in I₂(aq) with 1 mol dm⁻³ I⁻(aq)" },
@@ -1568,7 +1568,7 @@ function cbWork(R){
   out.push(`${ASIDE(`Overall: multiply to the same number of electrons and add; n = ${R.n}`)}<br>${EQ(eqS(R.c.E, "→", st))}`);
   out.push(`ΔG⦵ = −nFE⦵{cell} = −${R.n} × 96 500 × (${vS(R.Ec)}) = ${grp(minus(String(Math.round(R.dG))))} J mol⁻¹ = <b>${kJs(R.dGk)} kJ mol⁻¹</b>`);
   const nE = CBM[R.neg].elec === "Pt" ? `the Pt electrode in the ${eTerm(R.neg)} half-cell` : CBM[R.neg].elec, pE = CBM[R.pos].elec === "Pt" ? `the Pt electrode in the ${eTerm(R.pos)} half-cell` : CBM[R.pos].elec;
-  out.push(`Electrons flow through the wire from ${nE} (negative) to ${pE} (positive). In the salt bridge, NO₃⁻ moves towards the ${eTerm(R.neg)} half-cell (anode) and K⁺ towards the ${eTerm(R.pos)} half-cell (cathode).`);
+  out.push(`Electrons flow through the wire from ${nE} (negative) to ${pE} (positive). In the salt bridge, NO₃⁻ ions move towards the ${eTerm(R.neg)} half-cell (anode) and K⁺ ions towards the ${eTerm(R.pos)} half-cell (cathode).`);
   if (a === "she" || b === "she"){
     const o = a === "she" ? b : a, sign = CP[o].E > 0 ? "positive" : "negative";
     out.push(`${ASIDE("Measuring E⦵ against the SHE, 12(d)")} The voltmeter reads ${Math.abs(CP[o].E).toFixed(2)} V and the ${eTerm(o)} electrode is ${sign}, so E⦵(${eTerm(o)}) = <b>${vS(CP[o].E)} V</b>.`);
@@ -1871,7 +1871,7 @@ function ecControls(){
     slider("ec-c", H(`[${EC.one === "cu" ? "Cu²⁺" : "Zn²⁺"}] / mol dm⁻³`), -400, 30, EC.c, H(c3(cOf(EC.c)))) + `<div class="btnrow"><button class="btn sm" id="ec-p1">0.0100 mol dm⁻³</button><button class="btn sm" id="ec-p2">1.00 mol dm⁻³</button></div>`;
   if (t === "dan") return slider("ec-cu", H("[Cu²⁺] / mol dm⁻³"), -400, 30, EC.cu, H(c3(cOf(EC.cu)))) + slider("ec-zn", H("[Zn²⁺] / mol dm⁻³"), -400, 30, EC.zn, H(c3(cOf(EC.zn)))) + `<div class="btnrow"><button class="btn sm" id="ec-std">Both 1.00 mol dm⁻³</button></div><p class="hint" style="margin:0">Adding NH₃(aq) to the copper half-cell is like lowering [Cu²⁺] a great deal: see Complexing.</p>`.replace("NH₃", "NH<sub>3</sub>");
   if (t === "fe") return slider("ec-fe", H("[Fe³⁺] / [Fe²⁺]"), -300, 300, EC.fe, H(sf(cOf(EC.fe), 3) === "1.00" ? "1.00" : c3(cOf(EC.fe)))) + `<p class="hint" style="margin:0">Pt electrode; the ratio of the oxidised to the reduced form is what matters.</p>`;
-  if (t === "mn") return slider("ec-h", H("[H⁺] / mol dm⁻³"), -400, 30, EC.h, H(c3(cOf(EC.h)))) + `<p class="hint" style="margin:0">${H("[MnO₄⁻] = [Mn²⁺] = 1 mol dm⁻³. MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O: eight H⁺ on the left.")}</p>`;
+  if (t === "mn") return slider("ec-h", H("[H⁺] / mol dm⁻³"), -400, 30, EC.h, H(c3(cOf(EC.h)))) + `<p class="hint" style="margin:0">${H("[MnO₄⁻] = [Mn²⁺] = 1 mol dm⁻³. MnO₄⁻(aq) + 8H⁺(aq) + 5e⁻ ⇌ Mn²⁺(aq) + 4H₂O(l): eight H⁺ on the left.")}</p>`;
   if (t === "cx") return `<div class="chips" id="ec-cx" role="group" aria-label="Complex"><button type="button" data-k="cu" aria-pressed="${EC.cx === "cu"}"><span class="fex">Further example</span>${H("copper with NH₃")}</button><button type="button" data-k="fe" aria-pressed="${EC.cx === "fe"}"><span class="fex">Further example</span>${H("iron with CN⁻")}</button></div><p class="hint" style="margin:0">Complex ions are in Topic 13.</p>`;
   return "";
 }
@@ -1880,7 +1880,7 @@ function ecState(){
   if (t === "one"){
     const k = EC.one, E0 = CP[k].E, c = cOf(EC.c), E = nernst(E0, 2, c), ion = k === "cu" ? "Cu²⁺" : "Zn²⁺", M = k === "cu" ? "Cu" : "Zn";
     return { marks: [{ E0, E, lab: `${ion}/${M}` }], head: `${ion}/${M} half-cell`, c, E, E0,
-      words: Math.abs(c - 1) < 0.005 ? `[${ion}] = 1 mol dm⁻³: standard conditions, so E = E⦵.` : c < 1 ? `Less ${ion}: the equilibrium ${ion} + 2e⁻ ⇌ ${M} shifts left, so E(${ion}/${M}) is ${dirWord(E, E0)} E⦵. ${ion} is a weaker oxidising agent.` : `More ${ion}: the equilibrium ${ion} + 2e⁻ ⇌ ${M} shifts right, so E(${ion}/${M}) is ${dirWord(E, E0)} E⦵.`,
+      words: Math.abs(c - 1) < 0.005 ? `[${ion}] = 1 mol dm⁻³: standard conditions, so E = E⦵.` : c < 1 ? `Less ${ion}: the equilibrium ${ion}(aq) + 2e⁻ ⇌ ${M}(s) shifts left, so E(${ion}/${M}) is ${dirWord(E, E0)} E⦵. ${ion} is a weaker oxidising agent.` : `More ${ion}: the equilibrium ${ion}(aq) + 2e⁻ ⇌ ${M}(s) shifts right, so E(${ion}/${M}) is ${dirWord(E, E0)} E⦵.`,
       nernst: [`E = E⦵ + (0.0591 / n) lg([oxidised] / [reduced]); the metal is a solid, so E = E⦵ + (0.0591 / 2) lg[${ion}]`, `E = (${vS(E0)}) + (0.0591 / 2) lg(${c3(c)}) = <b>${vS(vRound(E))} V</b>`],
       chart: { x: [-4, 0.3], fn: lc => nernst(E0, 2, Math.pow(10, lc)), at: Math.log10(c), xlab: `lg([${ion}] / mol dm⁻³)`, ylab: "E / V", lab: `E(${ion}/${M})` } };
   }
@@ -1897,14 +1897,14 @@ function ecState(){
   if (t === "fe"){
     const r = cOf(EC.fe), E = nernst(0.77, 1, r);
     return { marks: [{ E0: 0.77, E, lab: "Fe³⁺/Fe²⁺" }], head: "Fe³⁺/Fe²⁺ half-cell (Pt electrode)", E,
-      words: Math.abs(r - 1) < 0.005 ? "Equal concentrations of Fe³⁺ and Fe²⁺: E = E⦵." : r > 1 ? `More Fe³⁺ than Fe²⁺: Fe³⁺ + e⁻ ⇌ Fe²⁺ shifts right, E is ${dirWord(E, 0.77)} E⦵.` : `More Fe²⁺ than Fe³⁺: Fe³⁺ + e⁻ ⇌ Fe²⁺ shifts left, E is ${dirWord(E, 0.77)} E⦵.`,
+      words: Math.abs(r - 1) < 0.005 ? "Equal concentrations of Fe³⁺ and Fe²⁺: E = E⦵." : r > 1 ? `More Fe³⁺ than Fe²⁺: Fe³⁺(aq) + e⁻ ⇌ Fe²⁺(aq) shifts right, E is ${dirWord(E, 0.77)} E⦵.` : `More Fe²⁺ than Fe³⁺: Fe³⁺(aq) + e⁻ ⇌ Fe²⁺(aq) shifts left, E is ${dirWord(E, 0.77)} E⦵.`,
       nernst: [`E = 0.77 + (0.0591 / 1) lg([Fe³⁺] / [Fe²⁺]) = 0.77 + 0.0591 lg(${c3(r)}) = <b>${vS(vRound(E))} V</b>`],
       chart: { x: [-3, 3], fn: lc => nernst(0.77, 1, Math.pow(10, lc)), at: Math.log10(r), xlab: "lg([Fe³⁺] / [Fe²⁺])", ylab: "E / V", lab: "E(Fe³⁺/Fe²⁺)" } };
   }
   if (t === "mn"){
     const h = cOf(EC.h), E = nernst(1.52, 5, Math.pow(h, 8));
     return { marks: [{ E0: 1.52, E, lab: "MnO₄⁻/Mn²⁺" }], head: "MnO₄⁻/Mn²⁺ half-cell (Pt electrode)", E,
-      words: Math.abs(h - 1) < 0.005 ? "[H⁺] = 1 mol dm⁻³: E = E⦵ = +1.52 V." : h < 1 ? `Less H⁺: MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O shifts left, E is ${dirWord(E, 1.52)} E⦵: MnO₄⁻ is a much weaker oxidising agent. That is why it is used in acid.` : `More H⁺: the equilibrium shifts right, E is ${dirWord(E, 1.52)} E⦵.`,
+      words: Math.abs(h - 1) < 0.005 ? "[H⁺] = 1 mol dm⁻³: E = E⦵ = +1.52 V." : h < 1 ? `Less H⁺: MnO₄⁻(aq) + 8H⁺(aq) + 5e⁻ ⇌ Mn²⁺(aq) + 4H₂O(l) shifts left, E is ${dirWord(E, 1.52)} E⦵: MnO₄⁻ is a much weaker oxidising agent. That is why it is used in acid.` : `More H⁺: the equilibrium shifts right, E is ${dirWord(E, 1.52)} E⦵.`,
       nernst: [`E = 1.52 + (0.0591 / 5) lg([MnO₄⁻][H⁺]⁸ / [Mn²⁺]) = 1.52 + (0.0591 / 5) × 8 lg(${c3(h)}) = <b>${vS(vRound(E))} V</b>`],
       chart: { x: [-4, 0.3], fn: lc => nernst(1.52, 5, Math.pow(10, 8 * lc)), at: Math.log10(h), xlab: "lg([H⁺] / mol dm⁻³)", ylab: "E / V", lab: "E(MnO₄⁻/Mn²⁺)" } };
   }
@@ -2139,13 +2139,16 @@ function concAll(){ ecDraw(); bdDraw(); btDraw(); fcDraw(); }
    ===================================================== */
 // cat/an: how the electrode reaction is built from a couple ("cp" = as a reduction, "rev" = reversed); cc/ac: candidate couples for "Why this product?"
 const O2M = halfSteps({ L: ["O²⁻"], R: ["O₂"], key: "O" });
+// molten electrolytes: the ions and the metal are (l), the gas is (g); every other system is aqueous
+const MOLT = { "Na⁺": "l", "Na": "l", "Cl⁻": "l", "Cl₂": "g", "Pb²⁺": "l", "Pb": "l", "Br⁻": "l", "Br₂": "g", "Al³⁺": "l", "Al": "l", "O²⁻": "l", "O₂": "g" };
+const elSt = S => S.molten ? MOLT : true;
 const ELS = [
   { id: "nacll", nm: "NaCl(l)", molten: true, el: "graphite", cat: ["cp", "na"], an: ["rev", "cl2"], cP: "Na", aP: "Cl₂", cc: ["na"], ac: ["cl2"], left: "Nothing: molten NaCl is simply split into its elements.", look: { cat: "liquid sodium (silvery) forms at the cathode", an: "pale yellow-green Cl₂ gas" } },
   { id: "pbbr2", nm: "PbBr₂(l)", molten: true, el: "graphite", cat: ["cp", "pb"], an: ["rev", "br2"], cP: "Pb", aP: "Br₂", cc: ["pb"], ac: ["br2"], left: "Nothing: molten PbBr₂ is split into its elements.", look: { cat: "molten lead (grey) collects below the cathode", an: "Br₂ vapour (orange-brown) at that temperature" } },
   { id: "cuso4", nm: "CuSO₄(aq)", el: "graphite or platinum", cat: ["cp", "cu"], an: ["rev", "o2"], cP: "Cu", aP: "O₂", cc: ["cu", "h2o"], ac: ["o2"], no: ["SO₄²⁻"], left: "H₂SO₄(aq): the solution becomes acidic, and the blue colour fades as Cu²⁺ is used up.", look: { cat: "pinkish-brown copper deposits", an: "bubbles of O₂ (colourless)" } },
   { id: "cucu", nm: "CuSO₄(aq)", copper: true, el: "copper", cat: ["cp", "cu"], an: ["rev", "cu"], cP: "Cu", aP: "Cu²⁺(aq)", cc: ["cu", "h2o"], ac: ["cu", "o2"], no: ["SO₄²⁻"], left: "CuSO₄(aq), unchanged: Cu²⁺ enters at the anode as fast as it leaves at the cathode, so the colour stays the same. The anode gets thinner and the cathode thicker.", look: { cat: "pinkish-brown copper deposits", an: "the copper anode dissolves" } },
   { id: "nacld", nm: "NaCl(aq), dilute", el: "graphite or platinum", cat: ["cp", "h2o"], an: ["rev", "o2"], cP: "H₂", aP: "O₂", cc: ["na", "h2o"], ac: ["o2", "cl2"], left: "NaCl(aq): water is used up, so the solution slowly becomes more concentrated.", look: { cat: "bubbles of H₂ (colourless)", an: "mainly O₂, with some Cl₂" }, ratio: [2, 1] },
-  { id: "naclc", nm: "NaCl(aq), concentrated", el: "graphite or platinum", cat: ["cp", "h2o"], an: ["rev", "cl2"], cP: "H₂", aP: "Cl₂", cc: ["na", "h2o"], ac: ["o2", "cl2"], left: "NaOH(aq) (Na⁺ and the OH⁻ formed at the cathode).", fexNote: "If the Cl₂ and NaOH mix: Cl₂ + 2NaOH → NaCl + NaClO + H₂O (Part 1).", look: { cat: "bubbles of H₂ (colourless)", an: "pale yellow-green Cl₂ gas" }, ratio: [1, 1] },
+  { id: "naclc", nm: "NaCl(aq), concentrated", el: "graphite or platinum", cat: ["cp", "h2o"], an: ["rev", "cl2"], cP: "H₂", aP: "Cl₂", cc: ["na", "h2o"], ac: ["o2", "cl2"], left: "NaOH(aq) (Na⁺ and the OH⁻ formed at the cathode).", fexNote: "If the Cl₂ and NaOH mix: Cl₂(g) + 2NaOH(aq) → NaCl(aq) + NaClO(aq) + H₂O(l) (Part 1).", look: { cat: "bubbles of H₂ (colourless)", an: "pale yellow-green Cl₂ gas" }, ratio: [1, 1] },
   { id: "h2so4", nm: "H₂SO₄(aq), dilute", el: "platinum", cat: ["cp", "she"], an: ["rev", "o2"], cP: "H₂", aP: "O₂", cc: ["she"], ac: ["o2"], no: ["SO₄²⁻"], left: "H₂SO₄(aq), more concentrated: water is electrolysed.", look: { cat: "bubbles of H₂", an: "bubbles of O₂" }, ratio: [2, 1] },
   { id: "naoh", nm: "NaOH(aq)", el: "platinum", cat: ["cp", "h2o"], an: ["rev", "o2oh"], cP: "H₂", aP: "O₂", cc: ["na", "h2o"], ac: ["o2oh"], left: "NaOH(aq), more concentrated: water is electrolysed.", look: { cat: "bubbles of H₂", an: "bubbles of O₂" }, ratio: [2, 1] },
   { id: "ki", nm: "KI(aq)", el: "graphite", cat: ["cp", "h2o"], an: ["rev", "i2"], cP: "H₂", aP: "I₂", cc: ["k", "h2o"], ac: ["i2", "o2"], left: "KOH(aq): OH⁻ is left, so the solution becomes alkaline.", look: { cat: "bubbles of H₂", an: "brown colour (I₂) spreads from the anode" } },
@@ -2182,16 +2185,16 @@ function elWhyText(S){
   if (S.molten) out.push("Molten: no water is present, so the only ions there are discharged.");
   else {
     const cm = S.cc.filter(k => k !== "h2o" && k !== "she"), w = S.cc.includes("she") ? "she" : "h2o";
-    if (S.cc.includes("she")) out.push("Cathode: in acid, 2H⁺ + 2e⁻ → H₂ (E⦵ = 0.00 V) is reduced.");
-    else if (cm.length && CP[cm[0]].E > CP.h2o.E) out.push(`Cathode: ${CP[cm[0]].nm} (${vS(CP[cm[0]].E)} V) is more positive than water (−0.83 V), so the metal ion is reduced.`);
+    if (S.cc.includes("she")) out.push("Cathode: in acid, 2H⁺(aq) + 2e⁻ → H₂(g) (E⦵ = 0.00 V) is reduced.");
+    else if (cm.length && CP[cm[0]].E > CP.h2o.E) out.push(`Cathode: ${CP[cm[0]].nm} (${vS(CP[cm[0]].E)} V) is above water (−0.83 V), so the metal ion is reduced in preference to water.`);
     else if (cm.length) out.push(`Cathode: ${CP[cm[0]].nm} (${vS(CP[cm[0]].E)} V) is more negative than water (−0.83 V), so water is reduced to H₂. Ions of K, Na, Ca, Mg and Al are not discharged at inert electrodes from aqueous solution.`);
     const ac = S.ac;
     if (S.copper) out.push("Anode: the copper anode itself (Cu²⁺/Cu, +0.34 V) is less positive than water (+1.23 V), so copper is oxidised and dissolves.");
     else if (S.id === "nacld") out.push("Anode: Cl₂/Cl⁻ (+1.36 V) and O₂/H₂O (+1.23 V) are close. Dilute chloride gives mainly O₂ (with some Cl₂).");
     else if (S.id === "naclc") out.push("Anode: Cl₂/Cl⁻ (+1.36 V) and O₂/H₂O (+1.23 V) are close; concentrated chloride gives Cl₂. The high [Cl⁻] helps, and O₂ needs an extra voltage at most anodes (overpotential, beyond the syllabus).");
-    else if (ac.includes("i2")) out.push("Anode: I₂/I⁻ (+0.54 V) is less positive than O₂/H₂O (+1.23 V), so I⁻ is oxidised.");
-    else if (ac.includes("o2oh")) out.push("Anode: in alkali, 4OH⁻ → O₂ + 2H₂O + 4e⁻ (O₂/OH⁻, +0.40 V).");
-    else out.push(`Anode: ${S.no ? S.no[0] : "the anion"} is not oxidised, so water is: 2H₂O → O₂ + 4H⁺ + 4e⁻ (O₂/H₂O, +1.23 V).`);
+    else if (ac.includes("i2")) out.push("Anode: I₂/I⁻ (+0.54 V) is less positive than water (+1.23 V), so I⁻ is oxidised.");
+    else if (ac.includes("o2oh")) out.push("Anode: in alkali, 4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e⁻ (O₂/OH⁻, +0.40 V).");
+    else out.push(`Anode: ${S.no ? S.no[0] : "the anion"} is not oxidised, so water is: 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻ (O₂/H₂O, +1.23 V).`);
   }
   return out;
 }
@@ -2199,13 +2202,13 @@ LAB.elWhyText = elWhyText;
 function elEqs(S){
   const ce = elHalf(S.cat), ae = elHalf(S.an), hide = EL.pred && !elAnswered();
   const rows = [
-    ["Cathode (negative): reduction", hide ? "?" : `${EQ(eqS(ce.E))} &nbsp; ${H(S.look.cat)}`],
-    ["Anode (positive): oxidation", hide ? "?" : `${EQ(eqS(ae.E))} &nbsp; ${H(S.look.an)}`],
+    ["Cathode (negative): reduction", hide ? "?" : `${EQ(eqS(ce.E, "→", elSt(S)))} &nbsp; ${H(S.look.cat)}`],
+    ["Anode (positive): oxidation", hide ? "?" : `${EQ(eqS(ae.E, "→", elSt(S)))} &nbsp; ${H(S.look.an)}`],
     ["Left in solution", hide ? "?" : H(S.left)]
   ];
   if (S.id === "nacld" && !hide) rows.push(["Anode, alongside", `${H("some Cl₂ also forms:")} ${EQ(eqS(cpRev("cl2").E))}`]);
   if (S.ratio && !hide) rows.push(["Gas volumes", H(`${S.cP} : ${S.aP} = ${S.ratio[0]} : ${S.ratio[1]}${S.id === "nacld" ? "; some Cl₂ also forms at the anode" : S.id === "naclc" ? " in theory; less Cl₂ is collected because some dissolves" : ": 4 mol of electrons give 2 mol of H₂ but only 1 mol of O₂"}`)]);
-  if (S.fexNote && !hide) rows.push([`<span class="fex">Further example</span>`, EQ("Cl₂ + 2NaOH → NaCl + NaClO + H₂O") + " " + H("if the products mix (Part 1)")]);
+  if (S.fexNote && !hide) rows.push([`<span class="fex">Further example</span>`, EQ("Cl₂(g) + 2NaOH(aq) → NaCl(aq) + NaClO(aq) + H₂O(l)") + " " + H("if the products mix (Part 1)")]);
   return `<h3 class="sub3">${S.fex ? '<span class="fex">Further example</span>' : ""}${H(S.nm)}, ${H(S.el)} electrodes</h3><div class="eqs">${rows.map(([l, v]) => `<div><span class="lab">${l}</span>${v}</div>`).join("")}</div>` + (hide ? "" : `<ul class="notes">${elWhyText(S).map(x => `<li>${H(x)}</li>`).join("")}</ul>`);
 }
 function elPredBox(S){
@@ -2337,7 +2340,7 @@ function elWhy(){
     if (ci === 1 && S.no) s += T(x0 + 52, bot - 4, `${S.no[0]}: not oxidised`, "cap");
     if (ci === 1 && !ks.length){
       // the caption wraps inside its column (about 0.55 of the font size per character)
-      const room = x1 - (x0 + 52), per = Math.max(8, Math.floor(room / (11.5 * 0.56))), words = "O²⁻ → O₂ (no Data Booklet value)".split(" "), lines = [];
+      const room = x1 - (x0 + 52), per = Math.max(8, Math.floor(room / (11.5 * 0.56))), words = "O²⁻(l) → O₂(g) (no Data Booklet value)".split(" "), lines = [];
       words.forEach(wd => { if (lines.length && (lines[lines.length - 1] + " " + wd).length <= per) lines[lines.length - 1] += " " + wd; else lines.push(wd); });
       lines.forEach((ln, li) => { s += T(x0 + 52, Y(0) + li * 16, ln, "cap"); });
     }
@@ -2408,8 +2411,8 @@ function srRender(){
   if (!(m > 0) || m > 1000){ $("sr-work").innerHTML = `<li>${H(commaMsg(["sr-m"]) || "Enter a mass of silver greater than 0 and up to 1000 g.")}</li>`; return; }
   const nAg = m / AR.Ag, ne = nAg, nCu = ne / 2, mCu = nCu * AR.Cu;
   $("sr-work").innerHTML = [
-    `${ASIDE("Silver cell")} ${EQ("Ag⁺ + e⁻ → Ag")}: n(Ag) = ${n3(m)} / 107.9 = ${sci(nAg, 3)} mol, so n(e⁻) = ${sci(ne, 3)} mol`,
-    `${ASIDE("Copper cell: the same number of moles of electrons")} ${EQ("Cu²⁺ + 2e⁻ → Cu")}: n(Cu) = (${sci(ne, 3)}) / 2 = ${sci(nCu, 3)} mol`,
+    `${ASIDE("Silver cell")} ${EQ("Ag⁺(aq) + e⁻ → Ag(s)")}: n(Ag) = ${n3(m)} / 107.9 = ${sci(nAg, 3)} mol, so n(e⁻) = ${sci(ne, 3)} mol`,
+    `${ASIDE("Copper cell: the same number of moles of electrons")} ${EQ("Cu²⁺(aq) + 2e⁻ → Cu(s)")}: n(Cu) = (${sci(ne, 3)}) / 2 = ${sci(nCu, 3)} mol`,
     `mass of Cu = ${sci(nCu, 3)} × 63.5 = <b>${n3(mCu)} g</b>`
   ].map(x => `<li>${TX(x)}</li>`).join("");
   return mCu;
@@ -2421,7 +2424,7 @@ function flRender(){
   if (!(I > 0) || !(t > 0) || !(m > 0) || I > 100 || t > 10000 || m > 1000) w = [H(commaMsg(["fl-I", "fl-t", "fl-m"]) || "Enter a current up to 100 A, a time up to 10 000 min and a mass up to 1000 g, all greater than 0.")];
   else {
     const Q = I * t * 60, nCu = m / AR.Cu, ne = 2 * nCu, F = Q / ne, L = F / E_CH;
-    w = [`Q{} = It{} = ${n3(I)} × (${n3(t)} × 60) = ${n3(Q)} C`, `n(Cu) = ${n3(m)} / 63.5 = ${sci(nCu, 3)} mol; ${EQ("Cu²⁺ + 2e⁻ → Cu")}, so n(e⁻) = ${sci(ne, 3)} mol`,
+    w = [`Q{} = It{} = ${n3(I)} × (${n3(t)} × 60) = ${n3(Q)} C`, `n(Cu) = ${n3(m)} / 63.5 = ${sci(nCu, 3)} mol; ${EQ("Cu²⁺(aq) + 2e⁻ → Cu(s)")}, so n(e⁻) = ${sci(ne, 3)} mol`,
       `F = Q{} / n(e⁻) = (${n3(Q)}) / (${sci(ne, 3)}) = ${sci(F, 3)} C mol⁻¹`, `L = F / e = (${sci(F, 3)}) / (1.60 × 10⁻¹⁹) = <b>${sci(L, 3)} mol⁻¹</b>`].map(TX);
   }
   $("fl-work").innerHTML = w.map(x => `<li>${x}</li>`).join("");
@@ -2498,10 +2501,10 @@ function bindElys(){
   ["fl-I", "fl-t", "fl-m"].forEach(id => $(id).addEventListener("input", flRender)); flRender();
   const pe = (t, e) => `<div><span class="lab">${H(t)}</span>${EQ(e)}</div>`;
   $("pu-eqs").innerHTML = pe("anode (+): copper dissolves", eqS(cpRev("cu").E)) + pe("anode: more reactive metals dissolve too", `${eqS(cpRev("zn").E)}`) + pe("", eqS(cpRev("fe2").E)) + pe("", eqS(cpRev("ni").E)) + pe("cathode (−): pure copper deposits", eqS(cpHalf("cu").E));
-  $("pu-notes").innerHTML = ["Zn (−0.76 V), Fe (−0.44 V) and Ni (−0.25 V) are oxidised and stay in solution as ions. Their E⦵ values are more negative than Cu²⁺/Cu (+0.34 V), so Zn²⁺, Fe²⁺ and Ni²⁺ are not deposited while Cu²⁺ is present (Cu²⁺ is reduced in preference).", "Ag (+0.80 V), Au and Pt are less reactive: they are not oxidised and fall as anode sludge, which is recovered for its value.", "The cathode copper is about 99.99 % pure (literature value).", "Zn²⁺, Fe²⁺ and Ni²⁺ build up in the solution, which is purified from time to time."].map(x => `<li>${H(x)}</li>`).join("");
+  $("pu-notes").innerHTML = ["Zn (−0.76 V), Fe (−0.44 V) and Ni (−0.25 V) are oxidised and stay in solution as ions. Their E⦵ values are more negative than that of Cu²⁺/Cu (+0.34 V), so Zn²⁺, Fe²⁺ and Ni²⁺ are not deposited while Cu²⁺ is present (Cu²⁺ is reduced in preference).", "Ag (+0.80 V), Au and Pt are less reactive: they are not oxidised and fall as anode sludge, which is recovered for its value.", "The cathode copper is about 99.99 % pure (literature value).", "Zn²⁺, Fe²⁺ and Ni²⁺ build up in the solution, which is purified from time to time."].map(x => `<li>${H(x)}</li>`).join("");
   const alq = halfSteps({ L: ["Al"], R: ["Al₂O₃"], key: "Al" });
   $("an-eqs").innerHTML = pe("anode (+): the aluminium surface is oxidised", eqS(alq.E)) + pe("equivalently, water is oxidised to O₂, which oxidises the Al surface", eqS(cpRev("o2").E)) + pe("cathode (−)", eqS(cpHalf("she").E));
-  $("an-notes").innerHTML = ["The natural oxide layer is only a few nm thick (literature value); anodising grows it to several µm (about 5–25 µm, literature value).", "The thicker layer is harder and gives better corrosion resistance.", "It is porous at first, so it can be dyed, and is then sealed."].map(x => `<li>${H(x)}</li>`).join("");
+  $("an-notes").innerHTML = ["The natural oxide layer is only a few nm thick (literature value); anodising grows it to several µm (about 5–25 µm, literature value).", "The thicker layer is harder and gives better corrosion resistance.", "It is porous when first formed, so it can take up dyes before the pores are sealed (in hot water)."].map(x => `<li>${H(x)}</li>`).join("");
   puDraw(); anDraw();
   const bindRun = (S, draw, run, reset) => {
     $(run).onclick = () => { if (S.on){ S.on = false; $(run).textContent = "Run"; return; } if (S.p >= 1) S.p = 0; if (NOANIM()){ S.p = 1; draw(); return; } S.on = true; S.t0 = 0; S.p0 = S.p; $(run).textContent = "Pause"; };
@@ -2564,7 +2567,7 @@ function genBuild(){
   const co = f => { const x = c.E.L.find(y => y[1] === f); return x ? x[0] : 0; };
   const fo = O.L[0], fr = Rd.L[0], ratio = co(fr) / co(fo);
   const work = [ASIDE("To combine them, you have to make the electrons equal, add, then cancel"),
-    `×${c.a}: ${EQ(eqS(mult(ho.E, c.a)))}`, `×${c.b}: ${EQ(eqS(mult(hr.E, c.b)))}`,
+    `×${c.a}: ${EQ(eqS(mult(ho.E, c.a), "→", false))}`, `×${c.b}: ${EQ(eqS(mult(hr.E, c.b), "→", false))}`,
     `Add and cancel e⁻ (and any H⁺ or H₂O on both sides)${c.g > 1 ? `, then divide by ${c.g}` : ""}: ${EQ(eqS(c.E))}`,
     `${co(fr)} mol of ${fr} react with ${co(fo)} mol of ${fo}, so with 1 mol of ${fo}: <b>${sf(ratio, 3).replace(/\.?0+$/, "")} mol</b>`];
   return { type: "build", text: `Use the two half-equations to construct the balanced equation. How many moles of ${fr} react with 1 mol of ${fo}?`, given: [eqS(ho.E), eqS(hr.E)], fex: O.fex,
@@ -2588,11 +2591,11 @@ function genEcell(){
 }
 // (4) will it react?
 const GN_REACT = [["cu", "mg", "Mg(s) with Cu²⁺(aq)"], ["pb", "zn", "Zn(s) with Pb²⁺(aq)"], ["zn", "pb", "Pb(s) with Zn²⁺(aq)"], ["zn", "cu", "Cu(s) with Zn²⁺(aq)"], ["cu", "fe2", "Fe(s) with Cu²⁺(aq)"], ["cu", "ni", "Ni(s) with Cu²⁺(aq)"],
-  ["ag", "sn", "Sn(s) with Ag⁺(aq)"], ["she", "mg", "Mg(s) with dilute acid, H⁺(aq)"], ["cl2", "br2", "Cl₂(aq) with Br⁻(aq)"], ["cl2", "i2", "Cl₂(aq) with I⁻(aq)"],
+  ["ag", "sn", "Sn(s) with Ag⁺(aq)"], ["she", "mg", "Mg(s) with dilute acid, H⁺(aq)"], ["cl2", "br2", "Cl₂(g) with Br⁻(aq)"], ["cl2", "i2", "Cl₂(g) with I⁻(aq)"],
   ["br2", "cl2", "Br₂(aq) with Cl⁻(aq)"], ["cu", "ag", "Ag(s) with Cu²⁺(aq)"], ["o2", "fe3", "O₂(g) with acidified Fe²⁺(aq)"], ["fe2", "cu", "Cu(s) with Fe²⁺(aq)"]];
 LAB.GN_REACT = GN_REACT;
 function genReact(){
-  const [red, ox, t] = pick(GN_REACT), r = wrCalc(red, ox), yes = r.Ec > 0, st = /Cl₂\(aq\)/.test(t) ? { "Cl₂": "aq" } : true;
+  const [red, ox, t] = pick(GN_REACT), r = wrCalc(red, ox), yes = r.Ec > 0, st = true;
   return { type: "react", text: `Will ${t} react under standard conditions? Calculate E⦵{cell} for the reaction that would have to happen.`, label: "E⦵{cell} / V", ans: ansE(r.Ec),
     sel: { lab: "Verdict", opts: ["reacts", "no reaction"], ans: yes ? "reacts" : "no reaction" }, p: { red, ox }, work: [ASIDE("To decide, write the reaction that would have to happen and find E⦵{cell} = E⦵ of the species reduced − E⦵ of the species oxidised")].concat(wrWork(red, ox, st)), fmt: "2 decimal places with a sign",
     uAllow: ["V"], signMsg: "Check the sign: take the couple that would be reduced (the oxidising agent's couple) first: E⦵{cell} = E⦵(reduction) − E⦵(oxidation).", alts: [] };
@@ -2621,7 +2624,7 @@ function genComb(){
 // (7) electrolysis products: the notes set
 function genProd(){
   const S = pick(ELS), o = elOpts(S);
-  const work = [ASIDE("To predict the products, decide what can be reduced at the cathode and oxidised at the anode, and compare E⦵ values with water's")].concat(elWhyText(S), [`Cathode: ${EQ(eqS(elHalf(S.cat).E))}`, `Anode: ${EQ(eqS(elHalf(S.an).E))}`, `Left: ${S.left}`]);
+  const work = [ASIDE("To predict the products, decide what can be reduced at the cathode and oxidised at the anode, and compare E⦵ values with water's")].concat(elWhyText(S), [`Cathode: ${EQ(eqS(elHalf(S.cat).E, "→", elSt(S)))}`, `Anode: ${EQ(eqS(elHalf(S.an).E, "→", elSt(S)))}`, `Left: ${S.left}`]);
   const dil = S.id === "nacld";
   return { type: "prod", fex: S.fex, text: dil ? `${S.nm} is electrolysed with ${S.el} electrodes. Name the product at the cathode and the main product at the anode.` : `${S.nm} is electrolysed with ${S.el} electrodes. Name the product at each electrode.`, noNum: true, sel: { lab: "Cathode (−)", opts: o.cat.slice().sort(), ans: S.cP },
     sel2: { lab: dil ? "Anode (+), main product" : "Anode (+)", opts: o.an.slice().sort(), ans: S.aP, hint: dil ? { "Cl₂": "Some Cl₂ does form, but it is not the main product: in dilute NaCl the main product at the anode is O₂." } : null }, p: { id: S.id }, work, fmt: "choose both" };
@@ -2641,7 +2644,7 @@ function genMass(){
   }
   const n = ne / M.z, m = n * AR[M.m];
   return { type: "mass", text: `A current of ${sf(I, 3)} A is passed through ${M.salt} for ${sf(t, 3)} min. Calculate the mass of ${M.m} deposited at the cathode.`, label: `mass of ${M.m} / g`, ans: ansN(m, 3), p: { I, t, m: M.m, z: M.z }, uAllow: ["g"],
-    work: [ASIDE("To find the mass, first find the charge passed, then the moles of electrons"), `Q{} = It{} = ${sf(I, 3)} × (${sf(t, 3)} × 60) = ${sf(Q, 3)} C`, `n(e⁻) = (${sf(Q, 3)}) / (9.65 × 10⁴) = ${sci(ne, 3)} mol`, `${EQ(`${M.ion} + ${M.z > 1 ? M.z : ""}e⁻ → ${M.m}`)}: n(${M.m}) = (${sci(ne, 3)}) / ${M.z} = ${sci(n, 3)} mol`, `mass = ${sci(n, 3)} × ${AR[M.m]} = <b>${sfS(m, 3)} g</b>`, KEEP],
+    work: [ASIDE("To find the mass, first find the charge passed, then the moles of electrons"), `Q{} = It{} = ${sf(I, 3)} × (${sf(t, 3)} × 60) = ${sf(Q, 3)} C`, `n(e⁻) = (${sf(Q, 3)}) / (9.65 × 10⁴) = ${sci(ne, 3)} mol`, `${EQ(`${M.ion}(aq) + ${M.z > 1 ? M.z : ""}e⁻ → ${M.m}(s)`)}: n(${M.m}) = (${sci(ne, 3)}) / ${M.z} = ${sci(n, 3)} mol`, `mass = ${sci(n, 3)} × ${AR[M.m]} = <b>${sfS(m, 3)} g</b>`, KEEP],
     fmt: "3 significant figures", alts: (M.z > 1 ? [{ v: ne * AR[M.m], msg: `Divide by ${M.z}: ${M.z} mol of electrons deposit 1 mol of ${M.m}.` }] : []).concat(metalSlip(M.m, n, m)) };
 }
 // two slips give a number close to n(metal): stopping at the amount in mol (not multiplied by A{r}), and minutes not turned into seconds.
@@ -2655,7 +2658,7 @@ function genTime(){
   const M = pick(MET), I = r3(rnd(0.100, 2.00)), mass = r3(rnd(0.100, 3.00));
   const n = mass / AR[M.m], ne = n * M.z, Q = ne * F_C, t = Q / I / 60;
   return { type: "time", text: `How long, in minutes, does a current of ${sf(I, 3)} A take to deposit ${sf(mass, 3)} g of ${M.m} from ${M.salt}?`, label: "time / min", ans: ansN(t, 3), p: { I, mass, m: M.m, z: M.z }, uAllow: ["min"],
-    work: [ASIDE("To find the time, work backwards: moles of metal, moles of electrons, charge, then t = Q / I"), `n(${M.m}) = ${sf(mass, 3)} / ${AR[M.m]} = ${sci(n, 3)} mol`, `${EQ(`${M.ion} + ${M.z > 1 ? M.z : ""}e⁻ → ${M.m}`)}: n(e⁻) = ${M.z} × ${sci(n, 3)} = ${sci(ne, 3)} mol`, `Q{} = n(e⁻) × F = ${sci(ne, 3)} × 9.65 × 10⁴ = ${sf(Q, 3)} C`, `t{} = Q{} / I = (${sf(Q, 3)}) / ${sf(I, 3)} = ${sf(Q / I, 3)} s = <b>${sfS(t, 3)} min</b>`, KEEP],
+    work: [ASIDE("To find the time, work backwards: moles of metal, moles of electrons, charge, then t = Q / I"), `n(${M.m}) = ${sf(mass, 3)} / ${AR[M.m]} = ${sci(n, 3)} mol`, `${EQ(`${M.ion}(aq) + ${M.z > 1 ? M.z : ""}e⁻ → ${M.m}(s)`)}: n(e⁻) = ${M.z} × ${sci(n, 3)} = ${sci(ne, 3)} mol`, `Q{} = n(e⁻) × F = ${sci(ne, 3)} × 9.65 × 10⁴ = ${sf(Q, 3)} C`, `t{} = Q{} / I = (${sf(Q, 3)}) / ${sf(I, 3)} = ${sf(Q / I, 3)} s = <b>${sfS(t, 3)} min</b>`, KEEP],
     fmt: "3 significant figures", alts: [{ v: t * 60, msg: "That is in seconds: divide by 60 for minutes." }].concat(M.z > 1 ? [{ v: t / M.z, msg: `Multiply by ${M.z}: each ${M.ion} needs ${M.z} electrons.` }] : []) };
 }
 const MCH = [{ m: "Cu", z: 2 }, { m: "Ag", z: 1 }, { m: "Ni", z: 2 }, { m: "Pb", z: 2 }];
@@ -2783,40 +2786,40 @@ LAB.BUILT = BUILT;
 const elRows = () => ELS.map(S => [H(S.nm) + (S.fex ? ' <span class="fex">Further example</span>' : ""), H(S.el), H(S.cP), H(S.aP === "Cu²⁺(aq)" ? "Cu dissolves" : S.aP), H(S.left.split(":")[0].replace(/\.$/, ""))]);
 const FC = [
   { cat: "rx", h: "Oxidation and reduction", k: "12(a)", d: "Oxidation is loss of electrons, or an increase in oxidation number. Reduction is gain of electrons, or a decrease in oxidation number. The oxidising agent is itself reduced; the reducing agent is itself oxidised.",
-    e: [["Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)", "Zn → Zn²⁺ + 2e⁻ (oxidation); Cu²⁺ + 2e⁻ → Cu (reduction)"]] },
+    e: [["Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)", "Zn(s) → Zn²⁺(aq) + 2e⁻ (oxidation); Cu²⁺(aq) + 2e⁻ → Cu(s) (reduction)"]] },
   { cat: "rx", h: "Oxidation-number rules", k: "12(a)", list: ["An uncombined element is 0; a monatomic ion has its charge.", "The oxidation numbers add up to 0 in a compound, or to the charge on an ion.", "F is always −1. O is −2, except in peroxides (−1) and OF₂ (+2).", "H is +1, except in metal hydrides such as NaH (−1).", "Group 1 metals +1, Group 2 metals +2, Al +3.", "Cl is −1, except when combined with O or F."] },
   { cat: "rx", h: "Oxidation numbers from the notes", k: "12(a)", d: "Worked out with the rules (an average where the atoms are not all the same). Names use Roman numerals: iron(II), iron(III), manganate(VII) MnO₄⁻, manganate(VI) MnO₄²⁻, dichromate(VI) Cr₂O₇²⁻, chromate(VI) CrO₄²⁻, chlorate(I) ClO⁻, chlorate(V) ClO₃⁻.",
     tbl: { head: ["Species", "Element", "Oxidation number"], num: [2], rows: ONROWS } },
   { cat: "rx", fex: true, h: "Disproportionation", k: "12(a)", d: "The same element is both oxidised and reduced.",
     e: [["Cl₂(g) + 2NaOH(aq) → NaCl(aq) + NaClO(aq) + H₂O(l)", "cold, dilute: Cl 0 → −1 and +1"], ["3Cl₂(g) + 6NaOH(aq) → 5NaCl(aq) + NaClO₃(aq) + 3H₂O(l)", "hot: Cl 0 → −1 and +5"], ["2Cu⁺(aq) → Cu(s) + Cu²⁺(aq)", "Cu +1 → 0 and +2"]] },
   { cat: "rx", h: "Writing half-equations", k: "12(h)", d: "In acid: (1) balance the atoms of the element changing oxidation number; (2) balance O with H₂O; (3) balance H with H⁺; (4) balance charge with e⁻. Check: electrons = change in oxidation number × number of atoms.",
-    e: [["MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O", "Mn +7 → +2: 5 electrons"], ["Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O", "2 Cr, each +6 → +3: 6 electrons"], ["C₂O₄²⁻ → 2CO₂ + 2e⁻", "2 C, each +3 → +4"]],
-    list: ["Further example, in alkali: add OH⁻ to both sides to remove H⁺, e.g. MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻."] },
+    e: [["MnO₄⁻(aq) + 8H⁺(aq) + 5e⁻ → Mn²⁺(aq) + 4H₂O(l)", "Mn +7 → +2: 5 electrons"], ["Cr₂O₇²⁻(aq) + 14H⁺(aq) + 6e⁻ → 2Cr³⁺(aq) + 7H₂O(l)", "2 Cr, each +6 → +3: 6 electrons"], ["C₂O₄²⁻(aq) → 2CO₂(g) + 2e⁻", "2 C, each +3 → +4"]],
+    list: ["Further example, in alkali: add OH⁻ to both sides to remove H⁺, e.g. MnO₄⁻(aq) + 2H₂O(l) + 3e⁻ → MnO₂(s) + 4OH⁻(aq)."] },
   { cat: "rx", h: "Constructing redox equations", k: "12(h)", d: "Multiply the half-equations so that the electrons are equal, add, and cancel e⁻, H⁺ and H₂O that appear on both sides. Check atoms and charge. Built from the half-equations of the notes:",
     eb: BUILT },
-  { cat: "ce", h: "E⦵ and E⦵{cell}: definitions", k: "12(b)", d: "The standard electrode potential of a half-cell is the potential difference between it and a standard hydrogen electrode, both under standard conditions. The standard cell potential is the potential difference between the two half-cells of a cell under standard conditions.",
-    list: ["Standard conditions: 1 mol dm⁻³ of every ion in the half-equation; 1 bar (10⁵ Pa) for every gas; E⦵ values quoted at 298 K; platinum electrode where neither species is a metal.", "E⦵{cell} = E⦵(reduction) − E⦵(oxidation) = E⦵(positive electrode) − E⦵(negative electrode).", "Never multiply an E⦵ by a coefficient: it is a property of the couple, not of the amount."] },
+  { cat: "ce", h: "E⦵ and E⦵{cell}: definitions", k: "12(b)", d: "Standard electrode potential, E⦵: the potential difference between a half-cell and a standard hydrogen electrode, both under standard conditions. Standard cell potential, E⦵{cell}: the potential difference between the two half-cells of a cell under standard conditions.",
+    list: ["Standard conditions: 1 bar (10⁵ Pa) for every gas; 1 mol dm⁻³ for every ion in the half-equation; E⦵ values quoted at 298 K; platinum electrode where neither species is a metal.", "E⦵{cell} = E⦵(reduction) − E⦵(oxidation) = E⦵(positive electrode) − E⦵(negative electrode).", "Never multiply an E⦵ by a coefficient: it is a property of the couple, not of the amount."] },
   { cat: "ce", h: "The standard hydrogen electrode", k: "12(c)", e: [["2H⁺(aq) + 2e⁻ ⇌ H₂(g)", "E⦵ = 0.00 V by definition"]],
-    list: ["H₂ gas at 1 bar bubbled over a platinum electrode coated with platinum black.", "Platinum black (finely divided Pt) has a large surface area and catalyses H₂ ⇌ 2H⁺ + 2e⁻, so equilibrium is reached quickly.", "Dips into 1 mol dm⁻³ H⁺(aq), e.g. 1 mol dm⁻³ HCl, at 298 K."] },
+    list: ["H₂(g) at 1 bar bubbled over platinum coated with platinum black.", "Platinum black (finely divided Pt) has a large surface area and catalyses H₂(g) ⇌ 2H⁺(aq) + 2e⁻, so equilibrium is reached quickly.", "Dips into 1 mol dm⁻³ H⁺(aq), such as 1 mol dm⁻³ HCl, at 298 K."] },
   { cat: "ce", h: "Measuring E⦵", k: "12(d)", d: "Connect the half-cell to a SHE with a KNO₃ salt bridge and a high-resistance voltmeter (so almost no current flows and the maximum potential difference is read). The sign of E⦵ is the sign of the half-cell's electrode.",
     list: ["Zn²⁺/Zn: reads 0.76 V with Zn negative, so E⦵ = −0.76 V. Cu²⁺/Cu: Cu positive, +0.34 V.", "Non-metal: Cl₂ at 1 bar over Pt in 1 mol dm⁻³ Cl⁻(aq): +1.36 V.", "Two oxidation states: Pt in a solution 1 mol dm⁻³ in both Fe²⁺ and Fe³⁺: +0.77 V; Pt in 1 mol dm⁻³ MnO₄⁻, Mn²⁺ and H⁺: +1.52 V."] },
   { cat: "ce", h: "Cells and electron flow", k: "12(e), 12(f)(i)", e: [["Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)", "Daniell cell: E⦵{cell} = +0.34 − (−0.76) = +1.10 V"]],
-    list: ["The more negative E⦵ is the negative electrode (anode, oxidation); the other is the positive electrode (cathode, reduction).", "Electrons flow through the wire from the negative electrode to the positive one: Zn → Cu.", "In the salt bridge, anions (NO₃⁻) move towards the anode half-cell and cations (K⁺) towards the cathode half-cell.", "Cu with Ag: E⦵{cell} = 0.80 − 0.34 = +0.46 V; Cu is negative; Cu + 2Ag⁺ → Cu²⁺ + 2Ag."] },
+    list: ["The more negative E⦵ is the negative electrode (anode, oxidation); the other is the positive electrode (cathode, reduction).", "Electrons flow through the wire from the negative electrode to the positive one: Zn → Cu.", "In the salt bridge, anions (NO₃⁻) move towards the anode half-cell and cations (K⁺) towards the cathode half-cell.", "Cu with Ag: E⦵{cell} = 0.80 − 0.34 = +0.46 V; Cu is negative; Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)."] },
   { cat: "ce", h: "Predicting spontaneity", k: "12(f)(ii)", d: "Write the reaction that would have to happen. E⦵{cell} = E⦵(species reduced) − E⦵(species oxidised). Positive: spontaneous (energetically feasible) under standard conditions.",
-    list: ["Cl₂ + 2Fe²⁺ → 2Cl⁻ + 2Fe³⁺: +0.59 V, yes. 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂: +0.23 V, yes. Fe³⁺ with Br⁻: −0.30 V, no.", "Zn + 2H⁺: +0.76 V, yes. Cu + 2H⁺: −0.34 V, no. Fe + 2H⁺ gives Fe²⁺ (+0.44 V) but not Fe³⁺.", "Acidified MnO₄⁻ oxidises Cl⁻ (+0.16 V), so KMnO₄ titrations use H₂SO₄, not HCl. Cr₂O₇²⁻ does not (−0.03 V), so HCl can be used."] },
-  { cat: "ce", h: "Limitations of E⦵{cell}", k: "12(g)", list: ["No information about rate: S₂O₈²⁻ + 2I⁻ has +1.47 V but is slow (Fe²⁺ catalyses it); MnO₄⁻ with C₂O₄²⁻ is slow until warmed to about 60 °C (literature value).", "Standard conditions only: MnO₂ with concentrated HCl gives Cl₂ although E⦵{cell} = −0.13 V.", "A small E⦵{cell} (Ag⁺ + Fe²⁺ ⇌ Ag + Fe³⁺, +0.03 V) means an equilibrium mixture; changing concentrations can reverse it.", "Aqueous solutions at 298 K only.", "The actual products may differ."] },
+    list: ["Cl₂(g) + 2Fe²⁺(aq) → 2Cl⁻(aq) + 2Fe³⁺(aq): +0.59 V, yes. 2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(aq): +0.23 V, yes. Fe³⁺ with Br⁻: −0.30 V, no.", "Zn + 2H⁺: +0.76 V, yes. Cu + 2H⁺: −0.34 V, no. Fe + 2H⁺ gives Fe²⁺ (+0.44 V) but not Fe³⁺.", "Acidified MnO₄⁻ oxidises Cl⁻ (+0.16 V), so KMnO₄ titrations use H₂SO₄, not HCl. Cr₂O₇²⁻ does not (−0.03 V), so HCl can be used."] },
+  { cat: "ce", h: "Limitations of E⦵{cell}", k: "12(g)", list: ["No information about rate: S₂O₈²⁻ + 2I⁻ has +1.47 V but is slow (Fe²⁺ catalyses it); MnO₄⁻ with C₂O₄²⁻ is slow until warmed to about 60 °C (literature value).", "Standard conditions only: MnO₂ with concentrated HCl gives Cl₂ although E⦵{cell} = −0.13 V.", "A small E⦵{cell} (Ag⁺(aq) + Fe²⁺(aq) ⇌ Ag(s) + Fe³⁺(aq), +0.03 V) means an equilibrium mixture; changing concentrations can reverse it.", "Aqueous solutions at 298 K only.", "The actual products may differ."] },
   { cat: "ce", h: "ΔG⦵ = −nFE⦵{cell}", k: "12(i)", d: "n is the number of moles of electrons transferred in the equation as written; F = 9.65 × 10⁴ C mol⁻¹. E⦵{cell} positive ↔ ΔG⦵ negative.",
     list: ["Daniell: ΔG⦵ = −2 × 96 500 × 1.10 = −212 kJ mol⁻¹. Topic 7 Part 1 measured about −217 kJ mol⁻¹ (illustrative data); the literature value is about −219, so TΔS⦵ is about −6 kJ mol⁻¹ (−218.7 − (−212.3) = −6.4 unrounded).", "MnO₄⁻ with Fe²⁺: +0.75 V, n = 5, ΔG⦵ = −362 kJ mol⁻¹. Cr₂O₇²⁻ with Fe²⁺: +0.56 V, n = 6, −324 kJ mol⁻¹.", "Combined half-reactions: add ΔG⦵ (that is, nE⦵), never E⦵. Fe³⁺/Fe from +0.77 V (n = 1) and −0.44 V (n = 2): −0.04 V. Cr³⁺/Cr from −0.41 V and −0.91 V: −0.74 V."] },
   { cat: "cb", h: "Concentration and E", k: "12(j)", d: "Apply Le Chatelier's Principle to the reduction half-equation: more of the oxidised form (or of H⁺ on the left) makes E more positive; less makes it more negative.",
     list: ["Lower [Cu²⁺]: E(Cu²⁺/Cu) less positive, so the Daniell E{cell} falls. Lower [Zn²⁺]: E(Zn²⁺/Zn) more negative, so E{cell} rises.", "As any cell runs, E{cell} falls towards 0: equilibrium is a flat battery.", "MnO₄⁻/Mn²⁺ depends strongly on [H⁺] (8H⁺): it is used in acid.", "Further example: complexing lowers the free ion: [Cu(NH₃)₄]²⁺/Cu −0.05 V against Cu²⁺/Cu +0.34 V."] },
   { cat: "cb", h: "Fuel cells and better batteries", k: "12(k)", e: [["2H₂(g) + O₂(g) → 2H₂O(l)", "acid electrolyte: E⦵{cell} = 1.23 − 0.00 = +1.23 V; ΔG⦵ = −237 kJ per mol H₂O"]],
-    list: ["Anode (negative): H₂ → 2H⁺ + 2e⁻. Cathode (positive): O₂ + 4H⁺ + 4e⁻ → 2H₂O.", "Advantages: only water is formed, it runs as long as fuel is supplied, and it converts chemical energy into electrical energy more efficiently than burning petrol or diesel in an engine to drive a generator.", "Lithium has the most negative E⦵ (−3.04 V) and the smallest mass per mole of electrons (6.9 g, against Zn 32.7 g and Pb 103.6 g): higher voltage (each lithium-ion cell gives about 3.6 V against 2.0 V for a lead-acid cell, so fewer cells are needed), lower mass, smaller size."] },
+    list: ["Anode (negative): H₂(g) → 2H⁺(aq) + 2e⁻. Cathode (positive): O₂(g) + 4H⁺(aq) + 4e⁻ → 2H₂O(l).", "Advantages: only water is formed, it runs as long as fuel is supplied, and it converts chemical energy into electrical energy more efficiently than burning petrol or diesel in an engine to drive a generator.", "Lithium has the most negative E⦵ (−3.04 V) and the smallest mass per mole of electrons (6.9 g, against Zn 32.7 g and Pb 103.6 g): higher voltage (each lithium-ion cell gives about 3.6 V against 2.0 V for a lead-acid cell, so fewer cells are needed), lower mass, smaller size."] },
   { cat: "el", h: "What is discharged?", k: "12(m)", d: "Molten: the ions of the compound. Aqueous: water competes.",
-    list: ["Cathode: the species with the more positive E⦵ is reduced: the metal ion, or water (2H₂O + 2e⁻ → H₂ + 2OH⁻, −0.83 V). K⁺, Na⁺, Ca²⁺, Mg²⁺ and Al³⁺ are not discharged at inert electrodes from aqueous solution.", "Anode: the species with the less positive E⦵ is oxidised: the anion (I⁻ and Br⁻; Cl⁻ mainly when concentrated), water (2H₂O → O₂ + 4H⁺ + 4e⁻, +1.23 V; in alkali 4OH⁻ → O₂ + 2H₂O + 4e⁻, +0.40 V), or the anode metal itself (Cu, +0.34 V). SO₄²⁻ and NO₃⁻ are not oxidised.", "Concentration: dilute chloride gives mainly O₂; concentrated chloride gives Cl₂."] },
+    list: ["Cathode: the species with the more positive E⦵ is reduced: the metal ion, or water (2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq), E⦵ = −0.83 V). K⁺, Na⁺, Ca²⁺, Mg²⁺ and Al³⁺ are not discharged at inert electrodes from aqueous solution.", "Anode: the species with the less positive E⦵ is oxidised: the anion (I⁻ and Br⁻; Cl⁻ mainly when concentrated), water (2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻, +1.23 V; in alkali 4OH⁻(aq) → O₂(g) + 2H₂O(l) + 4e⁻, +0.40 V), or the anode metal itself (Cu, +0.34 V). SO₄²⁻ and NO₃⁻ are not oxidised.", "Concentration: dilute chloride gives mainly O₂; concentrated chloride gives Cl₂."] },
   { cat: "el", h: "The electrolysis set", k: "12(m)", d: "Inert electrodes are graphite or platinum.", tbl: { head: ["Electrolyte", "Electrodes", "Cathode", "Anode", "Left"], num: [], rows: elRows } },
   { cat: "el", h: "Quantitative electrolysis and F = Le", k: "12(l), 12(n)", d: "Q = It (C = A × s); n(e⁻) = Q / F; then use the electrode equation. F = Le = 6.02 × 10²³ × 1.60 × 10⁻¹⁹ = 9.63 × 10⁴ C mol⁻¹ (Data Booklet 9.65 × 10⁴, from more precise constants).",
     list: ["CuSO₄(aq), inert electrodes, 0.500 A for 30.0 min: Q = 900 C; n(e⁻) = 9.33 × 10⁻³ mol; 0.296 g Cu; 56.0 cm³ O₂ at r.t.p.", "Cells in series pass the same charge: 0.540 g of Ag (5.00 × 10⁻³ mol e⁻) goes with 0.159 g of Cu."] },
-  { cat: "el", h: "Industrial electrolysis", k: "12(o)", list: ["Anodising: the Al object is the anode in dilute H₂SO₄; 2Al + 3H₂O → Al₂O₃ + 6H⁺ + 6e⁻; cathode 2H⁺ + 2e⁻ → H₂. The oxide layer grows from a few nm (literature value) to several µm: harder, more corrosion resistant, can be dyed.", "Purifying copper: impure Cu anode, pure Cu cathode, CuSO₄(aq) with H₂SO₄. Anode Cu → Cu²⁺ + 2e⁻ (Zn, Fe, Ni dissolve too and stay in solution); Ag and Au fall as anode sludge; cathode Cu²⁺ + 2e⁻ → Cu.", "Technical details are not required."] },
+  { cat: "el", h: "Industrial electrolysis", k: "12(o)", list: ["Anodising: the Al object is the anode in dilute H₂SO₄. Anode (+): 2Al(s) + 3H₂O(l) → Al₂O₃(s) + 6H⁺(aq) + 6e⁻; cathode (−): 2H⁺(aq) + 2e⁻ → H₂(g). The oxide layer grows from a few nm (literature value) to several µm: harder, more corrosion resistant, can be dyed.", "Purifying copper: impure Cu anode, pure Cu cathode, CuSO₄(aq) with H₂SO₄. Anode Cu(s) → Cu²⁺(aq) + 2e⁻ (Zn, Fe, Ni dissolve too and stay in solution); Ag and Au fall as anode sludge; cathode Cu²⁺(aq) + 2e⁻ → Cu(s).", "Technical details are not required."] },
   { cat: "enr", enr: true, h: "The numbers behind 12(j) and 12(i)", k: "beyond 9476", list: ["Nernst equation at 298 K: E = E⦵ + (0.0591 / n) lg([oxidised] / [reduced]). Cu²⁺ at 0.0100 mol dm⁻³: +0.28 V; Zn²⁺ at 0.0100 mol dm⁻³: −0.82 V.", "ΔG⦵ = −RT ln K (Topic 9): for the Daniell cell K = e^(212 300 / (8.31 × 298)) ≈ 2 × 10³⁷."] }
 ];
 LAB.FC = FC;
@@ -2853,12 +2856,12 @@ const QZ = [
         ["Cl₂(g) + 2NaOH(aq) → NaCl(aq) + NaClO(aq) + H₂O(l)", "Cl 0 → −1 and +1: disproportionation, which is redox."],
         ["2Cu⁺(aq) → Cu(s) + Cu²⁺(aq)", "Cu +1 → 0 and +2: disproportionation, which is redox."]] },
   { k: "12(h)", q: "Which is the balanced equation for the reaction of acidified MnO₄⁻ with Fe²⁺?",
-    o: [["MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O", "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O, plus 5 × (Fe²⁺ → Fe³⁺ + e⁻). Charge: +17 on each side."],
-        ["MnO₄⁻ + Fe²⁺ + 8H⁺ → Mn²⁺ + Fe³⁺ + 4H₂O", "Atoms balance but charge does not (+9 against +5): MnO₄⁻ takes 5 electrons, so it needs 5Fe²⁺."],
-        ["MnO₄⁻ + 5Fe²⁺ + 4H⁺ → Mn²⁺ + 5Fe³⁺ + 2H₂O", "O does not balance (4 against 2): MnO₄⁻ needs 4H₂O, so 8H⁺."],
-        ["2MnO₄⁻ + 5Fe²⁺ + 16H⁺ → 2Mn²⁺ + 5Fe³⁺ + 8H₂O", "The electrons do not match: 2MnO₄⁻ take 10 electrons, but 5Fe²⁺ give only 5."]] },
+    o: [["MnO₄⁻(aq) + 5Fe²⁺(aq) + 8H⁺(aq) → Mn²⁺(aq) + 5Fe³⁺(aq) + 4H₂O(l)", "MnO₄⁻(aq) + 8H⁺(aq) + 5e⁻ → Mn²⁺(aq) + 4H₂O(l), plus 5 × (Fe²⁺(aq) → Fe³⁺(aq) + e⁻). Charge: +17 on each side."],
+        ["MnO₄⁻(aq) + Fe²⁺(aq) + 8H⁺(aq) → Mn²⁺(aq) + Fe³⁺(aq) + 4H₂O(l)", "Atoms balance but charge does not (+9 against +5): MnO₄⁻ takes 5 electrons, so it needs 5Fe²⁺."],
+        ["MnO₄⁻(aq) + 5Fe²⁺(aq) + 4H⁺(aq) → Mn²⁺(aq) + 5Fe³⁺(aq) + 2H₂O(l)", "O does not balance (4 against 2): MnO₄⁻ needs 4H₂O, so 8H⁺."],
+        ["2MnO₄⁻(aq) + 5Fe²⁺(aq) + 16H⁺(aq) → 2Mn²⁺(aq) + 5Fe³⁺(aq) + 8H₂O(l)", "The electrons do not match: 2MnO₄⁻ take 10 electrons, but 5Fe²⁺ give only 5."]] },
   { k: "12(c)", q: "Which describes the standard hydrogen electrode?",
-    o: [["H₂ at 1 bar over platinum coated with platinum black, in 1 mol dm⁻³ H⁺(aq), at 298 K", "All the standard conditions, with platinum black to catalyse H₂ ⇌ 2H⁺ + 2e⁻."],
+    o: [["H₂ at 1 bar over platinum coated with platinum black, in 1 mol dm⁻³ H⁺(aq), at 298 K", "All the standard conditions, with platinum black to catalyse H₂(g) ⇌ 2H⁺(aq) + 2e⁻."],
         ["H₂ at 1 bar over a copper electrode, in 1 mol dm⁻³ H⁺(aq), at 298 K", "Copper would take part in its own equilibrium; the SHE uses inert platinum, coated with platinum black as a catalyst."],
         ["H₂ at 1 bar over platinum, in pure water, at 298 K", "Pure water has [H⁺] of only 10⁻⁷ mol dm⁻³: the SHE needs 1 mol dm⁻³ H⁺(aq)."],
         ["H₂ at 1 bar over platinum, in 1 mol dm⁻³ H₂SO₄, at 298 K", "1 mol dm⁻³ H₂SO₄ gives more than 1 mol dm⁻³ H⁺, because HSO₄⁻ also loses some protons: use 1 mol dm⁻³ HCl, for example."]] },
@@ -2878,7 +2881,7 @@ const QZ = [
         ["+212 kJ mol⁻¹", "The sign is wrong: a positive E⦵{cell} gives a negative ΔG⦵ (spontaneous)."],
         ["−212 300 kJ mol⁻¹", "−212 300 is in J mol⁻¹: divide by 1000."]] },
   { k: "12(j)", q: "An Ag⁺/Ag half-cell is connected to a standard hydrogen electrode. The [Ag⁺] is then lowered from 1.00 to 0.0100 mol dm⁻³. What happens to the electrode potential of the silver half-cell?",
-    o: [["It becomes less positive than +0.80 V, so the voltmeter reading falls.", "Less Ag⁺ shifts Ag⁺ + e⁻ ⇌ Ag to the left: Ag⁺ is a weaker oxidising agent, and E is less positive."],
+    o: [["It becomes less positive than +0.80 V, so the voltmeter reading falls.", "Less Ag⁺ shifts Ag⁺(aq) + e⁻ ⇌ Ag(s) to the left: Ag⁺ is a weaker oxidising agent, and E is less positive."],
         ["It becomes more positive than +0.80 V, so the reading rises.", "Lowering the oxidised form makes E less positive, not more."],
         ["Nothing: electrode potentials are constants.", "E⦵ is the value under standard conditions; E itself depends on concentration."],
         ["It stays at +0.80 V, but the SHE becomes more negative.", "The SHE is not changed: it is still under standard conditions. Only the silver half-cell's E changes."]] },
@@ -2889,7 +2892,7 @@ const QZ = [
         ["Cl₂ at the cathode and H₂ at the anode", "Reversed: the cathode is negative and reduces (H₂ from water); the anode oxidises (Cl⁻ to Cl₂)."]] },
   { k: "12(n)", q: "A current of 0.500 A is passed through CuSO₄(aq) with inert electrodes for 30.0 min. What mass of copper is deposited? (F = 9.65 × 10⁴ C mol⁻¹, A{r} Cu = 63.5)",
     o: [["0.296 g", "Q = 0.500 × 1800 = 900 C; n(e⁻) = 9.33 × 10⁻³ mol; n(Cu) = 4.66 × 10⁻³ mol; mass = 0.296 g."],
-        ["0.592 g", "This forgets that Cu²⁺ + 2e⁻ → Cu needs 2 mol of electrons per mol of Cu."],
+        ["0.592 g", "This forgets that Cu²⁺(aq) + 2e⁻ → Cu(s) needs 2 mol of electrons per mol of Cu."],
         ["4.94 × 10⁻³ g", "The time must be in seconds: 30.0 min = 1800 s."],
         ["0.148 g", "This divides by 4: that is the ratio for O₂ at the anode, not for Cu."]] }
 ];

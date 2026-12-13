@@ -411,8 +411,8 @@ input[type=range]{height:24px}
       <h3>Arrhenius <span class="pill">1887</span></h3>
       <div class="who">Svante Arrhenius</div>
       <dl class="defs">
-        <dt>Acid</dt><dd>produces H<sup>+</sup>(aq) ions in water</dd>
-        <dt>Base</dt><dd>produces OH<sup>−</sup>(aq) ions in water</dd>
+        <dt>Acid</dt><dd>produces hydrogen ions, H<sup>+</sup>(aq), in water</dd>
+        <dt>Base</dt><dd>produces hydroxide ions, OH<sup>−</sup>(aq), in water</dd>
       </dl>
       <div class="eqs">
         <div>HCl(g) → H<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) <span class="hint">(in water)</span></div>
@@ -661,7 +661,7 @@ input[type=range]{height:24px}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 4 Theories of Acids and Bases</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models drawn live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 
 <script>
@@ -1036,7 +1036,7 @@ function Viewer(svg, wrap, hOf){
     sc.atoms.forEach(a => {
       const [x, y, z, k] = v.proj(a.p), r = a.r * S * k;
       let s = `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${v.grad(a.c)}" stroke="rgba(0,0,0,.28)" stroke-width=".8"${op(a.o)}/>`;
-      if (a.l && r > 6) s += `<text x="${f1(x)}" y="${f1(y + Math.min(15, r * 0.95) * 0.36)}" class="atl" font-size="${f1(Math.min(15, r * 0.95))}" style="fill:${lum(a.c) > 0.6 ? "#1b2128" : "#ffffff"}"${op(a.o)}>${svgChem(a.l, Math.min(15, r * 0.95))}</text>`;
+      if (a.l && r > 6) s += `<text x="${f1(x)}" y="${f1(y + Math.min(15, r * 0.95) * 0.36)}" class="atl" font-size="${f1(Math.min(15, r * 0.95))}" style="fill:${lum(a.c) > 0.6 ? "#1b2128" : "#ffffff; stroke:#1b2128; stroke-width:0.10em; stroke-linejoin:round; paint-order:stroke"}"${op(a.o)}>${svgChem(a.l, Math.min(15, r * 0.95))}</text>`;
       items.push({ z, s });
     });
     if (sc.lobes) for (const L of sc.lobes){
@@ -1075,7 +1075,7 @@ function Viewer(svg, wrap, hOf){
 
 /* ---------- Lewis scenes: geometry is a function of reaction progress s (0 to 1) ---------- */
 const TETRA = Math.acos(-1 / 3) / D2R;   // 109.47°
-const COLR = { H: "#eceff2", B: "#f0a07a", N: "#3a6fd8", F: "#93d160", O: "#e0453b", Fe: "#c0692f" };
+const COLR = { H: "#eceff2", B: "#f0a07a", N: "#3a6fd8", F: "#93d160", O: "#dd3025", Fe: "#b0602b" };
 const RAD = { H: 0.28, B: 0.41, N: 0.38, F: 0.34, O: 0.37, Fe: 0.52 };
 const atom = (el, p, l, o) => ({ el, p, r: RAD[el], c: COLR[el], l: l || el, o });
 function bondOf(a, b, k, o){ const d = unit(sub(b.p, a.p)); return { p: add(a.p, mul(d, a.r * 0.8)), q: sub(b.p, mul(d, b.r * 0.8)), k: k || "s", o }; }

@@ -816,7 +816,7 @@ svg .gbar.cmp{fill:var(--s3)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.5 Halogen Derivatives</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models and answers computed live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1650,7 +1650,7 @@ const MECH = [
         n: { C: [230, 95, "C"], M1: [230, 35, "CH₃"], Pr: [150, 95, "C₃H₇"], Et: [230, 155, "C₂H₅"], O: [302, 95, "OH"] },
         b: [["b1", "C", "M1", 1], ["b2", "C", "Pr", 1], ["b3", "C", "Et", 1], ["b4", "C", "O", 1]],
         tx: [[252, 80, "*", "mstar"], [420, 101, "* chiral centre", "mnote"]],
-        cap: "The product, 3-methylhexan-3-ol, has a chiral centre (*): C3 carries OH, CH₃, C₂H₅ and C₃H₇. It forms as a racemic mixture, so the product is optically inactive: the rotations of the two enantiomers cancel." }
+        cap: "The product, 3-methylhexan-3-ol, has a chiral centre (*): C3 carries OH, CH₃, C₂H₅ and C₃H₇. It forms as a 50 : 50 mixture of the two enantiomers, a racemic mixture, which is optically inactive because the two rotations cancel." }
     ] },
   { id: "el", name: "Elimination", enr: 1, cond: "2-Bromopropane · NaOH in ethanol, heat · elimination of HBr (mechanism not required in 9476)",
     frames: [
@@ -2385,9 +2385,9 @@ const RS_CARDS = [
   { t: "2-bromopropane + NaOH(aq), heat", z: "oh", why: "Same reagent, but in water OH⁻ acts mainly as a nucleophile: mainly propan-2-ol, CH₃CH(OH)CH₃." },
   { t: "1-chlorobutane + NaOH(aq), heat", z: "oh", why: "A primary chloroalkane is hydrolysed (more slowly than the bromo or iodo compound): butan-1-ol." },
   { t: "2-bromobutane + KCN in ethanol, heat", z: "cn", why: "CN⁻ replaces Br: 2-methylbutanenitrile, CH₃CH₂CH(CN)CH₃, with one more carbon atom than 2-bromobutane." },
-  { t: "1-bromobutane + excess NH₃ in ethanol, heat in a sealed tube", z: "nh", why: "NH₃ replaces Br: butylamine (butan-1-amine), CH₃CH₂CH₂CH₂NH₂." },
+  { t: "2-bromobutane + excess NH₃ in ethanol, heat in a sealed tube", z: "nh", why: "NH₃ replaces Br: butan-2-amine, CH₃CH₂CH(NH₂)CH₃." },
   { t: "2-bromo-2-methylpropane + NaOH in ethanol, heat", z: "el", why: "Tertiary halogenoalkanes eliminate most readily: 2-methylpropene, CH₂=C(CH₃)₂." },
-  { t: "2-bromobutane + NaOH in ethanol, heat", z: "el", fx: 1, why: "H⁺ can be removed from C1 or C3: but-1-ene and but-2-ene, and but-2-ene has cis and trans isomers. Three alkenes, all C₄H₈." },
+  { t: "2-bromobutane + NaOH in ethanol, heat", z: "el", fx: 1, why: "H⁺ can be removed from C1 or C3: but-1-ene, and but-2-ene as its cis and trans isomers. Three alkenes, all C₄H₈." },
   { t: "chlorobenzene + NaOH(aq), heat", z: "no", why: "A halogenoarene: a lone pair on Cl overlaps with the ring, strengthening C–Cl, and the ring blocks back-side attack. No substitution." },
   { t: "1-fluorobutane + NaOH(aq), heat", z: "no", why: "The C–F bond (485 kJ mol⁻¹, Data Booklet) is too strong to be hydrolysed under these conditions." }
 ];
@@ -2398,15 +2398,15 @@ const RG = {
   oh: { c: "NaOH(aq), heat", role: "OH⁻ in water acts mainly as a nucleophile", type: "nucleophilic substitution (hydrolysis)" },
   cn: { c: "KCN in ethanol, heat", role: "CN⁻ is the nucleophile and attacks through its carbon atom", type: "nucleophilic substitution" },
   nh: { c: "excess NH₃ in ethanol, heat in a sealed tube", role: "NH₃ is the nucleophile (lone pair on N); a second NH₃ removes H⁺", type: "nucleophilic substitution" },
-  el: { c: "NaOH in ethanol, heat", role: "OH⁻ in ethanol acts mainly as a base, removing H⁺ from a carbon next to the C–X carbon", type: "elimination" }
+  el: { c: "NaOH in ethanol, heat", role: "OH⁻ in ethanol acts mainly as a base: it takes H⁺ from a carbon beside the C–X carbon", type: "elimination" }
 };
 OC.RG = RG;
 // products named for each substrate; formulae checked against RDKit in the tests
 const PSUB = [
   { id: "be", n: "bromoethane", f: "CH₃CH₂Br", x: "Br", cls: 1, oh: ["ethanol", "CH₃CH₂OH"], cn: ["propanenitrile", "CH₃CH₂CN"], nh: ["ethylamine (ethanamine)", "CH₃CH₂NH₂"], cnw: ["ethanenitrile", "CH₃CN"] },
-  { id: "1cb", n: "1-chlorobutane", f: "CH₃CH₂CH₂CH₂Cl", x: "Cl", cls: 1, oh: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], nh: ["butylamine (butan-1-amine)", "CH₃CH₂CH₂CH₂NH₂"] },
-  { id: "1bb", n: "1-bromobutane", f: "CH₃CH₂CH₂CH₂Br", x: "Br", cls: 1, oh: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], nh: ["butylamine (butan-1-amine)", "CH₃CH₂CH₂CH₂NH₂"] },
-  { id: "1ib", n: "1-iodobutane", f: "CH₃CH₂CH₂CH₂I", x: "I", cls: 1, oh: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], nh: ["butylamine (butan-1-amine)", "CH₃CH₂CH₂CH₂NH₂"] },
+  { id: "1cb", n: "1-chlorobutane", f: "CH₃CH₂CH₂CH₂Cl", x: "Cl", cls: 1, oh: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], ohw: ["butan-2-ol", "CH₃CH₂CH(OH)CH₃"], xw: [["but-1-ene", "CH₂=CHCH₂CH₃", "That needs NaOH in ethanol, where OH⁻ acts mainly as a base; in water it acts mainly as a nucleophile and substitutes."]] },
+  { id: "1bb", n: "1-bromobutane", f: "CH₃CH₂CH₂CH₂Br", x: "Br", cls: 1, oh: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], ohw: ["butan-2-ol", "CH₃CH₂CH(OH)CH₃"], xw: [["but-1-ene", "CH₂=CHCH₂CH₃", "That needs NaOH in ethanol, where OH⁻ acts mainly as a base; in water it acts mainly as a nucleophile and substitutes."]] },
+  { id: "1ib", n: "1-iodobutane", f: "CH₃CH₂CH₂CH₂I", x: "I", cls: 1, oh: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], ohw: ["butan-2-ol", "CH₃CH₂CH(OH)CH₃"], xw: [["but-1-ene", "CH₂=CHCH₂CH₃", "That needs NaOH in ethanol, where OH⁻ acts mainly as a base; in water it acts mainly as a nucleophile and substitutes."]] },
   { id: "2bp", n: "2-bromopropane", f: "CH₃CHBrCH₃", x: "Br", cls: 2, oh: ["propan-2-ol", "CH₃CH(OH)CH₃"], cn: ["2-methylpropanenitrile", "CH₃CH(CN)CH₃"], el: ["propene", "CH₂=CHCH₃"], ohw: ["propan-1-ol", "CH₃CH₂CH₂OH"], cnw: ["propanenitrile", "CH₃CH₂CN"] },
   { id: "2bb", n: "2-bromobutane", f: "CH₃CH₂CHBrCH₃", x: "Br", cls: 2, oh: ["butan-2-ol", "CH₃CH₂CH(OH)CH₃"], cn: ["2-methylbutanenitrile", "CH₃CH₂CH(CN)CH₃"], nh: ["butan-2-amine", "CH₃CH₂CH(NH₂)CH₃"], el: ["but-1-ene, cis-but-2-ene and trans-but-2-ene", "C₄H₈"], elfx: 1, elw: ["but-1-ene only", "CH₂=CHCH₂CH₃", "H⁺ can be removed from C1 or from C3, so but-2-ene (cis and trans) forms as well as but-1-ene."], ohw: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"] },
   { id: "tb", n: "2-bromo-2-methylpropane", f: "(CH₃)₃CBr", x: "Br", cls: 3, el: ["2-methylpropene", "CH₂=C(CH₃)₂"], elw: ["2-methylpropane", "CH₃CH(CH₃)CH₃", "Elimination removes H and Br from neighbouring carbons and leaves a C=C; nothing adds hydrogen."], elw2: ["2-methylpropan-2-ol", "(CH₃)₃COH", "In ethanol OH⁻ acts mainly as a base, and a tertiary halogenoalkane eliminates most readily, so the main product is the alkene, not the alcohol."] },
@@ -2452,6 +2452,7 @@ function ppQuestion(S, r){
     if (r === "cn" && S.cnw) pool.push({ o: S.cnw, w: "Count the carbons: CN⁻ brings its own carbon atom, so the nitrile has one more carbon than the halogenoalkane." });
     if (r === "el" && S.elw) pool.push({ o: [S.elw[0], S.elw[1]], w: S.elw[2] });
     if (r === "el" && S.elw2) pool.push({ o: [S.elw2[0], S.elw2[1]], w: S.elw2[2] });
+    if (r === "oh" && S.xw) S.xw.forEach(x => pool.push({ o: [x[0], x[1]], w: x[2] }));
     if (r === "oh" && S.ohw) pool.push({ o: S.ohw, w: "The OH goes onto the carbon that carried the halogen, so the position number of the group stays the same." });
     pool.push({ o: NOREACT, w: `Halogenoalkanes do react: the δ+ carbon of the polar C–${S.x} bond is attacked${r === "el" ? ", and here OH⁻ removes H⁺ from the next carbon" : " by nucleophiles"}.` });
   } else if (S.ar){
@@ -2461,7 +2462,7 @@ function ppQuestion(S, r){
   } else {
     pool.push({ o: ["butan-1-ol", "CH₃CH₂CH₂CH₂OH"], w: "The C–F bond (485 kJ mol⁻¹, Data Booklet) is too strong to be hydrolysed under these conditions." });
     pool.push({ o: ["but-1-ene", "CH₂=CHCH₂CH₃"], w: "Elimination needs NaOH in ethanol, and the C–F bond is not broken anyway." });
-    pool.push({ o: ["butylamine (butan-1-amine)", "CH₃CH₂CH₂CH₂NH₂"], w: "That would need excess NH₃ in ethanol, heated in a sealed tube, and the C–F bond is not broken anyway." });
+    pool.push({ o: ["butane", "CH₃CH₂CH₂CH₃"], w: "Replacing F by H would be a reduction, and OH⁻ is not a reducing agent; in any case the C–F bond is not broken." });
   }
   // dedupe by name, never equal to the answer
   const norm = o => o[0].replace(/[\s()]/g, "").toLowerCase();
@@ -2755,7 +2756,7 @@ const FC = [
     rows: [["uses", "non-stick coatings, seals, gaskets, linings, laboratory ware"], ["temperatures", "m.p. about 327 °C; usable to about 260 °C (literature values)"]],
     p: "Resists almost all chemicals, because of the strong C–F bond (485 kJ mol⁻¹, Data Booklet); it is attacked by molten alkali metals, fluorine and a few very reactive fluorinating agents such as ClF₃ (literature)." },
   { h: "halothane", cat: "fl", k: "11.5(d)", f: "CF₃CHBrCl", mf: "C2HBrClF3", cls: "fluorohalogenoalkane; chiral, used as the racemic mixture", bp: 50,
-    rows: [["use", "inhalation anaesthetic (now largely replaced by other fluorinated compounds)"], ["why it suits the use", "CF₃ group inert; non-flammable, volatile"]], p: "The three C–F bonds make the CF₃ group inert, so halothane is non-flammable and most of it passes through the body unchanged; its C–Br and C–Cl bonds are weaker, and some is broken down in the liver." }
+    rows: [["use", "inhalation anaesthetic (now largely replaced by other fluorinated compounds)"], ["why it suits the use", "CF₃ group inert; non-flammable, volatile"]], p: "A fluorohalogenoalkane whose CF₃ group is inert: it is non-flammable, and volatile enough (b.p. 50 °C) to be given as a vapour." }
 ];
 OC.FC = FC;
 const FCF = [["all", "All"], ["rx", "Reactions of halogenoalkanes"], ["test", "Tests"], ["fl", "Fluorine compounds and CFCs"]];

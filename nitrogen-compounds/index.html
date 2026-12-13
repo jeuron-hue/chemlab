@@ -749,7 +749,7 @@ svg .indh{fill:var(--mol)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.9 Nitrogen Compounds</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub> and <i>K</i><sub>w</sub> from the Data Booklet · proton affinities (NIST), <i>K</i><sub>b</sub>, p<i>K</i><sub>a</sub>, bond lengths and physical properties are literature values · calculation data are illustrative</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1135,7 +1135,7 @@ function drawLadder(){
   s += `<line x1="${xa}" y1="${top}" x2="${xa}" y2="${bot}" class="axis"/>`;
   const step = gas ? 20 : 1;
   for (let v = lo; v <= hi + 1e-9; v += step){ const y = Y(v); s += `<line x1="${xa - 4}" y1="${f1(y)}" x2="${xa}" y2="${f1(y)}" class="axis"/>` + T(xa - 7, y + 4, String(v), "axl", 'text-anchor="end"', 11.5); }
-  s += T(xa - 36, top - 14, gas ? "Proton affinity / kJ mol⁻¹" : "pK{b} (smaller = stronger base)", "axt", 'text-anchor="start"', 12);
+  s += T(xa - 36, top - 14, gas ? "proton affinity / kJ mol⁻¹" : "pK{b} (smaller = stronger base)", "axt", 'text-anchor="start"', 12);
   // "stronger base" arrow
   s += `<line x1="${xa - 40}" y1="${f1(bot - 10)}" x2="${xa - 40}" y2="${f1(top + 30)}" class="arrowup"/><path d="M${xa - 40},${f1(top + 22)}l-5,10h10z" class="arrowuph"/>`;
   s += `<text x="${xa - 46}" y="${f1((top + bot) / 2)}" class="axl" text-anchor="middle" transform="rotate(-90 ${xa - 46} ${f1((top + bot) / 2)})">stronger base</text>`;
@@ -1160,7 +1160,7 @@ function drawLadder(){
   s += `<rect x="${x0 - 6}" y="${f1(yTop)}" width="${x1 - x0 + 12}" height="${f1(yBot - yTop)}" class="rhit rzone"/>`;
   items.forEach(({ b, ly }) => { s += `<rect x="${x1 + 2}" y="${f1(ly - 17)}" width="${f1(W - x1 - 2)}" height="34" class="rhit rlabhit" data-id="${b.id}"><title>${esc(b.name)}</title></rect>`; });
   if (!gas && LD.bey) s += T(xl, Hh - 4, "* beyond the syllabus", "axl", "", 11.5);
-  svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${Hh + 2}`);   // 2 px of room under the last label's descenders
   svg.innerHTML = s;
   svg.querySelectorAll(".rhit").forEach(r => r.addEventListener("click", e => {
     if (r.classList.contains("rzone")){   // rungs can lie under a pixel apart: the tap picks the nearest rung
@@ -1208,7 +1208,7 @@ function ldMini(b){
   svg.setAttribute("viewBox", "0 0 420 140");
   fitBox(svg, 10, 0, true);
   put("ld-mini-t", H(`${b.s} and its cation, ${b.cat}`));
-  put("ld-mini-c", H(b.nalk === 0 || b.id === "nh3" ? "Ammonia has no alkyl groups: it is the reference point." : "The arrowheads on the C–N bonds show the alkyl groups pushing electron density towards N (inductive effect). The lone pair is more available, and the positive charge of the cation is spread out."));
+  put("ld-mini-c", H(b.nalk === 0 || b.id === "nh3" ? "Ammonia has no alkyl groups: it is the reference point." : "The arrowheads on the C–N bonds show the alkyl groups pushing electron density towards N (inductive effect). The lone pair is richer in electrons and more available to be donated, and the positive charge of the cation is spread out."));
 }
 function ldRender(){
   const gas = LD.ph === "gas", set = ldSet();
@@ -1249,10 +1249,10 @@ function ldRender(){
     out += st(`pH of ${fx(CB, 3)} mol dm⁻³`, ok ? `${fx(p.pH, 2)} <small>(formula; pOH ${fx(p.pOH, 2)})</small>` : `<small>formula fails the 5 % check</small>`);
     out += st("pH, exact <small>(quadratic, beyond the syllabus)</small>", fx(p.pHex, 2));
     const N = {
-      et: ["The ethyl group is electron-donating (inductive effect), so the lone pair on N is more available to accept a proton than the lone pair of NH₃, and the ethylammonium ion is stabilised by the spreading of its positive charge.", "Ethylamine is about 25 times stronger a base than ammonia (ratio of K{b} values)."],
+      et: ["The ethyl group is electron-donating (inductive effect), so the lone pair on the nitrogen of ethylamine is more available to accept a proton than the lone pair of ammonia, and the ethylammonium ion is stabilised by the spreading of its positive charge.", "Ethylamine is about 25 times stronger a base than ammonia (ratio of K{b} values)."],
       me1: ["The methyl group is electron-donating, as the ethyl group is: methylamine and ethylamine have almost the same K{b}."],
       nh3: ["Ammonia is the reference point: an amine with an alkyl group is a stronger base, phenylamine is a weaker one."],
-      ph: ["In phenylamine the N is bonded directly to the benzene ring. The lone pair on N overlaps with the delocalised π system of the ring and is partly delocalised into the ring, so it is less available to accept a proton.", "Accepting a proton would also cost the molecule this extra delocalisation, because the lone pair would be tied up in an N–H bond.", "Phenylamine is about 40 000 times weaker a base than ammonia."],
+      ph: ["In phenylamine the N is bonded directly to the benzene ring. The lone pair on the nitrogen sits in an orbital with p character that overlaps with the delocalised π system of the ring. As a result the lone pair is partly delocalised into the ring, so there is less electron density on the nitrogen and the lone pair is less available to accept a proton.", "Accepting a proton would also cost the molecule this extra delocalisation, because the lone pair would be tied up in an N–H bond.", "Phenylamine is about 40 000 times weaker a base than ammonia."],
       me2: ["In water the secondary amine is the strongest of the methylamines: two electron-donating methyl groups, and its cation, (CH₃)₂NH₂⁺, still has two N–H bonds to hydrogen bond with water."],
       me3: ["In the gas phase trimethylamine is the strongest base here, but in water it is weaker than methylamine: (CH₃)₃NH⁺ has only one N–H bond to hydrogen bond with water, and the three methyl groups crowd water away, so it is solvated least."]
     }[b.id];
@@ -1305,7 +1305,7 @@ function ldRankCheck(){
   const nm = id => set.find(b => b.id === id);
   const order = LD.right.map(id => nm(id).f).join(" > ");
   let why;
-  if (LD.ph === "gas") why = "More electron-donating alkyl groups on N: more electron density on N, the lone pair is more available, and the cation is more stable.";
+  if (LD.ph === "gas") why = "More electron-donating alkyl groups: more electron density on N, lone pair more available, cation more stable.";
   else if (LD.bey) why = "In water, solvation of the cation by hydrogen bonding (more N–H bonds, less crowding) favours fewer alkyl groups, while the inductive effect favours more, so the secondary amine comes out on top and the tertiary amine falls below the primary one.";
   else why = "The ethyl group donates electron density, so ethylamine's lone pair is more available than ammonia's; in phenylamine the lone pair is partly delocalised into the benzene ring, so it is much less available.";
   const fb = $("ld-rank-fb");
@@ -1365,7 +1365,7 @@ const RS = [
     cond: "<b>" + COND_BRW + "</b>, added to aqueous phenylamine. No catalyst.",
     eq: "{{C₆H₅NH₂ + 3Br₂(aq) → C₆H₂Br₃NH₂ + 3HBr}}",
     obs: "The orange bromine water is decolourised at once and a white precipitate of 2,4,6-tribromophenylamine forms.",
-    notes: ["The N lone pair is partly delocalised into the ring, raising the electron density of the ring, especially at positions 2, 4 and 6.", "The activated ring polarises Br₂ enough to react without a halogen carrier, and all three positions are substituted: electrophilic substitution (Topic 11.3), three times.", "Phenol does the same with bromine water (Topic 11.6 Part 2)."],
+    notes: ["The N lone pair is partly delocalised into the ring, raising the electron density of the ring, especially at positions 2, 4 and 6.", "The ring is activated: it is now electron-rich enough to polarise a Br₂ molecule and react without a halogen carrier, and all three positions are substituted: electrophilic substitution (Topic 11.3), three times.", "Phenol does the same with bromine water (Topic 11.6 Part 2)."],
     q: "Before you add it: what will you see when bromine water is added to aqueous phenylamine?",
     o: [["The orange colour disappears at once and a white precipitate forms.", "The activated ring reacts at positions 2, 4 and 6, giving insoluble 2,4,6-tribromophenylamine."],
         ["No reaction at room temperature: bromine water needs an AlBr₃ catalyst to react.", "Benzene needs a halogen carrier such as AlBr₃. The N lone pair activates phenylamine's ring, so no catalyst is needed."],
@@ -1679,7 +1679,7 @@ function amRead(){
     "C–N in ethylamine is about 0.147 nm (literature), a normal single bond."
   ] : [
     "The N and the atoms bonded to it lie in one plane, with angles of about 120° (the model uses the ideal 120°).",
-    "The N lone pair is in a p orbital, parallel to the p orbitals of the C=O π bond. Switch to the orbital view: the lone pair is delocalised over N, C and O, and the electronegative O draws the density towards itself.",
+    "The lone pair on the nitrogen is in a p orbital, parallel to the p orbitals of the C=O π bond. Switch to the orbital view: the lone pair is delocalised over the N, C and O atoms, and the electronegative oxygen draws the electron density towards itself.",
     "So the lone pair is not available to accept a proton: amides are neutral.",
     "Evidence: the C–N bond is about 0.133 nm, much shorter than the 0.147 nm C–N single bond in ethylamine, so it has partial double-bond character (literature values)."
   ];
@@ -1718,7 +1718,7 @@ const MXF = [
     lp: [["ln", "N", 270, 18], ["lo1", "O", 140, 16], ["lo2", "O", 40, 16]],
     a: [A_("lp:ln", "mid:C,N", [210, 196], { eo: [0, 7], okS: ["lp:ln"], okE: ["atom:C", "atom:N", "bond:bcn"], why: "The N lone pair moves towards the C–N bond, to make a second (π) bond between C and N.", hs: "Start at the lone pair on N.", he: "It moves to between N and C, where a new π bond forms: tap C or N." }),
         A_("bond:bco", "atom:O", [210, 76], { so: [5, 6], okE: ["atom:O"], why: "At the same time the π electrons of C=O move onto the more electronegative O atom.", hs: "The π bond of C=O.", he: "Its electrons go to O." })],
-    cap: "In ethanamide the N lone pair is in a p orbital alongside the π bond of C=O. It can move towards the C–N bond while the C=O π electrons move onto O." },
+    cap: "In ethanamide the lone pair on the nitrogen is in a p orbital alongside the π bond of C=O. It can move towards the C–N bond while the C=O π electrons move onto O." },
   { t: "The second structure", eq: "CH₃C(O⁻)=NH₂⁺", h: 220,
     n: AMIDE_N, b: [["bm", "Me", "C", 1], ["bco", "C", "O", 1], ["bcn", "C", "N", 2], ["bna", "N", "Ha", 1], ["bnb", "N", "Hb", 1]],
     lp: [["lo1", "O", 150, 16], ["lo2", "O", 30, 16], ["lo3", "O", 90, 17]], chg: [["cm", "O", "−", 18, 14], ["cp", "N", "+", 4, 26]],
@@ -2286,7 +2286,7 @@ const QZ = [
   { q: "Which order of proton affinity, and which reason, are correct for the gas phase? (11.9(c))",
     o: [["(CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃: each alkyl group donates electron density to N and stabilises the cation", "With no solvent, only the inductive effect matters: more alkyl groups, stronger Lewis base."],
         ["NH₃ > CH₃NH₂ > (CH₃)₂NH > (CH₃)₃N: alkyl groups get in the way of the proton, so more groups make a weaker base", "Alkyl groups are electron-donating; they make the lone pair more available, not less."],
-        ["(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃: tertiary amines are poorly solvated", "That is the order in water (beyond the syllabus), where solvation matters. In the gas phase there is no solvent."],
+        ["(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃: tertiary amines are poorly solvated", "That is the order in water (beyond the syllabus), where solvation matters. In the gas phase the solvent is taken away."],
         ["All four are equal: they all have one lone pair on N", "The proton affinities differ: 854, 899, 930 and 949 kJ mol⁻¹ (literature values)."]] },
   { q: "Why is phenylamine a much weaker base than ammonia in aqueous solution? (11.9(d))",
     o: [["The N lone pair overlaps with the ring's π system and is partly delocalised into the ring, so it is less available to accept a proton.", "K{b} falls from 1.8 × 10⁻⁵ to 4.3 × 10⁻¹⁰ mol dm⁻³: about 40 000 times weaker."],

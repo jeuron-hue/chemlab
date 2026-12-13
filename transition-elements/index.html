@@ -765,7 +765,7 @@ svg .egh{fill:var(--ink-2); opacity:.55}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 13 Transition Elements</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · radii, ionisation energies, <i>E</i><sup>⦵</sup>, h, c and L from the Data Booklet · melting points, densities, absorption wavelengths and the CO binding ratio are literature values · generator wavelengths and energies are illustrative</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1126,19 +1126,19 @@ function trExplain(){
   const N = trNums();
   const out = {
     r: [`<h3 class="sub3">Why the radius changes so little</h3>`,
-      `<p>${H(`From Sc to Cu each element has one more proton, but the extra electron goes into the inner 3d subshell, not the outer 4s. The 3d electrons shield the 4s electrons fairly well, but not completely, so the effective nuclear charge felt by the 4s electrons still rises, but only slightly. The 4s electrons set the size of the atom, so the radius changes little.`)}</p>`,
+      `<p>${H(`From Sc to Cu each element has one more proton, but the extra electron goes into the inner 3d subshell, not the outer 4s. The extra 3d electron is closer to the nucleus than the 4s electrons and shields them fairly well, but not completely, from that extra charge. So the effective nuclear charge felt by the 4s electrons still rises, but only slightly. The 4s electrons set the size of the atom, so the radius changes little.`)}</p>`,
       `<p>${H(`In Period 3 each extra electron goes into the same outer shell, which shields poorly, so the effective nuclear charge rises steeply and the radius falls a lot.`)}</p>`,
       `<ul class="notes"><li>${H(`Sc to Cu: 0.164 → 0.128 nm. From Ti to Cu every radius lies between ${f3(N.rMin)} and ${f3(N.rMax)} nm: a range of only ${f3(N.rRange)} nm.`)}</li><li>${H(`Na to Cl: 0.186 → 0.099 nm, a range of ${f3(N.p3rRange)} nm, four times as much.`)}</li><li>${H(`Beyond the syllabus: the slight rise at Cu and Zn comes from repulsion by the filled 3d subshell.`)}</li></ul>`],
     ie1: [`<h3 class="sub3">Why the first IE changes so little</h3>`,
-      `<p>${H(`The first electron removed is a 4s electron. Across Sc to Cu the nuclear charge rises by one each time, but the added 3d electron shields the 4s electrons fairly well, but not completely, so the effective nuclear charge on them, and their distance from the nucleus, change only slightly.`)}</p>`,
+      `<p>${H(`The first electron removed is a 4s electron. Across Sc to Cu the nuclear charge rises by one each time, but the added 3d electron is closer to the nucleus than the 4s electrons and shields them fairly well, but not completely, from that extra charge. So the effective nuclear charge on them, and their distance from the nucleus, change only slightly.`)}</p>`,
       `<ul class="notes"><li>${H(`Ti to Cu: first IE between ${N.iMin} and ${N.iMax} kJ mol⁻¹, a range of ${N.iRange} kJ mol⁻¹ (Sc 632).`)}</li><li>${H(`Na to Cl: 494 to 1260 kJ mol⁻¹, a range of ${N.p3iRange} kJ mol⁻¹, about ${(N.p3iRange / N.iRange).toFixed(1)} times as much.`)}</li><li>${H(`Zn (908) is higher: its 4s² is removed from a filled 3d¹⁰ 4s² arrangement (Zn is not a transition element).`)}</li></ul>`],
     ie: [`<h3 class="sub3">Successive ionisation energies: Ca against the d block</h3>`,
       `<p>${H(`Calcium loses its two 4s electrons fairly easily, but the third electron comes from the inner 3p subshell, much closer to the nucleus: a huge jump (IE₃/IE₂ = 4940/1150 = 4.30). So calcium forms only Ca²⁺.`)}</p>`,
       `<p>${H(`In iron the 3d and 4s electrons have similar energies, so the successive IEs rise gradually (IE₃/IE₂ = 2960/1560 = 1.90; IE₄/IE₃ = 5400/2960 = 1.82). A variable number of electrons can be lost, or used in bonding, without a huge jump: variable oxidation states (Fe²⁺ and Fe³⁺).`)}</p>`,
       `<ul class="notes"><li>${H(`Mn IE₃ (3250) is larger than Fe IE₃ (2960): removing an electron from Mn²⁺ (3d⁵, half-filled) costs more than from Fe²⁺ (3d⁶, where one 3d orbital holds a pair that repel). So Fe²⁺ → Fe³⁺ is easier than Mn²⁺ → Mn³⁺; compare E⦵ Fe³⁺/Fe²⁺ +0.77 V with Mn³⁺/Mn²⁺ +1.54 V (Redox section).`)}</li></ul>`],
     mp: [`<h3 class="sub3">Why the melting points are so high</h3>`,
-      `<p>${H(`Both are held by metallic bonding. In a transition element both the 4s and the 3d electrons can be delocalised, so there are more electrons in the "sea", and the cations are smaller with a higher charge density. The electrostatic attraction between the cations and the delocalised electrons is stronger, so more energy is needed to melt the metal.`)}</p>`,
-      `<p>${H(`Calcium delocalises only its two 4s electrons, and Ca²⁺ (0.099 nm) is a large ion: weaker metallic bonding, m.p. 842 °C against 1085 to 1910 °C for Sc to Cu.`)}</p>`,
+      `<p>${H(`Both are held by metallic bonding. In a transition element both the 4s and the 3d electrons can be delocalised, so there are more electrons in the "sea", and the cations are smaller with a higher charge density. The electrostatic attraction between the cations and the sea of electrons is stronger, so more energy is needed to break up the lattice: a higher melting point.`)}</p>`,
+      `<p>${H(`In calcium only the two 4s electrons are delocalised, and Ca²⁺ (0.099 nm) is a large ion: weaker metallic bonding, m.p. 842 °C against 1085 to 1910 °C for Sc to Cu.`)}</p>`,
       `<ul class="notes"><li>${H(`Beyond the syllabus: Zn (420 °C) is low because its filled 3d subshell is not used in bonding.`)}</li></ul>`],
     d: [`<h3 class="sub3">Why the densities are so high</h3>`,
       `<p>${H(`A transition element atom has a larger A{r} than calcium and a much smaller atomic radius: more mass in a smaller volume.`)}</p>`,
@@ -1159,7 +1159,7 @@ function catChart(svg, o){
   yt.forEach(v => { s += `<line class="grid" x1="${m.l}" y1="${Y(v).toFixed(1)}" x2="${W - m.r}" y2="${Y(v).toFixed(1)}"/>` + T(m.l - 6, Y(v) + 4, o.yfmt ? o.yfmt(v) : grp(minus(String(v))), "tick", 'text-anchor="end"'); });
   s += `<line class="axis" x1="${m.l}" y1="${Hh - m.b}" x2="${W - m.r}" y2="${Hh - m.b}"/><line class="axis" x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${Hh - m.b}"/>`;
   (o.xticks || []).forEach(t => { s += T(X(t.x), Hh - m.b + 14, t.lab, "tick", 'text-anchor="middle"') + (t.lab2 ? T(X(t.x), Hh - m.b + 27, t.lab2, "tick", 'text-anchor="middle"') : ""); });
-  if (o.xlab) s += T(m.l + (W - m.l - m.r) / 2, Hh - 4, o.xlab, "axlab", 'text-anchor="middle"');
+  if (o.xlab) s += T(m.l + (W - m.l - m.r) / 2, Hh - 6, o.xlab, "axlab", 'text-anchor="middle"');
   if (o.ylab) s += `<g transform="translate(15 ${(m.t + (Hh - m.b)) / 2}) rotate(-90)">${T(0, 0, o.ylab, "axlab", 'text-anchor="middle"')}</g>`;
   if (o.under) s += o.under(X, Y, W, Hh, m);
   (o.series || []).forEach(se => {
@@ -1195,7 +1195,7 @@ function barChart(svg, o){
   });
   s += `<line class="axis" x1="${m.l}" y1="${Hh - m.b}" x2="${W - m.r}" y2="${Hh - m.b}"/><line class="axis" x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${Hh - m.b}"/>`;
   if (o.ylab) s += `<g transform="translate(15 ${(m.t + (Hh - m.b)) / 2}) rotate(-90)">${T(0, 0, o.ylab, "axlab", 'text-anchor="middle"')}</g>`;
-  if (o.xlab) s += T(m.l + (W - m.l - m.r) / 2, Hh - 4, o.xlab, "axlab", 'text-anchor="middle"');
+  if (o.xlab) s += T(m.l + (W - m.l - m.r) / 2, Hh - 6, o.xlab, "axlab", 'text-anchor="middle"');
   setSvg(svg, W, Hh, s);
 }
 const keyBox = (kind, t) => kind === "ca" ? `<span><svg width="14" height="10" aria-hidden="true"><rect x="0.5" y="0.5" width="13" height="9" fill="var(--s2-wash)" stroke="var(--s2)"/><line x1="3" y1="10" x2="11" y2="0" stroke="var(--s2)" stroke-width="1.6"/></svg>${H(t)}</span>`
@@ -1215,7 +1215,7 @@ function trDraw(){
     const s4 = { pts: P4.map(e => [nOut(e), p === "r" ? e.r : e.ie[0]]), col: "var(--s1)" };
     const s3 = { pts: P3.map(e => [e.n, p === "r" ? e.r : e.ie1]), col: "var(--s2)", dash: "6 4", mark: "sq", cls: "p3" };
     catChart(svg, { x: [0.4, 12.6], y: p === "r" ? [0.08, 0.2] : [400, 1600], yticks: p === "r" ? [0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20] : [400, 600, 800, 1000, 1200, 1400, 1600],
-      yfmt: p === "r" ? (v => v.toFixed(2)) : null, xticks: xtt, ylab: p === "r" ? "Atomic radius / nm" : "First IE / kJ mol⁻¹", xlab: "Electrons outside the noble-gas core",
+      yfmt: p === "r" ? (v => v.toFixed(2)) : null, xticks: xtt, ylab: p === "r" ? "atomic radius / nm" : "first IE / kJ mol⁻¹", xlab: "electrons outside the noble-gas core",
       series: show3 ? [s3, s4] : [s4] });
     $("tr-head").innerHTML = (p === "r" ? "Atomic radius" : "First ionisation energy") + ` <span class="hint">Data Booklet</span>`;
     $("tr-leg").innerHTML = `<span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--s1)" stroke-width="2.2"/><circle cx="11" cy="5" r="3.4" fill="var(--s1)"/></svg>Period 4: Ca, then Sc to Zn (top row of labels)</span>` +
@@ -1253,7 +1253,7 @@ function trDraw(){
     $("tr-leg2").innerHTML = keyBox("ca", `Ca: IE₂/IE₁ ${ra[0]}, IE₃/IE₂ ${ra[1]}, IE₄/IE₃ ${ra[2]}`) + keyBox("te", `${B.s}: IE₂/IE₁ ${rb[0]}, IE₃/IE₂ ${rb[1]}, IE₄/IE₃ ${rb[2]}`);
   } else {
     const key = p, bars = P4.map(e => ({ lab: e.s, v: e[key], vl: key === "mp" ? grp(String(e[key])) : e[key].toFixed(2), style: e.s === "Ca" ? "ca" : e.s === "Zn" ? "zn" : "te" }));
-    barChart(svg, { id: "trb", bars, y: key === "mp" ? [0, 2000] : [0, 10], ylab: key === "mp" ? "Melting point / °C" : "Density / g cm⁻³" });
+    barChart(svg, { id: "trb", bars, y: key === "mp" ? [0, 2000] : [0, 10], ylab: key === "mp" ? "melting point / °C" : "density / g cm⁻³" });
     $("tr-head").innerHTML = (key === "mp" ? "Melting point" : "Density at about 20 °C") + ` <span class="src lit">literature</span>`;
     $("tr-leg").innerHTML = keyBox("ca", "Ca (s block)") + keyBox("te", "Sc to Cu (transition elements)") + keyBox("zn", "Zn (d block, not a transition element)");
     $("tr-note").innerHTML = H(key === "mp" ? "Literature values; the Data Booklet has no melting points." : "Literature values; the Data Booklet has no densities.");
@@ -1358,7 +1358,7 @@ function oxDraw(){
   const svg = $("ox-svg"), els = TE_LIST;
   const pts = [], open = [];
   els.forEach((s, i) => { if (s === OX.hide) return; OXS[s].c.forEach(v => pts.push([i + 1, v])); OXS[s].l.forEach(v => open.push([i + 1, v])); });
-  catChart(svg, { x: [0.4, 10.6], y: [0, 8], yticks: [0, 1, 2, 3, 4, 5, 6, 7, 8], yfmt: v => v ? "+" + v : "0", xticks: els.map((s, i) => ({ x: i + 1, lab: s })), ylab: "Oxidation state",
+  catChart(svg, { x: [0.4, 10.6], y: [0, 8], yticks: [0, 1, 2, 3, 4, 5, 6, 7, 8], yfmt: v => v ? "+" + v : "0", xticks: els.map((s, i) => ({ x: i + 1, lab: s })), ylab: "oxidation state",
     under: (X, Y) => {
       let s = `<path d="M${X(1)} ${Y(3)} L${X(5)} ${Y(7)}" fill="none" stroke="var(--s2)" stroke-width="1.6" stroke-dasharray="6 4"/>` + T(X(1.3), Y(6.4), "4s + 3d electrons", "cap halo", "");
       if (OX.hide){ const i = els.indexOf(OX.hide) + 1; s += `<rect x="${(X(i) - 13).toFixed(1)}" y="${Y(7.6).toFixed(1)}" width="26" height="${(Y(0.4) - Y(7.6)).toFixed(1)}" rx="4" fill="var(--surface-2)" stroke="var(--line)"/>` + T(X(i), Y(4) + 6, "?", "lblb", 'text-anchor="middle" style="font-size:18px"'); }
@@ -2259,7 +2259,7 @@ const EP_CAT = [[0, 0.9], [0.22, 0.9], [0.36, 1.6], [0.5, 0.2], [0.64, 1.15], [0
 LAB.EP = { un: profPts(EP_UN), cat: profPts(EP_CAT) };
 function epDraw(){
   const svg = $("ep-svg"), un = LAB.EP.un, cat = LAB.EP.cat;
-  lineChart(svg, { x: [0, 1], y: [-0.35, 2.7], h: widthOf(svg.parentElement) < 520 ? 250 : 270, xticks: [], yticks: [], ml: 26, mb: 26, xlab: "Progress of reaction", ylab: "Energy",
+  lineChart(svg, { x: [0, 1], y: [-0.35, 2.7], h: widthOf(svg.parentElement) < 520 ? 250 : 270, xticks: [], yticks: [], ml: 26, mb: 26, xlab: "progress of reaction", ylab: "energy",
     series: [{ pts: un, col: "var(--s2)", dash: "6 4", cls: "un" }, { pts: cat, col: "var(--s1)", cls: "cat" }],
     over: (X, Y) => {
       let s = T(X(0.01), Y(0.9) - 8, "S₂O₈²⁻ + 2I⁻", "cap halo", "") + T(X(0.995), Y(0.0) + 16, "2SO₄²⁻ + I₂", "cap halo", 'text-anchor="end"');
@@ -2476,7 +2476,7 @@ function bindHC(){
 /* ---------- Further example cards ---------- */
 const FX = [
   { h: "Vanadium(V) oxide in the Contact process", fex: true, k: "13(m)", d: "In the Contact process, 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) (Topic 9), the catalyst is vanadium(V) oxide, V₂O₅. Vanadium has variable oxidation states, so the oxide can react with SO₂ and then be regenerated by O₂: it takes part in the reaction but is not used up. This is heterogeneous catalysis that also uses a change of oxidation state." },
-  { h: "Autocatalysis by Mn²⁺", fex: true, k: "13(m)", d: "In 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O (Topic 12), a product, Mn²⁺, catalyses the reaction: autocatalysis. In a titration at about 60 °C the first drops of KMnO₄ lose their colour slowly; once some Mn²⁺ has formed, later drops lose their colour at once." },
+  { h: "Autocatalysis by Mn²⁺", fex: true, k: "13(m)", d: "In 2MnO₄⁻(aq) + 5C₂O₄²⁻(aq) + 16H⁺(aq) → 2Mn²⁺(aq) + 10CO₂(g) + 8H₂O(l) (Topic 12), a product, Mn²⁺, catalyses the reaction: autocatalysis. In a titration at about 60 °C the first drops of KMnO₄ lose their colour slowly; once some Mn²⁺ has formed, later drops lose their colour at once." },
   { h: "Atmospheric NO₂ and SO₂: for contrast", k: "8(j)", d: "Oxides of nitrogen in the atmosphere catalyse the oxidation of SO₂. This is homogeneous catalysis (all gases), but nitrogen is not a transition element: catalysis is not only a transition-element property. See Topic 8." }
 ];
 LAB.FX = FX;
@@ -2623,7 +2623,7 @@ function genEcell(){
   if (o === "o2oh") alts.push({ v: r2(CPL.o2.E - CPL[r].E), msg: medMsg });
   if (r === "o2") alts.push({ v: r2(CPL[o].E - CPL.o2oh.E), msg: medMsg });
   return { type: "ecell", text: `Use E⦵ values to decide whether ${on.replace(/ \(Further example\)/, "")} can oxidise ${rn.replace(/ \(to .*\)/, "")} under standard conditions. Calculate E⦵{cell}.`, fex: !!(CPL[o].fex || CPL[r].fex),
-    given: [CPL[o].half + `    E⦵ = ${vS(CPL[o].E)} V`, CPL[r].half + `    E⦵ = ${vS(CPL[r].E)} V`],
+    given: [stateify(CPL[o].half) + `    E⦵ = ${vS(CPL[o].E)} V`, stateify(CPL[r].half) + `    E⦵ = ${vS(CPL[r].E)} V`],
     label: "E⦵{cell} / V", ans: { v: R.E, str: vS(R.E), tol: 0.0051, e: true }, sel: { lab: "Verdict", opts: ["Feasible", "Not feasible"], ans: R.ok ? "Feasible" : "Not feasible" }, p: { o, r }, work: w, fmt: "2 decimal places with a sign, e.g. +0.46",
     alts, uAllow: ["V"] };
 }
@@ -2755,9 +2755,9 @@ const FC = [
     list: ["Sc: the atom is [Ar]3d¹4s², an incomplete d subshell, although its only ion, Sc³⁺, is [Ar].", "Cu: the atom is [Ar]3d¹⁰4s¹, but Cu²⁺ is [Ar]3d⁹, an incomplete d subshell.", "Zn is in the d block but is not a transition element: Zn is [Ar]3d¹⁰4s² and Zn²⁺ is [Ar]3d¹⁰, a full d subshell in both."] },
   { cat: "te", h: "Configurations: the 4s electrons are lost first", k: "13(b)", d: "Write 3d before 4s. On forming ions, the 4s electrons are lost first. Fe²⁺ is [Ar]3d⁶, not [Ar]3d⁴4s².",
     tbl: { head: ["Atom", "Configuration", "Ions in the notes"], num: [], rows: () => ["Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn"].map(a => [a, H(confStr(confOf(a, 0))), NOTE_IONS.filter(x => x[1] === a).map(x => H(`${x[0]} ${confStr(confOf(x[1], x[2]))}`)).join("; ") || "–"]) } },
-  { cat: "te", h: "Radius and first IE: relatively invariant", k: "13(c)", d: "Across Sc to Cu the extra electron goes into the inner 3d subshell. The nuclear charge rises by one each time, but the extra 3d electron shields the outer 4s electrons fairly well, but not completely, so the effective nuclear charge felt by the 4s electrons still rises, but only slightly: the atomic radius and first IE change little.",
-    list: ["Ti to Cu: radius 0.124 to 0.146 nm (a range of 0.022 nm); Na to Cl: 0.186 to 0.099 nm (0.087 nm).", "Ti to Cu: first IE 648 to 762 kJ mol⁻¹ (a range of 114); Na to Cl: 494 to 1260 kJ mol⁻¹ (766, about 6.7 times as much).", "In Period 3 electrons are added to the same outer shell, which shields poorly: large changes."] },
-  { cat: "te", h: "Melting point and density against calcium", k: "13(d)", d: "Metallic bonding: a transition element delocalises both its 4s and 3d electrons, and its cations are smaller with a higher charge density, so the attraction is stronger and the melting point higher. It has a larger A{r} and a much smaller atomic radius, so it is denser.",
+  { cat: "te", h: "Radius and first IE: relatively invariant", k: "13(c)", d: "Across Sc to Cu the extra electron goes into the inner 3d subshell. The nuclear charge rises by one each time, but the extra 3d electron is closer to the nucleus than the outer 4s electrons and shields them fairly well, but not completely, from that extra charge. So the effective nuclear charge felt by the 4s electrons still rises, but only slightly: the atomic radius and first IE change little.",
+    list: ["Ti to Cu: radius 0.124 to 0.146 nm (a range of 0.022 nm); Na to Cl: 0.186 to 0.099 nm (0.087 nm).", "Ti to Cu: first IE 648 to 762 kJ mol⁻¹ (a range of 114); Na to Cl: 494 to 1260 kJ mol⁻¹ (766, about 6.7 times as much).", "In Period 3 each extra electron goes into the same outer shell, which shields poorly: large changes."] },
+  { cat: "te", h: "Melting point and density against calcium", k: "13(d)", d: "Metallic bonding: a transition element can delocalise its 3d electrons as well as its 4s electrons, and the cations are smaller with a higher charge density, so the attraction is stronger and the melting point higher. It has a larger A{r} and a much smaller atomic radius, so it is denser.",
     tbl: { head: ["", "Ca", "Fe", "Cu"], num: [1, 2, 3], rows: () => [["m.p. / °C (literature)", "842", "1538", "1085"], ["Density / g cm⁻³ (literature)", "1.55", "7.87", "8.96"], ["Atomic radius / nm", "0.197", "0.126", "0.128"]].map(r => r.map(H)) },
     list: ["<span class=\"fex\">Further example</span>Estimate (illustrative, same packing assumed): A{r} ÷ r³ gives Fe : Ca = 5.32, against the literature density ratio 7.87 / 1.55 = 5.08."] },
   { cat: "te", h: "Variable oxidation states", k: "13(e)", d: "The 3d and 4s electrons have similar energies, so a variable number of them can be lost, or used in bonding, without a huge jump in ionisation energy. Calcium's IE₃/IE₂ is 4940/1150 = 4.30 (a 3p electron); iron's is 2960/1560 = 1.90.",
@@ -2772,9 +2772,9 @@ const FC = [
   { cat: "cx", h: "Copper(II) complexes and ligand exchange", k: "13(i), 13(j)", d: "One ligand replaces another when the new complex is more stable; the equilibria shift with concentration (Le Chatelier).",
     e: [["[Cu(H₂O)₆]²⁺(aq) + 4NH₃(aq) ⇌ [Cu(NH₃)₄(H₂O)₂]²⁺(aq) + 4H₂O(l)", "pale blue to dark blue; both octahedral"], ["[Cu(H₂O)₆]²⁺(aq) + 4Cl⁻(aq) ⇌ [CuCl₄]²⁻(aq) + 6H₂O(l)", "concentrated HCl: blue to yellow (yellow-green in between); octahedral to tetrahedral; adding water reverses it"]],
     list: ["With concentrated HCl the coordination number falls from 6 to 4: Cl⁻ is larger than H₂O, and the four negative ligands repel."] },
-  { cat: "cx", h: "Haemoglobin, O₂ and CO", k: "13(j)", d: "Each haem group holds one Fe²⁺ at the centre of a flat porphyrin ring that bonds through four N atoms; a fifth dative bond comes from an N atom of a histidine in the protein (globin). The sixth site binds O₂ reversibly (oxyhaemoglobin).",
-    e: [["HbO₂ + CO ⇌ HbCO + O₂", "the equilibrium lies far to the right"]],
-    list: ["CO binds at the same site more than 200 times as strongly as O₂ (literature), so it displaces O₂: ligand exchange. Less O₂ is carried: CO is toxic.", "Treatment: breathe pure (or high-pressure) O₂ to shift the equilibrium to the left.", "Beyond the syllabus: a ligand that forms more than one dative bond, like the porphyrin ring, is called polydentate."] },
+  { cat: "cx", h: "Haemoglobin, O₂ and CO", k: "13(j)", d: "Each haem group holds one Fe²⁺ at the centre of a flat porphyrin ring, which bonds to the Fe²⁺ through four N atoms, each donating a lone pair; a fifth dative bond comes from an N atom of a histidine side chain in the protein (globin), below the ring. The sixth site binds O₂ reversibly (oxyhaemoglobin).",
+    e: [["HbO₂(aq) + CO(aq) ⇌ HbCO(aq) + O₂(aq)", "the equilibrium lies far to the right"]],
+    list: ["CO binds at the same site as O₂, more than 200 times as strongly as O₂ (literature value), so it displaces O₂: ligand exchange. Less O₂ is carried: CO is toxic.", "Treatment: breathe pure (or high-pressure) O₂ to shift the equilibrium to the left.", "Beyond the syllabus: a ligand that forms more than one dative bond, like the porphyrin ring, is called polydentate."] },
   { cat: "cx", h: "Splitting of the d orbitals", k: "13(k)", d: "In the free gaseous ion the five 3d orbitals are degenerate. In an octahedral complex the six ligands approach along ±x, ±y and ±z. 3d{x²−y²} (lobes along x and y) and 3d{z²} (lobes along z) point at the ligands: electrons in them are repelled more, so these two are raised. 3d{xy}, 3d{xz} and 3d{yz} point between the ligands: these three are lower. The gap is ΔE.",
     list: ["In an octahedral complex the d orbitals split into two energy levels: a lower set of three and a higher set of two."] },
   { cat: "cx", h: "Why complexes are coloured", k: "13(l)", d: "White light falls on the complex. A d electron in the lower set absorbs a photon whose energy equals ΔE and is promoted to the upper set: a d-d transition. The light that is not absorbed passes through (or is reflected), and we see the complementary colour.",
@@ -2782,12 +2782,12 @@ const FC = [
     list: ["[Ti(H₂O)₆]³⁺ (d¹): about 500 nm (literature) → 3.98 × 10⁻¹⁹ J per ion → 239 kJ mol⁻¹; it looks purple.", "d⁰ (Sc³⁺) and d¹⁰ (Zn²⁺, Cu⁺) are colourless: no electron to promote, or no vacancy in the upper set.", "ΔE depends on the metal, its oxidation state, the ligand and the coordination number (shape). You do not need to know the order of ligands by ΔE."] },
   { cat: "cx", fex: true, h: "Acidity of [Fe(H₂O)₆]³⁺", k: "13(i)", e: [["[Fe(H₂O)₆]³⁺(aq) + H₂O(l) ⇌ [Fe(H₂O)₅(OH)]²⁺(aq) + H₃O⁺(aq)", ""]],
     d: "Fe³⁺ (0.055 nm, 3+) has a higher charge density than Fe²⁺ (0.061 nm, 2+): charge/radius 54.5 against 32.8 nm⁻¹. It polarises the O–H bonds of its water ligands more, so its aqua complex is more acidic: Fe³⁺(aq) solutions are acidic, about pH 1.7 for 0.1 mol dm⁻³ (literature, approximate). Compare hydrated Al³⁺ (Topic 5)." },
-  { cat: "qa", h: "Qualitative Analysis: five cations", k: "13(i)", wide: true, d: "Observations in the Data Booklet's own words. With NH₃(aq) the OH⁻ comes from NH₃ + H₂O ⇌ NH₄⁺ + OH⁻.",
+  { cat: "qa", h: "Qualitative Analysis: five cations", k: "13(i)", wide: true, d: "Observations in the Data Booklet's own words. With NH₃(aq) the OH⁻ comes from NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq).",
     tbl: { head: ["Cation", "NaOH(aq)", "NH₃(aq)", "Species formed"], num: [], rows: () => QA.map(r => r.map(H)) } },
   { cat: "qa", h: "Qualitative Analysis: the equations", k: "13(i)", e: [["Cu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)", ""], ["Cu(OH)₂(s) + 4NH₃(aq) + 2H₂O(l) → [Cu(NH₃)₄(H₂O)₂]²⁺(aq) + 2OH⁻(aq)", "dissolves in excess NH₃: complex formation"], ["Fe²⁺(aq) + 2OH⁻(aq) → Fe(OH)₂(s)", ""], ["4Fe(OH)₂(s) + O₂(g) + 2H₂O(l) → 4Fe(OH)₃(s)", "turning brown in air"], ["Fe³⁺(aq) + 3OH⁻(aq) → Fe(OH)₃(s)", ""], ["Mn²⁺(aq) + 2OH⁻(aq) → Mn(OH)₂(s)", "then oxidised by air to a brown manganese(III)/(IV) oxide-hydroxide"], ["Cr³⁺(aq) + 3OH⁻(aq) → Cr(OH)₃(s)", ""], ["Cr(OH)₃(s) + 3OH⁻(aq) → [Cr(OH)₆]³⁻(aq)", "amphoteric, like Al(OH)₃ (Topic 5)"]] },
   { cat: "rc", h: "Three redox systems", k: "13(g)", wide: true,
     tbl: { head: ["Couple", "E⦵ / V", "Colour change", "Use"], num: [1], rows: () => [["Fe³⁺ + e⁻ ⇌ Fe²⁺", "+0.77", "yellow to pale green", "Fe²⁺ a mild reducing agent (titrated with MnO₄⁻ or Cr₂O₇²⁻); Fe³⁺ a mild oxidising agent (oxidises I⁻, not Br⁻)"], ["MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O", "+1.52", "purple to colourless", "strong oxidising agent in acid; self-indicating; acidify with dilute H₂SO₄, not HCl"], ["Cr₂O₇²⁻ + 14H⁺ + 6e⁻ ⇌ 2Cr³⁺ + 7H₂O", "+1.33", "orange to green", "weaker than MnO₄⁻; can be used in HCl; needs a redox indicator; oxidises alcohols (Topic 11.6)"]].map((r, i) => [EQ(stateify(r[0])), r[1], H(r[2]), H(r[3])]) },
-    list: ["2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O is not redox: Cr is +6 on both sides (Topic 12)."] },
+    list: ["2CrO₄²⁻(aq) + 2H⁺(aq) ⇌ Cr₂O₇²⁻(aq) + H₂O(l) is not redox: Cr is +6 on both sides (Topic 12)."] },
   { cat: "rc", h: "Predicting with E⦵", k: "13(h)", d: "E⦵{cell} = E⦵(reduction) − E⦵(oxidation). If E⦵{cell} is positive, the reaction is energetically feasible (spontaneous) under standard conditions. Never multiply E⦵ by coefficients.",
     list: ["MnO₄⁻ + Cl⁻: 1.52 − 1.36 = +0.16 V, feasible. Cr₂O₇²⁻ + Cl⁻: 1.33 − 1.36 = −0.03 V, marginal, so dichromate does not oxidise chloride appreciably.", "Zinc reduces Cr₂O₇²⁻ to Cr³⁺ (+2.09 V) and Cr³⁺ to Cr²⁺ (+0.35 V), but not Cr²⁺ to Cr (−0.15 V).", "Limitations: E⦵ says nothing about rate, and different concentrations change E (Topic 12)."] },
   { cat: "rc", h: "Why transition elements are good catalysts", k: "13(m)", d: "A catalyst provides an alternative reaction pathway with lower activation energy.",
@@ -2832,7 +2832,7 @@ const QZ = [
         ["[Ar]3d⁶", "That is Fe²⁺: Fe³⁺ has lost one more electron."],
         ["[Ar]3d⁴4s¹", "Three electrons have gone, but from the wrong subshells: the 4s electrons are lost first."]] },
   { k: "13(c)", q: "Why does the first ionisation energy change only a little from Ti to Cu?",
-    o: [["Each added electron enters the inner 3d subshell and shields the 4s electrons fairly well, but not completely.", "So the effective nuclear charge on the 4s electron, the one removed, rises only slightly."],
+    o: [["Each added electron enters the inner 3d subshell; the 4s electrons are shielded fairly well, but not completely.", "So the effective nuclear charge felt by the 4s electron, the one removed first, rises only slightly."],
         ["The nuclear charge stays the same from one element to the next across the row.", "It rises by one proton each time."],
         ["Each added electron enters the 4s subshell, which is far from the nucleus.", "4s is already filled (4s² or 4s¹); the extra electrons go into 3d."],
         ["The atomic radius increases steadily from titanium to copper, cancelling the extra charge.", "The radius changes little (0.124 to 0.146 nm), and it does not increase steadily."]] },

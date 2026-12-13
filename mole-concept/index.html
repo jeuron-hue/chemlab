@@ -597,7 +597,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Gas-volume burner · <span class="nc">6(g)(ii), 6(h)</span></span>
     <h2>Burning a hydrocarbon in excess oxygen</h2>
-    <p>A hydrocarbon C<sub>x</sub>H<sub>y</sub> is sparked with excess oxygen, cooled back to r.t.p., then shaken with NaOH(aq). By Avogadro's law, equal volumes of gases at the same temperature and pressure contain the same number of particles, so one mole of any ideal gas has the same volume and volume ratios are mole ratios: C<sub>x</sub>H<sub>y</sub> + (x + y/4)O<sub>2</sub> → xCO<sub>2</sub> + (y/2)H<sub>2</sub>O.</p>
+    <p>A hydrocarbon C<sub>x</sub>H<sub>y</sub> is sparked with excess oxygen, cooled back to r.t.p., then shaken with NaOH(aq). By Avogadro's Law, equal volumes of gases at the same temperature and pressure contain the same number of particles, so one mole of any ideal gas has the same volume and volume ratios are mole ratios: C<sub>x</sub>H<sub>y</sub> + (x + y/4)O<sub>2</sub> → xCO<sub>2</sub> + (y/2)H<sub>2</sub>O.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -747,7 +747,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 6 The Mole Concept and Stoichiometry</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub>, <i>L</i>, <i>R</i> and molar volumes from the Data Booklet · isotopic abundances are literature values · all answers computed live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -906,8 +906,10 @@ function within(v, ans, sf){
 /* ---------- Data Booklet relative atomic masses ---------- */
 const AR = { H: 1.0, Li: 6.9, C: 12.0, N: 14.0, O: 16.0, F: 19.0, Na: 23.0, Mg: 24.3, Al: 27.0, Si: 28.1, P: 31.0, S: 32.1, Cl: 35.5,
   K: 39.1, Ca: 40.1, Cr: 52.0, Mn: 54.9, Fe: 55.8, Cu: 63.5, Zn: 65.4, Br: 79.9, Ag: 107.9, I: 126.9, Ba: 137.3, Pb: 207.2 };
+const AR_STD = Object.assign({}, AR);   // the Data Booklet values, kept apart: a draw's limits must not move when a slip replay changes AR (S20)
 let L_AV = 6.02e23;
 const R_GAS = 8.31, VM = { rtp: 24, stp: 22.7 };
+const VM_STD = { rtp: 24, stp: 22.7 };   // kept apart, as AR_STD: a slip replay changes VM
 
 /* ---------- formulae: ASCII "CuSO4.5H2O", "Ca(OH)2", "MnO4^-", "Fe^2+" ---------- */
 function parseF(str){
@@ -958,6 +960,8 @@ function mrOf(str){
   let m = 0; for (const e in p.el) m += AR[e] * p.el[e];
   return Math.round(m * 10) / 10;
 }
+// M from the Data Booklet A_r whatever a slip replay has set in AR: for the limits and branch tests of a draw (S20)
+function mrStd(str){ let m = 0; const el = parseF(str).el; for (const e in el) m += AR_STD[e] * el[e]; return Math.round(m * 10) / 10; }
 // "2(12.0) + 4(1.0) + 2(16.0)"
 function mrSum(str){
   const p = parseF(str);
@@ -2582,7 +2586,7 @@ function genGas(sub){
   sub = sub || pick(["vol", "mass", "pv", "rxn"]);
   if (sub === "rxn"){
     const id = pick(["caco3", "mg"]), eq = EQ(id), S = spOf(eq, 0), Gi = id === "caco3" ? 4 : 3, G = spOf(eq, Gi), cond = pick(["rtp", "stp"]);
-    const m = r3(rnd(0.1, 12)), n = m / mrOf(S), V = n * VM[cond], cm3 = V < 1 && Math.random() < 0.7;
+    const m = r3(rnd(0.1, 12)), n = m / mrOf(S), V = n * VM[cond], cm3 = m / mrStd(S) * VM_STD[cond] < 1 && Math.random() < 0.7;   // the branch is decided on the Data Booklet values, so a slip replay takes the same one
     const ans = cm3 ? V * 1000 : V;
     return Q_({ type: "gas", sub, text: `${g3(m)} g of ${fU(S)} reacts with an excess of hydrochloric acid: ${bal(eq)}. Calculate the volume of ${fU(G)} formed, in ${cm3 ? "cm³" : "dm³"}, at ${cond === "rtp" ? "r.t.p." : "s.t.p."}`, label: `<i>V</i>(${fU(G)}) / ${cm3 ? "cm³" : "dm³"}`, unit: cm3 ? "cm³" : "dm³", answer: ans, given: { id, m, cond, cm3 },
       hints: [[n * VM[cond === "rtp" ? "stp" : "rtp"] * (cm3 ? 1000 : 1), `Use the molar volume for ${cond === "rtp" ? "r.t.p. (24 dm³ mol⁻¹)" : "s.t.p. (22.7 dm³ mol⁻¹)"}.`]],
@@ -2626,7 +2630,7 @@ function genConc(sub){
   const [f, name] = pick(SOLUTES), M = mrOf(f), V = pick([100.0, 250.0, 500.0, 200.0, 50.0]);
   const hyd = f.includes(".");
   if (sub === "c"){
-    const mTop = Math.min(15, (SOLCAP[f] || Infinity) * (V / 1000) * M * 0.99);
+    const mTop = Math.min(15, (SOLCAP[f] || Infinity) * (V / 1000) * mrStd(f) * 0.99);
     const m = r3(rnd(0.2, mTop)), n = m / M, c = n / (V / 1000);
     return Q_({ type: "conc", sub, text: `${g3(m)} g of ${name}, ${fU(f)}, is dissolved in deionised water and made up to ${fx(V, 4)} cm³. Calculate the concentration of the solution in mol dm⁻³.`, label: "<i>c</i> / mol dm⁻³", unit: "mol dm⁻³", answer: c, given: { f, m, Vcm3: V },
       hints: [[n / V, "Convert the volume to dm³ first: cm³ ÷ 1000."], [m / (V / 1000), "That is the concentration in g dm⁻³. Convert the mass to moles first."]],
@@ -2852,11 +2856,11 @@ function cardsHTML(){
     <li>Combustion: C from CO₂ (× 12.0/44.0), H from H₂O (× 2.0/18.0), O by difference.</li><li><i>n</i> = <i>M</i><sub>r</sub> / (empirical formula mass); e.g. CH₂O (30.0), <i>M</i><sub>r</sub> 60 → C₂H₄O₂.</li></ul>` });
   C.push({ h: "Molar volume of a gas", k: "6(g)(ii)", b: `<div class="tblwrap"><table class="data"><tr><th></th><th>Pressure</th><th>Temperature</th><th class="num">dm³ mol⁻¹</th></tr>
     <tr><td>s.t.p.</td><td>10⁵ Pa</td><td>273 K</td><td class="num">22.7</td></tr><tr><td>r.t.p.</td><td class="nw">101 325 Pa</td><td>293 K</td><td class="num">24</td></tr></table></div>
-    <ul><li>Data Booklet values, for one mole of any ideal gas. Real gases at r.t.p. are close enough to ideal for these calculations (Topic 3 Part 2).</li><li>The molar volumes 24 and 22.7 dm³ mol⁻¹ are treated as exact here, so gas answers keep 3 s.f.</li><li>Avogadro's law: equal volumes of gases at the same temperature and pressure contain the same number of particles, so for gases volume ratio = mole ratio.</li><li>Other conditions: <i>pV</i> = <i>nRT</i>, <i>R</i> = 8.31 J K⁻¹ mol⁻¹, <i>p</i> in Pa, <i>V</i> in m³, <i>T</i> in K (<a href="../gases/">Gases lab</a>).</li></ul>` });
+    <ul><li>Data Booklet values, for one mole of any ideal gas. Real gases at r.t.p. are close enough to ideal for these calculations (Topic 3 Part 2).</li><li>The molar volumes 24 and 22.7 dm³ mol⁻¹ are treated as exact here, so gas answers keep 3 s.f.</li><li>Avogadro's Law: equal volumes of gases at the same temperature and pressure contain the same number of particles, so for gases volume ratio = mole ratio.</li><li>Other conditions: <i>pV</i> = <i>nRT</i>, <i>R</i> = 8.31 J K⁻¹ mol⁻¹, <i>p</i> in Pa, <i>V</i> in m³, <i>T</i> in K (<a href="../gases/">Gases lab</a>).</li></ul>` });
   C.push({ h: "Concentration", k: "6(g)(iii)", b: `<ul><li><i>c</i> = <i>n</i> / <i>V</i>, with <i>V</i> in dm³ (cm³ ÷ 1000); unit mol dm⁻³.</li><li>Mass concentration (g dm⁻³) = <i>c</i> (mol dm⁻³) × <i>M</i> (g mol⁻¹).</li>
     <li>2.00 g NaOH in 250 cm³: <i>n</i> = 2.00 / 40.0 = 0.0500 mol; <i>c</i> = 0.0500 / (250 / 1000) = 0.200 mol dm⁻³ = 8.00 g dm⁻³.</li>
     <li>Dilution: <i>c</i><sub>1</sub><i>V</i><sub>1</sub> = <i>c</i><sub>2</sub><i>V</i><sub>2</sub>. 25.0 cm³ of 2.00 mol dm⁻³ made up to 250 cm³ → 0.200 mol dm⁻³.</li></ul>` });
-  C.push({ h: "Preparing a standard solution", k: "practical", b: `<ol><li>Weigh the solid accurately in a weighing bottle, tip it into a beaker and reweigh the bottle: the mass used is found by difference.</li><li>Dissolve the solid in a little deionised water.</li><li>Transfer the solution to the volumetric flask through a funnel, with rinsings of the beaker, glass rod and funnel added to the flask.</li><li>Make up to the mark with deionised water, the bottom of the meniscus on the mark at eye level; add the last drops with a dropper.</li><li>Stopper and invert several times to mix.</li></ol>
+  C.push({ h: "Preparing a standard solution", k: "practical", b: `<ol><li>Weigh the solid accurately in a weighing bottle, tip it into a beaker and reweigh the bottle: the mass used is found by difference.</li><li>Dissolve the solid in a small volume of deionised water in the beaker, stirring with a glass rod.</li><li>Transfer the solution through a funnel into the volumetric flask. Rinse the beaker, rod and funnel with deionised water and add all the rinsings to the flask.</li><li>Add deionised water until the bottom of the meniscus is on the graduation mark, the last few drops with a dropper, with the mark at eye level.</li><li>Stopper the flask and invert it several times to mix.</li></ol>
     <p>The solid must be pure and stable: NaOH is not suitable, because it absorbs water and CO₂ from the air.</p>` });
   C.push({ h: "Burette, pipette and concordant titres", k: "practical", b: `<ul><li>Pipette: delivers a fixed volume, e.g. 25.0 cm³. Burette: read to the nearest 0.05 cm³ and record to 2 decimal places (e.g. 22.50).</li>
     <li>Read the bottom of the meniscus at eye level (the top for dark KMnO₄(aq)).</li><li>Titre = final reading − initial reading.</li><li>Do a rough titration first, then accurate ones, dropwise near the end point.</li><li>The end point, where the indicator changes colour, should be as close as possible to the equivalence point, where the reagents have reacted in exactly the ratio of the equation (Topic 10 Part 2).</li>

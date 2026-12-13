@@ -520,7 +520,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 2 Chemical Bonding</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · 3D models drawn live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 
 <script>
@@ -625,7 +625,7 @@ function Viewer(svg, wrap, hOf){
     sc.atoms.forEach((a, i) => {
       const [x, y, z, k] = P[i], r = a.r * S * k;
       let s = `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${v.grad(a.c)}" stroke="rgba(0,0,0,.28)" stroke-width=".8"${op(a.o)}/>`;
-      if (a.l && r > 7) s += `<text x="${f1(x)}" y="${f1(y)}" class="atl" font-size="${f1(Math.min(15, r * 0.95))}" style="fill:${lum(a.c) > 0.6 ? "#1b2128" : "#ffffff"}"${op(a.o)}>${a.l}</text>`;
+      if (a.l && r > 7) s += `<text x="${f1(x)}" y="${f1(y)}" class="atl" font-size="${f1(Math.min(15, r * 0.95))}" style="fill:${lum(a.c) > 0.6 ? "#1b2128" : "#ffffff; stroke:#1b2128; stroke-width:0.10em; stroke-linejoin:round; paint-order:stroke"}"${op(a.o)}>${a.l}</text>`;
       items.push({ z, s });
     });
     if (sc.lobes) for (const L of sc.lobes){
@@ -1023,7 +1023,7 @@ function drawEN(){
   }
   const ca = pair ? COL[A] || "#8a929b" : "#8a929b", cb = pair ? COL[B] || "#8a929b" : "#5d646e";
   [[xa, A, ca], [xb, B, cb]].forEach(([x, el, c]) => {
-    s += `<circle cx="${x}" cy="${y}" r="20" fill="${c}" stroke="rgba(0,0,0,.3)"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="600" style="fill:${lum(c) > 0.6 ? "#1b2128" : "#fff"}">${el}</text>`;
+    s += `<circle cx="${x}" cy="${y}" r="20" fill="${c}" stroke="rgba(0,0,0,.3)"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="600" style="fill:${lum(c) > 0.6 ? "#1b2128" : "#fff; stroke:#1b2128; stroke-width:0.10em; stroke-linejoin:round; paint-order:stroke"}">${el}</text>`;
   });
   if (!bothMetal && d >= 0.005){
     const lab = ic > 0.6 ? ["+", MINUS] : ["δ+", "δ−"];

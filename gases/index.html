@@ -107,7 +107,7 @@ button{font:inherit}
 .charts{display:flex; flex-direction:column; gap:14px; min-width:0}
 .chartrow{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; min-width:0}
 .chart{position:relative; min-width:0}
-.chart svg{display:block; overflow:visible; touch-action:pan-y}
+.chart svg{display:block; overflow:visible; touch-action:pan-y; width:100%; max-width:100%; height:auto}
 .chart-title{font-size:.84rem; font-weight:600; color:var(--ink-2); margin:0 0 4px}
 .chart-title .hint{font-weight:400; margin-left:10px; display:inline-block}
 svg text{font-family:var(--sans); fill:var(--ink-2)}
@@ -171,7 +171,7 @@ table.data tfoot td{font-weight:600; border-bottom:0}
 
 /* particle box */
 .viewer{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:var(--shadow)}
-.viewer canvas{display:block; touch-action:pan-y; user-select:none; -webkit-user-select:none}
+.viewer canvas{display:block; touch-action:pan-y; user-select:none; -webkit-user-select:none; width:100%; max-width:100%; height:auto}
 .checks{list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px 20px}
 .checks li{display:flex; gap:10px; align-items:flex-start; font-size:.9rem}
 .checks svg{flex:none; margin-top:2px}
@@ -561,7 +561,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 3 The Gaseous State</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · All values computed live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 
 <script>
@@ -704,7 +704,7 @@ function frame(svg, o){
 function pathD(pts){ return pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(2) + "," + p[1].toFixed(2)).join(""); }
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function widthOf(el){ return Math.max(280, Math.floor(el.clientWidth)); }
-function onResize(el, fn){ let w = 0; new ResizeObserver(() => { const nw = el.clientWidth; if (Math.abs(nw - w) > 1){ w = nw; fn(); } }).observe(el); }
+function onResize(el, fn){ let w = 0; const chk = () => { const nw = el.clientWidth; if (Math.abs(nw - w) > 1){ w = nw; fn(); } }; new ResizeObserver(chk).observe(el); window.addEventListener("resize", chk); }
 function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function rnd(a, b){ return a + Math.random() * (b - a); }
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
@@ -884,7 +884,6 @@ function pbGeom(){
 function simSize(){
   const cv = $("pb-canvas"), g = pbGeom(), dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(g.W * dpr); cv.height = Math.round(g.H * dpr);
-  cv.style.width = g.W + "px"; cv.style.height = g.H + "px";
 }
 function simSyncCount(){
   const N = Math.round(PB.n * 40), g = pbGeom(), bw = g.bw / g.bh, s = sigmaFor(PB.T);
@@ -1491,6 +1490,7 @@ function windowOf(q){
 const roundSF = (x, n) => +x.toPrecision(n);
 const closeSet = A => [roundSF(A, 2), roundSF(A, 1)];
 const near = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b);
+const nearIn = (a, b, rel) => Math.abs(a - b) <= rel * Math.abs(b) * (1 + 1e-9);   // inclusive at the edge: two values exactly 2.5 % or 3 % apart in decimal count as within, whatever the float noise
 function finish(q){                       // S8, L12: returns null when the draw has to be redrawn
   if (!isFinite(q.answer) || q.answer <= 0) return null;
   const A = q.answer;
@@ -1502,8 +1502,8 @@ function finish(q){                       // S8, L12: returns null when the draw
   for (const [key, v] of q.slips || []){
     if (!isFinite(v) || v <= 0) continue;
     if (inWin(v) || inWin(roundSF(v, 3)) || inClose(v)) return null;   // a slip that would score or read as rounding: new draw
-    if (!PINNED.has(key) && near(v, A, 0.03)) continue;                 // no hint within 3 % of the answer
-    if (kept.some(k => near(v, k[1], 0.025))) continue;                 // later hints not within 2.5 % of an earlier one
+    if (!PINNED.has(key) && nearIn(v, A, 0.03)) continue;                 // no hint within 3 % of the answer
+    if (kept.some(k => nearIn(v, k[1], 0.025))) continue;                 // later hints not within 2.5 % of an earlier one
     kept.push([key, v]);
   }
   q.slips = kept;
