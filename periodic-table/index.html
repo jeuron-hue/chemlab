@@ -843,7 +843,7 @@ const CMP = {
     water: { eqs: ["MgCl₂(s) → Mg²⁺(aq) + 2Cl⁻(aq)", "[Mg(H₂O)₆]²⁺(aq) ⇌ [Mg(H₂O)₅(OH)]⁺(aq) + H⁺(aq)"], obs: "Dissolves, with slight hydrolysis: a colourless, very slightly acidic solution.", pH: 6.5, pHt: "about 6.5", res: "dissolve" },
     why: "Mg²⁺ is small and doubly charged, so it polarises the water molecules around it slightly: a little H⁺ is released (slight hydrolysis)." },
   AlCl3: { f: "AlCl₃", kind: "cl", el: "Al", nm: "aluminium chloride", ox: 3, den: 1.55, st: "simple molecular (covalent); Al₂Cl₆ dimers", mp: "sublimes at 178", mpv: 178, look: { solid: "white" }, amt: true,
-    water: { eqs: ["AlCl₃(s) + 6H₂O(l) → [Al(H₂O)₆]³⁺(aq) + 3Cl⁻(aq)", "[Al(H₂O)₆]³⁺(aq) ⇌ [Al(H₂O)₅(OH)]²⁺(aq) + H⁺(aq)"], obs: "In excess water the solid dissolves, giving a colourless acidic solution.", pH: 3, pHt: "about 3", res: "dissolve" },
+    water: { eqs: ["AlCl₃(s) + 6H₂O(l) → [Al(H₂O)₆]³⁺(aq) + 3Cl⁻(aq)", "[Al(H₂O)₆]³⁺(aq) ⇌ [Al(H₂O)₅(OH)]²⁺(aq) + H⁺(aq)"], obs: "In excess water the solid dissolves, giving a colourless acidic solution.", pH: 3, pHt: "about 3 (0.1 mol dm⁻³)", res: "dissolve" },
     limited: { eqs: ["AlCl₃(s) + 3H₂O(l) → Al(OH)₃(s) + 3HCl(g)"], obs: "In limited water or moist air: white fumes of HCl, and a white solid, Al(OH)₃.", res: "fumes-solid" },
     why: "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, so you might expect AlCl₃ to be ionic too. It isn't: the small, highly charged Al³⁺ polarises the large Cl⁻ so strongly that the bonding is covalent. Its charge density is 3 ÷ 0.050 = 60.0 nm⁻¹. In water, [Al(H₂O)₆]³⁺ has such a high charge density that it releases H⁺ (hydrolysis)." },
   SiCl4: { f: "SiCl₄", kind: "cl", el: "Si", nm: "silicon tetrachloride", ox: 4, den: 1.26, st: "simple molecular", mp: "−69 (b.p. 58)", mpv: -69, look: { liquid: true },
@@ -1830,7 +1830,7 @@ const OXCLUE = {
 const CLCLUE = {
   Na: "Its chloride melts at 801 °C (literature) and dissolves in water to give a neutral solution.",
   Mg: "Its chloride melts at 714 °C and dissolves in water, and the pH of the solution is about 6.5. Both values are literature values.",
-  Al: "Its chloride sublimes at 178 °C, fumes in moist air, and in excess water the pH of the solution is about 3. Both values are literature values.",
+  Al: "Its chloride sublimes at 178 °C, fumes in moist air, and in excess water the pH of a 0.1 mol dm⁻³ solution is about 3. Both values are literature values.",
   Si: "Its chloride is a liquid (b.p. 58 °C) that fumes in moist air, giving a white solid and an acidic solution (pH about 1 to 2). Both values are literature values.",
   P: "Its highest chloride is a solid that sublimes at 160 °C and reacts with water to give a strongly acidic solution (pH about 1 to 2). Both values are literature values."
 };
@@ -2073,7 +2073,7 @@ const QZ = [
         ["Its molecules have the largest electron clouds in the period, so the id-id attractions between them are the strongest.", "Si is not simple molecular; id-id attractions are weak and explain the low melting points of P₄, S₈ and Cl₂."],
         ["Its atoms are the smallest in the period, so the attraction between neighbouring atoms is the strongest.", "Atomic size alone does not decide it (Cl is smaller); it is the giant covalent network that matters."]] },
   { k: "5(d)", q: "Bromine is a liquid at room temperature but chlorine is a gas. Why?",
-    o: [["Br₂ has more electrons (70 against 34), so the id-id attractions between Br₂ molecules are stronger.", "A larger electron cloud is more polarisable, so more energy is needed to separate the molecules."],
+    o: [["Br₂ has 70 electrons against 34, so the id-id attractions between its molecules are stronger.", "The electron clouds are larger and more easily polarised. Bigger instantaneous dipoles form and induce bigger dipoles in neighbouring molecules, so more energy is needed to pull Br₂ molecules apart."],
         ["The Br–Br bond is stronger than the Cl–Cl bond, so Br₂ molecules are harder to pull apart.", "The X–X bond is not broken on boiling; besides, Br–Br is the weaker bond."],
         ["Br₂ molecules are polar, so there are permanent dipole attractions between them as well.", "Br₂ is a non-polar molecule: both atoms are the same."],
         ["Br₂ forms hydrogen bonds between its molecules, which are stronger than the forces between Cl₂ molecules.", "Hydrogen bonding needs H bonded to N, O or F; Br₂ has no H."]] },
@@ -2093,7 +2093,7 @@ const QZ = [
         ["It dissolves with slight hydrolysis to give a very slightly acidic solution; pH about 6.5.", "That describes MgCl₂."],
         ["No reaction: it is insoluble in water, like SiO₂, so the pH stays at 7.", "SiO₂ does not react with water, but SiCl₄ is hydrolysed completely."]] },
   { k: "5(e)(ii)", q: "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, yet AlCl₃ is covalent. Why?",
-    o: [["Al³⁺ is small and highly charged, so it polarises Cl⁻ so strongly that the bonding is covalent.", "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, so you might expect AlCl₃ to be ionic too. It isn't: the small, highly charged Al³⁺ polarises the large Cl⁻ so strongly that the bonding is covalent. This is the exception named in the syllabus (Al³⁺: 3 ÷ 0.050 = 60.0 nm⁻¹)."],
+    o: [["The very small, triply charged Al³⁺ has a very high charge density, so it polarises Cl⁻ so strongly that the bonding is covalent.", "Al is a metal, and metal chlorides such as NaCl and MgCl₂ are ionic, so you might expect AlCl₃ to be ionic too. It isn't: the small, highly charged Al³⁺ polarises the large Cl⁻ so strongly that the bonding is covalent. This is the exception named in the syllabus (Al³⁺: 3 ÷ 0.050 = 60.0 nm⁻¹)."],
         ["Al and Cl have almost the same electronegativity, so the two atoms share their bonding electrons equally.", "They do not: the Pauling values (literature) are 1.61 and 3.16."],
         ["Each Al atom contributes three delocalised electrons, and these form covalent bonds with the chlorine atoms.", "Delocalised electrons are a feature of the metal, not of its chloride."],
         ["Cl⁻ is a very small ion that is easily polarised, so Al³⁺ draws its electrons into the bond.", "Cl⁻ is a large ion (0.181 nm), which is why it is easily polarised; it is Al³⁺ that is small."]] },

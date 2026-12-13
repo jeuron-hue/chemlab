@@ -749,7 +749,7 @@ svg .indh{fill:var(--mol)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.9 Nitrogen Compounds</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub> and <i>K</i><sub>w</sub> from the Data Booklet · proton affinities (NIST), <i>K</i><sub>b</sub>, p<i>K</i><sub>a</sub>, bond lengths and physical properties are literature values · calculation data are illustrative</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 13/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1160,7 +1160,7 @@ function drawLadder(){
   s += `<rect x="${x0 - 6}" y="${f1(yTop)}" width="${x1 - x0 + 12}" height="${f1(yBot - yTop)}" class="rhit rzone"/>`;
   items.forEach(({ b, ly }) => { s += `<rect x="${x1 + 2}" y="${f1(ly - 17)}" width="${f1(W - x1 - 2)}" height="34" class="rhit rlabhit" data-id="${b.id}"><title>${esc(b.name)}</title></rect>`; });
   if (!gas && LD.bey) s += T(xl, Hh - 4, "* beyond the syllabus", "axl", "", 11.5);
-  svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+  svg.setAttribute("viewBox", `0 0 ${W} ${Hh + 2}`);   // 2 px of room under the last label's descenders
   svg.innerHTML = s;
   svg.querySelectorAll(".rhit").forEach(r => r.addEventListener("click", e => {
     if (r.classList.contains("rzone")){   // rungs can lie under a pixel apart: the tap picks the nearest rung
