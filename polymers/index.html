@@ -759,7 +759,7 @@ svg .bl{font-size:13px; fill:var(--ink)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.10 Polymers</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub> and bond energies from the Data Booklet · uses, states, resin codes and breakdown times are literature values · average <i>M</i><sub>r</sub> values in the practice questions are illustrative</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 24/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1384,7 +1384,7 @@ function drawBuild(){
     N.push(`Rules: each monomer has two functional groups (or one monomer has both kinds). Every new link is formed by a condensation: –OH of the acid (or –Cl of the acyl chloride) plus H of the –OH or –NH₂ leave as ${p.mon.some(k => k === "adipoylcl" || k === "tpcl") ? "HCl" : "H₂O"}.`);
     if (p.id === "n66" || p.id === "n66c") N.push("Why 6,6: each monomer has 6 carbon atoms (the diamine first, then the diacid).");
     if (p.id === "n66c") N.push("Acyl chlorides are far more reactive than carboxylic acids (Topic 11.8 Part 2), so this reaction is fast at room temperature. The nylon rope trick: the diacyl dichloride in a hydrocarbon solvent is floated on aqueous diamine with NaOH(aq); nylon forms at the boundary and is pulled out as a thread.");
-    if (p.id === "n66" || p.id === "n66c") N.push(`${FEX}The N–H of each amide link in one chain can hydrogen-bond to the C=O of an amide link in the next chain (Topic 2 Part 3), so nylon fibres are much stronger than poly(ethene), whose chains are held only by id-id interactions.`);
+    if (p.id === "n66" || p.id === "n66c") N.push(`${FEX}The N–H of each amide link in one chain can hydrogen-bond to the C=O of an amide link in the next chain (Topic 2 Part 3), so nylon fibres are much stronger than poly(ethene), where only id-id interactions hold the chains together.`);
     if (p.id === "pla") N.push("Lactic acid has a chiral centre (*, Topic 11.2). PLA is made from plant sugars, a renewable feedstock.");
   }
   const am = { pet: [192.0, "62.0 + 166.0", 84.2], n66: [226.0, "116.0 + 146.0", 86.3], n66c: [226.0, "116.0 + 183.0", 75.6] }[p.id];
@@ -4384,7 +4384,7 @@ function genN(fromList){
     `M{r} of the repeat unit, ${p.ru} (${p.F}) = ${elSum(p.el)} = ${m1(p.Mr)}`,
     `n = (average M{r} of polymer) / (M{r} of repeat unit) = (${mrBig(Mr)}) / ${m1(p.Mr)} = ${sfS(n, 3)}`
   ];
-  if (two) W.push(`Each repeat unit contains one residue of each monomer, so the chain contains 2n = ${sfS(2 * n, 3)} monomer residues.`);
+  if (two) W.push(`There is one residue of each monomer in every repeat unit, so the chain contains 2n = ${sfS(2 * n, 3)} monomer residues.`);
   W.push(`${dpVerdict(n, Mr).replace(/^./, c => c.toUpperCase())}.`);
   return { type: "n", id, Mr, ans: n, shown: +n.toPrecision(3), tol: 0.005, text: `A sample of ${p.name}${p.short && p.short !== p.name ? ` (${p.short})` : ""} has an average relative molecular mass of ${mrBig(Mr)}. Its repeat unit is ${p.ru}. Calculate the average number of repeat units in a chain.`, work: W, unit: "" };
 }

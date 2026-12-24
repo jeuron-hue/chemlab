@@ -1268,7 +1268,7 @@ function phWork(kind, id, c){
       out.push(`pOH = −lg(${fmtM(F.oh)}) = ${p2(-Math.log10(F.oh))}`);
       out.push(`pH = 14.00 − ${p2(-Math.log10(F.oh))} = <b>${p2(F.pH)}</b> &nbsp;(or [H⁺] = K{w} / [OH⁻] = ${fmtM(F.h)} mol dm⁻³)`);
     } else {
-      out.push(ASIDE(`To find the pH of a weak base, find [OH⁻] first: assume only a small fraction reacts with water, so [${B.f}] ≈ c, and [${B.ca}] = [OH⁻]`));
+      out.push(ASIDE(`To find the pH of a weak base, find [OH⁻] first: assume that very little of it reacts with water, so [${B.f}] ≈ c, and [${B.ca}] = [OH⁻]`));
       out.push(`{{${dissEq(kind, id)}}}`);
       out.push(`K{b} = [${B.ca}][OH⁻] / [${B.f}] ≈ [OH⁻]² / c{}`);
       out.push(`[OH⁻] = √(K{b} × c{}) = √(${sci(B.Kb, 2)} × ${fmtM(c)}) = √(${sci(B.Kb * c, 3)}) = ${fmtM(F.oh)} mol dm⁻³`);
@@ -2270,7 +2270,7 @@ function agText(){
   const box = $("ag-text"), st = AG.step;
   let h = `<h3 class="sub3">Data Booklet (Qualitative Analysis Notes)</h3><ul class="notes">${AGX.map(X => `<li>${H(`${X.x === "Cl⁻" ? "chloride" : X.x === "Br⁻" ? "bromide" : "iodide"}, ${X.x}(aq): “${X.db}”`)}</li>`).join("")}</ul>`;
   if (st >= 1) h += `<h3 class="sub3">Adding Ag⁺(aq)</h3><div class="eqs"><div>${EQ("Ag⁺(aq) + X⁻(aq) ⇌ AgX(s)")}<span class="lab">${H("X = Cl, Br, I: the ionic product [Ag⁺][X⁻] is greater than K{sp}, so AgX precipitates")}</span></div></div><p class="hint" style="margin:0">${H(`K{sp} (literature): AgCl ${sci(KSP.AgCl.K, 2)}, AgBr ${sci(KSP.AgBr.K, 2)}, AgI ${sci(KSP.AgI.K, 2)} mol² dm⁻⁶.`)}</p>`;
-  if (st >= 2) h += `<h3 class="sub3">Adding NH₃(aq)</h3><div class="eqs"><div>${EQ("Ag⁺(aq) + 2NH₃(aq) ⇌ [Ag(NH₃)₂]⁺(aq)")}<span class="lab">diamminesilver(I) ion</span></div></div><ul class="notes"><li>${H("NH₃ removes Ag⁺(aq) as the complex ion, so [Ag⁺] falls. When the ionic product [Ag⁺][X⁻] falls below K{sp}, the solid dissolves: the position of the solubility equilibrium AgX(s) ⇌ Ag⁺(aq) + X⁻(aq) moves to the right.")}</li><li>${H("AgCl: dilute NH₃ removes enough Ag⁺, so AgCl dissolves.")}</li><li>${H(st >= 3 ? "AgBr: K{sp} is smaller, so [Ag⁺] must be lowered further: dilute NH₃ dissolves it only partially, concentrated NH₃ dissolves it." : "AgBr: K{sp} is smaller, so [Ag⁺] must be lowered further: dilute NH₃ dissolves it only partially.")}</li><li>${H("AgI: K{sp} is so small that even concentrated NH₃ dissolves only a tiny amount, far too little to see the precipitate go: the Data Booklet calls it insoluble.")}</li>${st >= 3 ? `<li>${BEYOND("")}${H("About 7 × 10⁻⁵ mol dm⁻³ of AgI dissolves even in 2.0 mol dm⁻³ ammonia (literature K{stab}).")}</li>` : ""}</ul>`;
+  if (st >= 2) h += `<h3 class="sub3">Adding NH₃(aq)</h3><div class="eqs"><div>${EQ("Ag⁺(aq) + 2NH₃(aq) ⇌ [Ag(NH₃)₂]⁺(aq)")}<span class="lab">diamminesilver(I) ion</span></div></div><ul class="notes"><li>${H("NH₃ removes Ag⁺(aq) as the complex ion, so [Ag⁺] falls. When the ionic product [Ag⁺][X⁻] falls below K{sp}, the solid dissolves: the position of the solubility equilibrium AgX(s) ⇌ Ag⁺(aq) + X⁻(aq) moves to the right.")}</li><li>${H("AgCl: dilute NH₃ removes enough Ag⁺, so AgCl dissolves.")}</li><li>${H(st >= 3 ? "AgBr: K{sp} is smaller, so [Ag⁺] must be lowered further: dilute NH₃ dissolves it only partially, concentrated NH₃ dissolves it." : "AgBr: K{sp} is smaller, so [Ag⁺] must be lowered further: dilute NH₃ dissolves it only partially.")}</li><li>${H("AgI: K{sp} is so small that even concentrated NH₃ dissolves only a tiny amount, far too little for the precipitate to disappear: the Data Booklet calls it insoluble.")}</li>${st >= 3 ? `<li>${BEYOND("")}${H("About 7 × 10⁻⁵ mol dm⁻³ of AgI dissolves even in 2.0 mol dm⁻³ ammonia (literature K{stab}).")}</li>` : ""}</ul>`;
   box.innerHTML = h;
   const eb = $("ag-enrbox");
   eb.hidden = !AG.enr;
@@ -2291,7 +2291,7 @@ function agEnr(){
     <ol class="working"><li>${TX(ASIDE("To find the solubility in 2.0 mol dm⁻³ NH₃, let s{} mol dm⁻³ of AgCl dissolve: [Ag(NH₃)₂⁺] = [Cl⁻] = s{}, [NH₃] = 2.0 − 2s{}"))}</li>
     <li>${TX(`K = s{}² / (2.0 − 2s{})² = ${sci(KSP.AgCl.K, 2)} × 1.6 × 10⁷ = ${sci(N.K, 2)}`)}</li>
     <li>${TX(`Both sides are perfect squares: s{} / (2.0 − 2s{}) = √(${sci(N.K, 2)}) = ${sf(N.r, 3)}, so s{} = (2.0 × ${sf(N.r, 3)}) / (1 + 2 × ${sf(N.r, 3)}) = ${sf(N.s, 2)} mol dm⁻³`)}</li>
-    <li>${TX(`AgI dissolves only to ${sci(agNumbers("AgI", 2.0).s, 2)} mol dm⁻³ in 2.0 mol dm⁻³ ammonia: far too little to see the precipitate go.`)}</li></ol>`;
+    <li>${TX(`AgI dissolves only to ${sci(agNumbers("AgI", 2.0).s, 2)} mol dm⁻³ in 2.0 mol dm⁻³ ammonia: far too little for the precipitate to disappear.`)}</li></ol>`;
 }
 function agStepsRender(){
   $("ag-steps").innerHTML = AG_STEPS.map((t, i) => `<button type="button" data-i="${i + 1}" aria-pressed="${AG.step >= i + 1}"${AG.step !== i || AG.pend ? " disabled" : ""}>${i + 1}. ${H(t)}</button>`).join("");

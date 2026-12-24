@@ -754,7 +754,7 @@ svg .lnumt{font-size:11px; font-weight:600; fill:var(--ink)}
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.7 Carbonyl Compounds</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub> from the Data Booklet · boiling points, melting points, bond lengths and <i>K</i><sub>a</sub>(HCN) are literature values · 3D models and answers computed live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 24/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -2283,7 +2283,7 @@ function ladderOutcome(S, at, rid){
     if (R.id === "dist") return { to: 1, path: "ox0", eqs: [`${f(0)} + [O] → ${f(1)} + H₂O`], obs: colour,
       msg: `Molecules of ${n(1)} cannot hydrogen-bond to one another, so it boils at a lower temperature than ${n(0)}. It leaves the mixture by distillation as soon as it is made, and the acid never forms.${S.id === "eth" ? " Ethanal boils at about 20 °C, so the receiver is cooled in ice." : ""}` };
     if (R.ox) return { to: 2, path: "ox02", eqs: [`${f(0)} + 2[O] → ${f(2)} + H₂O`], obs: colour,
-      msg: `Under reflux, with the oxidising agent in excess, the aldehyde formed first, ${n(1)}, is returned to the flask and is oxidised all the way to the carboxylic acid, ${n(2)}.` };
+      msg: `With an excess of the oxidising agent under reflux, the aldehyde formed first, ${n(1)}, is returned to the flask and is oxidised all the way to the carboxylic acid, ${n(2)}.` };
     return noR("An alcohol is not reduced by this reagent: there is no C=O to reduce.");
   }
   if (at === 1){
@@ -2532,7 +2532,7 @@ function reasoning(cs){
       else if (r) L.push("Acidified K₂Cr₂O₇ turns from orange to green, so it is oxidised: with no C=O, it is a primary or secondary alcohol.");
       else L.push("Acidified K₂Cr₂O₇ stays orange, so it is not oxidised: with the 2,4-DNPH result, it is a ketone.");
     }
-    if (t === "iod") L.push(r ? "Warm alkaline aqueous iodine gives a pale yellow precipitate of CHI₃, so a CH₃CO– group is present." : "Warm alkaline aqueous iodine gives no precipitate, so there is no CH₃CO– group.");
+    if (t === "iod") L.push(r ? "A pale yellow precipitate of CHI₃ forms with warm alkaline aqueous iodine, so a CH₃CO– group is present." : "Warm alkaline aqueous iodine gives no precipitate, so there is no CH₃CO– group.");
     if (t === "br") L.push(r ? "Bromine water is decolourised, so there is a C=C bond (Topic 11.4 Part 1)." : "Bromine water stays orange, so there is no C=C bond.");
   });
   const id = /^mebenz/.test(cs.tpl.c) ? "mebenz4" : cs.tpl.c;
@@ -2735,7 +2735,7 @@ const QZ = [
         ["The CN group is linear, so the molecule has a plane of symmetry.", "The molecule has no plane of symmetry: its mirror image cannot be superimposed on it."]] },
   { k: "11.7(a)", q: "Which reagent and conditions make ethanal from ethanol, without forming much ethanoic acid?",
     o: [["acidified K₂Cr₂O₇, heat with distillation", "Ethanal (b.p. about 20 °C) distils off as soon as it forms, before it can be oxidised further."],
-        ["acidified K₂Cr₂O₇, heat under reflux, with the oxidising agent in excess", "Under reflux, with the oxidising agent in excess, the ethanal is returned to the flask and is oxidised all the way to ethanoic acid."],
+        ["acidified K₂Cr₂O₇, heat under reflux, with the oxidising agent in excess", "With an excess of the oxidising agent under reflux, the ethanal is returned to the flask and is oxidised all the way to ethanoic acid."],
         ["LiAlH₄ in dry ether", "LiAlH₄ is a reducing agent: it turns ethanal into ethanol, not the other way round."],
         ["H₂(g), Ni catalyst, heat", "Hydrogen with a nickel catalyst reduces C=O; it does not oxidise an alcohol."]] },
   { k: "11.7(a)", q: "Butanone is reduced with LiAlH₄ in dry ether. What is the product?",

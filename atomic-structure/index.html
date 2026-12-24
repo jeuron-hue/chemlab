@@ -739,7 +739,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 1 Atomic Structure</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · Ionisation energies from the Data Booklet unless marked · configurations and 3D shapes computed live in the page</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 24/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1824,7 +1824,7 @@ function cxEval(z, q, occ){
   const countsOk = SUBS.every(s => mine[s.k] === target[s.k]);
   if (tot !== need) errs.push(`You have ${tot} electron${tot === 1 ? "" : "s"}; ${speciesTxt(z, q)} has ${z} − (${sgnp(q)}) = ${need}.`);
   if (!countsOk){
-    if (q > 0 && target["4s"] === 0 && mine["4s"] > 0 && z >= 21) errs.push(`For ions of Sc to Zn the 4s electrons are removed before the 3d electrons, so 4s should be empty here.`);
+    if (q > 0 && target["4s"] === 0 && mine["4s"] > 0 && z >= 21) errs.push(`For ions of Sc to Zn the 4s electrons are lost first, before any 3d electron, so 4s should be empty here.`);
     else if (EXC[z] && q === 0 && mine["4s"] === 2) errs.push(`${NAME(z)[0].toUpperCase() + NAME(z).slice(1)} is an exception: one 4s electron moves into 3d.`);
     else if (tot === need) errs.push(`The number of electrons is right but some are in the wrong subshell. Fill in order of energy: 1s 2s 2p 3s 3p 4s 3d 4p${q > 0 ? ", then remove electrons from the outermost shell first" : ""}.`);
   }
@@ -1892,13 +1892,13 @@ const PAIRS = [
   { a: 2, b: 3, subs: ["1s", "2s"], f: "(2), (3)",
     t: "Lithium's outer electron is in the 2s orbital, in a new shell further from the nucleus than helium's 1s electrons, and it is shielded by the two 1s electrons. Helium's electrons are in the first shell, close to the nucleus, with no inner electrons to shield them. The greater distance and shielding outweigh lithium's larger nuclear charge (3 protons against 2), so much less energy is needed." },
   { a: 4, b: 5, subs: ["2s", "2p"], f: "(4)",
-    t: "Beryllium loses a 2s electron; boron loses a 2p electron. A 2p electron is higher in energy than a 2s electron and is partly shielded by the 2s electrons, so it is easier to remove, even though boron has one more proton." },
+    t: "Beryllium loses a 2s electron; boron loses a 2p electron. A 2p electron is higher in energy than a 2s electron, and the 2s electrons shield it a little: boron loses it more easily, although boron has one more proton." },
   { a: 7, b: 8, subs: ["2s", "2p"], f: "(5)",
-    t: "Nitrogen is 2p³, with one electron in each 2p orbital. Oxygen is 2p⁴, so one 2p orbital holds a pair. The repulsion between the two electrons in the same orbital makes one of them easier to remove, which outweighs oxygen's extra proton." },
+    t: "Nitrogen is 2p³: each 2p orbital holds one electron. Oxygen is 2p⁴, so one 2p orbital holds a pair. The repulsion between the two electrons in the same orbital makes one of them easier to remove, which outweighs oxygen's extra proton." },
   { a: 10, b: 11, subs: ["2s", "2p", "3s"], f: "(2), (3)",
     t: "Sodium's outer electron is in 3s, in a new shell further from the nucleus, and it is shielded by the ten inner electrons (1s² 2s² 2p⁶). Neon's electron is removed from 2p, in the second shell, close to the nucleus. Distance and shielding outweigh sodium's larger nuclear charge." },
   { a: 12, b: 13, subs: ["3s", "3p"], f: "(4)",
-    t: "Magnesium loses a 3s electron; aluminium loses a 3p electron, which is higher in energy and partly shielded by the 3s electrons. The same pattern as beryllium to boron." },
+    t: "Magnesium loses a 3s electron; aluminium loses a 3p electron, which has a higher energy and is shielded a little by the 3s electrons. This is the same pattern as from beryllium to boron." },
   { a: 15, b: 16, subs: ["3s", "3p"], f: "(5)",
     t: "Phosphorus is 3p³, with one electron in each 3p orbital; sulfur is 3p⁴, with one pair. Repulsion between the paired electrons makes one of them easier to remove. The same pattern as nitrogen to oxygen. (The Data Booklet gives P as 1060 kJ mol⁻¹; the literature value is 1012 kJ mol⁻¹. The dip from P to S is there either way.)" },
   { a: 18, b: 19, subs: ["3s", "3p", "4s"], f: "(2), (3)",
@@ -2282,7 +2282,7 @@ function cardsHTML(){
     <div class="tblwrap"><table class="data" id="fc-iso"><tr><th>Isotope</th><th class="num">p</th><th class="num">n</th><th>Note</th></tr>${ISO_TABLE.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>
     <p>Percentages are natural abundances: literature values, not from the Data Booklet.</p>` });
   C.push({ h: "Beams in an electric field", k: "1(b)", b: `<ul><li>Positive particles bend towards the negative plate; negative particles towards the positive plate; neutrons go straight on.</li>
-    <li>For beams at the same speed, angle of deflection ∝ charge/mass (small-angle approximation).</li>
+    <li>For beams at the same speed, the angle of deflection ∝ charge/mass (small-angle approximation).</li>
     <li>Protons 6.0° towards the negative plate: ²H⁺ 3.0°, ³H⁺ 2.0°, ⁴He²⁺ 3.0°, ³He²⁺ 4.0°, neutron 0°, ¹⁶O²⁻ 0.75° towards the positive plate.</li>
     <li>Electrons: 6.0 × 1836 ≈ 11${" "}000° by the proportionality, meaning an enormous deflection: they curve sharply onto the positive plate.</li></ul>` });
   C.push({ h: "Orbitals", k: "1(f)–(g)", b: `<ul><li>n = 1: 1s. n = 2: 2s, 2p (3 orbitals). n = 3: 3s, 3p, 3d (5 orbitals). Then 4s, 4p.</li>

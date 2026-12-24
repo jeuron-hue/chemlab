@@ -1097,7 +1097,7 @@ const ACIDS = [
   { id: "eth", g: 1, set: "cl", nm: "ethanoic acid", f: "CH₃COOH", an: "ethanoate", af: "CH₃COO⁻", Ka: 1.8e-5, rg: "me", c0: 0.100,
     why: "The negative charge of the ethanoate ion is delocalised over two electronegative O atoms, so the anion is far more stable than ethoxide and ethanoic acid is far more acidic than ethanol. The CH₃ group is electron-donating (arrowhead towards the –COO⁻ group): it concentrates the negative charge a little." },
   { id: "clac", g: 1, set: "cl", nm: "chloroethanoic acid", f: "ClCH₂COOH", an: "chloroethanoate", af: "ClCH₂COO⁻", Ka: 1.4e-3, rg: "cl1", c0: 0.100,
-    why: "Cl is more electronegative than C, so it withdraws electron density along the σ bonds (negative inductive effect; arrowhead on the C–Cl bond). This spreads the negative charge of the –COO⁻ group further, the anion is more stable, and the acid is about 80 times stronger than ethanoic acid (K{a} 1.4 × 10⁻³ against 1.8 × 10⁻⁵)." },
+    why: "The Cl atom is more electronegative than C and draws electron density towards itself along the σ bonds (negative inductive effect; arrowhead on the C–Cl bond). This spreads the negative charge of the –COO⁻ group further, the anion is more stable, and the acid is about 80 times stronger than ethanoic acid (K{a} 1.4 × 10⁻³ against 1.8 × 10⁻⁵)." },
   { id: "dcl", g: 1, set: "cl", nm: "dichloroethanoic acid", f: "Cl₂CHCOOH", an: "dichloroethanoate", af: "Cl₂CHCOO⁻", Ka: 5.0e-2, rg: "cl2", c0: 0.100,
     why: "Two Cl atoms withdraw more electron density than one, so the charge on the anion is spread further and the acid is stronger again." },
   { id: "tcl", g: 1, set: "cl", nm: "trichloroethanoic acid", f: "Cl₃CCOOH", an: "trichloroethanoate", af: "Cl₃CCOO⁻", Ka: 2.2e-1, rg: "cl3", c0: 0.100,
@@ -1575,7 +1575,7 @@ const HUB = {
   benz: { nm: "benzoyl chloride", f: "C₆H₅COCl", r: "ph", rx: [
     { id: "w", reag: "water", rf: "H₂O", nu: "w", cond: "cold water", eqs: ["C₆H₅COCl + H₂O → C₆H₅COOH + HCl(g)"], fex: 1,
       prod: "benzoic acid", pf: "C₆H₅COOH", by: "HCl", type: "hydrolysis", site: "a lone pair on the O atom of H₂O",
-      obs: "Much slower with cold water than ethanoyl chloride: the π electrons of the benzene ring are delocalised into the C=O group, which reduces the δ+ charge on the carbonyl carbon. A white solid, benzoic acid, slowly forms." },
+      obs: "Much slower with cold water than ethanoyl chloride: the ring's π electrons are partly delocalised onto the C=O group, which reduces the δ+ charge on the carbonyl carbon. A white solid, benzoic acid, slowly forms." },
     { id: "e", reag: "ethanol", rf: "CH₃CH₂OH", nu: "et", cond: "ethanol, room temperature", eqs: ["C₆H₅COCl + CH₃CH₂OH → C₆H₅COOCH₂CH₃ + HCl(g)"],
       prod: "ethyl benzoate", pf: "C₆H₅COOCH₂CH₃", by: "HCl", type: "condensation", site: "a lone pair on the O atom of ethanol",
       obs: "The –Cl is replaced by –OCH₂CH₃ (Part 2, Worked example 5)." },
@@ -2005,9 +2005,9 @@ function hyText(){
   const show = HY.step >= 2;
   const card = (T, spec, body, enr, tail) => `<div class="panel stack why3"><div><span class="eyebrow">${H(T.type)}</span><h4>${H(T.nm)}</h4></div><div class="molcard"><svg data-spec="${T.id}" role="img" aria-label="Structure of ${esc(T.nm)}"></svg></div><p>${H(body)}${enr ? ` ${ENR}${H(enr)}` : ""}${tail ? (/^[,.;]/.test(tail) ? "" : " ") + H(tail) : ""}</p></div>`;
   $("hy-why").innerHTML = show ? [
-    card(HYT[0], "acyl", "The carbonyl carbon is bonded to two electronegative atoms, O and Cl, so it is strongly δ+. It is sp² and planar, so water can approach freely from above or below the plane.", "(The π electrons of C=O can move onto the oxygen to make room for the new bond; addition comes first, and the Cl leaves afterwards.)", "Low activation energy: fast even with cold water."),
+    card(HYT[0], "acyl", "Two electronegative atoms, O and Cl, make the carbonyl carbon strongly δ+. The carbon is sp², so the group around it is trigonal planar: water can approach freely from above or below the plane.", "(The π electrons of C=O can move onto the oxygen to make room for the new bond; addition comes first, and the Cl leaves afterwards.)", "Low activation energy: fast even with cold water."),
     card(HYT[1], "alkyl", "The carbon is sp³ and bonded to only one electronegative atom, so it is less δ+. The C–Cl bond (340 kJ mol⁻¹, Data Booklet) has to break as the new bond forms", "(there is no π bond to accept the incoming electrons)", ", with attack from the side opposite the Cl (S_{N}2; Topic 11.3, 11.5). Slow with water; needs heat or OH⁻."),
-    card(HYT[2], "aryl", "A lone pair on Cl overlaps with the delocalised π system of the ring, so the C–Cl bond has partial double-bond character: stronger and shorter (about 0.174 nm, against about 0.179 nm in chloroethane; literature values) and less polar. Not hydrolysed.")
+    card(HYT[2], "aryl", "One lone pair of the Cl atom overlaps with the ring's delocalised π system, so the C–Cl bond has partial double-bond character: stronger and shorter (about 0.174 nm, against about 0.179 nm in chloroethane; literature values) and less polar. Not hydrolysed.")
   ].join("") + `<div class="callout" style="grid-column:1/-1"><p><b>${H("Ease of hydrolysis: acyl chloride > alkyl chloride > aryl chloride.")}</b> ${H("Two electronegative atoms on an sp² carbon: hydrolysed at once by cold water. One on an sp³ carbon: slow, needs heat. A C–Cl bond with partial double-bond character on a benzene ring: not hydrolysed.")}</p></div>` : `<div class="callout" style="grid-column:1/-1">${H(HY.step === 0 ? "Add the chlorides to see which give Cl⁻ at once. The explanations appear after the warming step." : "Now warm the tubes in a water bath.")}</div>`;
   if (show){
     const S = { acyl: acylSpec("me", "cl"), alkyl: chlorobutaneSpec(), aryl: chlorobenzeneSpec() };
@@ -2359,7 +2359,7 @@ const QZ = [
         ["ClCH₂COOH < CH₃COOH < Cl₂CHCOOH < Cl₃CCOOH", "Cl makes the acid stronger, not weaker: ClCH₂COOH (pKa 2.85) is stronger than CH₃COOH (4.74)."],
         ["All four are equally strong, because each has one –COOH group.", "The substituents change the stability of the anion: Ka changes by a factor of about 12 000."]] },
   { q: "Why is ethanoic acid a stronger acid than phenol?",
-    o: [["In ethanoate the charge is delocalised over two electronegative O atoms; in phenoxide it spreads partly onto ring C atoms.", "So ethanoate is the more stable anion, and the equilibrium for ethanoic acid lies further to the right."],
+    o: [["In ethanoate the charge is delocalised equally over both O atoms; in phenoxide it spreads partly onto ring C atoms.", "So ethanoate is the more stable anion, and the equilibrium for ethanoic acid lies further to the right."],
         ["Phenol has no O–H bond.", "Phenol does have an O–H bond; the difference is in the stability of the anion."],
         ["In the ethanoate ion the negative charge stays on one O atom, which makes the ion less stable than phenoxide and the acid weaker.", "It is delocalised over both O atoms: the two C–O bonds are the same length."],
         ["Ethanoic acid is fully dissociated in water.", "Ethanoic acid is a weak acid: only about 1.3 % is dissociated in a 0.100 mol dm⁻³ solution."]] },

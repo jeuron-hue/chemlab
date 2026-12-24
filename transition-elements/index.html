@@ -1641,7 +1641,7 @@ const CW_PRE = [
   { id: "cunh3", f: "[Cu(NH₃)₄(H₂O)₂]²⁺", ion: "cu2", lam: 600, bands: [[600, 2.4, 3500]], seen: "dark blue",
     note: "[Cu(NH₃)₄(H₂O)₂]²⁺ absorbs most strongly at about 600 nm (literature): it absorbs the orange and yellow light more strongly, and looks a deep, dark blue. ΔE is larger than for the aqua ion, so the colour changes. The Data Booklet calls it a dark blue solution. You do not need to know which ligands give a larger ΔE." },
   { id: "sc", f: "[Sc(H₂O)₆]³⁺", ion: "sc3", lam: null, bands: [], seen: "colourless",
-    note: "Sc³⁺ is [Ar]: 3d⁰. There is no d electron to promote, so there is no d-d transition and no visible light is absorbed: colourless." },
+    note: "Sc³⁺ is [Ar]: 3d⁰. With an empty d subshell, a d-d transition cannot happen, so the ion absorbs no visible light: colourless." },
   { id: "zn", f: "[Zn(H₂O)₆]²⁺", ion: "zn2", lam: null, bands: [], seen: "colourless",
     note: "Zn²⁺ is [Ar]3d¹⁰. The upper set is full, so no d electron can be promoted: no d-d transition, colourless." }
 ];
@@ -2848,7 +2848,7 @@ const QZ = [
         ["+4: the highest state, as in the common oxide MnO₂", "+4 is common, but MnO₄⁻ has Mn at +7."]] },
   { k: "13(i), 13(j)", q: "Excess NH₃(aq) is added to CuSO₄(aq). What is seen, and what forms?",
     o: [["Blue ppt., dissolving in excess to a dark blue solution: [Cu(NH₃)₄(H₂O)₂]²⁺", "First Cu(OH)₂, then ligand exchange: four NH₃ replace four H₂O."],
-        ["Pale blue ppt. of Cu(OH)₂ that stays in excess, because NH₃ acts only as a base", "That is the observation with NaOH(aq), which cannot form an ammine complex."],
+        ["Pale blue ppt. of Cu(OH)₂ that remains in excess NH₃, which acts only as a base", "That is the observation with NaOH(aq). NH₃ also acts as a ligand and forms a complex ion."],
         ["The solution turns yellow-green, then yellow: [CuCl₄]²⁻", "That happens with concentrated HCl, not NH₃."],
         ["No visible change: NH₃ is too weak a base to react with Cu²⁺", "NH₃ first acts as a base (blue ppt.), then as a ligand."]] },
   { k: "13(k)", q: "In an octahedral complex, which 3d orbitals are raised in energy?",
@@ -2865,7 +2865,7 @@ const QZ = [
     o: [["MnO₄⁻ oxidises Cl⁻ (+0.16 V), but Cr₂O₇²⁻ does not appreciably (−0.03 V, marginal).", "E⦵{cell}: 1.52 − 1.36 = +0.16 V against 1.33 − 1.36 = −0.03 V, which is marginal. MnO₄⁻ would use up extra titrant oxidising Cl⁻."],
         ["HCl reacts with Cr₂O₇²⁻ to give the colour change at the end point.", "Dichromate(VI) titrations need a separate redox indicator; HCl is not one."],
         ["Cr₂O₇²⁻ oxidises Cl⁻ (+0.03 V), but MnO₄⁻ does not (−0.16 V).", "The signs are the wrong way round: E⦵{cell} is +0.16 V for MnO₄⁻ and −0.03 V for Cr₂O₇²⁻."],
-        ["Cr₂O₇²⁻ is a stronger oxidising agent than MnO₄⁻, so it reacts before the Cl⁻ is able to.", "It is weaker: +1.33 V against +1.52 V. That is why it cannot oxidise Cl⁻."]] },
+        ["Cr₂O₇²⁻ is a stronger oxidising agent than MnO₄⁻, so it oxidises Fe²⁺ before it can oxidise Cl⁻.", "It is weaker: +1.33 V against +1.52 V. That is why it cannot oxidise Cl⁻."]] },
   { k: "13(m)", q: "Why can Fe²⁺ ions catalyse S₂O₈²⁻(aq) + 2I⁻(aq) → 2SO₄²⁻(aq) + I₂(aq)?",
     o: [["E⦵(Fe³⁺/Fe²⁺) lies between E⦵(I₂/I⁻) and E⦵(S₂O₈²⁻/SO₄²⁻), so both steps are feasible.", "+0.54 < +0.77 < +2.01 V. Step 1: S₂O₈²⁻ + 2Fe²⁺, +1.24 V; step 2: 2Fe³⁺ + 2I⁻, +0.23 V. Fe²⁺ is regenerated, and each step is between oppositely charged ions."],
         ["Fe²⁺ makes E⦵{cell} for the overall reaction more positive than +1.47 V.", "A catalyst does not change E⦵{cell} or ΔG for the overall reaction; it provides an alternative pathway with lower activation energy."],

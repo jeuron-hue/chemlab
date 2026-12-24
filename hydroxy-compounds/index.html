@@ -585,7 +585,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="sechead">
     <span class="eyebrow">Explorer · <span class="nc">9476 11.6(d)(iii)</span></span>
     <h2>Ring reactions: phenol against benzene</h2>
-    <p>One lone pair on the oxygen of phenol is delocalised into the ring. This raises the electron density of the ring, most of all at positions 2, 4 and 6, so phenol reacts with electrophiles under far milder conditions than benzene. Pick a ring and a reagent.</p>
+    <p>In phenol, one lone pair on the oxygen is delocalised into the ring, which raises the ring's electron density, most of all at positions 2, 4 and 6, so phenol reacts with electrophiles under far milder conditions than benzene. Pick a ring and a reagent.</p>
   </div>
   <div class="grid2">
     <div class="panel controls">
@@ -677,7 +677,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-b
   <div class="wrap">
     <span>H2 Chemistry notes © Gary Chan · Topic 11.6 Hydroxy Compounds</span>
     <span>Syllabus: SEAB H2 Chemistry 9476 · <i>A</i><sub>r</sub>, bond energies and the molar gas volume from the Data Booklet · p<i>K</i><sub>a</sub>, <i>K</i><sub>a</sub> of phenol, boiling and melting points and Δ<i>H</i><sub>c</sub><sup>⦵</sup> are literature values · glassware drawings are schematic</span>
-  <span class="ls-updated">Last updated 12/12/26</span></div>
+  <span class="ls-updated">Last updated 24/12/26</span></div>
 </footer>
 <script>
 (function(){
@@ -1648,7 +1648,7 @@ const ACR = {
     naoh: null, co3: null
   },
   phe: {
-    na: { obs: "Phenol is a solid at room temperature (m.p. 41 °C, literature value), so it is first melted by gentle warming. Effervescence (H2); the sodium dissolves, giving sodium phenoxide, a white solid.", eq: ["2C6H5OH + 2Na → 2C6H5O⁻Na⁺ + H2"], tube: { liq: "#f6f3e6", na: "top", bub: 8 } },
+    na: { obs: "Phenol (m.p. 41 °C, literature value) is solid at room temperature, so it is first melted by gentle warming. Effervescence (H2); the sodium dissolves, giving sodium phenoxide, a white solid.", eq: ["2C6H5OH + 2Na → 2C6H5O⁻Na⁺ + H2"], tube: { liq: "#f6f3e6", na: "top", bub: 8 } },
     naoh: { obs: "The phenol dissolves (it is only slightly soluble in water) to give a colourless solution of sodium phenoxide.", eq: ["C6H5OH(s) + NaOH(aq) → C6H5O⁻Na⁺(aq) + H2O(l)"], tube: { liq: COL.clear }, before: { liq: COL.clear, solid: true }, hcl: { obs: "Adding dilute HCl reverses the reaction: the phenoxide ion takes H⁺ back. The solution turns cloudy if the phenol formed is more than its solubility, about 0.9 mol dm⁻³, so this needs a concentrated solution.", eq: ["C6H5O⁻(aq) + H⁺(aq) → C6H5OH(s)"] } },
     co3: { obs: "No effervescence. To give CO2, an acid must protonate HCO3⁻ to carbonic acid, and phenol (pKa 9.96) is a much weaker acid than carbonic acid (pKa 6.35). Carboxylic acids do fizz with carbonates (Topic 11.8 Part 1): this tells phenol from a carboxylic acid.", eq: [], tube: { liq: COL.clear }, bts: "phenol is a slightly stronger acid than the hydrogencarbonate ion (pKa 10.33, literature value), so with Na2CO3(aq) it can turn some CO3²⁻ into HCO3⁻ ({{C6H5OH + CO3²⁻ → C6H5O⁻ + HCO3⁻}}) and it dissolves better than in water, but no gas is given off." }
   },
@@ -2255,7 +2255,7 @@ const CARDS = [
       `<p>${H("The colour changes from purple to colourless. With acidified KMnO4, heat under reflux, a primary alcohol is oxidised to the carboxylic acid, and a secondary alcohol to a ketone. It also reacts with other groups, such as C=C, so the dichromate(VI) test is the cleaner one for telling alcohols apart.")}</p>` },
   { p: 1, t: "Distillation or reflux?", k: "Why the set-up decides the product",
     b: () => tbl(["Compound", "b.p. / °C", "Compound", "b.p. / °C"], [["ethanal", "20", "propanal", "48"], ["ethanol", "78", "propan-1-ol", "97"], ["ethanoic acid", "118", "propanoic acid", "141"]]) +
-      `<p>${H("Literature values. The aldehyde has the lowest boiling point (no O–H, so no hydrogen bonding between its molecules), so with distillation it leaves as it forms. Under reflux it condenses back and is oxidised to the acid.")}</p>` },
+      `<p>${H("Literature values. The aldehyde has the lowest boiling point (with no O–H bond, its molecules cannot form hydrogen bonds with one another), so with distillation it leaves as it forms. Under reflux it condenses back and is oxidised to the acid.")}</p>` },
   { p: 1, t: "Dehydration", k: "11.6(a)(v) · concentrated H3PO4 catalyst, heat",
     b: () => eqs(["CH3CH2OH → CH2=CH2 + H2O", "CH3CH(OH)CH3 → CH3CH=CH2 + H2O", "(CH3)3COH → (CH3)2C=CH2 + H2O"]) +
       `<p>${H("An elimination: the –OH and an H atom from a neighbouring carbon are removed. Butan-2-ol can lose H from C1 or C3, so three alkenes form, each C4H8: but-1-ene, and cis- and trans-but-2-ene (Topic 11.2). The alkene, a gas for two to four carbons, is collected over water.")}</p>` },
@@ -2274,7 +2274,7 @@ const CARDS = [
     b: () => eqs(["2C6H5OH + 2Na → 2C6H5O⁻Na⁺ + H2"]) + `<p>${H("Phenol is melted by gentle warming first. Effervescence; the sodium dissolves, giving white sodium phenoxide. The same O–H chemistry as ethanol.")}</p>` },
   { p: 2, t: "2,4,6-Tribromophenol", k: "11.6(d)(iii) · Br2(aq) (bromine water), room temperature, no catalyst",
     b: () => eqs(["C6H5OH(aq) + 3Br2(aq) → C6H2Br3OH(s) + 3HBr(aq)"]) +
-      `<p>${H("The orange bromine water is decolourised and a white precipitate forms (Mr 330.7), with an antiseptic smell. Benzene needs Br2 with an AlBr3 catalyst and gives mainly bromobenzene (with benzene in excess). Phenylamine reacts with bromine water in the same way (Topic 11.9 Part 1).")}</p>` },
+      `<p>${H("The orange bromine water is decolourised, giving a white precipitate (Mr 330.7) with an antiseptic smell. Benzene needs Br2 with an AlBr3 catalyst and gives mainly bromobenzene (with benzene in excess). Phenylamine reacts with bromine water in the same way (Topic 11.9 Part 1).")}</p>` },
   { p: 2, t: "2-Nitrophenol and 4-nitrophenol", k: "11.6(d)(iii) · dilute HNO3, room temperature",
     b: () => eqs(["C6H5OH + HNO3 → C6H4(OH)NO2 + H2O"]) +
       `<p>${H("A mixture of the two isomers. Benzene needs concentrated HNO3 and concentrated H2SO4 at 50 °C.")}</p><p>${FEX}${H("2-nitrophenol melts at 45 °C but 4-nitrophenol at 114 °C (literature values): 2-nitrophenol forms an intramolecular hydrogen bond to its NO2 group, so there are fewer hydrogen bonds between molecules. The mixture is separated by steam distillation.")}</p><p>${BTS}${H("concentrated nitric acid nitrates phenol three times, giving 2,4,6-trinitrophenol.")}</p>` },

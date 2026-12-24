@@ -1406,7 +1406,7 @@ function lcExplain(id, r){
     L.push(`<b>Using K:</b> halving every concentration halves the top and quarters the bottom of [Fe(SCN)²⁺] / ([Fe³⁺][SCN⁻]), so the ratio becomes 2 × K{c} (${qline}). The reverse reaction goes faster until the ratio is back to K{c}.`);
     L.push(`<b>Result:</b> [Fe(SCN)²⁺] = ${sci(fc[2], 3)} mol dm⁻³, less than the ${sci(ic[2], 3)} from dilution alone: the solution is paler than dilution by itself would make it. ${kSame}`);
   } else if (id === "hcl"){
-    L.push(`<b>Le Chatelier:</b> concentrated HCl raises [Cl⁻] (from ${sf(pc[1], 3)} to ${sf(ic[1], 3)} mol dm⁻³). The system opposes this by using up Cl⁻: the position shifts <b>right</b> and the solution turns bluer.`);
+    L.push(`<b>Le Chatelier:</b> concentrated HCl raises [Cl⁻] (from ${sf(pc[1], 3)} to ${sf(ic[1], 3)} mol dm⁻³). The system opposes this by using up Cl⁻, so the position shifts <b>right</b>: the solution turns bluer.`);
     L.push(`<b>Using K:</b> K{c} = [CoCl₄²⁻] / ([Co(H₂O)₆²⁺][Cl⁻]⁴). Water is the solvent, so it is left out. More Cl⁻ makes the ratio smaller than K{c} (${qline}); the forward reaction goes faster until the ratio is back to K{c}. ${kSame}`);
   } else if (id === "cowater"){
     L.push(`<b>Le Chatelier:</b> adding water dilutes every ion, so the position shifts to the side with more dissolved ions: <b>left</b> (1 + 4 = 5 ions on the left, 1 on the right). The solution turns pinker.`);
@@ -2145,7 +2145,7 @@ function hbFlow(){
 function hbText(){
   $("hb-text").innerHTML = `<h3 class="sub3">The conditions used, and why <span class="hint nc">· 9(g)</span></h3>
     <div class="tblwrap"><table class="data cond"><thead><tr><th>Condition</th><th>Used</th><th>Reason</th></tr></thead><tbody>
-    <tr><td>Temperature</td><td>400 to 450 °C</td><td>The forward reaction is exothermic, so a lower temperature gives more NH<sub>3</sub> at equilibrium, but the rate would be too slow, and the iron catalyst needs about 400&nbsp;°C to work well. 400 to 450&nbsp;°C is a compromise between yield and rate.</td></tr>
+    <tr><td>Temperature</td><td>400 to 450 °C</td><td>The forward reaction is exothermic, so a lower temperature gives more NH<sub>3</sub> at equilibrium, but the rate would be too slow, and the iron catalyst needs about 400&nbsp;°C to work well. So 400 to 450&nbsp;°C is chosen, as a compromise between yield and rate.</td></tr>
     <tr><td>Pressure</td><td>about 200 atm<br><span class="hint">(2 × 10<sup>4</sup> kPa; plants run 100 to 250 atm)</span></td><td>Higher pressure gives more NH<sub>3</sub> (4 mol of gas → 2 mol) and a faster rate, but costs more (compressors, energy, thick-walled plant) and is more hazardous. About 200 atm is a compromise.</td></tr>
     <tr><td>Catalyst</td><td>finely divided iron, promoted with K<sub>2</sub>O and Al<sub>2</sub>O<sub>3</sub></td><td>Provides an alternative reaction pathway with lower activation energy, so equilibrium is reached faster at a workable temperature. No effect on the yield at equilibrium. Heterogeneous catalysis (Topic 8).</td></tr>
     <tr><td>Feed ratio</td><td>N<sub>2</sub> : H<sub>2</sub> = 1 : 3 by volume</td><td>The ratio in the equation.</td></tr>
@@ -2171,11 +2171,11 @@ function bindHaber(){
 const FC = [
   { cat: "lc", h: "Le Chatelier's Principle", k: "9(b)", d: "If a change is made to a system at equilibrium, the position of equilibrium shifts so as to oppose (reduce) the effect of the change.",
     e: [["N₂O₄(g) ⇌ 2NO₂(g)", "compress: shifts left (fewer gas molecules); heat: shifts right (forward endothermic)"]], list: ["The shift only partly undoes the change: compressed NO₂/N₂O₄ ends darker than before, though lighter than just after the push."] },
-  { cat: "eq", h: "Dynamic equilibrium", k: "9(a)", d: "A reversible reaction in a closed system in which the forward and reverse reactions continue at equal rates, so the concentrations stay constant.",
+  { cat: "eq", h: "Dynamic equilibrium", k: "9(a)", d: "The state of a reversible reaction in a closed system when the forward and reverse reactions are both still taking place, at the same rate, so the concentrations stay constant.",
     e: [], list: ["Closed system.", "Forward rate = reverse rate, both non-zero.", "Concentrations constant, but not (in general) equal.", "Macroscopic properties (colour, pressure) constant.", "Can be reached from either side.", "Evidence: add a little radioactive I₂* to an equilibrium mixture of H₂, I₂ and HI; HI* soon appears although the amounts stay the same."] },
   { cat: "lc", h: "What changes K", k: "9(c)", d: "Only temperature. Changes in concentration or pressure move the position of equilibrium but leave K unchanged: the concentrations readjust until the ratio equals K again.",
     e: [], list: ["Exothermic forward reaction: K falls as the temperature rises (N₂ + 3H₂ ⇌ 2NH₃).", "Endothermic forward reaction: K rises as the temperature rises (N₂O₄ ⇌ 2NO₂)."] },
-  { cat: "lc", h: "A catalyst", k: "9(c)", d: "A catalyst provides an alternative reaction pathway with lower activation energy. E{a} falls by the same amount for the forward and reverse reactions, so both rates rise by the same factor. Equilibrium is reached sooner; the position of equilibrium and K are unchanged.",
+  { cat: "lc", h: "A catalyst", k: "9(c)", d: "A catalyst provides an alternative reaction pathway with lower activation energy. E{a} falls by the same amount for the forward and reverse reactions, so both rates rise by the same factor. The mixture reaches equilibrium sooner; K and the position of equilibrium do not change.",
     e: [], list: ["The iron catalyst in the Haber process does not raise the yield; it lets the plant reach a useful conversion quickly at 400 to 450 °C."] },
   { cat: "lc", h: "Three colour systems", k: "9(b)", d: "Equilibria whose shifts you can see.",
     e: [["N₂O₄(g) ⇌ 2NO₂(g)", "colourless ⇌ brown; ΔH = +57.2 kJ mol⁻¹ (literature). Hot: browner; ice: paler."], ["Fe³⁺(aq) + SCN⁻(aq) ⇌ [Fe(SCN)]²⁺(aq)", "pale yellow + colourless ⇌ blood red. Add Fe³⁺ or SCN⁻: redder; add water: paler than dilution alone."], ["[Co(H₂O)₆]²⁺(aq) + 4Cl⁻(aq) ⇌ [CoCl₄]²⁻(aq) + 6H₂O(l)", "pink ⇌ blue; forward endothermic. Conc. HCl or heat: bluer; water or ice: pinker."]] },
@@ -2240,10 +2240,10 @@ const QZ = [
         ["Adding a catalyst", "A catalyst changes neither the position nor K; equilibrium is just reached sooner."],
         ["Adding more of a reactant", "The position shifts right, but K is unchanged: the concentrations readjust until the ratio equals K again."]] },
   { k: "9(c)", q: "What is the effect of adding a catalyst to a reaction mixture before it reaches equilibrium?",
-    o: [["Equilibrium is reached sooner; the position of equilibrium and K are unchanged.", "A catalyst provides an alternative reaction pathway with lower activation energy. E{a} falls by the same amount for the forward and reverse reactions, so both rates rise by the same factor."],
+    o: [["Equilibrium is reached sooner, but neither its position nor K changes.", "A catalyst provides an alternative reaction pathway with lower activation energy. E{a} falls by the same amount for the forward and reverse reactions, so both rates rise by the same factor."],
         ["Equilibrium takes just as long to reach, but K is larger.", "The other way round: both rates rise, so equilibrium is reached sooner, and only a change in temperature changes K."],
         ["More product is formed, because only the forward reaction is faster.", "The reverse reaction is speeded up just as much, so the amounts at equilibrium do not change."],
-        ["The forward reaction speeds up and the reverse reaction slows down, so K increases.", "A catalyst speeds up both directions by the same factor, so K does not change."]] },
+        ["The forward reaction speeds up and the reverse reaction slows down, but K stays the same.", "A catalyst speeds up both directions by the same factor."]] },
   { k: "9(d)", q: "What is K{c} for {{CaCO₃(s) ⇌ CaO(s) + CO₂(g)}}?",
     o: [["K{c} = [CO₂(g)]", "Pure solids are left out of K; only CO₂ remains."],
         ["K{c} = [CaO][CO₂] / [CaCO₃]", "The solids must be left out: their concentrations are fixed."],
@@ -2267,7 +2267,7 @@ const QZ = [
   { k: "9(g)", q: "Why is the Haber process run at 400 to 450 °C rather than at a lower temperature?",
     o: [["Because the rate is too slow at lower temperatures, although the yield is higher.", "A compromise between yield at equilibrium and rate; the iron catalyst also needs about 400 °C to work."],
         ["Because the forward reaction is endothermic, so the yield of NH₃ rises with temperature.", "It is exothermic, so the equilibrium yield is higher at lower temperatures."],
-        ["Because a higher temperature increases K for this reaction.", "The forward reaction is exothermic, so K decreases as the temperature rises."],
+        ["Because ammonia cannot form at all at any temperature below 400 °C.", "It can: the yield is higher at lower temperatures, but the mixture takes too long to reach equilibrium."],
         ["Because the catalyst only increases the yield at high temperature.", "A catalyst never changes the yield at equilibrium; it only increases the rate."]] }
 ];
 LAB.QZ = QZ;
